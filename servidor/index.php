@@ -2,6 +2,7 @@
 
 // Abrir la sesión para que cPartidas pueda leer el ID del usuario.
 session_start();
+$_SESSION['idUsuario'] = 1;
 
 // Controlador y método que se usan si abres index.php sin parámetros.
 $controlador = 'cRegiones';

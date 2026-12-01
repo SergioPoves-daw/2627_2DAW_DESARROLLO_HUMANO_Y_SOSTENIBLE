@@ -11,11 +11,11 @@ class mPartidas
         $conexion = $objetoConexion->conectar();
 
         // Unir cada partida con el usuario al que pertenece.
-        $sql = "SELECT p.idPartida, p.fecha, p.modo_inicio, u nombre_usuario
+        $sql = "SELECT p.idPartida, p.fecha, p.modo_inicio, u.nombre_usuario
                 FROM PARTIDAS p
-                INNER JOIN USUARIO u ON p.idUsuario = u.idUsuario
+                INNER JOIN USUARIOS u ON p.idUsuario = u.idUsuario
                 WHERE p.idUsuario = ?
-                ORDER BY p.fecha DESC, p.idPartida";
+                ORDER BY p.fecha DESC, p.idPartida DESC";
 
         // Colocar el ID del usuario en lugar del signo ?.
         $consulta = $conexion->prepare($sql);
