@@ -4,19 +4,22 @@ class Conexion
 {
     public function conectar()
     {
-        // Datos de la base de datos local.
-        $servidor = 'localhost';
-        $usuario = 'root';
-        $contrasena = '';
-        $baseDeDatos = 'impacto_global';
+        $config = require __DIR__ . '/configDB.php';
+        $bd = $config['bd'];
 
-        // Abrir la conexión con MySQL.
-        $conexion = new mysqli($servidor, $usuario, $contrasena, $baseDeDatos);
+        // Lanzar una excepción si falla una operación de MySQL.
+        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-        // Configurar la conexión para que lea bien los acentos y la ñ.
-        $conexion->set_charset('utf8mb4');
+        $conexion = new mysqli(
+            $bd['host'],
+            $bd['usuario'],
+            $bd['contrasena'],
+            $bd['baseDeDatos'],
+            $bd['puerto']
+        );
 
-        // Devolver la conexión al modelo.
+        $conexion->set_charset($bd['utf8mb4']);
+
         return $conexion;
     }
 }

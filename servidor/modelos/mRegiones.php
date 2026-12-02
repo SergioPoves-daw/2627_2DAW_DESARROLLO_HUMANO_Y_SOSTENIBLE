@@ -5,37 +5,38 @@ require_once __DIR__ . '/../conexionDB.php';
 
 class mRegiones
 {
-    public function obtenerRegiones()
+    public function obtenerRegion($idRegion)
     {
-        // Conectar con la BDD (por ahora, la local)
-        $objetoConexion = new Conexion();
-        $conexion = $objetoConexion->conectar();
+        // Abrir la conexión con la base de datos.
+        $conexion = (new Conexion())->conectar();
 
-        // SQL para seleccionar todas las regiones
+        // Buscar una región por su ID.
         $sql = "SELECT idRegion, nombre, bienestar_inicial, contexto, imagen
-                FROM REGIONES
-                ORDER BY idRegion";
+            FROM REGIONES
+            WHERE idRegion = ?";
 
-        // Ejecutar el SQL y preparar el array donde se guardarán las regiones
-        $resultado = $conexion->query($sql);
-        $regiones = [];
+        $consulta = $conexion->prepare($sql);
+        $consulta->bind_param('i', $idRegion);
+        $consulta->execute();
 
-        // Mientras queden filas en el resultado, guardar cada fila
-        // como un array asociativo dentro del array $regiones.
-        // Ejemplo de una fila:
-        // [
-        //     'idRegion' => '1',
-        //     'nombre' => 'Europa Meridional',
-        //     'bienestar_inicial' => '70',
-        //     'contexto' => 'La región afronta sequías y olas de calor.',
-        //     'imagen' => 'img/europa-meridional.png'
-        // ]
+        // Devuelve una fila o null si la región no existe.
+        return $consulta->get_result()->fetch_assoc();
+    }
 
-        while ($fila = $resultado->fetch_assoc()) {
-            $regiones[] = $fila;
-        }
+    public function actualizarRegion($idRegion, $nombre, $bienestar, $contexto, $imagen)
+    {
+        $conexion = (new Conexion())->conectar();
 
-        // Devolver el array de regiones al controlador de PHP
-        return $regiones;
+        // Cambiar la ficha de la región y el bienestar inicial de referencia.
+        $sql = "UPDATE REGIONES
+                SET nombre = ?, bienestar_inicial = ?, contexto = ?, imagen = ?
+                WHERE idRegion = ?";
+        $consulta = $conexion->prepare($sql);
+        $consulta->bind_param('sdssi', $nombre, $bienestar, $contexto, $imagen, $idRegion);
+        $consulta->execute();
+
+        // Una actualización sin cambios también es válida si la región existe.
+        return $consulta->affected_rows > 0
+            || $this->obtenerRegion($idRegion) !== null;
     }
 }
