@@ -75,6 +75,9 @@ main div {
     width: 100%; /* Ajustar la imagen al ancho del contenedor */
 }
 
+/* GESTIÓN DE PREGUNTAS */
+
+
 /* ANIMACIONES BOTONES */
 .botones :hover, .botones2 :hover{
     transform: translateY(-5px);
