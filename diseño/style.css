@@ -10,7 +10,7 @@ body {
     background-repeat: no-repeat;
     margin: 0px; /* body por defecto tiene margin: 8px */
     min-height: 100vh; /* Ocupar mínimo todo el alto de la ventana */
-}   
+}
 
 header {
     display: flex;
@@ -77,8 +77,51 @@ main div {
 
 /* GESTIÓN DE PREGUNTAS */
 
+/* MAPA */
+.mapa {
+    width: 100%; /* 1349px width y 1349px body */
+}
 
-/* ANIMACIONES BOTONES */
+.mapa img {
+    width: 100%;
+}
+
+.casa, .estadisticas {
+    width: 60px;
+    height: 60px;
+    padding: 5px;
+    margin-top: 10px;
+    border-radius: 20px;
+}
+
+.casa img, .estadisticas img {
+    width: 100%;
+}
+
+.barra, .barra img {
+    width: 400px;
+}
+
+.estadisticas {
+    float: right;
+}
+
+.casa {
+    background-color: red;
+    border: 5px solid darkred;
+}
+
+.estadisticas {
+    background-color: goldenrod;
+    border: 5px solid orangered;
+}
+
+.barra {
+    border-radius: 40px;
+    margin-top: 20px;
+}
+
+/* ANIMACIONES BOTONES
 .botones :hover, .botones2 :hover{
     transform: translateY(-5px);
     cursor: pointer;
