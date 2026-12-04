@@ -1,15 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&display=swap');
-/*html {
-    width: 1349px;
-}*/
+
+
+/* ESTILOS GENERALES */
 
 body {
-    width: 100%; /* 1349 width y 1349 html */
-    background-image: url(img/Fondo.gif);
+    width: 100%;
+    background-image: url(img/fondo1.gif);
     background-size: cover;
     background-repeat: no-repeat;
-    margin: 0px; /* body por defecto tiene margin: 8px */
-    min-height: 100vh; /* Ocupar mínimo todo el alto de la ventana */
+    margin: 0px;
+    min-height: 100vh;
 }
 
 header {
@@ -18,10 +18,12 @@ header {
     justify-content: center;
 }
 
-/* TÍTULO IMPACTO GLOBAL */
+
+/* TITULO IMPACTO GLOBAL */
+
 #titulo {
-    width: 59.30318754633062%; /* 800px width y 1349px header */
-    margin-top: 1.482579688658265%; /* 20px margin y 1349px header */
+    width: 59.30318754633062%;
+    margin-top: 1.482579688658265%;
 }
 
 #titulo img {
@@ -29,13 +31,14 @@ header {
 }
 
 main div {
-    width: 59.30318754633062%; /* 800px width y 1349px main */
+    width: 59.30318754633062%;
     margin: 0px auto;
 }
 
-/* BOTONES PRINCIPALES MENÚ */
+
+/* BOTONES PRINCIPALES MENU */
+
 #ctnBotonesPrincipales {
-    /* Alinear los botones principales del menú verticalmente y centrados */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -43,17 +46,18 @@ main div {
 }
 
 .botonPrincipal {
-    width: 50%; /* 400px width y 800px div */
-    margin-top: 3.75%; /* 30px margin y 800px div */
+    width: 50%;
+    margin-top: 3.75%;
 }
 
 .botonPrincipal img {
-    width: 100%; /* Ajustar la imagen al ancho del contenedor */
+    width: 100%;
 }
 
-/* BOTONES SECUNDARIOS MENÚ */
+
+/* BOTONES SECUNDARIOS MENU */
+
 #ctnBotonesSecundarios {
-    /* Alinear los botones secundarios del menú horizontalmente con su separación */
     display: flex;
     flex-direction: row;
     justify-content: flex-end;
@@ -61,30 +65,72 @@ main div {
 }
 
 .botonSecundario {
-    width: 5.930318754633062%; /* 80px width y 1349px div*/
-    padding: 0.3706449221645663%; /* 5px padding y 1349px div */
-    margin: 0% 0.7412898443291327%; /* 10px margin y 1349px div */
+    width: 5.930318754633062%;
+    padding: 0.3706449221645663%;
+    margin: 0% 0.7412898443291327%;
 }
 
 .botonSecundario:first-child {
-    margin-right: auto; /* Colocar el botón de guía a la izquierda */
-    /* Al ser flex-end, margin-right: auto; ocupa todo el espacio sobrante entre este botón y el resto */
+    margin-right: auto;
 }
 
 .botonSecundario img {
-    width: 100%; /* Ajustar la imagen al ancho del contenedor */
-}
-
-/* GESTIÓN DE PREGUNTAS */
-
-/* MAPA */
-.mapa {
-    width: 100%; /* 1349px width y 1349px body */
-}
-
-.mapa img {
     width: 100%;
 }
+
+
+/* GESTION DE PREGUNTAS */
+
+
+
+/* ========================================= */
+/*                   MAPA                    */
+/* ========================================= */
+
+
+/* ELIMINAR SCROLL SOLO EN LA PAGINA DEL MAPA */
+
+html:has(body.paginaMapa),
+body.paginaMapa {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+
+/* CABECERA FLOTANTE DEL MAPA */
+
+.paginaMapa header {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    background: transparent;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+
+/* PERMITIR PULSAR LOS BOTONES DE LA CABECERA */
+
+.paginaMapa header a,
+.paginaMapa header button {
+    pointer-events: auto;
+}
+
+
+/* BOTONES CASA Y ESTADISTICAS */
 
 .casa, .estadisticas {
     width: 60px;
@@ -98,14 +144,6 @@ main div {
     width: 100%;
 }
 
-.barra, .barra img {
-    width: 400px;
-}
-
-.estadisticas {
-    float: right;
-}
-
 .casa {
     background-color: red;
     border: 5px solid darkred;
@@ -116,72 +154,136 @@ main div {
     border: 5px solid orangered;
 }
 
+
+/* BARRA DE BIENESTAR */
+
+.barra, .barra img {
+    width: 400px;
+}
+
 .barra {
     border-radius: 40px;
     margin-top: 20px;
 }
 
-/* ANIMACIONES BOTONES
-.botones :hover, .botones2 :hover{
-    transform: translateY(-5px);
-    cursor: pointer;
-}
 
-.botones:active img[src="Imagenes/Nuevo juego.png"] {
-    content: url("Imagenes/Nuevo juego pulsado.png");
-    transform: translateY(5px);
-}
+/* CONTENEDOR DEL MAPA A PANTALLA COMPLETA */
 
-.botones:active img[src="Imagenes/Continuar.png"] {
-    content: url("Imagenes/Continuar pulsado.png");
-    transform: translateY(5px);
-}
+#contenedorMapa {
+    position: fixed;
 
-.botones:active img[src="Imagenes/Opciones.png"] {
-    content: url("Imagenes/Opciones pulsado.png");
-    transform: translateY(5px);
-}
+    inset: 0;
 
-.botones2:active img[src="Imagenes/Como jugar.png"] {
-    content: url("Imagenes/Como jugar pulsado.png");
-    transform: translateY(5px);
-}
+    width: 100%;
+    height: 100%;
 
-.botones2:active img[src="Imagenes/Opciones admin.png"] {
-    content: url("Imagenes/Opciones admin pulsado.png");
-    transform: translateY(5px);
-}
+    margin: 0;
+    padding: 0;
 
-.botones2:active img[src="Imagenes/Sin sonido.png"] {
-    content: url("Imagenes/Sin sonido pulsado.png");
-    transform: translateY(5px);
-}
+    overflow: hidden;
 
-.botones2:visited img[src="Imagenes/Sin sonido.png"] {
-    content: url("Imagenes/Sonido.png");
-    transform: translateY(5px);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+
+    z-index: 1;
 }
 
 
+/* CONTENEDOR QUE RECIBE EL ZOOM */
 
+#mapaZoom {
+    position: absolute;
 
-/*----Prueba para ver si puedo cambiar el botón de sonido a sin sonido----*/
-/*
-.boton-sonido input {
-    display: none;
+    top: 0;
+    left: 0;
+
+    margin: 0;
+    padding: 0;
+
+    transform-origin: 0 0;
+    will-change: transform;
 }
 
 
-.boton-sonido .img-off {
-    display: none;
-}
+/* IMAGEN DEL MAPA */
 
-
-.boton-sonido input:checked ~ .img-on {
-    display: none;
-}
-
-.boton-sonido input:checked ~ .img-off {
+#imagenMapa {
     display: block;
+
+    width: 100%;
+    height: 100%;
+
+    image-rendering: pixelated;
+    pointer-events: none;
 }
-*/
+
+
+/* CONTENEDOR DE BOTONES REGIONALES */
+
+#botonesRegiones {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    pointer-events: none;
+}
+
+
+/* BOTONES REGIONALES */
+
+.botonRegion {
+    position: absolute;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+    border: none;
+
+    background-color: transparent;
+
+    background-image: url("img/botonesMapa.png");
+    background-repeat: no-repeat;
+
+    background-size: 132.4px 90.5px;
+    background-position: -6.6px -5.5px;
+
+    transform: translate(-50%, -50%);
+
+    image-rendering: pixelated;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition: filter 0.15s ease,
+                transform 0.1s ease;
+}
+
+
+/* RATON ENCIMA DEL BOTON */
+
+.botonRegion:hover {
+    filter: brightness(1.2);
+}
+
+
+/* BOTON PULSADO */
+
+.botonRegion:active {
+    transform: translate(-50%, -50%) scale(0.9);
+}
+
+
+/* CURSOR AL ARRASTRAR EL MAPA */
+
+#contenedorMapa.arrastrando,
+#contenedorMapa.arrastrando .botonRegion {
+    cursor: grabbing;
+}
