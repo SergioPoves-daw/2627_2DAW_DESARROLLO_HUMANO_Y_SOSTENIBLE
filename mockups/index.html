@@ -1,47 +1,25 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Impacto global</title>
-    <link rel="stylesheet" href="style.css">
-    <meta name="viewport" content="width=device-width initial-scale=1.0">
-    <title>Inicio</title>
-</head>
-<body>
-    <header>
-        <div id="titulo">
-            <img src="img/titulo.png" alt="Título">
-        </div>
-    </header>
-    <main>
-        <div id="ctnBotonesPrincipales">
-            <div class="botonPrincipal">
-                <img src="img/nuevo_juego.png" alt="Botón nuevo juego">
-            </div>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Inicio Sesión</title>
+    </head>
+    <body>
+        <h1>INICIO DE SESIÓN</h1>
+        <form action="inicio.html" method="">
+            <p>
+                <label for="nombre">Nombre</label><br/>
+                <input type="text" name="nombre" size="30">
+            </p>
 
-            <div class="botonPrincipal">
-                <img src="img/continuar.png" alt="Botón continuar">
-            </div>
+            <p>
+                <label for="pw">Contraseña</label><br/>
+                <input type="password" name="pw" size="30">
+            </p>
 
-            <div class="botonPrincipal">
-                <img src="img/opc.png" alt="Botón opciones">
-            </div>
-        </div>  
-    </main>
-    <footer>
-        <div id="ctnBotonesSecundarios">
-            <div class="botonSecundario">
-                <img src="img/guia.png" alt="Botón como jugar">
-            </div>
-
-            <div class="botonSecundario">
-                <img src="img/opc_admin.png" alt="Botón opciones admin">
-            </div>
-
-            <div class="botonSecundario">
-                <img src="img/sinSonido.png" alt="Botón sonido">
-            </div>
-        </div>
-    </footer>
-</body>
+            <input type="submit" value="Entrar">
+        </form>
+    </body>
 </html>
