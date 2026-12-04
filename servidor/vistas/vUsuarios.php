@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <title>Opciones de usuario</title>
+    <link rel="stylesheet" href="vistas/style.css">
 </head>
 
 <body>

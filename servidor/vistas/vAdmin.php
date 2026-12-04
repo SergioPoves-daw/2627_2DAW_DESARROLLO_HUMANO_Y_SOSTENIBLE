@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>Opciones de administrador</title>
+    <link rel="stylesheet" href="vistas/style.css">
 </head>
 <body>
 <h1>Opciones de administrador</h1>

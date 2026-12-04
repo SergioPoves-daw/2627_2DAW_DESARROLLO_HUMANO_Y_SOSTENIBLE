@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <title>Formulario de región</title>
+    <link rel="stylesheet" href="vistas/style.css">
 </head>
 
 <body>
