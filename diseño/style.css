@@ -49,7 +49,13 @@ main div {
 
 .botonPrincipal img {
     width: 100%;
-    transition: transform 0.1s ease; /*Animacion para los botones*/
+    aspect-ratio: 600 / 130;
+    object-fit: contain;
+    display: block;
+
+    -webkit-user-drag: none;
+
+    transition: transform 0.1s ease, filter 0.15s ease;
 }
 /* NUEVO JUEGO PULSADO */
 
@@ -91,6 +97,8 @@ main div {
     width: 5.930318754633062%;
     padding: 0.3706449221645663%;
     margin: 0% 0.7412898443291327%;
+    cursor: pointer;
+    user-select: none;
 }
 
 .botonSecundario:first-child {
@@ -99,6 +107,35 @@ main div {
 
 .botonSecundario img {
     width: 100%;
+     width: 100%;
+    -webkit-user-drag: none;
+    transition: transform 0.1s ease, filter 0.15s ease;
+}
+.botonSecundario:hover img {
+    filter: brightness(1.1);
+}
+/* GUIA PULSADA */
+
+.botonSecundario:active img[src="img/guia.png"] {
+    content: url("img/guia_pulsado.png");
+}
+
+/* OPCIONES ADMIN PULSADO */
+
+.botonSecundario:active img[src="img/opc_admin.png"] {
+    content: url("img/opc_admin_pulsado.png");
+}
+
+/* SONIDO PULSADO */
+
+.botonSecundario:active img[src="img/sinSonido.png"] {
+    content: url("img/sonido_pulsado.png");
+}
+
+/* REDUCIR TAMAÑO AL PULSAR */
+
+.botonSecundario:active img {
+    transform: scale(0.97);
 }
 
 
