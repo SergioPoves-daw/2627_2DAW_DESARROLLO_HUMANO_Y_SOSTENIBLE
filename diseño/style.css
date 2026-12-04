@@ -202,6 +202,10 @@ body.paginaMapa {
 
 .casa img, .estadisticas img {
     width: 100%;
+    -webkit-user-drag: none;
+}
+a{
+    -webkit-user-drag: none;
 }
 
 .casa {
