@@ -1,0 +1,41 @@
+<?php
+
+return [
+    'bd' => [
+        'host' => 'localhost',
+        'usuario' => 'root',
+        'contrasena' => '',
+        'nombre' => 'impacto_global',
+        'puerto' => 3306,
+        'charset' => 'utf8mb4',
+    ],
+
+    'carpetas' => [
+        'controladores' => __DIR__ . '/controladores/',
+    ],
+
+    'api' => [
+        'controladorPorDefecto' => 'cAdmin',
+        'metodoPorDefecto' => 'listar',
+
+        // Métodos a los que se puede acceder a través de index.php.
+        'rutas' => [
+            'cAdmin' => ['listar'],
+            'cRegiones' => ['listar', 'modificar', 'listarRegiones', 'verRegion'],
+            'cPartidas' => ['listar', 'modificar', 'listarPartidas', 'verPartida'],
+            'cUsuarios' => ['listar'],
+            'cPreguntas' => ['listar'],
+            'cRanking' => ['listar'],
+        ],
+
+        // Los formularios envían estas acciones por POST.
+        'rutasPost' => [
+            'cAdmin' => ['entrar', 'salir'],
+            'cRegiones' => ['modificar'],
+            'cPartidas' => ['modificar', 'borrarPartida'],
+            'cUsuarios' => ['alta', 'modificar', 'borrar'],
+            'cPreguntas' => ['alta', 'modificar', 'borrar'],
+            'cRanking' => ['borrar'],
+        ],
+    ],
+];
