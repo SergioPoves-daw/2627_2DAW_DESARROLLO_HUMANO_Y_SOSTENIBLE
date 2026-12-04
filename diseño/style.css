@@ -18,44 +18,13 @@ header {
     justify-content: center;
 }
 
-/* FORMULARIOS */
-form {
-    width: 40%;
-    background-color: mediumaquamarine;
-    padding: 20px;
-    margin: 0 auto;
-    font-size: 30px;
-    border: solid 10px darkcyan;
-    border-radius: 20px;
-    position: relative;
-}
-
 h1 {
     font-size: 60px;
     text-align: center;
     background-image: linear-gradient(to right, pink, plum, purple); /* Colores gradientes hacia la derecha */
+    background-clip: text; /* Fijar el fondo al texto */
     color: transparent; /* Color transparente para que coja el color gradiente de fondo */
-    -webkit-background-clip: text; /* Fijar color del fondo al texto */
-}
-
-input[type="submit"] {
-    width: 100%;
-    background-color: paleturquoise;
-    padding: 15px;
-    font-family: "Jersey 10";
-    font-size: 30px;
-    border: solid 3px darkcyan;
-    border-radius: 10px;
-}
-
-/* TÍTULO IMPACTO GLOBAL */
-#titulo {
-    width: 59.30318754633062%; /* 800px width y 1349px header */
-    margin-top: 1.482579688658265%; /* 20px margin y 1349px header */
-}
-
-#titulo img {
-    width: 100%;
+    -webkit-background-clip: text; /* Herramienta para poder fijar el fondo al texto */
 }
 
 main div {
@@ -63,93 +32,249 @@ main div {
     margin: 0px auto;
 }
 
+aside {
+    width: 40%;
+    background-color: mediumaquamarine;
+    padding: 20px;
+    margin: 0 auto;
+    font-size: 30px;
+    border: solid 10px darkcyan;
+    border-radius: 20px;
+    float: left;
+}
+
+/* FORMULARIOS */
+    form {
+        width: 40%;
+        background-color: mediumaquamarine;
+        padding: 20px;
+        margin: 0 auto;
+        font-size: 30px;
+        border: solid 10px darkcyan;
+        border-radius: 20px;
+    }
+
+    hr {
+        padding: 2px;
+        background-color: white;
+        border: none;
+        border-radius: 10px;
+        margin: 0;
+    }
+
+    input {
+        width: 70%;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        background-color: paleturquoise;
+        padding: 15px;
+        font-family: "Jersey 10";
+        font-size: 30px;
+        border: solid 3px darkcyan;
+        border-radius: 10px;
+    }
+/* FIN DE FORMULARIOS */
+
+/* TÍTULO IMPACTO GLOBAL */
+    #titulo {
+        width: 59.30318754633062%; /* 800px width y 1349px header */
+        margin-top: 1.482579688658265%; /* 20px margin y 1349px header */
+    }
+
+    #titulo img {
+        width: 100%;
+    }
+/* FIN TÍTULO IMPACTO GLOBAL */
+
 /* BOTONES PRINCIPALES MENÚ */
-#ctnBotonesPrincipales {
-    /* Alinear los botones principales del menú verticalmente y centrados */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
+    #ctnBotonesPrincipales {
+        /* Alinear los botones principales del menú verticalmente y centrados */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
 
-.botonPrincipal {
-    width: 50%; /* 400px width y 800px div */
-    margin-top: 3.75%; /* 30px margin y 800px div */
-}
+    .botonPrincipal {
+        width: 50%; /* 400px width y 800px div */
+        margin-top: 3.75%; /* 30px margin y 800px div */
+    }
 
-.botonPrincipal img {
-    width: 100%; /* Ajustar la imagen al ancho del contenedor */
-}
+    .botonPrincipal img {
+        width: 100%; /* Ajustar la imagen al ancho del contenedor */
+    }
 
-/* BOTONES SECUNDARIOS MENÚ */
-#ctnBotonesSecundarios {
-    /* Alinear los botones secundarios del menú horizontalmente con su separación */
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-end;
-    gap: 10px;
-}
+    /* BOTONES SECUNDARIOS MENÚ */
+    #ctnBotonesSecundarios {
+        /* Alinear los botones secundarios del menú horizontalmente con su separación */
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 10px;
+    }
 
-.botonSecundario {
-    width: 5.930318754633062%; /* 80px width y 1349px div*/
-    padding: 0.3706449221645663%; /* 5px padding y 1349px div */
-    margin: 0% 0.7412898443291327%; /* 10px margin y 1349px div */
-}
+    .botonSecundario {
+        width: 5.930318754633062%; /* 80px width y 1349px div*/
+        padding: 0.3706449221645663%; /* 5px padding y 1349px div */
+        margin: 0% 0.7412898443291327%; /* 10px margin y 1349px div */
+    }
 
-.botonSecundario:first-child {
-    margin-right: auto; /* Colocar el botón de guía a la izquierda */
-    /* Al ser flex-end, margin-right: auto; ocupa todo el espacio sobrante entre este botón y el resto */
-}
+    .botonSecundario:first-child {
+        margin-right: auto; /* Colocar el botón de guía a la izquierda */
+        /* Al ser flex-end, margin-right: auto; ocupa todo el espacio sobrante entre este botón y el resto */
+    }
 
-.botonSecundario img {
-    width: 100%; /* Ajustar la imagen al ancho del contenedor */
-}
+    .botonSecundario img {
+        width: 100%; /* Ajustar la imagen al ancho del contenedor */
+    }
+/* FIN BOTONES PRINCIPALES MENÚ */
 
 /* GESTIÓN DE PREGUNTAS */
+    #ctn-preguntas {
+        font-size: 20px;
+        margin: 0 20px;
+    }
+
+    #ctn-preguntas h2 {
+        margin: 15px;
+    }
+
+    #ctn-preguntas a {  
+        width: 40%;
+        font-size: 25px;
+        background-color: goldenrod;
+        padding: 5px;
+        border: 3px solid darkgoldenrod;
+        border-radius: 10px;
+        color: black;
+    }
+
+    #ctn-lista-preguntas {
+        float: left;
+        margin: 0 auto;
+    }
+
+    #ctn-crear-pregunta {
+        width: 40%;
+        background-color: mediumaquamarine;
+        padding: 5px;
+        font-size: 20px;
+        border: solid 10px darkcyan;
+        border-radius: 20px;
+        float: right;
+        margin: 0 20px;
+    }
+
+    #ctn-crear-pregunta h2 {
+        margin: 10px;
+    }
+
+    #ctn-crear-pregunta form {
+        width: 90%;
+        border: none;
+        font-size: 20px;
+    }
+
+    #ctn-crear-pregunta form h3 {
+        margin: 10px 0px 0px 0px;
+    }
+
+    #ctn-crear-pregunta input {
+        padding: 3px;
+        margin: 3px;
+    }
+
+    #ctn-crear-pregunta form input[type="submit"] {
+        padding: 10px;
+        font-size: 15px;
+    }
+
+    #ctn-botones-preguntas {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        margin: 10px;
+        flex-grow: 1;
+        flex-shrink: 1;
+    }
+
+    #ctn-botones-preguntas input[type="submit"], #cancelar, #eliminar {
+        box-sizing: border-box;
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+        font-family: "Jersey 10";
+        font-size: 20px;
+        border-radius: 10px;
+    }
+
+    #ctn-botones-preguntas input[type="submit"] {
+        background-color: limegreen;
+        border: 1px solid green;
+        font-size: 2px;
+    }
+
+    #cancelar {
+        background-color: skyblue;
+        border: 1px solid lightskyblue;
+    }
+
+    #eliminar {
+        background-color: lightcoral;
+        border: 1px solid darkred;
+        color: black;
+        text-decoration: none;
+    }
+/* FIN GESTIÓN DE PREGUNTAS */
 
 /* MAPA */
-#mapa {
-    width: 930px; /* 1349px width y 1349px body */
-}
+    #mapa {
+        width: 930px; /* 1349px width y 1349px body */
+    }
 
-#mapa img {
-    width: 100%;
-}
+    #mapa img {
+        width: 100%;
+    }
 
-#casa, #estadisticas {
-    width: 60px;
-    height: 60px;
-    padding: 5px;
-    margin-top: 10px;
-    border-radius: 20px;
-}
+    #casa, #estadisticas {
+        width: 60px;
+        height: 60px;
+        padding: 5px;
+        margin-top: 10px;
+        border-radius: 20px;
+    }
 
-#casa img, #estadisticas img {
-    width: 100%;
-}
+    #casa img, #estadisticas img {
+        width: 100%;
+    }
 
-#barra, #barra img {
-    width: 400px;
-}
+    #barra, #barra img {
+        width: 400px;
+    }
 
-#estadisticas {
-    float: right;
-}
+    #estadisticas {
+        float: right;
+    }
 
-#casa {
-    background-color: red;
-    border: 5px solid darkred;
-}
+    #casa {
+        background-color: red;
+        border: 5px solid darkred;
+    }
 
-#estadisticas {
-    background-color: goldenrod;
-    border: 5px solid orangered;
-}
+    #estadisticas {
+        background-color: goldenrod;
+        border: 5px solid orangered;
+    }
 
-#barra {
-    border-radius: 40px;
-    margin-top: 20px;
-}
+    #barra {
+        border-radius: 40px;
+        margin-top: 20px;
+    }
+/* FIN MAPA */
 
 /* ANIMACIONES BOTONES
 .botones :hover, .botones2 :hover{

@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
         <title>Gestión Preguntas</title>
     </head>
     <body>
@@ -11,8 +12,7 @@
         </header>
         <main>
             <aside id="ctn-preguntas" class="contenedorPrincipal">
-                <h2>Preguntas</h2>
-                <a href="">+ Nueva</a>
+                <h2>Preguntas <a href="">+ Nueva</a></h2>
                 <hr>
 
                 <div id="ctn-lista-preguntas">
@@ -31,28 +31,29 @@
                     <label for="region">Región</label>
                     <input id="region" name="region"/>
 
-                    <label for="enunciado">Enunciado</label>
+                    <br/><br/>
+                    <label for="enunciado">Enunciado</label><br/>
                     <input id="enunciado" name="enunciado"/>
                     
                     <h3>Respuestas</h3>
                     <label for="respuestaA" class="letra">A</label>
-                    <input type="text" id="respuestaA" name="opcA">
+                    <input type="text" id="respuestaA" name="opcA"><br/>
 
                     <label for="respuestaB" class="letra">B</label>
-                    <input type="text" id="respuestaB" name="opcB">
+                    <input type="text" id="respuestaB" name="opcB"><br/>
 
                     <label for="respuestaC" class="letra">C</label>
-                    <input type="text" id="respuestaC" name="opcC">
+                    <input type="text" id="respuestaC" name="opcC"><br/>
 
                     <label for="respuestaD" class="letra">D</label>
-                    <input type="text" id="respuestaD" name="opcD">
+                    <input type="text" id="respuestaD" name="opcD"><br/>
                     
-                   <input type="submit" value="Guardar cambios">
-                   <button id="cancelar">Cancelar</button>
+                    <div id="ctn-botones-preguntas">
+                        <input type="submit" value="Guardar cambios">
+                        <button id="cancelar" type="button">Cancelar</button>
+                        <a href="" id="eliminar">Eliminar</a>
+                    </div>
                 </form>
-
-                <!-- a href = index.php?...-->
-                <a href="" id="eliminar">Eliminar</button>
             </section>
         </main>
     </body>
