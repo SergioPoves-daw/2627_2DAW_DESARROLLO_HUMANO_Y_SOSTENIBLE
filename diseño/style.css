@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&display=swap');
+/*html {
+    width: 1349px;
+}*/
+
+body {
+    width: 100%; /* 1349 width y 1349 html */
+    background-image: url(img/Fondo.gif);
+    background-size: cover;
+    background-repeat: no-repeat;
+    margin: 0px; /* body por defecto tiene margin: 8px */
+    min-height: 100vh; /* Ocupar mínimo todo el alto de la ventana */
+}
+
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* TÍTULO IMPACTO GLOBAL */
+#titulo {
+    width: 59.30318754633062%; /* 800px width y 1349px header */
+    margin-top: 1.482579688658265%; /* 20px margin y 1349px header */
+}
+
+#titulo img {
+    width: 100%;
+}
+
+main div {
+    width: 59.30318754633062%; /* 800px width y 1349px main */
+    margin: 0px auto;
+}
+
+/* BOTONES PRINCIPALES MENÚ */
+#ctnBotonesPrincipales {
+    /* Alinear los botones principales del menú verticalmente y centrados */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.botonPrincipal {
+    width: 50%; /* 400px width y 800px div */
+    margin-top: 3.75%; /* 30px margin y 800px div */
+}
+
+.botonPrincipal img {
+    width: 100%; /* Ajustar la imagen al ancho del contenedor */
+}
+
+/* BOTONES SECUNDARIOS MENÚ */
+#ctnBotonesSecundarios {
+    /* Alinear los botones secundarios del menú horizontalmente con su separación */
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.botonSecundario {
+    width: 5.930318754633062%; /* 80px width y 1349px div*/
+    padding: 0.3706449221645663%; /* 5px padding y 1349px div */
+    margin: 0% 0.7412898443291327%; /* 10px margin y 1349px div */
+}
+
+.botonSecundario:first-child {
+    margin-right: auto; /* Colocar el botón de guía a la izquierda */
+    /* Al ser flex-end, margin-right: auto; ocupa todo el espacio sobrante entre este botón y el resto */
+}
+
+.botonSecundario img {
+    width: 100%; /* Ajustar la imagen al ancho del contenedor */
+}
+
+/* GESTIÓN DE PREGUNTAS */
+
+/* MAPA */
+.mapa {
+    width: 100%; /* 1349px width y 1349px body */
+}
+
+.mapa img {
+    width: 100%;
+}
+
+.casa, .estadisticas {
+    width: 60px;
+    height: 60px;
+    padding: 5px;
+    margin-top: 10px;
+    border-radius: 20px;
+}
+
+.casa img, .estadisticas img {
+    width: 100%;
+}
+
+.barra, .barra img {
+    width: 400px;
+}
+
+.estadisticas {
+    float: right;
+}
+
+.casa {
+    background-color: red;
+    border: 5px solid darkred;
+}
+
+.estadisticas {
+    background-color: goldenrod;
+    border: 5px solid orangered;
+}
+
+.barra {
+    border-radius: 40px;
+    margin-top: 20px;
+}
+
+/* ANIMACIONES BOTONES
+.botones :hover, .botones2 :hover{
+    transform: translateY(-5px);
+    cursor: pointer;
+}
+
+.botones:active img[src="Imagenes/Nuevo juego.png"] {
+    content: url("Imagenes/Nuevo juego pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones:active img[src="Imagenes/Continuar.png"] {
+    content: url("Imagenes/Continuar pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones:active img[src="Imagenes/Opciones.png"] {
+    content: url("Imagenes/Opciones pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones2:active img[src="Imagenes/Como jugar.png"] {
+    content: url("Imagenes/Como jugar pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones2:active img[src="Imagenes/Opciones admin.png"] {
+    content: url("Imagenes/Opciones admin pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones2:active img[src="Imagenes/Sin sonido.png"] {
+    content: url("Imagenes/Sin sonido pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones2:visited img[src="Imagenes/Sin sonido.png"] {
+    content: url("Imagenes/Sonido.png");
+    transform: translateY(5px);
+}
+
+
+
+
+/*----Prueba para ver si puedo cambiar el botón de sonido a sin sonido----*/
+/*
+.boton-sonido input {
+    display: none;
+}
+
+
+.boton-sonido .img-off {
+    display: none;
+}
+
+
+.boton-sonido input:checked ~ .img-on {
+    display: none;
+}
+
+.boton-sonido input:checked ~ .img-off {
+    display: block;
+}
+*/

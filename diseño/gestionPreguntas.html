@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestión Preguntas</title>
+    </head>
+    <body>
+        <header>
+            <h1>GESTIÓN DE PREGUNTAS</h1>
+        </header>
+        <main>
+            <aside id="ctn-preguntas" class="contenedorPrincipal">
+                <h2>Preguntas</h2>
+                <a href="">+ Nueva</a>
+                <hr>
+
+                <div id="ctn-lista-preguntas">
+                    <p>Sequía en los embalses</p>
+                    <p>Incendios forestales</p>
+                    <p>Movilidad urbana</p>
+                </div>
+            </aside>
+
+            <section id="ctn-crear-pregunta" class="contenedorPrincipal">
+                <h2>Editar pregunta</h2>
+                <hr>
+
+                <!-- form action= index.php?...-->
+                <form action="" action="POST">
+                    <label for="region">Región</label>
+                    <input id="region" name="region"/>
+
+                    <label for="enunciado">Enunciado</label>
+                    <input id="enunciado" name="enunciado"/>
+                    
+                    <h3>Respuestas</h3>
+                    <label for="respuestaA" class="letra">A</label>
+                    <input type="text" id="respuestaA" name="opcA">
+
+                    <label for="respuestaB" class="letra">B</label>
+                    <input type="text" id="respuestaB" name="opcB">
+
+                    <label for="respuestaC" class="letra">C</label>
+                    <input type="text" id="respuestaC" name="opcC">
+
+                    <label for="respuestaD" class="letra">D</label>
+                    <input type="text" id="respuestaD" name="opcD">
+                    
+                   <input type="submit" value="Guardar cambios">
+                   <button id="cancelar">Cancelar</button>
+                </form>
+
+                <!-- a href = index.php?...-->
+                <a href="" id="eliminar">Eliminar</button>
+            </section>
+        </main>
+    </body>
+</html>
