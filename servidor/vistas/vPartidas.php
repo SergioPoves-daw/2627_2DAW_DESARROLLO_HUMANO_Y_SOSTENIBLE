@@ -1,4 +1,3 @@
-<?php $esc = fn($valor) => htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8'); ?>
 <!doctype html>
 <html lang="es">
 
@@ -11,24 +10,23 @@
     <h1>Partidas</h1>
     <p><a href="index.php">Volver a administración</a></p>
 
-    <?php foreach ($datos as $partida): ?>
-        <h2>Partida <?= $esc($partida['idPartida']) ?></h2>
-        <p><?= $esc($partida['fecha']) ?> | <?= $esc($partida['modo_inicio']) ?> |
-            <?= $esc($partida['nombre_usuario']) ?> (ID <?= $esc($partida['idUsuario']) ?>)</p>
-        <p><a href="?controlador=cPartidas&metodo=modificar&idPartida=<?= $esc($partida['idPartida']) ?>">Editar</a></p>
-        <form method="post" action="?controlador=cPartidas&amp;metodo=borrarPartida"
-              onsubmit="return confirm('¿Eliminar esta partida y su progreso?');">
+    <?php foreach ($datos as $partida) { ?>
+        <h2>Partida <?php echo $partida['idPartida']; ?></h2>
+        <p><?php echo htmlentities($partida['fecha']); ?> | <?php echo htmlentities($partida['modo_inicio']); ?> |
+            <?php echo htmlentities($partida['nombre_usuario']); ?> (ID <?php echo $partida['idUsuario']; ?>)</p>
+        <p><a href="?controlador=cPartidas&metodo=modificar&idPartida=<?php echo $partida['idPartida']; ?>">Editar</a></p>
+        <form method="post" action="?controlador=cPartidas&metodo=borrarPartida">
             <?php require __DIR__ . '/tokenAdmin.php'; ?>
-            <input type="hidden" name="idPartida" value="<?= $esc($partida['idPartida']) ?>">
+            <input type="hidden" name="idPartida" value="<?php echo $partida['idPartida']; ?>">
             <button>Eliminar partida</button>
         </form>
 
         <!-- Mostrar las filas guardadas en cada tabla del proceso de partidas. -->
-        <?php foreach (mPartidas::TABLAS as $tabla => $campos): ?>
-            <h3><?= $esc($tabla) ?></h3>
-            <pre><?= $esc(json_encode($partida[$tabla], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) ?></pre>
-        <?php endforeach; ?>
-    <?php endforeach; ?>
+        <?php foreach (array_keys(mPartidas::TABLAS) as $tabla) { ?>
+            <h3><?php echo $tabla; ?></h3>
+            <pre><?php echo htmlentities(json_encode($partida[$tabla], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)); ?></pre>
+        <?php } ?>
+    <?php } ?>
 </body>
 
 </html>

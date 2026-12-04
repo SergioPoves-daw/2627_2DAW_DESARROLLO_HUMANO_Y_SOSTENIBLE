@@ -1,4 +1,3 @@
-<?php $esc = fn($valor) => htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8'); ?>
 <!doctype html>
 <html lang="es">
 
@@ -24,16 +23,16 @@
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($datos as $region): ?>
+            <?php foreach ($datos as $region) { ?>
                 <tr>
-                    <td><?= $esc($region['idRegion']) ?></td>
-                    <td><?= $esc($region['nombre']) ?></td>
-                    <td><?= $esc($region['bienestar_inicial']) ?></td>
-                    <td><?= $esc($region['contexto']) ?></td>
-                    <td><?= $esc($region['imagen']) ?></td>
-                    <td><a href="?controlador=cRegiones&metodo=modificar&idRegion=<?= $esc($region['idRegion']) ?>">Editar</a></td>
+                    <td><?php echo $region['idRegion']; ?></td>
+                    <td><?php echo htmlentities($region['nombre']); ?></td>
+                    <td><?php echo htmlentities($region['bienestar_inicial']); ?></td>
+                    <td><?php echo htmlentities($region['contexto']); ?></td>
+                    <td><?php echo htmlentities($region['imagen'] ?? ""); ?></td>
+                    <td><a href="?controlador=cRegiones&metodo=modificar&idRegion=<?php echo $region['idRegion']; ?>">Editar</a></td>
                 </tr>
-            <?php endforeach; ?>
+            <?php } ?>
         </tbody>
     </table>
 </body>

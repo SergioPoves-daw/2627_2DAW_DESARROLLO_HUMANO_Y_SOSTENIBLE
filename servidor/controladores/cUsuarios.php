@@ -21,28 +21,32 @@ class cUsuarios
     public function alta()
     {
         $this->modelo->alta($_POST['nombre'], $_POST['contrasena']);
-        header("Location: index.php?controlador=cUsuarios", true, 303);
+        header("Location: index.php?controlador=cUsuarios");
         exit;
     }
 
     public function modificar()
     {
         $this->modelo->modificar($_POST['idUsuario'], $_POST['nombre'], $_POST['contrasena']);
-        header("Location: index.php?controlador=cUsuarios", true, 303);
+        header("Location: index.php?controlador=cUsuarios");
         exit;
     }
 
     public function borrar()
     {
+        $idUsuario = filter_input(INPUT_POST, "idUsuario", FILTER_VALIDATE_INT);
+
         // La cuenta que está usando el panel se conserva.
-        if ((int) $_POST['idUsuario'] === (int) $_SESSION['idAdmin']) {
+        if (!$idUsuario || $idUsuario == $_SESSION["idAdmin"]) {
             http_response_code(400);
             $this->vista = "vAviso.php";
-            return "No puedes eliminar la cuenta con la que has iniciado sesión.";
+
+            return "Selecciona un usuario distinto de tu cuenta de administrador.";
         }
-        $this->modelo->borrar($_POST['idUsuario']);
-        header("Location: index.php?controlador=cUsuarios", true, 303);
+
+        $this->modelo->borrar($idUsuario);
+
+        header("Location: index.php?controlador=cUsuarios");
         exit;
     }
-
 }

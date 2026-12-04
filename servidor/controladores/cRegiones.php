@@ -25,7 +25,7 @@ class cRegiones
 
         if (isset($_POST["guardar"])) {
             $this->modelo->modificar($idRegion, $_POST);
-            header("Location: index.php?controlador=cRegiones", true, 303);
+            header("Location: index.php?controlador=cRegiones");
             exit;
         }
 

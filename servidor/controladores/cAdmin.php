@@ -26,7 +26,7 @@ class cAdmin
         $_SESSION["idUsuario"] = $usuario["idUsuario"];
         $_SESSION["idAdmin"] = $usuario["idUsuario"];
         $_SESSION["tokenAdmin"] = bin2hex(random_bytes(32));
-        header("Location: index.php", true, 303);
+        header("Location: index.php");
         exit;
     }
 
@@ -34,7 +34,7 @@ class cAdmin
     {
         unset($_SESSION["idUsuario"], $_SESSION["idAdmin"], $_SESSION["tokenAdmin"]);
         session_regenerate_id(true);
-        header("Location: index.php", true, 303);
+        header("Location: index.php");
         exit;
     }
 }

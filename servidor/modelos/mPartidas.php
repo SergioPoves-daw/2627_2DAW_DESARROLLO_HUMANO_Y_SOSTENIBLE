@@ -134,7 +134,7 @@ class mPartidas
 
     private function borrarEstado($idPartida)
     {
-        foreach (array_reverse(array_keys(self::TABLAS)) as $tabla) {
+        foreach (array_keys(self::TABLAS) as $tabla) {
             $consulta = $this->conexion->prepare("DELETE FROM $tabla WHERE idPartida = ?");
             $consulta->bind_param("i", $idPartida);
             $consulta->execute();
@@ -143,7 +143,7 @@ class mPartidas
 
     private function leerEstado($partida)
     {
-        foreach (self::TABLAS as $tabla => $campos) {
+        foreach (array_keys(self::TABLAS) as $tabla) {
             $consulta = $this->conexion->prepare("SELECT * FROM $tabla WHERE idPartida = ?");
             $consulta->bind_param("i", $partida['idPartida']);
             $consulta->execute();

@@ -39,7 +39,7 @@ try {
 
     if ($esApi && $controlador == "cPartidas" && !isset($_SESSION["idUsuario"])) {
         http_response_code(401);
-        header("Content-Type: application/json; charset=utf-8");
+        header("Content-Type: application/json");
         echo json_encode(["error" => "Inicia sesión para ver tus partidas."], JSON_UNESCAPED_UNICODE);
         exit;
     }
@@ -55,10 +55,9 @@ try {
     $datos = $objeto->$metodo();
 
     if ($esApi) {
-        header("Content-Type: application/json; charset=utf-8");
+        header("Content-Type: application/json");
         echo json_encode($datos, JSON_UNESCAPED_UNICODE);
     } else {
-        header("Content-Type: text/html; charset=utf-8");
         require __DIR__ . "/vistas/" . $objeto->vista;
     }
 } catch (Throwable $error) {

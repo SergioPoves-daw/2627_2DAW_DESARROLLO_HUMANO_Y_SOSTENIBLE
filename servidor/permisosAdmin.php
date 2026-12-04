@@ -19,7 +19,7 @@ function comprobarPanel($controlador, $esPost)
     }
 
     if ($controlador != "cAdmin" && !isset($_SESSION["idAdmin"])) {
-        header("Location: index.php", true, 303);
+        header("Location: index.php");
         exit;
     }
 

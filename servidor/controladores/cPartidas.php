@@ -26,12 +26,22 @@ class cPartidas
         if (isset($_POST["guardar"])) {
             // Convertir cada cuadro JSON en las filas de su tabla.
             $estado = [];
-            foreach (mPartidas::TABLAS as $tabla => $campos) {
-                $estado[$tabla] = array_values(json_decode($_POST[$tabla], true, 512, JSON_THROW_ON_ERROR));
+            foreach (array_keys(mPartidas::TABLAS) as $tabla) {
+                $filas = json_decode($_POST[$tabla] ?? "", true);
+
+                if (!is_array($filas)) {
+                    $this->vista = "vAviso.php";
+                    http_response_code(400);
+
+                    return "Revisa las filas de " . $tabla . ": deben estar en formato JSON.";
+                }
+
+                $estado[$tabla] = $filas;
             }
 
             $this->modelo->modificar($idPartida, $_POST, $estado);
-            header("Location: index.php?controlador=cPartidas", true, 303);
+
+            header("Location: index.php?controlador=cPartidas");
             exit;
         }
 
@@ -46,7 +56,7 @@ class cPartidas
             return "Partida no encontrada.";
         }
 
-        header("Location: index.php?controlador=cPartidas", true, 303);
+        header("Location: index.php?controlador=cPartidas");
         exit;
     }
 

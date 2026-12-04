@@ -23,21 +23,21 @@ class cPreguntas
     public function alta()
     {
         $this->modelo->alta($_POST);
-        header("Location: index.php?controlador=cPreguntas", true, 303);
+        header("Location: index.php?controlador=cPreguntas");
         exit;
     }
 
     public function modificar()
     {
         $this->modelo->modificar($_POST);
-        header("Location: index.php?controlador=cPreguntas", true, 303);
+        header("Location: index.php?controlador=cPreguntas");
         exit;
     }
 
     public function borrar()
     {
         $this->modelo->borrar($_POST['idProblema']);
-        header("Location: index.php?controlador=cPreguntas", true, 303);
+        header("Location: index.php?controlador=cPreguntas");
         exit;
     }
 

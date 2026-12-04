@@ -21,7 +21,7 @@ class cRanking
     public function borrar()
     {
         $this->modelo->borrar($_POST['idPartida']);
-        header("Location: index.php?controlador=cRanking", true, 303);
+        header("Location: index.php?controlador=cRanking");
         exit;
     }
 }
