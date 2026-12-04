@@ -267,6 +267,8 @@ INSERT INTO USUARIOS (nombre_usuario, contrasena_hash) VALUES
 
 SET @demo_usuario_2 = LAST_INSERT_ID();
 
+INSERT INTO USUARIOS (nombre_usuario, contrasena_hash, es_admin) VALUES ('admin', '$2y$10$r2QWb0vly4w/Imz4rJTIYOaDaJ.p/2iLngXRqnZOoRnaqXxfqi9c.', TRUE);
+
 -- 6. Primera partida, con Europa Meridional y Norte de África resueltas.
 INSERT INTO PARTIDAS (fecha, modo_inicio, idUsuario) VALUES
     (DATE_SUB(NOW(), INTERVAL 2 DAY), 'defecto', @demo_usuario_1);
