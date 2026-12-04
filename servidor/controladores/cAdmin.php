@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . "/../modelos/mUsuarios.php";
+require_once __DIR__ . "/../conexionDB.php";
 
 class cAdmin
 {
@@ -13,8 +13,14 @@ class cAdmin
 
     public function entrar()
     {
-        $modelo = new mUsuarios();
-        $usuario = $modelo->buscarPorNombre($_POST["nombre"]);
+        $nombre = $_POST["nombre"];
+        $conexion = (new Conexion())->conectar();
+        $consulta = $conexion->prepare(
+            "SELECT idUsuario, es_admin, contrasena_hash FROM USUARIOS WHERE nombre_usuario = ?"
+        );
+        $consulta->bind_param("s", $nombre);
+        $consulta->execute();
+        $usuario = $consulta->get_result()->fetch_assoc();
 
         if (!$usuario || !$usuario["es_admin"] || !password_verify($_POST["contrasena"], $usuario["contrasena_hash"])) {
             http_response_code(401);

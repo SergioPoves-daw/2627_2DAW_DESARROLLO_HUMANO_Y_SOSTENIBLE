@@ -23,8 +23,6 @@ return [
             'cAdmin' => ['listar'],
             'cRegiones' => ['listar', 'modificar', 'listarRegiones', 'verRegion'],
             'cPartidas' => ['listar', 'modificar', 'listarPartidas', 'verPartida'],
-            'cUsuarios' => ['listar'],
-            'cPreguntas' => ['listar'],
             'cRanking' => ['listar'],
         ],
 
@@ -33,8 +31,6 @@ return [
             'cAdmin' => ['entrar', 'salir'],
             'cRegiones' => ['modificar'],
             'cPartidas' => ['modificar', 'borrarPartida'],
-            'cUsuarios' => ['alta', 'modificar', 'borrar'],
-            'cPreguntas' => ['alta', 'modificar', 'borrar'],
             'cRanking' => ['borrar'],
         ],
     ],

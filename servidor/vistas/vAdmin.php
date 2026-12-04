@@ -10,8 +10,6 @@
     <ul>
         <li><a href="?controlador=cPartidas">Opciones de partida</a></li>
         <li><a href="?controlador=cRegiones">Opciones de región</a></li>
-        <li><a href="?controlador=cUsuarios">Opciones de usuario</a></li>
-        <li><a href="?controlador=cPreguntas">Opciones de preguntas</a></li>
         <li><a href="?controlador=cRanking">Opciones de ranking</a></li>
     </ul>
     <form method="post" action="?controlador=cAdmin&metodo=salir">
