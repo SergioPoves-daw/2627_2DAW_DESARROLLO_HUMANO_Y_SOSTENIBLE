@@ -49,8 +49,19 @@ class cMapa
         window.addEventListener("resize",this.redimensionar.bind(this));
         // SELECCIONAR REGION
         this.vista.botones.addEventListener("click",this.seleccionarRegion.bind(this));
+        //OCULTA TARJETA AL PICNHAR FUERA
+        document.addEventListener("click",this.comprobarClickFuera.bind(this));
     }
+    comprobarClickFuera(evento)
+    {
+        let tarjeta = evento.target.closest(".tarjetaMapa");
+        let botonRegion = evento.target.closest(".botonRegion");
 
+        if (tarjeta === null && botonRegion === null)
+        {
+            this.vista.ocultarTarjetas();
+        }
+    }
 
     gestionarZoom(evento)
     {
@@ -151,13 +162,28 @@ class cMapa
 
     seleccionarRegion(evento)
     {
-        let boton =evento.target.closest(".botonRegion");
+        let boton = evento.target.closest(".botonRegion");
+
         if (boton === null)
         {
             return;
         }
+
         let idRegion = Number(boton.dataset.id);
-        console.log("Region seleccionada: " + idRegion);
+
+        let region = this.modelo.obtenerRegiones().find(
+            function (r)
+            {
+                return r.id === idRegion;
+            }
+        );
+
+        if (!region)
+        {
+            return;
+        }
+
+        this.vista.mostrarTarjetas(region.nombre);
     }
     animar()
     {

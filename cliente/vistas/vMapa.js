@@ -9,6 +9,14 @@ class vMapa
         this.imagen = document.getElementById("imagenMapa");
 
         this.botones = document.getElementById("botonesRegiones");
+        this.tarjetaInfo = document.getElementById("tarjetaInfo");
+        this.tarjetaPregunta = document.getElementById("tarjetaPregunta");
+
+        this.tituloInfo = document.getElementById("tituloInfo");
+        this.contenidoInfo = document.getElementById("contenidoInfo");
+
+        this.tituloPregunta = document.getElementById("tituloPregunta");
+        this.enunciadoPregunta = document.getElementById("enunciadoPregunta");
     }
     mostrarRegiones(regiones)
     {
@@ -51,5 +59,22 @@ class vMapa
     ocultarArrastre()
     {
         this.contenedor.classList.remove("arrastrando");
+    }
+    mostrarTarjetas(nombreRegion)
+    {
+        this.tituloInfo.textContent = nombreRegion;
+        this.contenidoInfo.textContent = "";
+
+        this.tituloPregunta.textContent = nombreRegion;
+        this.enunciadoPregunta.textContent = "";
+
+        this.tarjetaInfo.classList.add("visible");
+        this.tarjetaPregunta.classList.add("visible");
+    }
+
+    ocultarTarjetas()
+    {
+        this.tarjetaInfo.classList.remove("visible");
+        this.tarjetaPregunta.classList.remove("visible");
     }
 }

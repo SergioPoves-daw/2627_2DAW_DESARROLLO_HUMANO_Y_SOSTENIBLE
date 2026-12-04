@@ -49,7 +49,33 @@ main div {
 
 .botonPrincipal img {
     width: 100%;
+    transition: transform 0.1s ease; /*Animacion para los botones*/
 }
+/* NUEVO JUEGO PULSADO */
+
+.botonPrincipal:active img[src="img/nuevo_juego.png"] {
+    content: url("img/nuevo_juego_pulsado.png");
+}
+
+/* CONTINUAR PULSADO */
+
+.botonPrincipal:active img[src="img/continuar.png"] {
+    content: url("img/continuar_pulsado.png");
+}
+
+/* OPCIONES PULSADO */
+
+.botonPrincipal:active img[src="img/opc.png"] {
+    content: url("img/opc_pulsado.png");
+}
+
+/* REDUCIR TAMAÑO AL PULSAR */
+
+.botonPrincipal:active img {
+    transform: scale(0.97);
+}
+
+
 
 
 /* BOTONES SECUNDARIOS MENU */
@@ -283,4 +309,126 @@ body.paginaMapa {
 #contenedorMapa.arrastrando,
 #contenedorMapa.arrastrando .botonRegion {
     cursor: grabbing;
+}
+/* ========================================= */
+/*          TARJETAS DEL MAPA                */
+/* ========================================= */
+
+.tarjetaMapa {
+    position: fixed;
+    top: 31%;
+    z-index: 20;
+
+    width: 270px;
+    min-height: 400px;
+
+    background-color: #232a85;
+    border: 5px solid #0f144d;
+    border-radius: 18px;
+
+    box-sizing: border-box;
+    padding: 14px;
+
+    color: white;
+    font-family: "Pixelify Sans", sans-serif;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+/* IZQUIERDA: empieza fuera */
+.tarjetaIzquierda {
+    left: 14px;
+    transform: translateX(-115%);
+}
+
+/* DERECHA: empieza fuera */
+.tarjetaDerecha {
+    right: 14px;
+    transform: translateX(115%);
+}
+
+/* CUANDO SE MUESTRAN */
+.tarjetaMapa.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.tituloTarjeta {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+.lineaTarjeta {
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    margin: 10px 0 14px 0;
+    border-radius: 4px;
+}
+
+.contenidoInfo {
+    min-height: 200px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.banderas {
+    display: flex;
+    gap: 18px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.banderas img {
+    width: 50px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.enunciadoPregunta {
+    margin: 0 0 16px 0;
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.respuestas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.respuestaCaja {
+    width: 100%;
+    min-height: 48px;
+
+    border-radius: 14px;
+    border: 4px solid #0f144d;
+
+    background-color: #74a9e8;
+    color: #0f144d;
+
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+
+    padding: 8px 10px;
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    transition: filter 0.15s ease, transform 0.1s ease;
+}
+.respuestaCaja:hover {
+    filter: brightness(1.08);
+}
+
+.respuestaCaja:active {
+    transform: scale(0.97);
 }
