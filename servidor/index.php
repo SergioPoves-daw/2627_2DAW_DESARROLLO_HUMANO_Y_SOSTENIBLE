@@ -1,46 +1,68 @@
 <?php
 
-// Cargar la configuración del servidor y las rutas de la API.
-$config = require __DIR__ . '/configDB.php';
-$api = $config['api'];
-
-// Abrir la sesión para que cPartidas pueda leer el ID del usuario.
+$config = require __DIR__ . "/configDB.php";
+$api = $config["api"];
 session_start();
-$_SESSION['idUsuario'] = 1; // Usuario provisional para las pruebas.
 
-// Controlador y método que se usan si abres index.php sin parámetros.
-// Los valores por defecto se definen en configDB.php.
-$controlador = $api['controladorPorDefecto'];
-$metodo = $api['metodoPorDefecto'];
+$controlador = $_GET["controlador"] ?? $api["controladorPorDefecto"];
+$metodo = $_GET["metodo"] ?? $api["metodoPorDefecto"];
+$esPost = $_SERVER["REQUEST_METHOD"] == "POST";
 
-// Si la URL trae los dos parámetros, usamos los de la URL.
-if (isset($_GET['controlador']) && isset($_GET['metodo'])) {
-    $controlador = $_GET['controlador'];
-    $metodo = $_GET['metodo'];
+// Admitir también los enlaces anteriores del panel.
+if ($metodo == "listado") {
+    $metodo = "listar";
+}
+if ($metodo == "formulario") {
+    $metodo = "modificar";
 }
 
-// Las respuestas se envían en JSON.
-header('Content-Type: application/json; charset=utf-8');
+$rutas = $api["rutas"];
+if ($esPost) {
+    $rutas = $api["rutasPost"];
+}
 
-// Comprobar si la pareja de controlador y método está permitida.
-$rutaValida = is_string($controlador)
-    && is_string($metodo)
-    && isset($api['rutas'][$controlador])
-    && in_array($metodo, $api['rutas'][$controlador], true);
+$valido = false;
+if (is_string($controlador) && isset($rutas[$controlador])) {
+    if (in_array($metodo, $rutas[$controlador], true)) {
+        $valido = true;
+    }
+}
 
-// Si la ruta no está permitida, devolver un error y parar.
-if (!$rutaValida) {
+if ($valido == false) {
     http_response_code(404);
-    echo json_encode(['error' => 'Ruta no encontrada']);
-    exit;
+    exit("Ruta no encontrada.");
 }
 
-// Cargar el archivo y crear el objeto del controlador elegido.
-require_once $config['carpetas']['controladores'] . $controlador . '.php';
-$objeto = new $controlador();
+try {
+    $esApi = in_array($metodo, ["listarRegiones", "verRegion", "listarPartidas", "verPartida"], true);
+    $esLogin = $controlador == "cAdmin" && $metodo == "entrar";
 
-// Ejecutar el método indicado en la URL o el método por defecto.
-$datos = $objeto->$metodo();
+    if ($esApi && $controlador == "cPartidas" && !isset($_SESSION["idUsuario"])) {
+        http_response_code(401);
+        header("Content-Type: application/json; charset=utf-8");
+        echo json_encode(["error" => "Inicia sesión para ver tus partidas."], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
 
-// Convertir los datos que devuelve el controlador a JSON.
-echo json_encode($datos, JSON_UNESCAPED_UNICODE);
+    if (!$esApi && !$esLogin) {
+        require_once __DIR__ . "/permisosAdmin.php";
+        comprobarPanel($controlador, $esPost);
+    }
+
+    // El controlador devuelve los datos y elige qué vista mostrar.
+    require_once $config["carpetas"]["controladores"] . $controlador . ".php";
+    $objeto = new $controlador();
+    $datos = $objeto->$metodo();
+
+    if ($esApi) {
+        header("Content-Type: application/json; charset=utf-8");
+        echo json_encode($datos, JSON_UNESCAPED_UNICODE);
+    } else {
+        header("Content-Type: text/html; charset=utf-8");
+        require __DIR__ . "/vistas/" . $objeto->vista;
+    }
+} catch (Throwable $error) {
+    error_log($error->getMessage());
+    http_response_code(500);
+    echo "No se pudo completar la operación. Revisa el registro de errores de PHP.";
+}

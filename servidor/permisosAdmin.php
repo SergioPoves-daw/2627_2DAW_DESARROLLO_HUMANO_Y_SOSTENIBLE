@@ -1,0 +1,33 @@
+<?php
+
+require_once __DIR__ . "/conexionDB.php";
+
+function comprobarPanel($controlador, $esPost)
+{
+    // Una cuenta borrada o sin permisos deja de poder entrar en el panel.
+    if (isset($_SESSION["idAdmin"])) {
+        $id = $_SESSION["idAdmin"];
+        $conexion = (new Conexion())->conectar();
+        $consulta = $conexion->prepare("SELECT es_admin FROM USUARIOS WHERE idUsuario = ?");
+        $consulta->bind_param("i", $id);
+        $consulta->execute();
+        $usuario = $consulta->get_result()->fetch_assoc();
+
+        if (!$usuario || !$usuario["es_admin"]) {
+            unset($_SESSION["idAdmin"], $_SESSION["idUsuario"], $_SESSION["tokenAdmin"]);
+        }
+    }
+
+    if ($controlador != "cAdmin" && !isset($_SESSION["idAdmin"])) {
+        header("Location: index.php", true, 303);
+        exit;
+    }
+
+    if ($esPost) {
+        $token = $_POST["tokenAdmin"] ?? null;
+        if (!isset($_SESSION["tokenAdmin"]) || !is_string($token) || !hash_equals($_SESSION["tokenAdmin"], $token)) {
+            http_response_code(403);
+            exit("Formulario de administrador no válido.");
+        }
+    }
+}

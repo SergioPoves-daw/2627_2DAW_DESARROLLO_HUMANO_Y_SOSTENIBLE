@@ -1,121 +1,67 @@
 <?php
 
-require_once __DIR__ . '/../modelos/mPartidas.php';
+require_once __DIR__ . "/../modelos/mPartidas.php";
 
 class cPartidas
 {
-    public function verPartida()
+    private $modelo;
+    public $vista;
+
+    public function __construct()
     {
-        // Usar el usuario de la sesión, igual que en listarPartidas().
-        if (!isset($_SESSION['idUsuario'])) {
-            http_response_code(401);
-            return ['error' => 'Tienes que iniciar sesión'];
-        }
-
-        // Leer el ID de la partida solicitada y validar el dato.
-        $idPartida = filter_input(
-            INPUT_GET,
-            'idPartida',
-            FILTER_VALIDATE_INT,
-            ['options' => ['min_range' => 1]]
-        );
-
-        if ($idPartida === null || $idPartida === false) {
-            http_response_code(400);
-            return ['error' => 'Indica un idPartida válido'];
-        }
-
-        $modelo = new mPartidas();
-        $partida = $modelo->obtenerPartida($idPartida, $_SESSION['idUsuario']);
-
-        // La consulta solo encuentra partidas del usuario de la sesión.
-        if ($partida === null) {
-            http_response_code(404);
-            return ['error' => 'Partida no encontrada'];
-        }
-
-        // Devolver la partida con sus regiones guardadas.
-        return $partida;
+        $this->modelo = new mPartidas();
     }
 
-    public function modificarPartida()
+    public function listar()
     {
-        // Aceptar cambios solo por POST y con un usuario en sesión.
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Allow: POST');
-            http_response_code(405);
-            return ['error' => 'Usa POST para modificar una partida'];
+        $this->vista = "vPartidas.php";
+        return $this->modelo->listarCompletas();
+    }
+
+    public function modificar()
+    {
+        $this->vista = "vModificarPartida.php";
+        $idPartida = $_POST["idPartida"] ?? $_GET["idPartida"] ?? 0;
+
+        if (isset($_POST["guardar"])) {
+            // Convertir cada cuadro JSON en las filas de su tabla.
+            $estado = [];
+            foreach (mPartidas::TABLAS as $tabla => $campos) {
+                $estado[$tabla] = array_values(json_decode($_POST[$tabla], true, 512, JSON_THROW_ON_ERROR));
+            }
+
+            $this->modelo->modificar($idPartida, $_POST, $estado);
+            header("Location: index.php?controlador=cPartidas", true, 303);
+            exit;
         }
 
-        if (!isset($_SESSION['idUsuario'])) {
-            http_response_code(401);
-            return ['error' => 'Tienes que iniciar sesión'];
-        }
-
-        $idPartida = filter_input(
-            INPUT_POST,
-            'idPartida',
-            FILTER_VALIDATE_INT,
-            ['options' => ['min_range' => 1]]
-        );
-        $modoInicio = trim(filter_input(INPUT_POST, 'modo_inicio') ?? '');
-
-        // La columna admite hasta 30 caracteres.
-        if (!$idPartida || $modoInicio === '' || mb_strlen($modoInicio) > 30) {
-            http_response_code(400);
-            return ['error' => 'Indica un idPartida y un modo de inicio válidos'];
-        }
-
-        $modelo = new mPartidas();
-
-        // El dueño de la partida se obtiene de la sesión.
-        if (!$modelo->actualizarPartida($idPartida, $_SESSION['idUsuario'], $modoInicio)) {
-            http_response_code(404);
-            return ['error' => 'Partida no encontrada'];
-        }
-
-        return ['mensaje' => 'Partida actualizada'];
+        return $this->modelo->buscarPorId($idPartida);
     }
 
     public function borrarPartida()
     {
-        // Evitar que abrir un enlace pueda borrar una partida.
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Allow: POST');
-            http_response_code(405);
-            return ['error' => 'Usa POST para borrar una partida'];
+        if (!$this->modelo->eliminarPartida($_POST["idPartida"])) {
+            http_response_code(404);
+            $this->vista = "vAviso.php";
+            return "Partida no encontrada.";
         }
 
-        if (!isset($_SESSION['idUsuario'])) {
-            http_response_code(401);
-            return ['error' => 'Tienes que iniciar sesión'];
+        header("Location: index.php?controlador=cPartidas", true, 303);
+        exit;
+    }
+
+    public function listarPartidas()
+    {
+        return $this->modelo->listar($_SESSION["idUsuario"]);
+    }
+
+    public function verPartida()
+    {
+        $partida = $this->modelo->buscarPorId($_GET["idPartida"], $_SESSION["idUsuario"]);
+        if ($partida !== null) {
+            $partida["regiones"] = $partida["REGIONES_PARTIDA"];
         }
 
-        $idPartida = filter_input(
-            INPUT_POST,
-            'idPartida',
-            FILTER_VALIDATE_INT,
-            ['options' => ['min_range' => 1]]
-        );
-
-        if (!$idPartida) {
-            http_response_code(400);
-            return ['error' => 'Indica un idPartida válido'];
-        }
-
-        $modelo = new mPartidas();
-
-        try {
-            if (!$modelo->eliminarPartida($idPartida, $_SESSION['idUsuario'])) {
-                http_response_code(404);
-                return ['error' => 'Partida no encontrada'];
-            }
-        } catch (mysqli_sql_exception $error) {
-            error_log($error->getMessage());
-            http_response_code(500);
-            return ['error' => 'No se pudo borrar la partida'];
-        }
-
-        return ['mensaje' => 'Partida borrada'];
+        return $partida;
     }
 }
