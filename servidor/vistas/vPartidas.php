@@ -12,19 +12,27 @@
 
     <?php foreach ($datos as $partida) { ?>
         <h2>Partida <?php echo $partida['idPartida']; ?></h2>
+
         <p><?php echo htmlentities($partida['fecha']); ?> | <?php echo htmlentities($partida['modo_inicio']); ?> |
             <?php echo htmlentities($partida['nombre_usuario']); ?> (ID <?php echo $partida['idUsuario']; ?>)</p>
+
         <p><a href="?controlador=cPartidas&metodo=modificar&idPartida=<?php echo $partida['idPartida']; ?>">Editar</a></p>
+
         <form method="post" action="?controlador=cPartidas&metodo=borrarPartida">
             <?php require __DIR__ . '/tokenAdmin.php'; ?>
+
             <input type="hidden" name="idPartida" value="<?php echo $partida['idPartida']; ?>">
+
             <button>Eliminar partida</button>
         </form>
 
         <!-- Mostrar las filas guardadas en cada tabla del proceso de partidas. -->
-        <?php foreach (array_keys(mPartidas::TABLAS) as $tabla) { ?>
+        <?php foreach (array_keys($objeto->obtenerTablas()) as $tabla) { ?>
+
             <h3><?php echo $tabla; ?></h3>
+
             <pre><?php echo htmlentities(json_encode($partida[$tabla], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)); ?></pre>
+            
         <?php } ?>
     <?php } ?>
 </body>

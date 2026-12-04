@@ -26,7 +26,7 @@ class cPartidas
         if (isset($_POST["guardar"])) {
             // Convertir cada cuadro JSON en las filas de su tabla.
             $estado = [];
-            foreach (array_keys(mPartidas::TABLAS) as $tabla) {
+            foreach (array_keys($this->modelo->obtenerTablas()) as $tabla) {
                 $filas = json_decode($_POST[$tabla] ?? "", true);
 
                 if (!is_array($filas)) {
@@ -46,6 +46,11 @@ class cPartidas
         }
 
         return $this->modelo->buscarPorId($idPartida);
+    }
+
+    public function obtenerTablas()
+    {
+        return $this->modelo->obtenerTablas();
     }
 
     public function borrarPartida()

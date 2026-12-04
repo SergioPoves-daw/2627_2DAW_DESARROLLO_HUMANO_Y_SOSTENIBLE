@@ -35,19 +35,9 @@ if ($valido == false) {
 
 try {
     $esApi = in_array($metodo, ["listarRegiones", "verRegion", "listarPartidas", "verPartida"], true);
-    $esLogin = $controlador == "cAdmin" && $metodo == "entrar";
 
-    if ($esApi && $controlador == "cPartidas" && !isset($_SESSION["idUsuario"])) {
-        http_response_code(401);
-        header("Content-Type: application/json");
-        echo json_encode(["error" => "Inicia sesión para ver tus partidas."], JSON_UNESCAPED_UNICODE);
-        exit;
-    }
-
-    if (!$esApi && !$esLogin) {
-        require_once __DIR__ . "/permisosAdmin.php";
-        comprobarPanel($controlador, $esPost);
-    }
+    require_once __DIR__ . "/permisosAdmin.php";
+    comprobarAcceso($controlador, $metodo, $esPost, $esApi);
 
     // El controlador devuelve los datos y elige qué vista mostrar.
     require_once $config["carpetas"]["controladores"] . $controlador . ".php";

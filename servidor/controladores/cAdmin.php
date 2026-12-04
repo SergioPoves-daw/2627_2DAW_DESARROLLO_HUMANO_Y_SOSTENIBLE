@@ -4,10 +4,11 @@ require_once __DIR__ . "/../conexionDB.php";
 
 class cAdmin
 {
-    public $vista = "vAdmin.php";
+    public $vista;
 
     public function listar()
     {
+        $this->vista = isset($_SESSION["idAdmin"]) ? "vAdmin.php" : "vLogin.php";
         return null;
     }
 
@@ -24,6 +25,7 @@ class cAdmin
 
         if (!$usuario || !$usuario["es_admin"] || !password_verify($_POST["contrasena"], $usuario["contrasena_hash"])) {
             http_response_code(401);
+            $this->vista = "vLogin.php";
             return "Credenciales de administrador incorrectas.";
         }
 

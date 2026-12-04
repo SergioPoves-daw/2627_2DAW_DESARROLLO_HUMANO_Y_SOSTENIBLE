@@ -31,7 +31,7 @@
             <p>Cada cuadro contiene todas las filas de esa tabla en JSON. Usa <code>[]</code> si quieres dejarla vacía.</p>
 
             <!-- Mostrar solo los campos editables. El servidor añade los IDs de partida y usuario. -->
-            <?php foreach (mPartidas::TABLAS as $tabla => $campos) {
+            <?php foreach ($objeto->obtenerTablas() as $tabla => $campos) {
                 $filas = [];
                 foreach ($datos[$tabla] ?? [] as $fila) {
                     $filas[] = array_intersect_key($fila, array_flip($campos));
