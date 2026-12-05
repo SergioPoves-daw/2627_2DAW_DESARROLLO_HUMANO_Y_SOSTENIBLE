@@ -12,7 +12,7 @@
         <li><a href="?controlador=cRegiones">Opciones de región</a></li>
         <li><a href="?controlador=cRanking">Opciones de ranking</a></li>
     </ul>
-    <form method="post" action="?controlador=cAdmin&metodo=salir">
+    <form method="post" action="?controlador=cAdmin&metodo=salir" id="formCerrarSesion">
         <?php require __DIR__ . '/tokenAdmin.php'; ?>
         <button>Cerrar sesión</button>
     </form>

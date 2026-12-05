@@ -1,15 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jersey+15&display=swap');
 /*html {
     width: 1349px;
 }*/
 
 body {
     width: 100%; /* 1349 width y 1349 html */
-    background-image: url(img/Fondo.gif);
+    background-image: url(img/fondo.gif);
     background-size: cover;
     background-repeat: no-repeat;
     margin: 0px; /* body por defecto tiene margin: 8px */
-    font-family: "Jersey 10";
+    font-family: "Jersey 15";
 }
 
 header {
@@ -21,7 +21,7 @@ header {
 h1 {
     font-size: 60px;
     text-align: center;
-    background-image: linear-gradient(to right, pink, plum, purple); /* Colores gradientes hacia la derecha */
+    background-image: linear-gradient(to right, darkblue, blue, darkviolet, rgb(59, 0, 59)); /* Colores gradientes hacia la derecha */
     background-clip: text; /* Fijar el fondo al texto */
     color: transparent; /* Color transparente para que coja el color gradiente de fondo */
     -webkit-background-clip: text; /* Herramienta para poder fijar el fondo al texto */
@@ -43,8 +43,20 @@ aside {
     float: left;
 }
 
-/* FORMULARIOS */
-    form {
+.volver {
+    color: black;
+    text-decoration: none;
+    position: fixed;
+    background-color: plum;
+    border: solid 1px purple;
+    border-radius: 10px;
+    padding: 5px;
+    bottom: 5px;
+    left: 10px;
+}
+
+/* INICIO FORMULARIOS */
+    form, ul {
         width: 40%;
         background-color: mediumaquamarine;
         padding: 20px;
@@ -52,6 +64,10 @@ aside {
         font-size: 30px;
         border: solid 10px darkcyan;
         border-radius: 20px;
+    }
+
+    ul li {
+        list-style: none;
     }
 
     hr {
@@ -62,22 +78,31 @@ aside {
         margin: 0;
     }
 
-    input {
+    input, select {
         width: 70%;
     }
 
-    input[type="submit"] {
+    input[type="submit"], #formCerrarSesion button {
         width: 100%;
         background-color: paleturquoise;
         padding: 15px;
-        font-family: "Jersey 10";
+        font-family: "Jersey 15";
         font-size: 30px;
         border: solid 3px darkcyan;
         border-radius: 10px;
     }
+
+    #formCerrarSesion {
+        width: 40%;
+        background-color: transparent;
+        margin: 0 auto;
+        font-size: 30px;
+        border: none;
+        border-radius: 20px;
+    }
 /* FIN DE FORMULARIOS */
 
-/* TÍTULO IMPACTO GLOBAL */
+/* INICIO TÍTULO IMPACTO GLOBAL */
     #titulo {
         width: 59.30318754633062%; /* 800px width y 1349px header */
         margin-top: 1.482579688658265%; /* 20px margin y 1349px header */
@@ -88,7 +113,7 @@ aside {
     }
 /* FIN TÍTULO IMPACTO GLOBAL */
 
-/* BOTONES PRINCIPALES MENÚ */
+/* INICIO BOTONES PRINCIPALES MENÚ */
     #ctnBotonesPrincipales {
         /* Alinear los botones principales del menú verticalmente y centrados */
         display: flex;
@@ -131,7 +156,7 @@ aside {
     }
 /* FIN BOTONES PRINCIPALES MENÚ */
 
-/* GESTIÓN DE PREGUNTAS */
+/* INICIO GESTIÓN DE PREGUNTAS */
     #ctn-preguntas {
         font-size: 20px;
         margin: 0 20px;
@@ -181,9 +206,15 @@ aside {
         margin: 10px 0px 0px 0px;
     }
 
-    #ctn-crear-pregunta input {
+    #ctn-crear-pregunta form select, input {
         padding: 3px;
         margin: 3px;
+    }
+
+    #ctn-crear-pregunta form select {
+        background-color: paleturquoise;
+        border: solid 1px darkturquoise;
+        border-radius: 10px;
     }
 
     #ctn-crear-pregunta form input[type="submit"] {
@@ -207,7 +238,7 @@ aside {
         width: 100%;
         text-align: center;
         padding: 10px;
-        font-family: "Jersey 10";
+        font-family: "Jersey 15";
         font-size: 20px;
         border-radius: 10px;
     }
@@ -231,7 +262,93 @@ aside {
     }
 /* FIN GESTIÓN DE PREGUNTAS */
 
-/* MAPA */
+/* INICIO TABLAS */
+    .alta {
+        background-color: greenyellow;
+        color: darkgreen;
+        padding: 5px;
+        margin: 10px;
+        border: solid 1px green;
+        border-radius: 20px;
+    }
+
+    table {
+        width: 90%;
+        background-image: linear-gradient(to right,#005230, #038166);
+        border-collapse: collapse;
+        color: white;
+        font-size: 20px;
+        margin: 10px auto;
+    }
+
+    table, th, td {
+        border: solid 2px black;
+        padding: 5px;
+    }
+
+    table a {
+        color: #9DFF90;
+        text-decoration: none;
+        background-color: rgba(0, 0, 0, 0.288);
+        padding: 5px;
+        border-radius: 5px;
+    }
+
+    .acciones {
+        display: flex;
+        flex-direction: row;
+        text-align: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .acciones a {
+        flex-shrink: 1;
+        flex-grow: 1;
+    }
+/* FIN TABLAS */
+
+/* INICIO TARJETAS REGIONES */
+    #ctn-regiones {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        justify-content: space-between;
+        justify-items: center;
+        width: 95%;
+        background-color: rgba(0, 0, 0, 0.096);
+        padding: 20px;
+        margin: 0 auto;
+        border: solid 5px cyan;
+        border-radius: 50px;
+    }
+
+    .tarjeta-region {
+        background-color: rgba(0, 209, 209, 0.5);
+        padding: 15px;
+        border: solid 2px rgb(60, 60, 255);
+        border-radius: 20px;
+        color: rgb(14, 1, 90);
+        font-size: 20px;
+    }
+
+    .tarjeta-region h2 {
+        font-size: 30px;
+        text-align: center;
+        margin: 0;
+    }
+
+    .tarjeta-region a {
+        text-align: center;
+        display: block;
+        width: 100%;
+        background-color: blue;
+        color: aquamarine;
+        text-decoration: none;
+        border-radius: 20px;
+    }
+/* FIN TARJETAS REGIONES */
+
+/* INICIO MAPA */
     #mapa {
         width: 930px; /* 1349px width y 1349px body */
     }

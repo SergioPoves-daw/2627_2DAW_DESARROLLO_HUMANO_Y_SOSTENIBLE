@@ -9,10 +9,10 @@
 
 <body>
     <h1>Regiones</h1>
-    <p><a href="index.php">Volver a administración</a></p>
+    <a href="index.php" class="volver">Volver</a>
 
     <!-- Mostrar todos los campos de la tabla REGIONES. -->
-    <table border = 1>
+    <table border= 1>
         <thead>
             <tr>
                 <th>ID</th>

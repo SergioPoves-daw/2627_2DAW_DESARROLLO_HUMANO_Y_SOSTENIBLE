@@ -40,6 +40,7 @@ class cAdmin
 
     public function salir()
     {
+        session_start();
         unset($_SESSION["idUsuario"], $_SESSION["idAdmin"], $_SESSION["tokenAdmin"]);
         session_regenerate_id(true);
         header("Location: index.php");

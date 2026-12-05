@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Opciones de ranking</h1>
-<p><a href="index.php">Volver a administración</a></p>
+<a href="index.php" class="volver">Volver</a>
 <table>
     <thead><tr><th>Usuario</th><th>Partida</th><th>Bienestar global</th><th>Segundos</th><th>Actualizado</th><th>Acción</th></tr></thead>
     <tbody>

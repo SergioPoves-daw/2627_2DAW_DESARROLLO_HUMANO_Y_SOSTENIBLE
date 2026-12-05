@@ -9,7 +9,7 @@
 
 <body>
     <h1>Opciones de usuario</h1>
-    <p><a href="index.php">Volver a administración</a></p>
+    <p><a href="index.php">Volver</a></p>
 
     <h2>Añadir usuario</h2>
     <form method="post" action="?controlador=cUsuarios&metodo=alta">

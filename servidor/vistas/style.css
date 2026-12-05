@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jersey+15&display=swap');
 /*html {
     width: 1349px;
 }*/
@@ -9,7 +9,7 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     margin: 0px; /* body por defecto tiene margin: 8px */
-    font-family: "Jersey 10";
+    font-family: "Jersey 15";
 }
 
 header {
@@ -49,11 +49,11 @@ aside {
     border: solid 1px purple;
     border-radius: 10px;
     padding: 5px;
-    bottom: 0px;
+    bottom: 5px;
     left: 10px;
 }
 
-/* FORMULARIOS */
+/* INICIO FORMULARIOS */
     form, ul {
         width: 40%;
         background-color: mediumaquamarine;
@@ -80,18 +80,27 @@ aside {
         width: 70%;
     }
 
-    input[type="submit"] {
+    input[type="submit"], #formCerrarSesion button {
         width: 100%;
         background-color: paleturquoise;
         padding: 15px;
-        font-family: "Jersey 10";
+        font-family: "Jersey 15";
         font-size: 30px;
         border: solid 3px darkcyan;
         border-radius: 10px;
     }
+
+    #formCerrarSesion {
+        width: 40%;
+        background-color: transparent;
+        margin: 0 auto;
+        font-size: 30px;
+        border: none;
+        border-radius: 20px;
+    }
 /* FIN DE FORMULARIOS */
 
-/* TÍTULO IMPACTO GLOBAL */
+/* INICIO TÍTULO IMPACTO GLOBAL */
     #titulo {
         width: 59.30318754633062%; /* 800px width y 1349px header */
         margin-top: 1.482579688658265%; /* 20px margin y 1349px header */
@@ -102,7 +111,7 @@ aside {
     }
 /* FIN TÍTULO IMPACTO GLOBAL */
 
-/* BOTONES PRINCIPALES MENÚ */
+/* INICIO BOTONES PRINCIPALES MENÚ */
     #ctnBotonesPrincipales {
         /* Alinear los botones principales del menú verticalmente y centrados */
         display: flex;
@@ -145,7 +154,7 @@ aside {
     }
 /* FIN BOTONES PRINCIPALES MENÚ */
 
-/* GESTIÓN DE PREGUNTAS */
+/* INICIO GESTIÓN DE PREGUNTAS */
     #ctn-preguntas {
         font-size: 20px;
         margin: 0 20px;
@@ -227,7 +236,7 @@ aside {
         width: 100%;
         text-align: center;
         padding: 10px;
-        font-family: "Jersey 10";
+        font-family: "Jersey 15";
         font-size: 20px;
         border-radius: 10px;
     }
@@ -251,7 +260,43 @@ aside {
     }
 /* FIN GESTIÓN DE PREGUNTAS */
 
-/* MAPA */
+/* INICIO TABLAS */
+    table {
+        width: 90%;
+        background-image: linear-gradient(to right,#005230, #038166);
+        border-collapse: collapse;
+        color: white;
+        font-size: 20px;
+        margin: 10px auto;
+    }
+
+    table, th, td {
+        border: solid 2px black;
+        padding: 5px;
+    }
+
+    table a {
+        color: #9DFF90;
+        text-decoration: none;
+        background-color: rgba(0, 0, 0, 0.288);
+        padding: 5px;
+        border-radius: 5px;
+    }
+
+    .acciones {
+        display: flex;
+        flex-direction: row;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .acciones a {
+        flex-shrink: 1;
+        flex-grow: 1;
+    }
+/* FIN TABLAS */
+
+/* INICIO MAPA */
     #mapa {
         width: 930px; /* 1349px width y 1349px body */
     }

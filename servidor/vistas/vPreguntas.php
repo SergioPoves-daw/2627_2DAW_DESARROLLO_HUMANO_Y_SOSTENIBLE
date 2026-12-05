@@ -14,7 +14,7 @@ $opciones = ['A', 'B', 'C', 'D'];
             <h1>GESTIÓN DE PREGUNTAS</h1>
         </header>
         <main>
-            <p class="volver"><a href="index.php">Volver a administración</a></p>
+            <a href="index.php" class="volver">Volver</a>
 
             <aside id="ctn-preguntas" class="contenedorPrincipal">
                 <h2>Preguntas <a href="">+ Nueva</a></h2>
