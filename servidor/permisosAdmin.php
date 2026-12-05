@@ -2,8 +2,23 @@
 
 require_once __DIR__ . "/conexionDB.php";
 
-function comprobarPanel($controlador, $esPost)
+function comprobarAcceso($controlador, $metodo, $esPost, $esApi)
 {
+    if ($esApi) {
+        if ($controlador == "cPartidas" && !isset($_SESSION["idUsuario"])) {
+            http_response_code(401);
+            header("Content-Type: application/json");
+            echo json_encode(["error" => "Inicia sesión para ver tus partidas."], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
+        return;
+    }
+
+    if ($controlador == "cAdmin" && $metodo == "entrar") {
+        return;
+    }
+
     // Una cuenta borrada o sin permisos deja de poder entrar en el panel.
     if (isset($_SESSION["idAdmin"])) {
         $id = $_SESSION["idAdmin"];

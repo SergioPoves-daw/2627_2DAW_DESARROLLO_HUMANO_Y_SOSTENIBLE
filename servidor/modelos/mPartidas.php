@@ -13,13 +13,18 @@ class mPartidas
     }
 
     // Tablas que forman el estado de una partida y campos editables de cada una.
-    public const TABLAS = [
+    private $tablas = [
         'REGIONES_PARTIDA' => ['idRegion', 'bienestar_inicial', 'bienestar_actual', 'estado'],
         'PROBLEMAS_SORTEADOS' => ['idProblema'],
         'DECISIONES' => ['idProblema', 'idSolucion'],
         'RESULTADO' => ['idRegion', 'idSolucion'],
         'RANKING' => ['bienestar_global', 'duracion_seg', 'fecha_actualizacion'],
     ];
+
+    public function obtenerTablas()
+    {
+        return $this->tablas;
+    }
 
     public function listar($idUsuario = null)
     {
@@ -134,7 +139,7 @@ class mPartidas
 
     private function borrarEstado($idPartida)
     {
-        foreach (array_keys(self::TABLAS) as $tabla) {
+        foreach (array_keys($this->tablas) as $tabla) {
             $consulta = $this->conexion->prepare("DELETE FROM $tabla WHERE idPartida = ?");
             $consulta->bind_param("i", $idPartida);
             $consulta->execute();
@@ -143,7 +148,7 @@ class mPartidas
 
     private function leerEstado($partida)
     {
-        foreach (array_keys(self::TABLAS) as $tabla) {
+        foreach (array_keys($this->tablas) as $tabla) {
             $consulta = $this->conexion->prepare("SELECT * FROM $tabla WHERE idPartida = ?");
             $consulta->bind_param("i", $partida['idPartida']);
             $consulta->execute();
