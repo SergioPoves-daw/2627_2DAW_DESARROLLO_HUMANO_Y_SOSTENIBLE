@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Jersey+15&display=swap');
-html {
+/*html {
     width: 1349px;
-}
+}*/
 
 body {
     width: 100%; /* 1349 width y 1349 html */
@@ -384,7 +384,6 @@ aside {
         width: 60px;
         height: 60px;
         padding: 5px;
-        margin-top: 10px;
         border-radius: 20px;
     }
 
@@ -398,6 +397,12 @@ aside {
 
     #estadisticas {
         float: right;
+    }
+
+    #cabeceraMapa {
+        display: flex;
+        justify-content: space-between;
+        margin: 20px;
     }
 
     #casa {
@@ -415,6 +420,40 @@ aside {
         margin-top: 20px;
     }
 /* FIN MAPA */
+
+/* INICIO GUÍA */
+    main {
+        display: flow-root;
+    }
+
+    #guiaBotones {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        float: left;
+        color: white;
+        width: 45%;
+        margin: 20px;
+        font-size: 1.8rem;
+        border-right: solid 5px white;
+    }
+
+    #guiaBotones + section {
+        float: right;
+        color: white;
+        width: 45%;
+        font-size: 2rem;
+        text-align: center;
+        margin: 20px;
+    }
+
+    #guiaBotones div {
+        width: 15%;
+    }
+
+    #guiaBotones div img {
+        width: 100%;
+    }
+/* FIN GUÍA */
 
 /* ANIMACIONES BOTONES
 .botones :hover, .botones2 :hover{
