@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Alta Usuario</title>
+    </head>
+    <body>
+        <header>
+            <h1>AÑADIR USUARIO</h1>
+            <a href="gestionUsuarios.html">Volver</a>
+        </header>
+        
+        <main>
+            <form action="" method="POST">
+                <label for="nombre">Nombre: </label>
+                <input type="text" id="nombre" name="nombre"/><br/><br/>
+
+                <label for="pw">Contraseña: </label>
+                <input type="password" id="pw" name="pw"/><br/><br/>
+
+                <label for="rol">Rol: </label>
+                <select name="rol" id="rol">
+                    <option value="admin">Administrador</option>
+                    <option value="usuario">Usuario</option>
+                </select>
+                <br/><br/>
+
+                <input type="submit" value="Modificar"/>
+            </form>
+        </main>
+    </body>
+</html>

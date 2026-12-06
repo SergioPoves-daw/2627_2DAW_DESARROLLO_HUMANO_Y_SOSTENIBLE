@@ -9,7 +9,9 @@
     <body>
         <header>
             <h1>GESTIÓN DE PREGUNTAS</h1>
+            <a href="panelAdmin.html" class="volver">Volver</a>
         </header>
+
         <main>
             <aside id="ctn-preguntas" class="contenedorPrincipal">
                 <h2>Preguntas <a href="">+ Nueva</a></h2>
@@ -49,9 +51,9 @@
                     <input type="text" id="respuestaD" name="opcD"><br/>
                     
                     <div id="ctn-botones-preguntas">
-                        <input type="submit" value="Guardar cambios">
-                        <button id="cancelar" type="button">Cancelar</button>
-                        <a href="" id="eliminar">Eliminar</a>
+                        <input type="submit" value="Guardar cambios"> <!-- Envía los datos -->
+                        <button id="cancelar" type="button">Cancelar</button> <!-- Vacía los campos -->
+                        <a href="delPregunta.html" id="eliminar">Eliminar</a> <!-- Elimina la pregunta -->
                     </div>
                 </form>
             </section>

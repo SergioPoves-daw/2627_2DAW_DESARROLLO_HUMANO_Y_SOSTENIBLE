@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Jersey+15&display=swap');
-/*html {
+html {
     width: 1349px;
-}*/
+}
 
 body {
     width: 100%; /* 1349 width y 1349 html */
@@ -85,7 +85,7 @@ aside {
     input[type="submit"], #formCerrarSesion button {
         width: 100%;
         background-color: paleturquoise;
-        padding: 15px;
+        padding: 5px;
         font-family: "Jersey 15";
         font-size: 30px;
         border: solid 3px darkcyan;
@@ -101,6 +101,29 @@ aside {
         border-radius: 20px;
     }
 /* FIN DE FORMULARIOS */
+
+/* INICIO CAJAS DE CONFIRMACIÓN (ELIMINACIÓN) */
+    .mensajeConfirmacion {
+        text-align: center;
+        width: 40%;
+        background-color: darkred;
+        padding: 10px;
+        border: solid 3px red;
+        border-radius: 20px;
+        color: white;
+        font-size: 25px;
+        margin: 0 auto;
+    }
+
+    .mensajeConfirmacion a {
+        display: inline-block;
+        color: lightpink;
+        background-color: brown;
+        border-radius: 30px;
+        width: 40%;
+        text-decoration: none;
+    }
+/* FIN CAJAS DE CONFIRMACIÓN (ELIMINACIÓN) */
 
 /* INICIO TÍTULO IMPACTO GLOBAL */
     #titulo {
