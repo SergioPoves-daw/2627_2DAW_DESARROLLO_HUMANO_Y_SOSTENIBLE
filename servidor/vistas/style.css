@@ -21,7 +21,7 @@ header {
 h1 {
     font-size: 60px;
     text-align: center;
-    background-image: linear-gradient(to right, pink, plum, purple); /* Colores gradientes hacia la derecha */
+    background-image: linear-gradient(to right, darkblue, rgb(59, 0, 59)); /* Colores gradientes hacia la derecha */
     background-clip: text; /* Fijar el fondo al texto */
     color: transparent; /* Color transparente para que coja el color gradiente de fondo */
     -webkit-background-clip: text; /* Herramienta para poder fijar el fondo al texto */
@@ -44,6 +44,8 @@ aside {
 }
 
 .volver {
+    color: black;
+    text-decoration: none;
     position: fixed;
     background-color: plum;
     border: solid 1px purple;
@@ -83,7 +85,7 @@ aside {
     input[type="submit"], #formCerrarSesion button {
         width: 100%;
         background-color: paleturquoise;
-        padding: 15px;
+        padding: 5px;
         font-family: "Jersey 15";
         font-size: 30px;
         border: solid 3px darkcyan;
@@ -99,6 +101,29 @@ aside {
         border-radius: 20px;
     }
 /* FIN DE FORMULARIOS */
+
+/* INICIO CAJAS DE CONFIRMACIÓN (ELIMINACIÓN) */
+    .mensajeConfirmacion {
+        text-align: center;
+        width: 40%;
+        background-color: darkred;
+        padding: 10px;
+        border: solid 3px red;
+        border-radius: 20px;
+        color: white;
+        font-size: 25px;
+        margin: 0 auto;
+    }
+
+    .mensajeConfirmacion a {
+        display: inline-block;
+        color: lightpink;
+        background-color: brown;
+        border-radius: 30px;
+        width: 40%;
+        text-decoration: none;
+    }
+/* FIN CAJAS DE CONFIRMACIÓN (ELIMINACIÓN) */
 
 /* INICIO TÍTULO IMPACTO GLOBAL */
     #titulo {
@@ -261,6 +286,15 @@ aside {
 /* FIN GESTIÓN DE PREGUNTAS */
 
 /* INICIO TABLAS */
+    .alta {
+        background-color: greenyellow;
+        color: darkgreen;
+        padding: 5px;
+        margin: 10px;
+        border: solid 1px green;
+        border-radius: 20px;
+    }
+
     table {
         width: 90%;
         background-image: linear-gradient(to right,#005230, #038166);
@@ -287,6 +321,7 @@ aside {
         display: flex;
         flex-direction: row;
         text-align: center;
+        justify-content: space-between;
         gap: 20px;
     }
 
@@ -295,6 +330,47 @@ aside {
         flex-grow: 1;
     }
 /* FIN TABLAS */
+
+/* INICIO TARJETAS REGIONES */
+    #ctn-regiones {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        justify-content: space-between;
+        justify-items: center;
+        width: 95%;
+        background-color: rgba(0, 0, 0, 0.096);
+        padding: 20px;
+        margin: 0 auto;
+        border: solid 5px cyan;
+        border-radius: 50px;
+    }
+
+    .tarjeta-region {
+        background-color: rgba(0, 209, 209, 0.5);
+        padding: 15px;
+        border: solid 2px rgb(60, 60, 255);
+        border-radius: 20px;
+        color: rgb(14, 1, 90);
+        font-size: 20px;
+        margin: 5px;
+    }
+
+    .tarjeta-region h2 {
+        font-size: 30px;
+        text-align: center;
+        margin: 0;
+    }
+
+    .tarjeta-region a {
+        text-align: center;
+        display: block;
+        width: 100%;
+        background-color: blue;
+        color: aquamarine;
+        text-decoration: none;
+        border-radius: 20px;
+    }
+/* FIN TARJETAS REGIONES */
 
 /* INICIO MAPA */
     #mapa {
@@ -309,7 +385,6 @@ aside {
         width: 60px;
         height: 60px;
         padding: 5px;
-        margin-top: 10px;
         border-radius: 20px;
     }
 
@@ -323,6 +398,12 @@ aside {
 
     #estadisticas {
         float: right;
+    }
+
+    #cabeceraMapa {
+        display: flex;
+        justify-content: space-between;
+        margin: 20px;
     }
 
     #casa {
@@ -340,6 +421,40 @@ aside {
         margin-top: 20px;
     }
 /* FIN MAPA */
+
+/* INICIO GUÍA */
+    main {
+        display: flow-root;
+    }
+
+    #guiaBotones {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        float: left;
+        color: white;
+        width: 45%;
+        margin: 20px;
+        font-size: 1.8rem;
+        border-right: solid 5px white;
+    }
+
+    #guiaBotones + section {
+        float: right;
+        color: white;
+        width: 45%;
+        font-size: 2rem;
+        text-align: center;
+        margin: 20px;
+    }
+
+    #guiaBotones div {
+        width: 15%;
+    }
+
+    #guiaBotones div img {
+        width: 100%;
+    }
+/* FIN GUÍA */
 
 /* ANIMACIONES BOTONES
 .botones :hover, .botones2 :hover{

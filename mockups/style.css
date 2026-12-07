@@ -21,7 +21,7 @@ header {
 h1 {
     font-size: 60px;
     text-align: center;
-    background-image: linear-gradient(to right, darkblue, blue, darkviolet, rgb(59, 0, 59)); /* Colores gradientes hacia la derecha */
+    background-image: linear-gradient(to right, darkblue, rgb(59, 0, 59)); /* Colores gradientes hacia la derecha */
     background-clip: text; /* Fijar el fondo al texto */
     color: transparent; /* Color transparente para que coja el color gradiente de fondo */
     -webkit-background-clip: text; /* Herramienta para poder fijar el fondo al texto */
@@ -352,6 +352,7 @@ aside {
         border-radius: 20px;
         color: rgb(14, 1, 90);
         font-size: 20px;
+        margin: 5px;
     }
 
     .tarjeta-region h2 {
