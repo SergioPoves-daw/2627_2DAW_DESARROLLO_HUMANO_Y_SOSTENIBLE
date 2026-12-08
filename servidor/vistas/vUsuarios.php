@@ -8,35 +8,37 @@
 </head>
 
 <body>
-    <h1>Opciones de usuario</h1>
-    <p><a href="index.php">Volver</a></p>
+    <header>
+        <h1>GESTIÓN DE USUARIOS</h1>
+        <a href="index.php" class="volver">Volver</a>
+    </header>
 
-    <h2>Añadir usuario</h2>
-    <form method="post" action="?controlador=cUsuarios&metodo=alta">
-        <?php require __DIR__ . '/tokenAdmin.php'; ?>
-        <label>Usuario <input name="nombre" maxlength="50" required></label>
-        <label>Contraseña <input type="password" name="contrasena" required></label>
-        <button>Añadir</button>
-    </form>
+    <main>
+        <a href="vistas/vAltaUsuario.php" class="alta">+ Añadir</a>
+        <table>
+            <tr>
+                <th>Nombre</th>
+                <th>Rol</th>
+                <th>Acción</th>
+            </tr>
+            <?php
+                foreach ($datos as $usuario) {
+                    if ($usuario["es_admin"] == 0) $rol = "Usuario";
+                    else if ($usuario["es_admin"] == 1) $rol = "Administrador";
 
-    <?php foreach ($datos as $usuario) { ?>
-        <h2>Usuario <?php echo $usuario['idUsuario']; ?> <?php echo $usuario['es_admin'] ? '(administrador)' : ''; ?></h2>
-        <form method="post" action="?controlador=cUsuarios&metodo=modificar">
-            <?php require __DIR__ . '/tokenAdmin.php'; ?>
-            <input type="hidden" name="idUsuario" value="<?php echo $usuario['idUsuario']; ?>">
-            <label>Usuario <input name="nombre" value="<?php echo htmlentities($usuario['nombre_usuario']); ?>" maxlength="50" required></label>
-            <label>Nueva contraseña <input type="password" name="contrasena"></label>
-            <button>Guardar</button>
-        </form>
-
-        <?php if ($usuario['idUsuario'] != $_SESSION['idAdmin']) { ?>
-            <form method="post" action="?controlador=cUsuarios&metodo=borrar">
-                <?php require __DIR__ . '/tokenAdmin.php'; ?>
-                <input type="hidden" name="idUsuario" value="<?php echo $usuario['idUsuario']; ?>">
-                <button>Eliminar usuario y sus partidas</button>
-            </form>
-        <?php } ?>
-    <?php } ?>
+                    echo '<tr>';
+                        echo '<td>' . $usuario["nombre_usuario"] . '</td>';
+                        echo '<td>' .  $rol . '</td>';
+                        echo '<td>';
+                            echo '<div class="acciones">';
+                                echo '<a href="index.php?controlador=cUsuario&metodo=obtenerMod&id=' . $usuario["idUsuario"] . '">M</a>';
+                                echo '<a href=index.php?controlador=cUsuario&metodo=obtenerDel&id=' . $usuario["idUsuario"] . '">E</a>';
+                            echo '</div>';
+                        echo '</td>';
+                    echo '</tr>';
+                }
+            ?>
+    </main>
 </body>
 
 </html>
