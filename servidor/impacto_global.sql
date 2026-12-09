@@ -7,7 +7,8 @@ USE impacto_global;
 CREATE TABLE USUARIOS (
     idUsuario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nombre_usuario VARCHAR(50) NOT NULL UNIQUE,
-    contrasena_hash VARCHAR(255) NOT NULL
+    contrasena_hash VARCHAR(255) NOT NULL,
+    es_admin BOOLEAN NOT NULL DEFAULT FALSE
 ) ENGINE=InnoDB;
 
 CREATE TABLE REGIONES (

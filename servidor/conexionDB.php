@@ -14,11 +14,11 @@ class Conexion
             $bd['host'],
             $bd['usuario'],
             $bd['contrasena'],
-            $bd['baseDeDatos'],
+            $bd['nombre'],
             $bd['puerto']
         );
 
-        $conexion->set_charset($bd['utf8mb4']);
+        $conexion->set_charset($bd['charset']);
 
         return $conexion;
     }

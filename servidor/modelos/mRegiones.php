@@ -1,42 +1,48 @@
 <?php
 
-// Cargar el archivo que contiene la clase Conexion
 require_once __DIR__ . '/../conexionDB.php';
 
 class mRegiones
 {
-    public function obtenerRegion($idRegion)
+    private $conexion;
+
+    public function __construct()
     {
-        // Abrir la conexión con la base de datos.
-        $conexion = (new Conexion())->conectar();
+        $objetoConexion = new Conexion();
+        $this->conexion = $objetoConexion->conectar();
+    }
 
-        // Buscar una región por su ID.
-        $sql = "SELECT idRegion, nombre, bienestar_inicial, contexto, imagen
-            FROM REGIONES
-            WHERE idRegion = ?";
+    public function listar()
+    {
 
-        $consulta = $conexion->prepare($sql);
-        $consulta->bind_param('i', $idRegion);
+        // Leer todas las columnas para el listado de regiones.
+        return $this->conexion->query('SELECT * FROM REGIONES ORDER BY idRegion')
+            ->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function buscarPorId($idRegion)
+    {
+        $consulta = $this->conexion->prepare('SELECT * FROM REGIONES WHERE idRegion = ?');
+        $consulta->bind_param("i", $idRegion);
         $consulta->execute();
-
-        // Devuelve una fila o null si la región no existe.
         return $consulta->get_result()->fetch_assoc();
     }
 
-    public function actualizarRegion($idRegion, $nombre, $bienestar, $contexto, $imagen)
+    public function modificar($idRegion, $datos)
     {
-        $conexion = (new Conexion())->conectar();
 
-        // Cambiar la ficha de la región y el bienestar inicial de referencia.
-        $sql = "UPDATE REGIONES
-                SET nombre = ?, bienestar_inicial = ?, contexto = ?, imagen = ?
-                WHERE idRegion = ?";
-        $consulta = $conexion->prepare($sql);
-        $consulta->bind_param('sdssi', $nombre, $bienestar, $contexto, $imagen, $idRegion);
+        // Modificar la ficha de REGIONES usando su ID.
+        $consulta = $this->conexion->prepare(
+            'UPDATE REGIONES SET nombre = ?, bienestar_inicial = ?, contexto = ?, imagen = ?
+             WHERE idRegion = ?'
+        );
+        $imagen = $datos["imagen"];
+        if ($imagen === "") {
+            $imagen = null;
+        }
+
+        $consulta->bind_param("sdssi", $datos["nombre"], $datos["bienestar_inicial"],
+            $datos["contexto"], $imagen, $idRegion);
         $consulta->execute();
-
-        // Una actualización sin cambios también es válida si la región existe.
-        return $consulta->affected_rows > 0
-            || $this->obtenerRegion($idRegion) !== null;
     }
 }
