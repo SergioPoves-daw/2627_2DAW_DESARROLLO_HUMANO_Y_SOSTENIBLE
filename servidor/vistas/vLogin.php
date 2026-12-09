@@ -6,6 +6,7 @@
 </head>
 <body>
     <h1>Iniciar sesión</h1>
+    <p><strong>Usuario: admin<br>Contraseña: admin</strong></p>
     <?php if (isset($datos)) { ?>
         <p><?php echo htmlspecialchars($datos, ENT_QUOTES, 'UTF-8'); ?></p>
     <?php } ?>
