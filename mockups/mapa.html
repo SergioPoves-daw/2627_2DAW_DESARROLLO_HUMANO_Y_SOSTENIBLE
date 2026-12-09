@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Impacto Global</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<<<<<<< HEAD:diseño/mapa.html
+
+<body class="paginaMapa">
+
+    <header>
+        <div class="casa">
+            <a href="index.html">
+                <img src="img/casa.png" alt="Casa">
+            </a>
+        </div>
+
+        <div class="barra">
+            <img src="img/bienestar_global.png"
+                 alt="Barra de bienestar global">
+        </div>
+
+        <div class="estadisticas">
+            <a href="">
+                <img src="img/estadisticas.png"
+                     alt="Estadisticas">
+            </a>
+        </div>
+    </header>
+
+    <main id="contenedorMapa">
+
+        <div class="mapa" id="mapaZoom">
+
+            <img src="img/mapa.png"
+                 id="imagenMapa"
+                 alt="Mapa"
+                 draggable="false">
+
+            <div id="botonesRegiones"></div>
+
+=======
+<body>
+    <header id="cabeceraMapa">
+        <div id="casa">
+            <a href="inicio.html"><img src="img/casa.png" alt="Casa"></a>
+        </div>
+        <div id="barra">
+            <img src="img/bienestar_global.png" alt="Barra de bienestar global">
+        </div>
+        <div id="estadisticas">
+            <img src="img/estadisticas.png" alt="Estadisticas">
+        </div>
+    </header>
+
+    <main>
+        <div id="mapa">
+            <img src="img/mapa.png" alt="Mapa">
+>>>>>>> equipo/devSergio:mockups/mapa.html
+        </div>
+        <div id="tarjetaInfo" class="tarjetaMapa tarjetaIzquierda">
+            <h2 class="tituloTarjeta" id="tituloInfo"></h2>
+            <div class="lineaTarjeta"></div>
+
+            <div class="contenidoInfo" id="contenidoInfo"></div>
+
+            <div class="banderas" id="banderasInfo">
+                <!-- Opcionales -->
+                <!--
+                <img src="img/bandera1.png" alt="Bandera 1">
+                <img src="img/bandera2.png" alt="Bandera 2">
+                <img src="img/bandera3.png" alt="Bandera 3">
+                -->
+            </div>
+        </div>
+
+        <div id="tarjetaPregunta" class="tarjetaMapa tarjetaDerecha">
+            <h2 class="tituloTarjeta" id="tituloPregunta"></h2>
+            <div class="lineaTarjeta"></div>
+
+            <p class="enunciadoPregunta" id="enunciadoPregunta"></p>
+
+            <div class="respuestas">
+                <button class="respuestaCaja">Respuesta 1</button>
+                <button class="respuestaCaja">Respuesta 2</button>
+                <button class="respuestaCaja">Respuesta 3</button>
+                <button class="respuestaCaja">Respuesta 4</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modelo -->
+    <script src="../cliente/modelos/mMapa.js"></script>
+    <!-- Vista -->
+    <script src="../cliente/vistas/vMapa.js"></script>
+    <!-- Controlador -->
+    <script src="../cliente/controladores/cMapa.js"></script>
+    <!-- Iniciar -->
+    <script src="../cliente/appMapa.js"></script>
+
+</body>
+</html>
