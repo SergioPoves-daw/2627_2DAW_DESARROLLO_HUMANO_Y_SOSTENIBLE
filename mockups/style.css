@@ -1,20 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&family=Pixelify+Sans:wght@400..700&display=swap');
 
 
-
 /* ESTILOS GENERALES */
 
 html {
-    width: 100.0%;
-    font-size: 100.0%;
+    width: 100%;
 }
 
 body {
-    width: 100.0%;
+    width: 100%;
     background-image: url("img/fondo.gif");
     background-size: cover;
     background-repeat: no-repeat;
-    margin: 0;
+    margin: 0px;
     font-family: "Jersey 15", sans-serif;
     min-height: 100vh;
 }
@@ -31,7 +29,7 @@ header {
 }
 
 h1 {
-    font-size: 3.75rem;
+    font-size: 60px;
     text-align: center;
     background-image: linear-gradient(to right, darkblue, rgb(59, 0, 59));
     background-clip: text;
@@ -39,9 +37,9 @@ h1 {
     -webkit-background-clip: text;
 }
 
-main:not(#contenedorMapa) div {
-    width: 59.3031875463306152705707931801334321719792%;
-    margin: 0 auto;
+main div {
+    width: 59.30318754633062%;
+    margin: 0px auto;
 }
 
 main {
@@ -49,13 +47,13 @@ main {
 }
 
 aside {
-    width: 40.0%;
+    width: 40%;
     background-color: mediumaquamarine;
-    padding: 1.25rem;
+    padding: 20px;
     margin: 0 auto;
-    font-size: 1.875rem;
-    border: solid 0.625rem darkcyan;
-    border-radius: 1.25rem;
+    font-size: 30px;
+    border: solid 10px darkcyan;
+    border-radius: 20px;
     float: left;
 }
 
@@ -64,11 +62,11 @@ aside {
     text-decoration: none;
     position: fixed;
     background-color: plum;
-    border: solid 0.0625rem purple;
-    border-radius: 0.625rem;
-    padding: 0.3125rem;
-    bottom: 0.3125rem;
-    left: 0.625rem;
+    border: solid 1px purple;
+    border-radius: 10px;
+    padding: 5px;
+    bottom: 5px;
+    left: 10px;
 }
 
 a {
@@ -78,20 +76,15 @@ a {
 
 /* FORMULARIOS Y CONFIRMACIONES */
 
-<<<<<<< HEAD
-form, ul {
-    width: 40.0%;
-=======
 form,
 ul {
     width: 40%;
->>>>>>> origin/devAbraham
     background-color: mediumaquamarine;
-    padding: 1.25rem;
+    padding: 20px;
     margin: 0 auto;
-    font-size: 1.875rem;
-    border: solid 0.625rem darkcyan;
-    border-radius: 1.25rem;
+    font-size: 30px;
+    border: solid 10px darkcyan;
+    border-radius: 20px;
 }
 
 ul li {
@@ -99,21 +92,13 @@ ul li {
 }
 
 hr {
-    padding: 0.125rem;
+    padding: 2px;
     background-color: white;
     border: none;
-    border-radius: 0.625rem;
+    border-radius: 10px;
     margin: 0;
 }
 
-<<<<<<< HEAD
-input, select {
-    width: 70.0%;
-}
-
-input[type="submit"], #formCerrarSesion button {
-    width: 100.0%;
-=======
 input,
 select {
     width: 70%;
@@ -122,33 +107,32 @@ select {
 input[type="submit"],
 #formCerrarSesion button {
     width: 100%;
->>>>>>> origin/devAbraham
     background-color: paleturquoise;
-    padding: 0.3125rem;
+    padding: 5px;
     font-family: "Jersey 15";
-    font-size: 1.875rem;
-    border: solid 0.1875rem darkcyan;
-    border-radius: 0.625rem;
+    font-size: 30px;
+    border: solid 3px darkcyan;
+    border-radius: 10px;
 }
 
 #formCerrarSesion {
-    width: 40.0%;
+    width: 40%;
     background-color: transparent;
     margin: 0 auto;
-    font-size: 1.875rem;
+    font-size: 30px;
     border: none;
-    border-radius: 1.25rem;
+    border-radius: 20px;
 }
 
 .mensajeConfirmacion {
     text-align: center;
-    width: 40.0%;
+    width: 40%;
     background-color: darkred;
-    padding: 0.625rem;
-    border: solid 0.1875rem red;
-    border-radius: 1.25rem;
+    padding: 10px;
+    border: solid 3px red;
+    border-radius: 20px;
     color: white;
-    font-size: 1.5625rem;
+    font-size: 25px;
     margin: 0 auto;
 }
 
@@ -156,8 +140,8 @@ input[type="submit"],
     display: inline-block;
     color: lightpink;
     background-color: brown;
-    border-radius: 1.875rem;
-    width: 40.0%;
+    border-radius: 30px;
+    width: 40%;
     text-decoration: none;
 }
 
@@ -165,12 +149,12 @@ input[type="submit"],
 /* MENU PRINCIPAL Y ANIMACIONES */
 
 #titulo {
-    width: 59.3031875463306152705707931801334321719792%;
-    margin-top: 1.4825796886582653817642698295033358042994%;
+    width: 59.30318754633062%;
+    margin-top: 1.482579688658265%;
 }
 
 #titulo img {
-    width: 100.0%;
+    width: 100%;
 }
 
 #ctnBotonesPrincipales {
@@ -181,12 +165,12 @@ input[type="submit"],
 }
 
 .botonPrincipal {
-    width: 50.0%;
+    width: 50%;
     margin-top: 3.75%;
 }
 
 .botonPrincipal img {
-    width: 100.0%;
+    width: 100%;
     aspect-ratio: 600 / 130;
     object-fit: contain;
     display: block;
@@ -214,13 +198,13 @@ input[type="submit"],
     display: flex;
     flex-direction: row;
     justify-content: flex-end;
-    gap: 0.625rem;
+    gap: 10px;
 }
 
 .botonSecundario {
-    width: 5.9303187546330615270570793180133432171979%;
-    padding: 0.3706449221645663454410674573758339510748%;
-    margin: 0 0.7412898443291326908821349147516679021497%;
+    width: 5.930318754633062%;
+    padding: 0.3706449221645663%;
+    margin: 0% 0.7412898443291327%;
     cursor: pointer;
     user-select: none;
 }
@@ -230,7 +214,7 @@ input[type="submit"],
 }
 
 .botonSecundario img {
-    width: 100.0%;
+    width: 100%;
     -webkit-user-drag: none;
     transition: transform 0.1s ease, filter 0.15s ease;
 }
@@ -259,21 +243,21 @@ input[type="submit"],
 /* GESTION DE PREGUNTAS, TABLAS Y REGIONES */
 
 #ctn-preguntas {
-    font-size: 1.25rem;
-    margin: 0 1.25rem;
+    font-size: 20px;
+    margin: 0 20px;
 }
 
 #ctn-preguntas h2 {
-    margin: 0.9375rem;
+    margin: 15px;
 }
 
 #ctn-preguntas a {
-    width: 40.0%;
-    font-size: 1.5625rem;
+    width: 40%;
+    font-size: 25px;
     background-color: goldenrod;
-    padding: 0.3125rem;
-    border: 0.1875rem solid darkgoldenrod;
-    border-radius: 0.625rem;
+    padding: 5px;
+    border: 3px solid darkgoldenrod;
+    border-radius: 10px;
     color: black;
 }
 
@@ -283,60 +267,54 @@ input[type="submit"],
 }
 
 #ctn-crear-pregunta {
-    width: 40.0%;
+    width: 40%;
     background-color: mediumaquamarine;
-    padding: 0.3125rem;
-    font-size: 1.25rem;
-    border: solid 0.625rem darkcyan;
-    border-radius: 1.25rem;
+    padding: 5px;
+    font-size: 20px;
+    border: solid 10px darkcyan;
+    border-radius: 20px;
     float: right;
-    margin: 0 1.25rem;
+    margin: 0 20px;
 }
 
 #ctn-crear-pregunta h2 {
-    margin: 0.625rem;
+    margin: 10px;
 }
 
 #ctn-crear-pregunta form {
-    width: 90.0%;
+    width: 90%;
     border: none;
-    font-size: 1.25rem;
+    font-size: 20px;
 }
 
 #ctn-crear-pregunta form h3 {
-    margin: 0.625rem 0 0 0;
+    margin: 10px 0px 0px 0px;
 }
 
-<<<<<<< HEAD
-#ctn-crear-pregunta form select, #ctn-crear-pregunta form input {
-    padding: 0.1875rem;
-    margin: 0.1875rem;
-=======
 #ctn-crear-pregunta form select,
 input {
     padding: 3px;
     margin: 3px;
->>>>>>> origin/devAbraham
 }
 
 #ctn-crear-pregunta form select {
     background-color: paleturquoise;
-    border: solid 0.0625rem darkturquoise;
-    border-radius: 0.625rem;
+    border: solid 1px darkturquoise;
+    border-radius: 10px;
 }
 
 #ctn-crear-pregunta form input[type="submit"] {
-    padding: 0.625rem;
-    font-size: 0.9375rem;
+    padding: 10px;
+    font-size: 15px;
 }
 
 #ctn-botones-preguntas {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 0.625rem;
-    width: 100.0%;
-    margin: 0.625rem;
+    gap: 10px;
+    width: 100%;
+    margin: 10px;
     flex-grow: 1;
     flex-shrink: 1;
 }
@@ -345,28 +323,28 @@ input {
 #cancelar,
 #eliminar {
     box-sizing: border-box;
-    width: 100.0%;
+    width: 100%;
     text-align: center;
-    padding: 0.625rem;
+    padding: 10px;
     font-family: "Jersey 15";
-    font-size: 1.25rem;
-    border-radius: 0.625rem;
+    font-size: 20px;
+    border-radius: 10px;
 }
 
 #ctn-botones-preguntas input[type="submit"] {
     background-color: limegreen;
-    border: 0.0625rem solid green;
-    font-size: 1.25rem;
+    border: 1px solid green;
+    font-size: 2px;
 }
 
 #cancelar {
     background-color: skyblue;
-    border: 0.0625rem solid lightskyblue;
+    border: 1px solid lightskyblue;
 }
 
 #eliminar {
     background-color: lightcoral;
-    border: 0.0625rem solid darkred;
+    border: 1px solid darkred;
     color: black;
     text-decoration: none;
 }
@@ -374,45 +352,34 @@ input {
 .alta {
     background-color: greenyellow;
     color: darkgreen;
-    padding: 0.3125rem;
-    margin: 0.625rem;
-    border: solid 0.0625rem green;
-    border-radius: 1.25rem;
+    padding: 5px;
+    margin: 10px;
+    border: solid 1px green;
+    border-radius: 20px;
 }
 
 table {
-<<<<<<< HEAD
-    width: 90.0%;
-    background-image: linear-gradient(to right,#005230, #038166);
-=======
     width: 90%;
     background-image: linear-gradient(to right, #005230, #038166);
->>>>>>> origin/devAbraham
     border-collapse: collapse;
     color: white;
-    font-size: 1.25rem;
-    margin: 0.625rem auto;
+    font-size: 20px;
+    margin: 10px auto;
 }
 
-<<<<<<< HEAD
-table, th, td {
-    border: solid 0.125rem black;
-    padding: 0.3125rem;
-=======
 table,
 th,
 td {
     border: solid 2px black;
     padding: 5px;
->>>>>>> origin/devAbraham
 }
 
 table a {
     color: #9DFF90;
     text-decoration: none;
     background-color: rgba(0, 0, 0, 0.288);
-    padding: 0.3125rem;
-    border-radius: 0.3125rem;
+    padding: 5px;
+    border-radius: 5px;
 }
 
 .acciones {
@@ -420,7 +387,7 @@ table a {
     flex-direction: row;
     text-align: center;
     justify-content: space-between;
-    gap: 1.25rem;
+    gap: 20px;
 }
 
 .acciones a {
@@ -433,26 +400,26 @@ table a {
     grid-template-columns: repeat(4, 1fr);
     justify-content: space-between;
     justify-items: center;
-    width: 95.0%;
+    width: 95%;
     background-color: rgba(0, 0, 0, 0.096);
-    padding: 1.25rem;
+    padding: 20px;
     margin: 0 auto;
-    border: solid 0.3125rem cyan;
-    border-radius: 3.125rem;
+    border: solid 5px cyan;
+    border-radius: 50px;
 }
 
 .tarjeta-region {
     background-color: rgba(0, 209, 209, 0.5);
-    padding: 0.9375rem;
-    border: solid 0.125rem rgb(60, 60, 255);
-    border-radius: 1.25rem;
+    padding: 15px;
+    border: solid 2px rgb(60, 60, 255);
+    border-radius: 20px;
     color: rgb(14, 1, 90);
-    font-size: 1.25rem;
-    margin: 0.3125rem;
+    font-size: 20px;
+    margin: 5px;
 }
 
 .tarjeta-region h2 {
-    font-size: 1.875rem;
+    font-size: 30px;
     text-align: center;
     margin: 0;
 }
@@ -460,11 +427,11 @@ table a {
 .tarjeta-region a {
     text-align: center;
     display: block;
-    width: 100.0%;
+    width: 100%;
     background-color: blue;
     color: aquamarine;
     text-decoration: none;
-    border-radius: 1.25rem;
+    border-radius: 20px;
 }
 
 
@@ -475,61 +442,46 @@ table a {
     grid-template-columns: repeat(2, 1fr);
     float: left;
     color: white;
-    width: 45.0%;
-    margin: 1.25rem;
+    width: 45%;
+    margin: 20px;
     font-size: 1.8rem;
-    border-right: solid 0.3125rem white;
+    border-right: solid 5px white;
 }
 
 #guiaBotones+section {
     float: right;
     color: white;
-    width: 45.0%;
+    width: 45%;
     font-size: 2rem;
     text-align: center;
-    margin: 1.25rem;
+    margin: 20px;
 }
 
 #guiaBotones div {
-    width: 15.0%;
+    width: 15%;
 }
 
 #guiaBotones div img {
-    width: 100.0%;
+    width: 100%;
 }
 
 
 /* MAPA: COMPATIBILIDAD CON EL HTML ANTERIOR Y EL MVC */
 
 #mapa {
-    width: 68.9399555226093402520385470719051148999258%;
+    width: 930px;
 }
 
 #mapa img {
-    width: 100.0%;
+    width: 100%;
 }
 
 #cabeceraMapa {
     display: flex;
     justify-content: space-between;
-    margin: 1.25rem;
+    margin: 20px;
 }
 
-<<<<<<< HEAD
-#casa, #estadisticas, .casa, .estadisticas {
-    width: 4.4477390659747961452928094885100074128984%;
-    min-width: 2.5rem;
-    max-width: 3.75rem;
-    height: auto;
-    aspect-ratio: 1;
-    padding: 0.3125rem;
-    border-radius: 1.25rem;
-    margin-top: 0.625rem;
-}
-
-#casa img, #estadisticas img, .casa img, .estadisticas img {
-    width: 100.0%;
-=======
 #casa,
 #estadisticas,
 .casa,
@@ -546,40 +498,19 @@ table a {
 .casa img,
 .estadisticas img {
     width: 100%;
->>>>>>> origin/devAbraham
     -webkit-user-drag: none;
 }
 
 #casa,
 .casa {
     background-color: red;
-    border: 0.3125rem solid darkred;
+    border: 5px solid darkred;
 }
 
 #estadisticas,
 .estadisticas {
     float: right;
     background-color: goldenrod;
-<<<<<<< HEAD
-    border: 0.3125rem solid orangered;
-}
-
-#barra, .barra {
-    width: 29.6515937731653076352853965900667160859896%;
-    max-width: 25rem;
-    border-radius: 2.5rem;
-    margin-top: 1.25rem;
-}
-
-#barra img, .barra img {
-    width: 100.0%;
-    height: auto;
-}
-
-html:has(body.paginaMapa), body.paginaMapa {
-    width: 100.0%;
-    height: 100.0%;
-=======
     border: 5px solid orangered;
 }
 
@@ -600,7 +531,6 @@ html:has(body.paginaMapa),
 body.paginaMapa {
     width: 100%;
     height: 100%;
->>>>>>> origin/devAbraham
     margin: 0;
     overflow: hidden;
     overscroll-behavior: none;
@@ -611,18 +541,13 @@ body.paginaMapa {
     position: absolute;
     top: 0;
     left: 0;
-
-    width: 100.0%;
-
+    width: 100%;
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
+    justify-content: center;
     background: transparent;
-
     z-index: 10;
     pointer-events: none;
-
     margin: 0;
 }
 
@@ -633,24 +558,15 @@ body.paginaMapa {
 
 #contenedorMapa {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-
-    width: 100.0%;
-    height: 100.0%;
-
+    inset: 0;
+    width: 100%;
+    height: 100%;
     margin: 0;
-
     padding: 0;
-
     overflow: hidden;
-
     cursor: grab;
     user-select: none;
     touch-action: none;
-
     z-index: 1;
 }
 
@@ -658,62 +574,45 @@ body.paginaMapa {
     position: absolute;
     top: 0;
     left: 0;
-
     margin: 0;
-
     padding: 0;
-
     transform-origin: 0 0;
     will-change: transform;
 }
 
 #imagenMapa {
     display: block;
-    width: 100.0%;
-    height: 100.0%;
+    width: 100%;
+    height: 100%;
     image-rendering: pixelated;
     pointer-events: none;
 }
 
 #botonesRegiones {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-
-    width: 100.0%;
-    height: 100.0%;
-
+    inset: 0;
+    width: 100%;
+    height: 100%;
     margin: 0;
-
     padding: 0;
     pointer-events: none;
 }
 
 .botonRegion {
     position: absolute;
-
     width: 32px;
     height: 32px;
-
     padding: 0;
     border: none;
-
     background-color: transparent;
-
     background-image: url("img/botonesMapa.png");
     background-repeat: no-repeat;
     background-size: 132.4px 90.5px;
     background-position: -6.6px -5.5px;
-
-    transform: translate(-50.0%, -50.0%);
-
+    transform: translate(-50%, -50%);
     image-rendering: pixelated;
-
     cursor: pointer;
     pointer-events: auto;
-
     transition: filter 0.15s ease,
         transform 0.1s ease;
 }
@@ -723,7 +622,7 @@ body.paginaMapa {
 }
 
 .botonRegion:active {
-    transform: translate(-50.0%, -50.0%) scale(0.9);
+    transform: translate(-50%, -50%) scale(0.9);
 }
 
 #contenedorMapa.arrastrando,
@@ -733,43 +632,30 @@ body.paginaMapa {
 
 .tarjetaMapa {
     position: fixed;
-    top: 31.0%;
-
+    top: 31%;
     z-index: 20;
-
-    width: 20.0148257968865826538176426982950333580429%;
-    max-width: 18rem;
-    min-height: 0;
-    max-height: 65.0%;
-    overflow-y: auto;
-
+    width: 270px;
+    min-height: 400px;
     background-color: #232a85;
-    border: 0.3125rem solid #0f144d;
-
-    border-radius: 1.125rem;
-
+    border: 5px solid #0f144d;
+    border-radius: 18px;
     box-sizing: border-box;
-
-    padding: 0.875rem;
-
+    padding: 14px;
     color: white;
-
     font-family: "Pixelify Sans", sans-serif;
-
     opacity: 0;
     pointer-events: none;
-
     transition: transform 0.45s ease, opacity 0.45s ease;
 }
 
 .tarjetaIzquierda {
-    left: 0.875rem;
-    transform: translateX(-115.0%);
+    left: 14px;
+    transform: translateX(-115%);
 }
 
 .tarjetaDerecha {
-    right: 0.875rem;
-    transform: translateX(115.0%);
+    right: 14px;
+    transform: translateX(115%);
 }
 
 .tarjetaMapa.visible {
@@ -780,75 +666,63 @@ body.paginaMapa {
 
 .tituloTarjeta {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 24px;
     font-weight: 700;
 }
 
 .lineaTarjeta {
-    width: 100.0%;
-    height: 0.1875rem;
+    width: 100%;
+    height: 3px;
     background-color: white;
-    margin: 0.625rem 0 0.875rem 0;
-    border-radius: 0.25rem;
+    margin: 10px 0 14px 0;
+    border-radius: 4px;
 }
 
 .contenidoInfo {
-    width: 100.0%;
-    min-height: 10rem;
-    font-size: 1rem;
+    min-height: 200px;
+    font-size: 16px;
     line-height: 1.5;
 }
 
 .banderas {
-    width: 100.0%;
     display: flex;
-    gap: 1.125rem;
-    margin-top: 1.375rem;
+    gap: 18px;
+    margin-top: 22px;
     flex-wrap: wrap;
 }
 
 .banderas img {
-    width: 21.5517241379310344827586206896551724137931%;
-    max-width: 3.125rem;
+    width: 50px;
     height: auto;
     image-rendering: pixelated;
 }
 
 .enunciadoPregunta {
-    margin: 0 0 1rem 0;
-    font-size: 1.25rem;
+    margin: 0 0 16px 0;
+    font-size: 20px;
     line-height: 1.35;
 }
 
 .respuestas {
-    width: 100.0%;
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: 10px;
 }
 
 .respuestaCaja {
-    width: 100.0%;
-    min-height: 3rem;
-
-    border-radius: 0.875rem;
-    border: 0.25rem solid #0f144d;
-
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    border: 4px solid #0f144d;
     background-color: #74a9e8;
-
     color: #0f144d;
-
     font-family: "Pixelify Sans", sans-serif;
-    font-size: 1.0625rem;
+    font-size: 17px;
     font-weight: 700;
     text-align: left;
-
-    padding: 0.5rem 0.625rem;
-
+    padding: 8px 10px;
     box-sizing: border-box;
-
     cursor: pointer;
-
     transition: filter 0.15s ease, transform 0.1s ease;
 }
 
@@ -863,214 +737,45 @@ body.paginaMapa {
 
 /* COMPATIBILIDAD CON BOTONES DE MOCKUPS ANTIGUOS */
 
-<<<<<<< HEAD
-.botones :hover, .botones2 :hover {
-    transform: translateY(-0.3125rem);
-=======
 .botones :hover,
 .botones2 :hover {
     transform: translateY(-5px);
->>>>>>> origin/devAbraham
     cursor: pointer;
 }
 
 .botones:active img[src="Imagenes/Nuevo juego.png"] {
     content: url("Imagenes/Nuevo juego pulsado.png");
-    transform: translateY(0.3125rem);
+    transform: translateY(5px);
 }
 
 .botones:active img[src="Imagenes/Continuar.png"] {
     content: url("Imagenes/Continuar pulsado.png");
-    transform: translateY(0.3125rem);
+    transform: translateY(5px);
 }
 
 .botones:active img[src="Imagenes/Opciones.png"] {
     content: url("Imagenes/Opciones pulsado.png");
-    transform: translateY(0.3125rem);
+    transform: translateY(5px);
 }
 
 .botones2:active img[src="Imagenes/Como jugar.png"] {
     content: url("Imagenes/Como jugar pulsado.png");
-    transform: translateY(0.3125rem);
+    transform: translateY(5px);
 }
 
 .botones2:active img[src="Imagenes/Opciones admin.png"] {
     content: url("Imagenes/Opciones admin pulsado.png");
-    transform: translateY(0.3125rem);
+    transform: translateY(5px);
 }
 
 .botones2:active img[src="Imagenes/Sin sonido.png"] {
     content: url("Imagenes/Sin sonido pulsado.png");
-    transform: translateY(0.3125rem);
+    transform: translateY(5px);
 }
 
 .botones2:visited img[src="Imagenes/Sin sonido.png"] {
     content: url("Imagenes/Sonido.png");
-    transform: translateY(0.3125rem);
-}
-
-
-/* ADAPTACION A TABLET Y MOVIL */
-
-@media (max-width: 64rem) {
-    #titulo, main:not(#contenedorMapa) > div {
-        width: 75.0%;
-    }
-
-    form, ul, aside, #formCerrarSesion, .mensajeConfirmacion {
-        width: 70.0%;
-    }
-
-    #ctn-regiones {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    #ctn-crear-pregunta {
-        width: 42.0%;
-    }
-
-    #ctn-lista-preguntas {
-        width: 48.0%;
-    }
-
-    .botonSecundario {
-        width: 9.0%;
-    }
-
-    .tarjetaMapa {
-        width: 27.0%;
-    }
-
-    .acciones {
-        flex-wrap: wrap;
-    }
-
-    .tarjeta-region {
-        min-width: 0;
-        overflow-wrap: anywhere;
-    }
-}
-
-@media (max-width: 48rem) {
-    h1 {
-        font-size: 2.25rem;
-    }
-
-    #titulo, main:not(#contenedorMapa) > div {
-        width: 90.0%;
-    }
-
-    .botonPrincipal {
-        width: 75.0%;
-    }
-
-    .botonSecundario {
-        width: 13.0%;
-    }
-
-    form, ul, aside, #formCerrarSesion, .mensajeConfirmacion {
-        width: 90.0%;
-        box-sizing: border-box;
-        font-size: 1.25rem;
-        float: none;
-    }
-
-    input, select {
-        max-width: 100.0%;
-        box-sizing: border-box;
-    }
-
-    input[type="submit"], #formCerrarSesion button {
-        font-size: 1.25rem;
-    }
-
-    #ctn-lista-preguntas, #ctn-crear-pregunta, #guiaBotones, #guiaBotones + section {
-        width: 94.0%;
-        float: none;
-        margin: 1rem auto;
-        box-sizing: border-box;
-    }
-
-    #guiaBotones {
-        border-right: none;
-    }
-
-    #ctn-botones-preguntas {
-        flex-wrap: wrap;
-        margin: 0;
-    }
-
-    table {
-        display: block;
-        overflow-x: auto;
-        max-width: 95.0%;
-        font-size: 1rem;
-    }
-
-    #ctn-regiones {
-        box-sizing: border-box;
-        padding: 1rem;
-        gap: 0.5rem;
-    }
-
-    .tarjeta-region {
-        min-width: 0;
-        overflow-wrap: anywhere;
-    }
-
-    #mapa {
-        width: 95.0%;
-    }
-
-    #barra, .barra {
-        width: 55.0%;
-    }
-
-    .tarjetaMapa {
-        width: 46.0%;
-        top: auto;
-        bottom: 1.0%;
-        max-height: 65.0%;
-        padding: 0.5rem;
-    }
-
-    .tarjetaIzquierda {
-        left: 1.0%;
-    }
-
-    .tarjetaDerecha {
-        right: 1.0%;
-    }
-
-    .tituloTarjeta {
-        font-size: 1.25rem;
-    }
-
-    .enunciadoPregunta, .respuestaCaja {
-        font-size: 1rem;
-    }
-
-    .contenidoInfo {
-        min-height: 0;
-    }
-
-    .banderas {
-        gap: 0.5rem;
-    }
-}
-
-@media (max-width: 30rem) {
-    #ctn-regiones {
-        grid-template-columns: 1fr;
-    }
-
-    .botonPrincipal {
-        width: 90.0%;
-    }
-
-    .tarjetaMapa {
-        width: 48.0%;
-    }
+    transform: translateY(5px);
 }
 
 /* BOTON ESTADISTICAS */
@@ -1310,4 +1015,3 @@ body.paginaMapa {
 .tarjetaMapa {
     z-index: 20;
 }
-
