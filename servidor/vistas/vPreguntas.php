@@ -58,7 +58,7 @@
                 <select name="idRegion" id="idRegion" 
                     <?php 
                         // Si es editable, se queda vacío (se puede editar), si no, disabled
-                        echo $editable ? "" : "disabled"; 
+                        echo $editable ? "" : "disabled" . '>'; 
 
                         foreach ($datos["regiones"] as $region) {
                             // Si hay problema y el id de región del problema coincide con una región existente, $seleccionado = "selected" (región elegida por defecto)
@@ -77,6 +77,7 @@
                 <h3>Respuestas</h3>
                 <?php
                     foreach ($opciones as $opcion) {
+                        // Por cada opción, si es 
                         echo '<label for="opc' . $opcion . '" class="letra">' . $opcion . '</label>';
                         echo '<input type="text" id="opc' . $opcion . '" name="opc' . $opcion . '" value="' . ($problema["opc" . $opcion] ?? "") . '" ' . ($editable ? "" : "disabled") . '><br>';
                     }

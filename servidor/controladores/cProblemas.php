@@ -16,10 +16,10 @@
             $this->vista = "vPreguntas.php";
 
             $datos = [
-                "problemas" => $problemas,
-                "regiones" => $regiones,
-                "idProblema" => null,
-                "editable" => false
+                "problemas" => $problemas,  // Lista de problemas para mostrar la lista
+                "regiones" => $regiones,    // Lista de regiones para asignar una región a un problema
+                "idProblema" => null,       // No hay ningún problema a gestionar
+                "editable" => false         // Si es editable en la vista será "", si no, disabled
             ];
 
             return $datos;
@@ -35,10 +35,10 @@
             $this->vista = "vPreguntas.php";
 
             $datos = [
-                "problemas" => $problemas,
-                "regiones" => $regiones,
-                "idProblema" => null,
-                "editable" => true
+                "problemas" => $problemas,  // Lista de problemas para mostrar la lista
+                "regiones" => $regiones,    // Lista de regiones para asignar una región a un problema
+                "idProblema" => null,       // No hay ningún problema a gestionar
+                "editable" => true          // Si es editable en la vista será "", si no, disabled
             ];
 
             return $datos;
@@ -49,17 +49,17 @@
             $modeloR = new mRegiones();
 
             $problemas = $modeloP->obtenerProblemas();
-            $regiones = $modeloR->listar();
+            $regiones = $modeloR->listar(); // Obtener las regiones
 
-            $idProblema = $modeloP->obtenerProblema($_GET["id"]);
+            $idProblema = $modeloP->obtenerProblema($_GET["id"]); // Obtener el id del problema
 
             $this->vista = "vPreguntas.php";
 
             $datos = [
-                "problemas" => $problemas,
-                "regiones" => $regiones,
-                "idProblema" => $idProblema,
-                "editable" => true
+                "problemas" => $problemas,      // Lista de problemas para mostrar la lista
+                "regiones" => $regiones,        // Lista de regiones para asignar una región a un problema
+                "idProblema" => $idProblema,    // Localizar el problema que se va a gestionar
+                "editable" => true              // Si es editable en la vista será "", si no, disabled
             ];
 
             return $datos;

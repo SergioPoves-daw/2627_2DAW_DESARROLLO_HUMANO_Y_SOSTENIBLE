@@ -27,42 +27,56 @@
 
         public function alta($nombre, $contrasena, $rol)
         {
-            $sql = "INSERT INTO USUARIOS (nombre_usuario, contrasena_hash, es_admin) VALUES (?, ?, ?)";
-            $consulta = $this->conexion->prepare($sql);
+            try {
+                $sql = "INSERT INTO USUARIOS (nombre_usuario, contrasena_hash, es_admin) VALUES (?, ?, ?)";
+                $consulta = $this->conexion->prepare($sql);
 
-            // password_hash(contraseña a guardar, algoritmo de hash para codificar)
-            $hash = password_hash($contrasena, PASSWORD_DEFAULT);
-            $consulta->bind_param("ssi", $nombre, $hash, $rol);
-            $consulta->execute();
+                // password_hash(contraseña a guardar, algoritmo de hash para codificar)
+                $hash = password_hash($contrasena, PASSWORD_DEFAULT);
+                $consulta->bind_param("ssi", $nombre, $hash, $rol);
+                $consulta->execute();
 
-            $res = $this->conexion->query("SELECT * FROM usuarios ORDER BY idUsuario DESC");
-            $usuario = $res->fetch_assoc();
+                $res = $this->conexion->query("SELECT * FROM usuarios ORDER BY idUsuario DESC");
+                $usuario = $res->fetch_assoc();
 
-            if ($usuario) return true;
-            else return false;
+                if ($usuario) return true;
+                else return false;
+            }
+
+            catch (Exception $e) {
+                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                return false;
+            }
         }
 
         public function modificar($id, $nombre, $contrasena, $rol)
         {
-            // Una contraseña vacía conserva la contraseña actual.
-            if ($contrasena === '') {
-                $sql = "UPDATE USUARIOS SET nombre_usuario = ?, es_admin = ? WHERE idUsuario = ?";
-                $consulta = $this->conexion->prepare($sql);
-                $consulta->bind_param("sii", $nombre, $rol, $id);
-                $consulta->execute();
-                return true;
-            } 
-            
-            else {
-                $sql = "UPDATE USUARIOS SET nombre_usuario = ?, contrasena_hash = ?, es_admin = ? WHERE idUsuario = ?";
-                $consulta = $this->conexion->prepare($sql);
-                $hash = password_hash($contrasena, PASSWORD_DEFAULT);
-                $consulta->bind_param("ssii", $nombre, $hash, $rol, $id);
-                $consulta->execute();
-                return true;
+            try {
+                // Una contraseña vacía conserva la contraseña actual.
+                if ($contrasena === '') {
+                    $sql = "UPDATE USUARIOS SET nombre_usuario = ?, es_admin = ? WHERE idUsuario = ?";
+                    $consulta = $this->conexion->prepare($sql);
+                    $consulta->bind_param("sii", $nombre, $rol, $id);
+                    $consulta->execute();
+                    return true;
+                } 
+                
+                else {
+                    $sql = "UPDATE USUARIOS SET nombre_usuario = ?, contrasena_hash = ?, es_admin = ? WHERE idUsuario = ?";
+                    $consulta = $this->conexion->prepare($sql);
+                    $hash = password_hash($contrasena, PASSWORD_DEFAULT);
+                    $consulta->bind_param("ssii", $nombre, $hash, $rol, $id);
+                    $consulta->execute();
+                    return true;
+                }
+
+                return false;
             }
 
-            return false;
+            catch (Exception $e) {
+                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                return false;
+            }
         }
 
         function eliminar($id) {
