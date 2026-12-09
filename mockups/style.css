@@ -1,0 +1,753 @@
+@import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&family=Pixelify+Sans:wght@400..700&display=swap');
+
+
+/* ESTILOS GENERALES */
+
+html {
+    width: 100%;
+}
+
+body {
+    width: 100%;
+    background-image: url("img/fondo.gif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    margin: 0px;
+    font-family: "Jersey 15", sans-serif;
+    min-height: 100vh;
+}
+
+body.paginaMapa, body:has(#ctnBotonesPrincipales) {
+    background-image: url("img/fondo1.gif"), url("img/fondo.gif");
+}
+
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+h1 {
+    font-size: 60px;
+    text-align: center;
+    background-image: linear-gradient(to right, darkblue, rgb(59, 0, 59));
+    background-clip: text;
+    color: transparent;
+    -webkit-background-clip: text;
+}
+
+main div {
+    width: 59.30318754633062%;
+    margin: 0px auto;
+}
+
+main {
+    display: flow-root;
+}
+
+aside {
+    width: 40%;
+    background-color: mediumaquamarine;
+    padding: 20px;
+    margin: 0 auto;
+    font-size: 30px;
+    border: solid 10px darkcyan;
+    border-radius: 20px;
+    float: left;
+}
+
+.volver {
+    color: black;
+    text-decoration: none;
+    position: fixed;
+    background-color: plum;
+    border: solid 1px purple;
+    border-radius: 10px;
+    padding: 5px;
+    bottom: 5px;
+    left: 10px;
+}
+
+a {
+    -webkit-user-drag: none;
+}
+
+
+/* FORMULARIOS Y CONFIRMACIONES */
+
+form, ul {
+    width: 40%;
+    background-color: mediumaquamarine;
+    padding: 20px;
+    margin: 0 auto;
+    font-size: 30px;
+    border: solid 10px darkcyan;
+    border-radius: 20px;
+}
+
+ul li {
+    list-style: none;
+}
+
+hr {
+    padding: 2px;
+    background-color: white;
+    border: none;
+    border-radius: 10px;
+    margin: 0;
+}
+
+input, select {
+    width: 70%;
+}
+
+input[type="submit"], #formCerrarSesion button {
+    width: 100%;
+    background-color: paleturquoise;
+    padding: 5px;
+    font-family: "Jersey 15";
+    font-size: 30px;
+    border: solid 3px darkcyan;
+    border-radius: 10px;
+}
+
+#formCerrarSesion {
+    width: 40%;
+    background-color: transparent;
+    margin: 0 auto;
+    font-size: 30px;
+    border: none;
+    border-radius: 20px;
+}
+
+.mensajeConfirmacion {
+    text-align: center;
+    width: 40%;
+    background-color: darkred;
+    padding: 10px;
+    border: solid 3px red;
+    border-radius: 20px;
+    color: white;
+    font-size: 25px;
+    margin: 0 auto;
+}
+
+.mensajeConfirmacion a {
+    display: inline-block;
+    color: lightpink;
+    background-color: brown;
+    border-radius: 30px;
+    width: 40%;
+    text-decoration: none;
+}
+
+
+/* MENU PRINCIPAL Y ANIMACIONES */
+
+#titulo {
+    width: 59.30318754633062%;
+    margin-top: 1.482579688658265%;
+}
+
+#titulo img {
+    width: 100%;
+}
+
+#ctnBotonesPrincipales {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.botonPrincipal {
+    width: 50%;
+    margin-top: 3.75%;
+}
+
+.botonPrincipal img {
+    width: 100%;
+    aspect-ratio: 600 / 130;
+    object-fit: contain;
+    display: block;
+    -webkit-user-drag: none;
+    transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.botonPrincipal:active img[src="img/nuevo_juego.png"] {
+    content: url("img/nuevo_juego_pulsado.png");
+}
+
+.botonPrincipal:active img[src="img/continuar.png"] {
+    content: url("img/continuar_pulsado.png");
+}
+
+.botonPrincipal:active img[src="img/opc.png"] {
+    content: url("img/opc_pulsado.png");
+}
+
+.botonPrincipal:active img {
+    transform: scale(0.97);
+}
+
+#ctnBotonesSecundarios {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.botonSecundario {
+    width: 5.930318754633062%;
+    padding: 0.3706449221645663%;
+    margin: 0% 0.7412898443291327%;
+    cursor: pointer;
+    user-select: none;
+}
+
+.botonSecundario:first-child {
+    margin-right: auto;
+}
+
+.botonSecundario img {
+    width: 100%;
+    -webkit-user-drag: none;
+    transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.botonSecundario:hover img {
+    filter: brightness(1.1);
+}
+
+.botonSecundario:active img[src="img/guia.png"] {
+    content: url("img/guia_pulsado.png");
+}
+
+.botonSecundario:active img[src="img/opc_admin.png"] {
+    content: url("img/opc_admin_pulsado.png");
+}
+
+.botonSecundario:active img[src="img/sinSonido.png"] {
+    content: url("img/sonido_pulsado.png");
+}
+
+.botonSecundario:active img {
+    transform: scale(0.97);
+}
+
+
+/* GESTION DE PREGUNTAS, TABLAS Y REGIONES */
+
+#ctn-preguntas {
+    font-size: 20px;
+    margin: 0 20px;
+}
+
+#ctn-preguntas h2 {
+    margin: 15px;
+}
+
+#ctn-preguntas a {
+    width: 40%;
+    font-size: 25px;
+    background-color: goldenrod;
+    padding: 5px;
+    border: 3px solid darkgoldenrod;
+    border-radius: 10px;
+    color: black;
+}
+
+#ctn-lista-preguntas {
+    float: left;
+    margin: 0 auto;
+}
+
+#ctn-crear-pregunta {
+    width: 40%;
+    background-color: mediumaquamarine;
+    padding: 5px;
+    font-size: 20px;
+    border: solid 10px darkcyan;
+    border-radius: 20px;
+    float: right;
+    margin: 0 20px;
+}
+
+#ctn-crear-pregunta h2 {
+    margin: 10px;
+}
+
+#ctn-crear-pregunta form {
+    width: 90%;
+    border: none;
+    font-size: 20px;
+}
+
+#ctn-crear-pregunta form h3 {
+    margin: 10px 0px 0px 0px;
+}
+
+#ctn-crear-pregunta form select, input {
+    padding: 3px;
+    margin: 3px;
+}
+
+#ctn-crear-pregunta form select {
+    background-color: paleturquoise;
+    border: solid 1px darkturquoise;
+    border-radius: 10px;
+}
+
+#ctn-crear-pregunta form input[type="submit"] {
+    padding: 10px;
+    font-size: 15px;
+}
+
+#ctn-botones-preguntas {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 10px;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+#ctn-botones-preguntas input[type="submit"], #cancelar, #eliminar {
+    box-sizing: border-box;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    font-family: "Jersey 15";
+    font-size: 20px;
+    border-radius: 10px;
+}
+
+#ctn-botones-preguntas input[type="submit"] {
+    background-color: limegreen;
+    border: 1px solid green;
+    font-size: 2px;
+}
+
+#cancelar {
+    background-color: skyblue;
+    border: 1px solid lightskyblue;
+}
+
+#eliminar {
+    background-color: lightcoral;
+    border: 1px solid darkred;
+    color: black;
+    text-decoration: none;
+}
+
+.alta {
+    background-color: greenyellow;
+    color: darkgreen;
+    padding: 5px;
+    margin: 10px;
+    border: solid 1px green;
+    border-radius: 20px;
+}
+
+table {
+    width: 90%;
+    background-image: linear-gradient(to right,#005230, #038166);
+    border-collapse: collapse;
+    color: white;
+    font-size: 20px;
+    margin: 10px auto;
+}
+
+table, th, td {
+    border: solid 2px black;
+    padding: 5px;
+}
+
+table a {
+    color: #9DFF90;
+    text-decoration: none;
+    background-color: rgba(0, 0, 0, 0.288);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.acciones {
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.acciones a {
+    flex-shrink: 1;
+    flex-grow: 1;
+}
+
+#ctn-regiones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-content: space-between;
+    justify-items: center;
+    width: 95%;
+    background-color: rgba(0, 0, 0, 0.096);
+    padding: 20px;
+    margin: 0 auto;
+    border: solid 5px cyan;
+    border-radius: 50px;
+}
+
+.tarjeta-region {
+    background-color: rgba(0, 209, 209, 0.5);
+    padding: 15px;
+    border: solid 2px rgb(60, 60, 255);
+    border-radius: 20px;
+    color: rgb(14, 1, 90);
+    font-size: 20px;
+    margin: 5px;
+}
+
+.tarjeta-region h2 {
+    font-size: 30px;
+    text-align: center;
+    margin: 0;
+}
+
+.tarjeta-region a {
+    text-align: center;
+    display: block;
+    width: 100%;
+    background-color: blue;
+    color: aquamarine;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+
+/* GUIA */
+
+#guiaBotones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    float: left;
+    color: white;
+    width: 45%;
+    margin: 20px;
+    font-size: 1.8rem;
+    border-right: solid 5px white;
+}
+
+#guiaBotones + section {
+    float: right;
+    color: white;
+    width: 45%;
+    font-size: 2rem;
+    text-align: center;
+    margin: 20px;
+}
+
+#guiaBotones div {
+    width: 15%;
+}
+
+#guiaBotones div img {
+    width: 100%;
+}
+
+
+/* MAPA: COMPATIBILIDAD CON EL HTML ANTERIOR Y EL MVC */
+
+#mapa {
+    width: 930px;
+}
+
+#mapa img {
+    width: 100%;
+}
+
+#cabeceraMapa {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px;
+}
+
+#casa, #estadisticas, .casa, .estadisticas {
+    width: 60px;
+    height: 60px;
+    padding: 5px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+#casa img, #estadisticas img, .casa img, .estadisticas img {
+    width: 100%;
+    -webkit-user-drag: none;
+}
+
+#casa, .casa {
+    background-color: red;
+    border: 5px solid darkred;
+}
+
+#estadisticas, .estadisticas {
+    float: right;
+    background-color: goldenrod;
+    border: 5px solid orangered;
+}
+
+#barra, #barra img, .barra, .barra img {
+    width: 400px;
+}
+
+#barra, .barra {
+    border-radius: 40px;
+    margin-top: 20px;
+}
+
+html:has(body.paginaMapa), body.paginaMapa {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.paginaMapa header, .paginaMapa #cabeceraMapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    background: transparent;
+    z-index: 10;
+    pointer-events: none;
+    margin: 0;
+}
+
+.paginaMapa header a, .paginaMapa header button {
+    pointer-events: auto;
+}
+
+#contenedorMapa {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    z-index: 1;
+}
+
+#mapaZoom {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+#imagenMapa {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+#botonesRegiones {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.botonRegion {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    background-image: url("img/botonesMapa.png");
+    background-repeat: no-repeat;
+    background-size: 132.4px 90.5px;
+    background-position: -6.6px -5.5px;
+    transform: translate(-50%, -50%);
+    image-rendering: pixelated;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: filter 0.15s ease,
+                transform 0.1s ease;
+}
+
+.botonRegion:hover {
+    filter: brightness(1.2);
+}
+
+.botonRegion:active {
+    transform: translate(-50%, -50%) scale(0.9);
+}
+
+#contenedorMapa.arrastrando, #contenedorMapa.arrastrando .botonRegion {
+    cursor: grabbing;
+}
+
+.tarjetaMapa {
+    position: fixed;
+    top: 31%;
+    z-index: 20;
+    width: 270px;
+    min-height: 400px;
+    background-color: #232a85;
+    border: 5px solid #0f144d;
+    border-radius: 18px;
+    box-sizing: border-box;
+    padding: 14px;
+    color: white;
+    font-family: "Pixelify Sans", sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.tarjetaIzquierda {
+    left: 14px;
+    transform: translateX(-115%);
+}
+
+.tarjetaDerecha {
+    right: 14px;
+    transform: translateX(115%);
+}
+
+.tarjetaMapa.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.tituloTarjeta {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.lineaTarjeta {
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    margin: 10px 0 14px 0;
+    border-radius: 4px;
+}
+
+.contenidoInfo {
+    min-height: 200px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.banderas {
+    display: flex;
+    gap: 18px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.banderas img {
+    width: 50px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.enunciadoPregunta {
+    margin: 0 0 16px 0;
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.respuestas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.respuestaCaja {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    border: 4px solid #0f144d;
+    background-color: #74a9e8;
+    color: #0f144d;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.respuestaCaja:hover {
+    filter: brightness(1.08);
+}
+
+.respuestaCaja:active {
+    transform: scale(0.97);
+}
+
+
+/* COMPATIBILIDAD CON BOTONES DE MOCKUPS ANTIGUOS */
+
+.botones :hover, .botones2 :hover {
+    transform: translateY(-5px);
+    cursor: pointer;
+}
+
+.botones:active img[src="Imagenes/Nuevo juego.png"] {
+    content: url("Imagenes/Nuevo juego pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones:active img[src="Imagenes/Continuar.png"] {
+    content: url("Imagenes/Continuar pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones:active img[src="Imagenes/Opciones.png"] {
+    content: url("Imagenes/Opciones pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones2:active img[src="Imagenes/Como jugar.png"] {
+    content: url("Imagenes/Como jugar pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones2:active img[src="Imagenes/Opciones admin.png"] {
+    content: url("Imagenes/Opciones admin pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones2:active img[src="Imagenes/Sin sonido.png"] {
+    content: url("Imagenes/Sin sonido pulsado.png");
+    transform: translateY(5px);
+}
+
+.botones2:visited img[src="Imagenes/Sin sonido.png"] {
+    content: url("Imagenes/Sonido.png");
+    transform: translateY(5px);
+}

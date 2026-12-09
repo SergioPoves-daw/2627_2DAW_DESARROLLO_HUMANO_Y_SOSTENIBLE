@@ -12,27 +12,31 @@
 
 <body class="paginaMapa">
 
-    <header>
-        <div class="casa">
-            <a href="index.html">
+    <header id="cabeceraMapa">
+
+        <div id="casa" class="casa">
+            <a href="inicio.html">
                 <img src="img/casa.png" alt="Casa">
             </a>
         </div>
 
-        <div class="barra">
+        <div id="barra" class="barra">
             <img src="img/bienestar_global.png"
                  alt="Barra de bienestar global">
         </div>
 
-        <div class="estadisticas">
+        <div id="estadisticas" class="estadisticas">
             <a href="">
                 <img src="img/estadisticas.png"
-                     alt="Estadisticas">
+                     alt="Estadísticas">
             </a>
         </div>
+
     </header>
 
     <main id="contenedorMapa">
+
+        <!-- MAPA INTERACTIVO -->
 
         <div class="mapa" id="mapaZoom">
 
@@ -44,27 +48,33 @@
             <div id="botonesRegiones"></div>
 
         </div>
-        <div id="tarjetaInfo" class="tarjetaMapa tarjetaIzquierda">
+
+        <!-- TARJETA DE INFORMACIÓN -->
+
+        <div id="tarjetaInfo"
+             class="tarjetaMapa tarjetaIzquierda">
+
             <h2 class="tituloTarjeta" id="tituloInfo"></h2>
+
             <div class="lineaTarjeta"></div>
 
             <div class="contenidoInfo" id="contenidoInfo"></div>
 
-            <div class="banderas" id="banderasInfo">
-                <!-- Opcionales -->
-                <!--
-                <img src="img/bandera1.png" alt="Bandera 1">
-                <img src="img/bandera2.png" alt="Bandera 2">
-                <img src="img/bandera3.png" alt="Bandera 3">
-                -->
-            </div>
+            <div class="banderas" id="banderasInfo"></div>
+
         </div>
 
-        <div id="tarjetaPregunta" class="tarjetaMapa tarjetaDerecha">
+        <!-- TARJETA DE PREGUNTAS -->
+
+        <div id="tarjetaPregunta"
+             class="tarjetaMapa tarjetaDerecha">
+
             <h2 class="tituloTarjeta" id="tituloPregunta"></h2>
+
             <div class="lineaTarjeta"></div>
 
-            <p class="enunciadoPregunta" id="enunciadoPregunta"></p>
+            <p class="enunciadoPregunta"
+               id="enunciadoPregunta"></p>
 
             <div class="respuestas">
                 <button class="respuestaCaja">Respuesta 1</button>
@@ -72,17 +82,21 @@
                 <button class="respuestaCaja">Respuesta 3</button>
                 <button class="respuestaCaja">Respuesta 4</button>
             </div>
+
         </div>
 
     </main>
 
-    <!-- Modelo -->
+    <!-- MODELO -->
     <script src="../cliente/modelos/mMapa.js"></script>
-    <!-- Vista -->
+
+    <!-- VISTA -->
     <script src="../cliente/vistas/vMapa.js"></script>
-    <!-- Controlador -->
+
+    <!-- CONTROLADOR -->
     <script src="../cliente/controladores/cMapa.js"></script>
-    <!-- Iniciar -->
+
+    <!-- INICIAR APLICACIÓN -->
     <script src="../cliente/appMapa.js"></script>
 
 </body>
