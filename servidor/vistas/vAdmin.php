@@ -14,7 +14,16 @@
         <li><a href="?controlador=cUsuario">Opciones de usuario</a></li>
         <li><a href="?controlador=cPreguntas">Opciones de preguntas</a></li>
     </ul>
+<<<<<<< HEAD
+    <form method="get" action="index.php">
+        <input type="hidden" name="controlador" value="cPartidas">
+        <input type="hidden" name="metodo" value="jugar">
+        <button>Jugar</button>
+    </form>
+    <form method="post" action="?controlador=cAdmin&metodo=salir">
+=======
     <form method="post" action="?controlador=cAdmin&metodo=salir" id="formCerrarSesion">
+>>>>>>> equipo/devNicolas
         <?php require __DIR__ . '/tokenAdmin.php'; ?>
         <input type="submit" value="Cerrar sesión"/>
     </form>

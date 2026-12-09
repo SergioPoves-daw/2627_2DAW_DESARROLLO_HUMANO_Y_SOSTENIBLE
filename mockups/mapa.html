@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Impacto Global</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -21,15 +21,13 @@
         </div>
 
         <div id="barra" class="barra">
-            <img src="img/bienestar_global.png"
-                 alt="Barra de bienestar global">
+            <img src="img/bienestar_global.png" alt="Barra de bienestar global">
         </div>
 
         <div id="estadisticas" class="estadisticas">
-            <a href="">
-                <img src="img/estadisticas.png"
-                     alt="Estadísticas">
-            </a>
+            <button id="btnEstadisticas" type="button" aria-label="Mostrar estadísticas">
+                <img src="img/estadisticas.png" alt="">
+            </button>
         </div>
 
     </header>
@@ -40,10 +38,7 @@
 
         <div class="mapa" id="mapaZoom">
 
-            <img src="img/mapa.png"
-                 id="imagenMapa"
-                 alt="Mapa"
-                 draggable="false">
+            <img src="img/mapa.png" id="imagenMapa" alt="Mapa" draggable="false">
 
             <div id="botonesRegiones"></div>
 
@@ -51,8 +46,7 @@
 
         <!-- TARJETA DE INFORMACIÓN -->
 
-        <div id="tarjetaInfo"
-             class="tarjetaMapa tarjetaIzquierda">
+        <div id="tarjetaInfo" class="tarjetaMapa tarjetaIzquierda">
 
             <h2 class="tituloTarjeta" id="tituloInfo"></h2>
 
@@ -66,15 +60,13 @@
 
         <!-- TARJETA DE PREGUNTAS -->
 
-        <div id="tarjetaPregunta"
-             class="tarjetaMapa tarjetaDerecha">
+        <div id="tarjetaPregunta" class="tarjetaMapa tarjetaDerecha">
 
             <h2 class="tituloTarjeta" id="tituloPregunta"></h2>
 
             <div class="lineaTarjeta"></div>
 
-            <p class="enunciadoPregunta"
-               id="enunciadoPregunta"></p>
+            <p class="enunciadoPregunta" id="enunciadoPregunta"></p>
 
             <div class="respuestas">
                 <button class="respuestaCaja">Respuesta 1</button>
@@ -85,6 +77,19 @@
 
         </div>
 
+        <!-- TARJETA DE ESTADÍSTICAS -->
+        <aside id="tarjetaEstadisticas" aria-hidden="true">
+            <h2 class="tituloTarjeta">Estadísticas</h2>
+            <div class="lineaTarjeta"></div>
+
+            <section class="bienestarGlobal">
+                <h3>Bienestar global</h3>
+                <p id="porcentajeGlobal">Calculando…</p>
+            </section>
+
+            <div id="listaEstadisticas" aria-live="polite"></div>
+        </aside>
+        
     </main>
 
     <!-- MODELO -->
@@ -100,4 +105,5 @@
     <script src="../cliente/appMapa.js"></script>
 
 </body>
+
 </html>

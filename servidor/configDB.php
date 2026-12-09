@@ -22,7 +22,7 @@ return [
         'rutas' => [
             'cAdmin' => ['listar'],
             'cRegiones' => ['listar', 'modificar', 'listarRegiones', 'verRegion'],
-            'cPartidas' => ['listar', 'modificar', 'listarPartidas', 'verPartida'],
+            'cPartidas' => ['listar', 'modificar', 'listarPartidas', 'verPartida', 'jugar'],
             'cRanking' => ['listar'],
             'cUsuario' => ['listar', 'obtenerMod', 'obtenerDel']
         ],
