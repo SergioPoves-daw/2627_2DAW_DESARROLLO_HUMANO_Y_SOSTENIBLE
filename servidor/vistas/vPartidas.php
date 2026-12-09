@@ -4,11 +4,12 @@
 <head>
     <meta charset="utf-8">
     <title>Partidas</title>
+    <link rel="stylesheet" href="vistas/style.css">
 </head>
 
 <body>
     <h1>Partidas</h1>
-    <p><a href="index.php">Volver a administración</a></p>
+    <a href="index.php">Volver</a>
 
     <?php foreach ($datos as $partida) { ?>
         <h2>Partida <?php echo $partida['idPartida']; ?></h2>

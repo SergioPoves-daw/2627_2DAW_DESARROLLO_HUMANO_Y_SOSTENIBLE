@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Impacto Global</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="paginaMapa">
+
+    <header id="cabeceraMapa">
+
+        <div id="casa" class="casa">
+            <a href="inicio.html">
+                <img src="img/casa.png" alt="Casa">
+            </a>
+        </div>
+
+        <div id="barra" class="barra">
+            <img src="img/bienestar_global.png"
+                 alt="Barra de bienestar global">
+        </div>
+
+        <div id="estadisticas" class="estadisticas">
+            <a href="">
+                <img src="img/estadisticas.png"
+                     alt="Estadísticas">
+            </a>
+        </div>
+
+    </header>
+
+    <main id="contenedorMapa">
+
+        <!-- MAPA INTERACTIVO -->
+
+        <div class="mapa" id="mapaZoom">
+
+            <img src="img/mapa.png"
+                 id="imagenMapa"
+                 alt="Mapa"
+                 draggable="false">
+
+            <div id="botonesRegiones"></div>
+
+        </div>
+
+        <!-- TARJETA DE INFORMACIÓN -->
+
+        <div id="tarjetaInfo"
+             class="tarjetaMapa tarjetaIzquierda">
+
+            <h2 class="tituloTarjeta" id="tituloInfo"></h2>
+
+            <div class="lineaTarjeta"></div>
+
+            <div class="contenidoInfo" id="contenidoInfo"></div>
+
+            <div class="banderas" id="banderasInfo"></div>
+
+        </div>
+
+        <!-- TARJETA DE PREGUNTAS -->
+
+        <div id="tarjetaPregunta"
+             class="tarjetaMapa tarjetaDerecha">
+
+            <h2 class="tituloTarjeta" id="tituloPregunta"></h2>
+
+            <div class="lineaTarjeta"></div>
+
+            <p class="enunciadoPregunta"
+               id="enunciadoPregunta"></p>
+
+            <div class="respuestas">
+                <button class="respuestaCaja">Respuesta 1</button>
+                <button class="respuestaCaja">Respuesta 2</button>
+                <button class="respuestaCaja">Respuesta 3</button>
+                <button class="respuestaCaja">Respuesta 4</button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODELO -->
+    <script src="../cliente/modelos/mMapa.js"></script>
+
+    <!-- VISTA -->
+    <script src="../cliente/vistas/vMapa.js"></script>
+
+    <!-- CONTROLADOR -->
+    <script src="../cliente/controladores/cMapa.js"></script>
+
+    <!-- INICIAR APLICACIÓN -->
+    <script src="../cliente/appMapa.js"></script>
+
+</body>
+</html>
