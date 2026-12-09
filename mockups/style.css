@@ -30,7 +30,7 @@ header {
 h1 {
     font-size: 3.75rem;
     text-align: center;
-    background-image: linear-gradient(to right, darkblue, rgb(59, 0, 59));
+    background-image: linear-gradient(to right, rgb(233, 217, 1), rgb(215, 2, 215));
     background-clip: text;
     color: transparent;
     -webkit-background-clip: text;
@@ -437,32 +437,91 @@ table a {
 
 /* GUIA */
 
+body.paginaGuia {
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.paginaGuia header {
+
+    padding: 1rem 0;
+
+}
+
+.paginaGuia h1 {
+
+    font-size: 3.75rem;
+    margin: 0.5rem 0;
+
+}
+
+.paginaGuia main {
+
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0 1rem 3rem;
+    box-sizing: border-box;
+
+}
+
 #guiaBotones {
+
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    float: left;
+    grid-template-columns: 20.0% 80.0%;
+    align-items: center;
     color: white;
     width: 45.0%;
-    margin: 1.25rem;
+    margin: 0;
     font-size: 1.8rem;
     border-right: solid 0.3125rem white;
+    box-sizing: border-box;
+    padding-right: 1.25rem;
+    row-gap: 1rem;
+
 }
 
-#guiaBotones+section {
-    float: right;
+#guiaBotones p {
+
+    margin: 0;
+    line-height: 1.2;
+
+}
+
+#guiaBotones + section {
+
     color: white;
     width: 45.0%;
-    font-size: 2rem;
+    font-size: 1.75rem;
     text-align: center;
-    margin: 1.25rem;
+    margin: 0;
+    line-height: 1.2;
+
 }
 
-#guiaBotones div {
-    width: 15.0%;
+#guiaBotones + section p {
+
+    margin: 0;
+
+}
+
+.paginaGuia #guiaBotones div {
+
+    width: 50.0%;
+    max-width: 3rem;
+    margin: 0 auto;
+
 }
 
 #guiaBotones div img {
+
     width: 100.0%;
+    display: block;
+
 }
 
 
@@ -1486,6 +1545,709 @@ body.paginaInicio {
 
         height: auto;
         overflow: auto;
+
+    }
+
+}
+/* GUIA EN PANTALLAS CON POCA ALTURA */
+
+@media (max-height: 45rem) {
+
+    .paginaGuia h1 {
+
+        font-size: 2.75rem;
+
+    }
+
+    .paginaGuia header {
+
+        padding: 0.5rem 0;
+
+    }
+
+    #guiaBotones {
+
+        font-size: 1.4rem;
+        row-gap: 0.75rem;
+
+    }
+
+    #guiaBotones + section {
+
+        font-size: 1.4rem;
+
+    }
+
+    .paginaGuia #guiaBotones div {
+
+        width: 40.0%;
+
+    }
+
+}
+
+
+/* GUIA EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    .paginaGuia main {
+
+        flex-direction: column;
+
+    }
+
+    .paginaGuia h1 {
+
+        font-size: 2.5rem;
+
+    }
+
+    #guiaBotones {
+
+        width: 90.0%;
+        border-right: none;
+        border-bottom: solid 0.1875rem white;
+        padding: 1rem 0;
+
+    }
+
+    #guiaBotones + section {
+
+        width: 90.0%;
+        font-size: 1.25rem;
+        margin: 1rem auto;
+
+    }
+
+}
+/* GESTION DE SOLUCIONES */
+
+body.paginaSoluciones {
+
+    min-height: 100vh;
+    background-image: url("img/fondo.gif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+}
+
+.paginaSoluciones header {
+
+    justify-content: center;
+    padding-top: 0.625rem;
+
+}
+
+.paginaSoluciones h1 {
+
+    margin: 0;
+    font-size: 4rem;
+
+}
+
+#contenidoSoluciones {
+
+    width: 100.0%;
+    padding: 1rem 0 2rem 0;
+    box-sizing: border-box;
+    text-align: center;
+
+}
+
+#panelSoluciones {
+
+    width: 96.0%;
+    margin: 1rem auto 1.5rem auto;
+    padding: 1rem;
+    box-sizing: border-box;
+
+    background-color: #2c318c;
+    border: 1.25rem solid black;
+    border-radius: 2.25rem;
+    overflow: hidden;
+
+}
+
+#tablaSoluciones {
+
+    width: 100.0%;
+    margin: 0;
+    border-collapse: collapse;
+    background-color: transparent;
+    color: white;
+    font-family: "Pixelify Sans", sans-serif;
+    text-align: center;
+
+}
+
+#tablaSoluciones th {
+
+    padding: 0.625rem 0.5rem;
+    font-size: 1.5rem;
+    color: #f5efcf;
+    border-right: solid 0.1875rem white;
+    border-bottom: solid 0.1875rem white;
+
+}
+
+#tablaSoluciones th:last-child {
+
+    border-right: none;
+
+}
+
+#tablaSoluciones td {
+
+    padding: 1.125rem 0.5rem;
+    font-size: 1.625rem;
+    border-right: solid 0.1875rem white;
+    border-bottom: solid 0.1875rem white;
+
+}
+
+#tablaSoluciones td:last-child {
+
+    border-right: none;
+
+}
+
+#tablaSoluciones tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+#tablaSoluciones th:first-child,
+#tablaSoluciones td:first-child {
+
+    width: 6.0%;
+
+}
+
+#tablaSoluciones th:nth-child(2),
+#tablaSoluciones td:nth-child(2) {
+
+    width: 36.0%;
+
+}
+
+#tablaSoluciones th:nth-child(3),
+#tablaSoluciones td:nth-child(3) {
+
+    width: 18.0%;
+
+}
+
+#tablaSoluciones th:nth-child(4),
+#tablaSoluciones td:nth-child(4) {
+
+    width: 12.0%;
+
+}
+
+#tablaSoluciones th:nth-child(5),
+#tablaSoluciones td:nth-child(5) {
+
+    width: 12.0%;
+
+}
+
+#tablaSoluciones th:nth-child(6),
+#tablaSoluciones td:nth-child(6) {
+
+    width: 16.0%;
+
+}
+
+.numeroFila {
+
+    font-size: 2.25rem;
+    font-family: "Jersey 15", sans-serif;
+    color: #f5efcf;
+
+}
+
+.puntosPositivos {
+
+    color: #7ee35d;
+    font-size: 2rem;
+
+}
+
+.puntosNegativos {
+
+    color: #ff4a4a;
+    font-size: 2rem;
+
+}
+
+.btnEditar {
+
+    color: #f7f2df;
+    text-decoration: none;
+    font-size: 1.875rem;
+    font-family: "Jersey 15", sans-serif;
+
+}
+
+.btnEditar:hover {
+
+    color: #ffffff;
+
+}
+
+#btnNuevaSolucion {
+
+    display: inline-block;
+    padding: 0.75rem 2.5rem;
+    background: linear-gradient(#8cc2ff, #6da7f0);
+    color: #f7f2df;
+    text-decoration: none;
+    font-size: 2.25rem;
+    font-family: "Jersey 15", sans-serif;
+    border-radius: 2rem;
+    box-shadow: 0 0.375rem 0 #4e78b4;
+
+}
+
+#btnNuevaSolucion:hover {
+
+    filter: brightness(1.05);
+
+}
+
+#btnNuevaSolucion:active {
+
+    transform: translateY(0.125rem);
+
+}
+/* GESTION DE SOLUCIONES EN TABLETS */
+
+@media (max-width: 64rem) {
+
+    .paginaSoluciones h1 {
+
+        font-size: 3rem;
+
+    }
+
+    #tablaSoluciones th {
+
+        font-size: 1.125rem;
+
+    }
+
+    #tablaSoluciones td {
+
+        font-size: 1.25rem;
+
+    }
+
+    .numeroFila {
+
+        font-size: 1.75rem;
+
+    }
+
+    .puntosPositivos,
+    .puntosNegativos {
+
+        font-size: 1.5rem;
+
+    }
+
+    .btnEditar {
+
+        font-size: 1.5rem;
+
+    }
+
+}
+
+/* GESTION DE SOLUCIONES EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    #panelSoluciones {
+
+        width: 98.0%;
+        padding: 0.5rem;
+        border-width: 0.75rem;
+        border-radius: 1.25rem;
+        overflow-x: auto;
+
+    }
+
+    #tablaSoluciones {
+
+        min-width: 48rem;
+
+    }
+
+    .paginaSoluciones h1 {
+
+        font-size: 2.25rem;
+
+    }
+
+    #btnNuevaSolucion {
+
+        font-size: 1.75rem;
+        padding: 0.625rem 1.5rem;
+
+    }
+
+}
+/* ALTA DE SOLUCIONES */
+
+body.paginaAltaSolucion {
+
+    min-height: 100vh;
+    background-image: url("img/fondo.gif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+}
+
+.paginaAltaSolucion header {
+
+    justify-content: center;
+    padding-top: 1rem;
+
+}
+
+.paginaAltaSolucion h1 {
+
+    margin: 0;
+    font-size: 4rem;
+    color: #fff1bd;
+    background: none;
+    text-shadow: 0.1875rem 0.1875rem #111d36;
+
+}
+
+#contenidoAltaSolucion {
+
+    width: 100.0%;
+    padding: 1rem 0;
+    box-sizing: border-box;
+
+}
+
+#panelAltaSolucion {
+
+    width: 45.0%;
+    margin: 0 auto;
+    padding: 1.5rem;
+    box-sizing: border-box;
+
+    background: linear-gradient(#182944, #111d36);
+    border: 0.5rem ridge #548fc8;
+    border-radius: 1.25rem;
+    box-shadow: 0 0.375rem 0 #08152c;
+
+}
+
+
+/* FORMULARIO */
+
+#formAltaSolucion {
+
+    width: 100.0%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    box-sizing: border-box;
+
+}
+
+#formAltaSolucion label {
+
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #fff1bd;
+    font-size: 1.75rem;
+    font-family: "Pixelify Sans", sans-serif;
+
+}
+
+
+/* CAMPOS DEL FORMULARIO */
+
+#formAltaSolucion input[type="text"],
+#formAltaSolucion input[type="number"],
+#formAltaSolucion select {
+
+    width: 100.0%;
+    padding: 0.75rem;
+    margin: 0 0 1.5rem 0;
+    box-sizing: border-box;
+
+    background-color: #253b59;
+    color: white;
+
+    border: 0.125rem solid #6b93c1;
+    border-radius: 0.5rem;
+
+    font-size: 1.5rem;
+    font-family: "Pixelify Sans", sans-serif;
+
+    transition: border-color 0.2s ease;
+
+}
+
+#formAltaSolucion input:focus,
+#formAltaSolucion select:focus {
+
+    outline: 0.125rem solid #74a9e8;
+    border-color: #74a9e8;
+
+}
+
+#formAltaSolucion input::placeholder {
+
+    color: #b3c5db;
+
+}
+
+#formAltaSolucion select {
+
+    cursor: pointer;
+
+}
+
+
+/* PUNTOS POSITIVOS Y NEGATIVOS */
+
+#formAltaSolucion #filaPuntos {
+
+    display: flex;
+    justify-content: space-between;
+    width: 100.0%;
+    margin: 0;
+
+}
+
+#formAltaSolucion .bloquePuntos {
+
+    width: 47.5%;
+    margin: 0;
+
+}
+
+#formAltaSolucion .textoVerde {
+
+    color: #9be275;
+
+}
+
+#formAltaSolucion .textoRojo {
+
+    color: #ff8585;
+
+}
+
+#formAltaSolucion #puntosPositivos {
+
+    border-color: #83cb65;
+    text-align: center;
+
+}
+
+#formAltaSolucion #puntosNegativos {
+
+    border-color: #ef7373;
+    text-align: center;
+
+}
+
+
+/* BOTON GUARDAR */
+
+#btnGuardarSolucion {
+
+    display: block;
+    width: 45.0%;
+    margin: 0.5rem auto;
+    padding: 0.75rem;
+
+    background: linear-gradient(#95d66c, #428e3b);
+    color: #ffffff;
+
+    border: 0.25rem solid #25472d;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.375rem 0 #142d24;
+
+    font-family: "Jersey 15", sans-serif;
+    font-size: 2rem;
+    text-shadow: 0.125rem 0.125rem #25472d;
+    cursor: pointer;
+
+    transition: filter 0.15s ease,
+                transform 0.1s ease;
+
+}
+
+#btnGuardarSolucion:hover {
+
+    filter: brightness(1.1);
+
+}
+
+#btnGuardarSolucion:active {
+
+    transform: translateY(0.1875rem);
+    box-shadow: 0 0.1875rem 0 #142d24;
+
+}
+/* ALTA DE SOLUCIONES EN TABLETS */
+
+@media (max-width: 64rem) {
+
+    #panelAltaSolucion {
+
+        width: 65.0%;
+
+    }
+
+    .paginaAltaSolucion h1 {
+
+        font-size: 3rem;
+
+    }
+
+}
+
+
+/* ALTA DE SOLUCIONES EN PANTALLAS CON POCA ALTURA */
+
+@media (max-height: 45rem) {
+
+    .paginaAltaSolucion h1 {
+
+        font-size: 3rem;
+
+    }
+
+    #panelAltaSolucion {
+
+        padding: 1rem;
+
+    }
+
+    #formAltaSolucion label {
+
+        font-size: 1.5rem;
+
+    }
+
+    #formAltaSolucion input[type="text"],
+    #formAltaSolucion input[type="number"],
+    #formAltaSolucion select {
+
+        padding: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+
+    }
+
+}
+
+
+/* ALTA DE SOLUCIONES EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    #panelAltaSolucion {
+
+        width: 90.0%;
+
+    }
+
+    .paginaAltaSolucion h1 {
+
+        font-size: 2.25rem;
+
+    }
+
+    #btnGuardarSolucion {
+
+        width: 70.0%;
+        font-size: 1.75rem;
+
+    }
+
+}
+/* EDICION DE SOLUCIONES */
+
+#formAltaSolucion #botonesEditarSolucion {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100.0%;
+    margin: 0.5rem 0;
+
+}
+
+#botonesEditarSolucion #btnGuardarSolucion,
+#botonesEditarSolucion #btnCancelarSolucion {
+
+    display: block;
+    width: 47.5%;
+    margin: 0;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    font-family: "Jersey 15", sans-serif;
+    font-size: 2rem;
+    text-align: center;
+    border-radius: 0.75rem;
+    cursor: pointer;
+
+}
+
+
+/* BOTON CANCELAR */
+
+#btnCancelarSolucion {
+
+    background: linear-gradient(#b85a5a, #963c3c);
+    color: white;
+    text-decoration: none;
+
+    border: 0.25rem solid #652f2f;
+    box-shadow: 0 0.375rem 0 #482222;
+    text-shadow: 0.125rem 0.125rem #652f2f;
+
+    transition: filter 0.15s ease,transform 0.1s ease;
+
+}
+
+#btnCancelarSolucion:hover {
+
+    filter: brightness(1.1);
+
+}
+
+#btnCancelarSolucion:active {
+
+    transform: translateY(0.1875rem);
+    box-shadow: 0 0.1875rem 0 #482222;
+
+}
+/* EDICION DE SOLUCIONES EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    #botonesEditarSolucion #btnGuardarSolucion,
+    #botonesEditarSolucion #btnCancelarSolucion {
+
+        font-size: 1.25rem;
+        padding: 0.625rem;
 
     }
 
