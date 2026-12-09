@@ -17,7 +17,8 @@ body {
     min-height: 100vh;
 }
 
-body.paginaMapa, body:has(#ctnBotonesPrincipales) {
+body.paginaMapa,
+body:has(#ctnBotonesPrincipales) {
     background-image: url("img/fondo1.gif"), url("img/fondo.gif");
 }
 
@@ -75,7 +76,8 @@ a {
 
 /* FORMULARIOS Y CONFIRMACIONES */
 
-form, ul {
+form,
+ul {
     width: 40%;
     background-color: mediumaquamarine;
     padding: 20px;
@@ -97,11 +99,13 @@ hr {
     margin: 0;
 }
 
-input, select {
+input,
+select {
     width: 70%;
 }
 
-input[type="submit"], #formCerrarSesion button {
+input[type="submit"],
+#formCerrarSesion button {
     width: 100%;
     background-color: paleturquoise;
     padding: 5px;
@@ -287,7 +291,8 @@ input[type="submit"], #formCerrarSesion button {
     margin: 10px 0px 0px 0px;
 }
 
-#ctn-crear-pregunta form select, input {
+#ctn-crear-pregunta form select,
+input {
     padding: 3px;
     margin: 3px;
 }
@@ -314,7 +319,9 @@ input[type="submit"], #formCerrarSesion button {
     flex-shrink: 1;
 }
 
-#ctn-botones-preguntas input[type="submit"], #cancelar, #eliminar {
+#ctn-botones-preguntas input[type="submit"],
+#cancelar,
+#eliminar {
     box-sizing: border-box;
     width: 100%;
     text-align: center;
@@ -353,14 +360,16 @@ input[type="submit"], #formCerrarSesion button {
 
 table {
     width: 90%;
-    background-image: linear-gradient(to right,#005230, #038166);
+    background-image: linear-gradient(to right, #005230, #038166);
     border-collapse: collapse;
     color: white;
     font-size: 20px;
     margin: 10px auto;
 }
 
-table, th, td {
+table,
+th,
+td {
     border: solid 2px black;
     padding: 5px;
 }
@@ -439,7 +448,7 @@ table a {
     border-right: solid 5px white;
 }
 
-#guiaBotones + section {
+#guiaBotones+section {
     float: right;
     color: white;
     width: 45%;
@@ -473,7 +482,10 @@ table a {
     margin: 20px;
 }
 
-#casa, #estadisticas, .casa, .estadisticas {
+#casa,
+#estadisticas,
+.casa,
+.estadisticas {
     width: 60px;
     height: 60px;
     padding: 5px;
@@ -481,32 +493,42 @@ table a {
     margin-top: 10px;
 }
 
-#casa img, #estadisticas img, .casa img, .estadisticas img {
+#casa img,
+#estadisticas img,
+.casa img,
+.estadisticas img {
     width: 100%;
     -webkit-user-drag: none;
 }
 
-#casa, .casa {
+#casa,
+.casa {
     background-color: red;
     border: 5px solid darkred;
 }
 
-#estadisticas, .estadisticas {
+#estadisticas,
+.estadisticas {
     float: right;
     background-color: goldenrod;
     border: 5px solid orangered;
 }
 
-#barra, #barra img, .barra, .barra img {
+#barra,
+#barra img,
+.barra,
+.barra img {
     width: 400px;
 }
 
-#barra, .barra {
+#barra,
+.barra {
     border-radius: 40px;
     margin-top: 20px;
 }
 
-html:has(body.paginaMapa), body.paginaMapa {
+html:has(body.paginaMapa),
+body.paginaMapa {
     width: 100%;
     height: 100%;
     margin: 0;
@@ -514,7 +536,8 @@ html:has(body.paginaMapa), body.paginaMapa {
     overscroll-behavior: none;
 }
 
-.paginaMapa header, .paginaMapa #cabeceraMapa {
+.paginaMapa header,
+.paginaMapa #cabeceraMapa {
     position: absolute;
     top: 0;
     left: 0;
@@ -528,7 +551,8 @@ html:has(body.paginaMapa), body.paginaMapa {
     margin: 0;
 }
 
-.paginaMapa header a, .paginaMapa header button {
+.paginaMapa header a,
+.paginaMapa header button {
     pointer-events: auto;
 }
 
@@ -590,7 +614,7 @@ html:has(body.paginaMapa), body.paginaMapa {
     cursor: pointer;
     pointer-events: auto;
     transition: filter 0.15s ease,
-                transform 0.1s ease;
+        transform 0.1s ease;
 }
 
 .botonRegion:hover {
@@ -601,7 +625,8 @@ html:has(body.paginaMapa), body.paginaMapa {
     transform: translate(-50%, -50%) scale(0.9);
 }
 
-#contenedorMapa.arrastrando, #contenedorMapa.arrastrando .botonRegion {
+#contenedorMapa.arrastrando,
+#contenedorMapa.arrastrando .botonRegion {
     cursor: grabbing;
 }
 
@@ -712,7 +737,8 @@ html:has(body.paginaMapa), body.paginaMapa {
 
 /* COMPATIBILIDAD CON BOTONES DE MOCKUPS ANTIGUOS */
 
-.botones :hover, .botones2 :hover {
+.botones :hover,
+.botones2 :hover {
     transform: translateY(-5px);
     cursor: pointer;
 }
@@ -751,3 +777,242 @@ html:has(body.paginaMapa), body.paginaMapa {
     content: url("Imagenes/Sonido.png");
     transform: translateY(5px);
 }
+
+/* BOTON ESTADISTICAS */
+
+#estadisticas button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+#tarjetaEstadisticas {
+    position: fixed;
+    z-index: 25;
+    top: 16%;
+    right: 14px;
+    width: min(360px, calc(100vw - 28px));
+    height: min(72vh, 620px);
+    box-sizing: border-box;
+    padding: 14px;
+    color: #fff;
+    font-family: "Pixelify Sans", sans-serif;
+    background: #f39a00;
+    border: 6px solid #a84200;
+    border-radius: 18px;
+    box-shadow: 0 0 0 4px #ffcf00;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(115%);
+    transition: transform .45s ease, opacity .45s ease;
+}
+
+#tarjetaEstadisticas.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.bienestarGlobal {
+    text-align: center;
+    padding: 10px;
+    margin-bottom: 12px;
+    color: #542400;
+    background: #ffd34e;
+    border: 4px solid #a84200;
+    border-radius: 12px;
+}
+
+.bienestarGlobal h3,
+.bienestarGlobal p {
+    margin: 4px;
+}
+
+#listaEstadisticas {
+    height: calc(100% - 130px);
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.regionEstadistica {
+    margin: 0 0 10px;
+    padding: 10px;
+    color: #fff;
+    background: #f39a00;
+    border: 4px solid #a84200;
+    border-radius: 12px;
+}
+
+.regionEstadistica strong {
+    display: block;
+    font-size: 17px;
+}
+
+.regionEstadistica .porcentaje {
+    margin-top: 5px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.regionEstadistica.bloqueada {
+    color: #d3d3d3;
+    background: #777;
+    border-color: #555;
+}
+
+.regionEstadistica.bloqueada .porcentaje {
+    visibility: hidden;
+}
+
+/* Ajustes de la tarjeta de estadísticas */
+#tarjetaEstadisticas {
+    top: 16%;
+    right: 14px;
+    width: min(390px, calc(100vw - 28px));
+    height: min(72vh, 620px);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#tarjetaEstadisticas>.tituloTarjeta {
+    flex: 0 0 auto;
+    font-size: 24px;
+}
+
+#tarjetaEstadisticas>.lineaTarjeta {
+    flex: 0 0 auto;
+    margin: 8px 0 12px;
+}
+
+#tarjetaEstadisticas .bienestarGlobal {
+    flex: 0 0 auto;
+    margin: 0 0 12px;
+    padding: 8px;
+}
+
+#tarjetaEstadisticas .bienestarGlobal h3 {
+    font-size: 19px;
+}
+
+#tarjetaEstadisticas .bienestarGlobal p {
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+/* La lista ocupa todo el ancho disponible y se desplaza por dentro */
+#tarjetaEstadisticas #listaEstadisticas {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 8px 0 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #a84200 #ffd34e;
+}
+
+#tarjetaEstadisticas #listaEstadisticas::-webkit-scrollbar {
+    width: 10px;
+}
+
+#tarjetaEstadisticas #listaEstadisticas::-webkit-scrollbar-track {
+    background: #ffd34e;
+    border-radius: 10px;
+}
+
+#tarjetaEstadisticas #listaEstadisticas::-webkit-scrollbar-thumb {
+    background: #a84200;
+    border: 2px solid #ffd34e;
+    border-radius: 10px;
+}
+
+/* Cada región llena el ancho de la tarjeta */
+#tarjetaEstadisticas .regionEstadistica {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 9px;
+    padding: 9px 12px;
+    text-align: left;
+}
+
+#tarjetaEstadisticas .regionEstadistica strong {
+    font-size: 17px;
+    line-height: 1.2;
+}
+
+#tarjetaEstadisticas .regionEstadistica .porcentaje {
+    margin-top: 4px;
+    font-size: 21px;
+    text-align: right;
+}
+
+/* En pantallas estrechas, la tarjeta deja más espacio al mapa */
+@media (max-width: 600px) {
+    #tarjetaEstadisticas {
+        top: 100px;
+        right: 8px;
+        width: min(330px, calc(100vw - 16px));
+        height: calc(100vh - 120px);
+        padding: 11px;
+    }
+}
+
+/* Dejar que los eventos del ratón lleguen al contenido desplazable */
+#tarjetaEstadisticas,
+#tarjetaEstadisticas * {
+    pointer-events: auto;
+}
+
+#tarjetaEstadisticas #listaEstadisticas {
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+}
+
+#tarjetaEstadisticas {
+    pointer-events: none;
+}
+
+#tarjetaEstadisticas.visible {
+    pointer-events: auto;
+}
+
+#tarjetaEstadisticas #listaEstadisticas {
+    overscroll-behavior: contain;
+}
+#tarjetaEstadisticas {
+    display: flex;
+    flex-direction: column;
+}
+#tarjetaEstadisticas #listaEstadisticas {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: scroll;
+    overscroll-behavior: contain;
+}
+
+
+/* Evitar que la tarjeta invisible intercepte clics y asegurar la superposición */
+#tarjetaEstadisticas {
+    z-index: 30;
+}
+#tarjetaEstadisticas:not(.visible) {
+    pointer-events: none;
+}
+#tarjetaEstadisticas.visible {
+    pointer-events: auto;
+}
+.tarjetaMapa {
+    z-index: 20;
+}
+
