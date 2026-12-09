@@ -14,16 +14,14 @@
         <li><a href="?controlador=cUsuario&metodo=listar">Opciones de usuario</a></li>
         <li><a href="?controlador=cProblemas&metodo=listar">Opciones de preguntas</a></li>
     </ul>
-<<<<<<< HEAD
-    <form method="get" action="index.php">
+
+    <form method="get" action="index.php" id="jugar">
         <input type="hidden" name="controlador" value="cPartidas">
         <input type="hidden" name="metodo" value="jugar">
-        <button>Jugar</button>
+        <input type="submit" value="Jugar">
     </form>
-    <form method="post" action="?controlador=cAdmin&metodo=salir">
-=======
-    <form method="post" action="?controlador=cAdmin&metodo=salir" id="formCerrarSesion">
->>>>>>> equipo/devNicolas
+
+    <form method="post" action="index.php?controlador=cAdmin&metodo=salir" id="formCerrarSesion">
         <?php require __DIR__ . '/tokenAdmin.php'; ?>
         <input type="submit" value="Cerrar sesión"/>
     </form>

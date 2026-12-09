@@ -87,6 +87,10 @@ form, ul {
     border-radius: 1.25rem;
 }
 
+#jugar {
+    margin-top: 2rem;
+}
+
 ul li {
     list-style: none;
 }
@@ -184,8 +188,8 @@ input[type="submit"], #formCerrarSesion button {
     content: url("img/continuar_pulsado.png");
 }
 
-<<<<<<< HEAD
     #ctn-lista-preguntas {
+        float: left;
         width: 100%;
         height: 330px;
         overflow-y: auto; /* Scroll */
@@ -202,21 +206,20 @@ input[type="submit"], #formCerrarSesion button {
         float: right;
         margin: 0 20px;
     }
-=======
+
+    #ctnBotonesSecundarios {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 0.625rem;
+    }
+
 .botonPrincipal:active img[src="img/opc.png"] {
     content: url("img/opc_pulsado.png");
 }
 
 .botonPrincipal:active img {
     transform: scale(0.97);
-}
->>>>>>> b7d8c5b4d85f1f7586a507f23697311dcff14364
-
-#ctnBotonesSecundarios {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-end;
-    gap: 0.625rem;
 }
 
 .botonSecundario {
@@ -277,11 +280,6 @@ input[type="submit"], #formCerrarSesion button {
     border: 0.1875rem solid darkgoldenrod;
     border-radius: 0.625rem;
     color: black;
-}
-
-#ctn-lista-preguntas {
-    float: left;
-    margin: 0 auto;
 }
 
 #ctn-crear-pregunta {
@@ -857,7 +855,7 @@ html:has(body.paginaMapa), body.paginaMapa {
     }
 
     #ctn-lista-preguntas {
-        width: 48.0%;
+        width: 100.0%;
     }
 
     .botonSecundario {
@@ -911,7 +909,7 @@ html:has(body.paginaMapa), body.paginaMapa {
         font-size: 1.25rem;
     }
 
-    #ctn-lista-preguntas, #ctn-crear-pregunta, #guiaBotones, #guiaBotones + section {
+    #ctn-crear-pregunta, #guiaBotones, #guiaBotones + section {
         width: 94.0%;
         float: none;
         margin: 1rem auto;
