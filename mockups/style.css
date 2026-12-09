@@ -4,15 +4,15 @@
 /* ESTILOS GENERALES */
 
 html {
-    width: 100%;
+    width: 100.0%;
 }
 
 body {
-    width: 100%;
+    width: 100.0%;
     background-image: url("img/fondo.gif");
     background-size: cover;
     background-repeat: no-repeat;
-    margin: 0px;
+    margin: 0;
     font-family: "Jersey 15", sans-serif;
     min-height: 100vh;
 }
@@ -29,7 +29,7 @@ header {
 }
 
 h1 {
-    font-size: 60px;
+    font-size: 3.75rem;
     text-align: center;
     background-image: linear-gradient(to right, darkblue, rgb(59, 0, 59));
     background-clip: text;
@@ -38,8 +38,8 @@ h1 {
 }
 
 main div {
-    width: 59.30318754633062%;
-    margin: 0px auto;
+    width: 59.3031875463306152705707931801334321719792%;
+    margin: 0 auto;
 }
 
 main {
@@ -47,13 +47,13 @@ main {
 }
 
 aside {
-    width: 40%;
+    width: 40.0%;
     background-color: mediumaquamarine;
-    padding: 20px;
+    padding: 1.25rem;
     margin: 0 auto;
-    font-size: 30px;
-    border: solid 10px darkcyan;
-    border-radius: 20px;
+    font-size: 1.875rem;
+    border: solid 0.625rem darkcyan;
+    border-radius: 1.25rem;
     float: left;
 }
 
@@ -62,11 +62,11 @@ aside {
     text-decoration: none;
     position: fixed;
     background-color: plum;
-    border: solid 1px purple;
-    border-radius: 10px;
-    padding: 5px;
-    bottom: 5px;
-    left: 10px;
+    border: solid 0.0625rem purple;
+    border-radius: 0.625rem;
+    padding: 0.3125rem;
+    bottom: 0.3125rem;
+    left: 0.625rem;
 }
 
 a {
@@ -78,13 +78,13 @@ a {
 
 form,
 ul {
-    width: 40%;
+    width: 40.0%;
     background-color: mediumaquamarine;
-    padding: 20px;
+    padding: 1.25rem;
     margin: 0 auto;
-    font-size: 30px;
-    border: solid 10px darkcyan;
-    border-radius: 20px;
+    font-size: 1.875rem;
+    border: solid 0.625rem darkcyan;
+    border-radius: 1.25rem;
 }
 
 ul li {
@@ -92,47 +92,47 @@ ul li {
 }
 
 hr {
-    padding: 2px;
+    padding: 0.125rem;
     background-color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 0.625rem;
     margin: 0;
 }
 
 input,
 select {
-    width: 70%;
+    width: 70.0%;
 }
 
 input[type="submit"],
 #formCerrarSesion button {
-    width: 100%;
+    width: 100.0%;
     background-color: paleturquoise;
-    padding: 5px;
+    padding: 0.3125rem;
     font-family: "Jersey 15";
-    font-size: 30px;
-    border: solid 3px darkcyan;
-    border-radius: 10px;
+    font-size: 1.875rem;
+    border: solid 0.1875rem darkcyan;
+    border-radius: 0.625rem;
 }
 
 #formCerrarSesion {
-    width: 40%;
+    width: 40.0%;
     background-color: transparent;
     margin: 0 auto;
-    font-size: 30px;
+    font-size: 1.875rem;
     border: none;
-    border-radius: 20px;
+    border-radius: 1.25rem;
 }
 
 .mensajeConfirmacion {
     text-align: center;
-    width: 40%;
+    width: 40.0%;
     background-color: darkred;
-    padding: 10px;
-    border: solid 3px red;
-    border-radius: 20px;
+    padding: 0.625rem;
+    border: solid 0.1875rem red;
+    border-radius: 1.25rem;
     color: white;
-    font-size: 25px;
+    font-size: 1.5625rem;
     margin: 0 auto;
 }
 
@@ -140,8 +140,8 @@ input[type="submit"],
     display: inline-block;
     color: lightpink;
     background-color: brown;
-    border-radius: 30px;
-    width: 40%;
+    border-radius: 1.875rem;
+    width: 40.0%;
     text-decoration: none;
 }
 
@@ -149,12 +149,12 @@ input[type="submit"],
 /* MENU PRINCIPAL Y ANIMACIONES */
 
 #titulo {
-    width: 59.30318754633062%;
-    margin-top: 1.482579688658265%;
+    width: 59.3031875463306152705707931801334321719792%;
+    margin-top: 1.4825796886582653817642698295033358042994%;
 }
 
 #titulo img {
-    width: 100%;
+    width: 100.0%;
 }
 
 #ctnBotonesPrincipales {
@@ -165,12 +165,12 @@ input[type="submit"],
 }
 
 .botonPrincipal {
-    width: 50%;
+    width: 50.0%;
     margin-top: 3.75%;
 }
 
 .botonPrincipal img {
-    width: 100%;
+    width: 100.0%;
     aspect-ratio: 600 / 130;
     object-fit: contain;
     display: block;
@@ -198,13 +198,13 @@ input[type="submit"],
     display: flex;
     flex-direction: row;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 0.625rem;
 }
 
 .botonSecundario {
-    width: 5.930318754633062%;
-    padding: 0.3706449221645663%;
-    margin: 0% 0.7412898443291327%;
+    width: 5.9303187546330615270570793180133432171979%;
+    padding: 0.3706449221645663454410674573758339510748%;
+    margin: 0.0% 0.7412898443291326908821349147516679021497%;
     cursor: pointer;
     user-select: none;
 }
@@ -214,7 +214,7 @@ input[type="submit"],
 }
 
 .botonSecundario img {
-    width: 100%;
+    width: 100.0%;
     -webkit-user-drag: none;
     transition: transform 0.1s ease, filter 0.15s ease;
 }
@@ -243,21 +243,21 @@ input[type="submit"],
 /* GESTION DE PREGUNTAS, TABLAS Y REGIONES */
 
 #ctn-preguntas {
-    font-size: 20px;
-    margin: 0 20px;
+    font-size: 1.25rem;
+    margin: 0 1.25rem;
 }
 
 #ctn-preguntas h2 {
-    margin: 15px;
+    margin: 0.9375rem;
 }
 
 #ctn-preguntas a {
-    width: 40%;
-    font-size: 25px;
+    width: 40.0%;
+    font-size: 1.5625rem;
     background-color: goldenrod;
-    padding: 5px;
-    border: 3px solid darkgoldenrod;
-    border-radius: 10px;
+    padding: 0.3125rem;
+    border: 0.1875rem solid darkgoldenrod;
+    border-radius: 0.625rem;
     color: black;
 }
 
@@ -267,54 +267,54 @@ input[type="submit"],
 }
 
 #ctn-crear-pregunta {
-    width: 40%;
+    width: 40.0%;
     background-color: mediumaquamarine;
-    padding: 5px;
-    font-size: 20px;
-    border: solid 10px darkcyan;
-    border-radius: 20px;
+    padding: 0.3125rem;
+    font-size: 1.25rem;
+    border: solid 0.625rem darkcyan;
+    border-radius: 1.25rem;
     float: right;
-    margin: 0 20px;
+    margin: 0 1.25rem;
 }
 
 #ctn-crear-pregunta h2 {
-    margin: 10px;
+    margin: 0.625rem;
 }
 
 #ctn-crear-pregunta form {
-    width: 90%;
+    width: 90.0%;
     border: none;
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 #ctn-crear-pregunta form h3 {
-    margin: 10px 0px 0px 0px;
+    margin: 0.625rem 0 0 0;
 }
 
 #ctn-crear-pregunta form select,
 input {
-    padding: 3px;
-    margin: 3px;
+    padding: 0.1875rem;
+    margin: 0.1875rem;
 }
 
 #ctn-crear-pregunta form select {
     background-color: paleturquoise;
-    border: solid 1px darkturquoise;
-    border-radius: 10px;
+    border: solid 0.0625rem darkturquoise;
+    border-radius: 0.625rem;
 }
 
 #ctn-crear-pregunta form input[type="submit"] {
-    padding: 10px;
-    font-size: 15px;
+    padding: 0.625rem;
+    font-size: 0.9375rem;
 }
 
 #ctn-botones-preguntas {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 10px;
-    width: 100%;
-    margin: 10px;
+    gap: 0.625rem;
+    width: 100.0%;
+    margin: 0.625rem;
     flex-grow: 1;
     flex-shrink: 1;
 }
@@ -323,28 +323,28 @@ input {
 #cancelar,
 #eliminar {
     box-sizing: border-box;
-    width: 100%;
+    width: 100.0%;
     text-align: center;
-    padding: 10px;
+    padding: 0.625rem;
     font-family: "Jersey 15";
-    font-size: 20px;
-    border-radius: 10px;
+    font-size: 1.25rem;
+    border-radius: 0.625rem;
 }
 
 #ctn-botones-preguntas input[type="submit"] {
     background-color: limegreen;
-    border: 1px solid green;
-    font-size: 2px;
+    border: 0.0625rem solid green;
+    font-size: 1.25rem;
 }
 
 #cancelar {
     background-color: skyblue;
-    border: 1px solid lightskyblue;
+    border: 0.0625rem solid lightskyblue;
 }
 
 #eliminar {
     background-color: lightcoral;
-    border: 1px solid darkred;
+    border: 0.0625rem solid darkred;
     color: black;
     text-decoration: none;
 }
@@ -352,34 +352,34 @@ input {
 .alta {
     background-color: greenyellow;
     color: darkgreen;
-    padding: 5px;
-    margin: 10px;
-    border: solid 1px green;
-    border-radius: 20px;
+    padding: 0.3125rem;
+    margin: 0.625rem;
+    border: solid 0.0625rem green;
+    border-radius: 1.25rem;
 }
 
 table {
-    width: 90%;
+    width: 90.0%;
     background-image: linear-gradient(to right, #005230, #038166);
     border-collapse: collapse;
     color: white;
-    font-size: 20px;
-    margin: 10px auto;
+    font-size: 1.25rem;
+    margin: 0.625rem auto;
 }
 
 table,
 th,
 td {
-    border: solid 2px black;
-    padding: 5px;
+    border: solid 0.125rem black;
+    padding: 0.3125rem;
 }
 
 table a {
     color: #9DFF90;
     text-decoration: none;
     background-color: rgba(0, 0, 0, 0.288);
-    padding: 5px;
-    border-radius: 5px;
+    padding: 0.3125rem;
+    border-radius: 0.3125rem;
 }
 
 .acciones {
@@ -387,7 +387,7 @@ table a {
     flex-direction: row;
     text-align: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 1.25rem;
 }
 
 .acciones a {
@@ -396,30 +396,31 @@ table a {
 }
 
 #ctn-regiones {
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     justify-content: space-between;
     justify-items: center;
-    width: 95%;
+    width: 95.0%;
     background-color: rgba(0, 0, 0, 0.096);
-    padding: 20px;
+    padding: 1.25rem;
     margin: 0 auto;
-    border: solid 5px cyan;
-    border-radius: 50px;
+    border: solid 0.3125rem cyan;
+    border-radius: 3.125rem;
 }
 
 .tarjeta-region {
     background-color: rgba(0, 209, 209, 0.5);
-    padding: 15px;
-    border: solid 2px rgb(60, 60, 255);
-    border-radius: 20px;
+    padding: 0.9375rem;
+    border: solid 0.125rem rgb(60, 60, 255);
+    border-radius: 1.25rem;
     color: rgb(14, 1, 90);
-    font-size: 20px;
-    margin: 5px;
+    font-size: 1.25rem;
+    margin: 0.3125rem;
 }
 
 .tarjeta-region h2 {
-    font-size: 30px;
+    font-size: 1.875rem;
     text-align: center;
     margin: 0;
 }
@@ -427,11 +428,11 @@ table a {
 .tarjeta-region a {
     text-align: center;
     display: block;
-    width: 100%;
+    width: 100.0%;
     background-color: blue;
     color: aquamarine;
     text-decoration: none;
-    border-radius: 20px;
+    border-radius: 1.25rem;
 }
 
 
@@ -442,95 +443,100 @@ table a {
     grid-template-columns: repeat(2, 1fr);
     float: left;
     color: white;
-    width: 45%;
-    margin: 20px;
+    width: 45.0%;
+    margin: 1.25rem;
     font-size: 1.8rem;
-    border-right: solid 5px white;
+    border-right: solid 0.3125rem white;
 }
 
 #guiaBotones+section {
     float: right;
     color: white;
-    width: 45%;
+    width: 45.0%;
     font-size: 2rem;
     text-align: center;
-    margin: 20px;
+    margin: 1.25rem;
 }
 
 #guiaBotones div {
-    width: 15%;
+    width: 15.0%;
 }
 
 #guiaBotones div img {
-    width: 100%;
+    width: 100.0%;
 }
 
 
 /* MAPA: COMPATIBILIDAD CON EL HTML ANTERIOR Y EL MVC */
 
 #mapa {
-    width: 930px;
+    width: 68.9399555226093402520385470719051148999258%;
 }
 
 #mapa img {
-    width: 100%;
+    width: 100.0%;
 }
 
 #cabeceraMapa {
     display: flex;
     justify-content: space-between;
-    margin: 20px;
+    margin: 1.25rem;
 }
 
 #casa,
 #estadisticas,
 .casa,
 .estadisticas {
-    width: 60px;
-    height: 60px;
-    padding: 5px;
-    border-radius: 20px;
-    margin-top: 10px;
+    width: 4.4477390659747961452928094885100074128984%;
+    min-width: 2.5rem;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: 0.3125rem;
+    border-radius: 1.25rem;
+    margin-top: 0.625rem;
 }
 
 #casa img,
 #estadisticas img,
 .casa img,
 .estadisticas img {
-    width: 100%;
+    width: 100.0%;
     -webkit-user-drag: none;
 }
 
 #casa,
 .casa {
     background-color: red;
-    border: 5px solid darkred;
+    border: 0.3125rem solid darkred;
 }
 
 #estadisticas,
 .estadisticas {
     float: right;
     background-color: goldenrod;
-    border: 5px solid orangered;
-}
-
-#barra,
-#barra img,
-.barra,
-.barra img {
-    width: 400px;
+    border: 0.3125rem solid orangered;
 }
 
 #barra,
 .barra {
-    border-radius: 40px;
-    margin-top: 20px;
+    width: 29.6515937731653076352853965900667160859896%;
+}
+
+#barra img,
+.barra img {
+    width: 100.0%;
+}
+
+#barra,
+.barra {
+    border-radius: 2.5rem;
+    margin-top: 1.25rem;
 }
 
 html:has(body.paginaMapa),
 body.paginaMapa {
-    width: 100%;
-    height: 100%;
+    width: 100.0%;
+    height: 100.0%;
     margin: 0;
     overflow: hidden;
     overscroll-behavior: none;
@@ -541,7 +547,7 @@ body.paginaMapa {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
+    width: 100.0%;
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -559,8 +565,8 @@ body.paginaMapa {
 #contenedorMapa {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    width: 100.0%;
+    height: 100.0%;
     margin: 0;
     padding: 0;
     overflow: hidden;
@@ -582,8 +588,8 @@ body.paginaMapa {
 
 #imagenMapa {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: 100.0%;
+    height: 100.0%;
     image-rendering: pixelated;
     pointer-events: none;
 }
@@ -591,8 +597,8 @@ body.paginaMapa {
 #botonesRegiones {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    width: 100.0%;
+    height: 100.0%;
     margin: 0;
     padding: 0;
     pointer-events: none;
@@ -609,7 +615,7 @@ body.paginaMapa {
     background-repeat: no-repeat;
     background-size: 132.4px 90.5px;
     background-position: -6.6px -5.5px;
-    transform: translate(-50%, -50%);
+    transform: translate(-50.0%, -50.0%);
     image-rendering: pixelated;
     cursor: pointer;
     pointer-events: auto;
@@ -622,7 +628,7 @@ body.paginaMapa {
 }
 
 .botonRegion:active {
-    transform: translate(-50%, -50%) scale(0.9);
+    transform: translate(-50.0%, -50.0%) scale(0.9);
 }
 
 #contenedorMapa.arrastrando,
@@ -632,15 +638,19 @@ body.paginaMapa {
 
 .tarjetaMapa {
     position: fixed;
-    top: 31%;
+    top: 31.0%;
     z-index: 20;
-    width: 270px;
-    min-height: 400px;
+    width: 20.0148257968865826538176426982950333580429%;
+    min-width: 15rem;
+    max-height: 65vh;
+    overflow-y: auto;
+    touch-action: pan-y;
+    min-height: 25rem;
     background-color: #232a85;
-    border: 5px solid #0f144d;
-    border-radius: 18px;
+    border: 0.3125rem solid #0f144d;
+    border-radius: 1.125rem;
     box-sizing: border-box;
-    padding: 14px;
+    padding: 0.875rem;
     color: white;
     font-family: "Pixelify Sans", sans-serif;
     opacity: 0;
@@ -649,13 +659,13 @@ body.paginaMapa {
 }
 
 .tarjetaIzquierda {
-    left: 14px;
-    transform: translateX(-115%);
+    left: 0.875rem;
+    transform: translateX(-115.0%);
 }
 
 .tarjetaDerecha {
-    right: 14px;
-    transform: translateX(115%);
+    right: 0.875rem;
+    transform: translateX(115.0%);
 }
 
 .tarjetaMapa.visible {
@@ -666,61 +676,61 @@ body.paginaMapa {
 
 .tituloTarjeta {
     margin: 0;
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 700;
 }
 
 .lineaTarjeta {
-    width: 100%;
-    height: 3px;
+    width: 100.0%;
+    height: 0.1875rem;
     background-color: white;
-    margin: 10px 0 14px 0;
-    border-radius: 4px;
+    margin: 0.625rem 0 0.875rem 0;
+    border-radius: 0.25rem;
 }
 
 .contenidoInfo {
-    min-height: 200px;
-    font-size: 16px;
+    min-height: 12.5rem;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
 .banderas {
     display: flex;
-    gap: 18px;
-    margin-top: 22px;
+    gap: 1.125rem;
+    margin-top: 1.375rem;
     flex-wrap: wrap;
 }
 
 .banderas img {
-    width: 50px;
+    width: 3.125rem;
     height: auto;
     image-rendering: pixelated;
 }
 
 .enunciadoPregunta {
-    margin: 0 0 16px 0;
-    font-size: 20px;
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
     line-height: 1.35;
 }
 
 .respuestas {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 0.625rem;
 }
 
 .respuestaCaja {
-    width: 100%;
-    min-height: 48px;
-    border-radius: 14px;
-    border: 4px solid #0f144d;
+    width: 100.0%;
+    min-height: 3rem;
+    border-radius: 0.875rem;
+    border: 0.25rem solid #0f144d;
     background-color: #74a9e8;
     color: #0f144d;
     font-family: "Pixelify Sans", sans-serif;
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: 700;
     text-align: left;
-    padding: 8px 10px;
+    padding: 0.5rem 0.625rem;
     box-sizing: border-box;
     cursor: pointer;
     transition: filter 0.15s ease, transform 0.1s ease;
@@ -739,50 +749,50 @@ body.paginaMapa {
 
 .botones :hover,
 .botones2 :hover {
-    transform: translateY(-5px);
+    transform: translateY(-0.3125rem);
     cursor: pointer;
 }
 
 .botones:active img[src="Imagenes/Nuevo juego.png"] {
     content: url("Imagenes/Nuevo juego pulsado.png");
-    transform: translateY(5px);
+    transform: translateY(0.3125rem);
 }
 
 .botones:active img[src="Imagenes/Continuar.png"] {
     content: url("Imagenes/Continuar pulsado.png");
-    transform: translateY(5px);
+    transform: translateY(0.3125rem);
 }
 
 .botones:active img[src="Imagenes/Opciones.png"] {
     content: url("Imagenes/Opciones pulsado.png");
-    transform: translateY(5px);
+    transform: translateY(0.3125rem);
 }
 
 .botones2:active img[src="Imagenes/Como jugar.png"] {
     content: url("Imagenes/Como jugar pulsado.png");
-    transform: translateY(5px);
+    transform: translateY(0.3125rem);
 }
 
 .botones2:active img[src="Imagenes/Opciones admin.png"] {
     content: url("Imagenes/Opciones admin pulsado.png");
-    transform: translateY(5px);
+    transform: translateY(0.3125rem);
 }
 
 .botones2:active img[src="Imagenes/Sin sonido.png"] {
     content: url("Imagenes/Sin sonido pulsado.png");
-    transform: translateY(5px);
+    transform: translateY(0.3125rem);
 }
 
 .botones2:visited img[src="Imagenes/Sin sonido.png"] {
     content: url("Imagenes/Sonido.png");
-    transform: translateY(5px);
+    transform: translateY(0.3125rem);
 }
 
 /* BOTON ESTADISTICAS */
 
 #estadisticas button {
     display: block;
-    width: 100%;
+    width: 100.0%;
     padding: 0;
     border: 0;
     border-radius: inherit;
@@ -792,23 +802,30 @@ body.paginaMapa {
 
 #tarjetaEstadisticas {
     position: fixed;
-    z-index: 25;
-    top: 16%;
-    right: 14px;
-    width: min(360px, calc(100vw - 28px));
-    height: min(72vh, 620px);
+    z-index: 30;
+    top: 16.0%;
+    right: 0.875rem;
+    width: 28.9103039288361749444032616753150481838398%;
+    height: 72vh;
     box-sizing: border-box;
-    padding: 14px;
+    padding: 0.875rem;
     color: #fff;
     font-family: "Pixelify Sans", sans-serif;
     background: #f39a00;
-    border: 6px solid #a84200;
-    border-radius: 18px;
-    box-shadow: 0 0 0 4px #ffcf00;
+    border: 0.375rem solid #a84200;
+    border-radius: 1.125rem;
+    box-shadow: 0 0 0 0.25rem #ffcf00;
     opacity: 0;
     pointer-events: none;
-    transform: translateX(115%);
+    transform: translateX(115.0%);
     transition: transform .45s ease, opacity .45s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-width: 96.0%;
+    max-height: 38.75rem;
+    touch-action: pan-y;
+    min-width: 18rem;
 }
 
 #tarjetaEstadisticas.visible {
@@ -819,42 +836,36 @@ body.paginaMapa {
 
 .bienestarGlobal {
     text-align: center;
-    padding: 10px;
-    margin-bottom: 12px;
+    padding: 0.625rem;
+    margin-bottom: 0.75rem;
     color: #542400;
     background: #ffd34e;
-    border: 4px solid #a84200;
-    border-radius: 12px;
+    border: 0.25rem solid #a84200;
+    border-radius: 0.75rem;
 }
 
 .bienestarGlobal h3,
 .bienestarGlobal p {
-    margin: 4px;
-}
-
-#listaEstadisticas {
-    height: calc(100% - 130px);
-    overflow-y: auto;
-    padding-right: 5px;
+    margin: 0.25rem;
 }
 
 .regionEstadistica {
-    margin: 0 0 10px;
-    padding: 10px;
+    margin: 0 0 0.625rem;
+    padding: 0.625rem;
     color: #fff;
     background: #f39a00;
-    border: 4px solid #a84200;
-    border-radius: 12px;
+    border: 0.25rem solid #a84200;
+    border-radius: 0.75rem;
 }
 
 .regionEstadistica strong {
     display: block;
-    font-size: 17px;
+    font-size: 1.0625rem;
 }
 
 .regionEstadistica .porcentaje {
-    margin-top: 5px;
-    font-size: 22px;
+    margin-top: 0.3125rem;
+    font-size: 1.375rem;
     font-weight: bold;
 }
 
@@ -868,150 +879,237 @@ body.paginaMapa {
     visibility: hidden;
 }
 
-/* Ajustes de la tarjeta de estadísticas */
-#tarjetaEstadisticas {
-    top: 16%;
-    right: 14px;
-    width: min(390px, calc(100vw - 28px));
-    height: min(72vh, 620px);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
 #tarjetaEstadisticas>.tituloTarjeta {
     flex: 0 0 auto;
-    font-size: 24px;
+    font-size: 1.5rem;
 }
 
 #tarjetaEstadisticas>.lineaTarjeta {
     flex: 0 0 auto;
-    margin: 8px 0 12px;
+    margin: 0.5rem 0 0.75rem;
 }
 
 #tarjetaEstadisticas .bienestarGlobal {
     flex: 0 0 auto;
-    margin: 0 0 12px;
-    padding: 8px;
+    margin: 0 0 0.75rem;
+    padding: 0.5rem;
 }
 
 #tarjetaEstadisticas .bienestarGlobal h3 {
-    font-size: 19px;
+    font-size: 1.1875rem;
 }
 
 #tarjetaEstadisticas .bienestarGlobal p {
-    font-size: 28px;
+    font-size: 1.75rem;
     line-height: 1.1;
 }
 
-/* La lista ocupa todo el ancho disponible y se desplaza por dentro */
 #tarjetaEstadisticas #listaEstadisticas {
-    flex: 1 1 auto;
-    width: 100%;
+    flex: 1 1 0;
+    width: 100.0%;
     min-height: 0;
     height: auto;
     box-sizing: border-box;
     margin: 0;
-    padding: 0 8px 0 0;
+    padding: 0 0.5rem 0 0;
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: thin;
     scrollbar-color: #a84200 #ffd34e;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    display: block;
+    max-height: 100.0%;
 }
 
 #tarjetaEstadisticas #listaEstadisticas::-webkit-scrollbar {
-    width: 10px;
+    width: 0.625rem;
 }
 
 #tarjetaEstadisticas #listaEstadisticas::-webkit-scrollbar-track {
     background: #ffd34e;
-    border-radius: 10px;
+    border-radius: 0.625rem;
 }
 
 #tarjetaEstadisticas #listaEstadisticas::-webkit-scrollbar-thumb {
     background: #a84200;
-    border: 2px solid #ffd34e;
-    border-radius: 10px;
+    border: 0.125rem solid #ffd34e;
+    border-radius: 0.625rem;
 }
 
-/* Cada región llena el ancho de la tarjeta */
 #tarjetaEstadisticas .regionEstadistica {
-    width: 100%;
+    width: 100.0%;
     box-sizing: border-box;
-    margin: 0 0 9px;
-    padding: 9px 12px;
+    margin: 0 0 0.5625rem;
+    padding: 0.5625rem 0.75rem;
     text-align: left;
 }
 
 #tarjetaEstadisticas .regionEstadistica strong {
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.2;
 }
 
 #tarjetaEstadisticas .regionEstadistica .porcentaje {
-    margin-top: 4px;
-    font-size: 21px;
+    margin-top: 0.25rem;
+    font-size: 1.3125rem;
     text-align: right;
 }
 
-/* En pantallas estrechas, la tarjeta deja más espacio al mapa */
-@media (max-width: 600px) {
-    #tarjetaEstadisticas {
-        top: 100px;
-        right: 8px;
-        width: min(330px, calc(100vw - 16px));
-        height: calc(100vh - 120px);
-        padding: 11px;
+/* AJUSTES DEL MAPA */
+
+#cabeceraMapa {
+    box-sizing: border-box;
+}
+
+.paginaMapa #cabeceraMapa {
+    justify-content: space-between;
+}
+
+.tarjetaMapa div,
+#tarjetaEstadisticas div {
+    box-sizing: border-box;
+}
+
+.tarjetaMapa .contenidoInfo,
+.tarjetaMapa .banderas,
+.tarjetaMapa .respuestas {
+    width: 100.0%;
+}
+
+#tarjetaEstadisticas .bienestarGlobal {
+    width: 100.0%;
+}
+
+
+/* TABLETS */
+
+@media (max-width: 64rem) {
+
+    #ctn-regiones {
+        grid-template-columns: repeat(2, 1fr);
+        box-sizing: border-box;
     }
-}
 
-/* Dejar que los eventos del ratón lleguen al contenido desplazable */
-#tarjetaEstadisticas,
-#tarjetaEstadisticas * {
-    pointer-events: auto;
-}
+    #titulo {
+        width: 80.0%;
+    }
 
-#tarjetaEstadisticas #listaEstadisticas {
-    overscroll-behavior: contain;
-    touch-action: pan-y;
-}
+    .tarjetaMapa {
+        width: 30.0%;
+    }
 
-#tarjetaEstadisticas {
-    pointer-events: none;
-}
+    #tarjetaEstadisticas {
+        width: 40.0%;
+    }
 
-#tarjetaEstadisticas.visible {
-    pointer-events: auto;
-}
-
-#tarjetaEstadisticas #listaEstadisticas {
-    overscroll-behavior: contain;
-}
-#tarjetaEstadisticas {
-    display: flex;
-    flex-direction: column;
-}
-#tarjetaEstadisticas #listaEstadisticas {
-    display: block;
-    flex: 1 1 0;
-    min-height: 0;
-    max-height: 100%;
-    overflow-y: scroll;
-    overscroll-behavior: contain;
 }
 
 
-/* Evitar que la tarjeta invisible intercepte clics y asegurar la superposición */
-#tarjetaEstadisticas {
-    z-index: 30;
-}
-#tarjetaEstadisticas:not(.visible) {
-    pointer-events: none;
-}
-#tarjetaEstadisticas.visible {
-    pointer-events: auto;
-}
-.tarjetaMapa {
-    z-index: 20;
+/* MOVILES */
+
+@media (max-width: 37.5rem) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    main:not(#contenedorMapa) div {
+        width: 90.0%;
+    }
+
+    aside,
+    form,
+    ul,
+    #formCerrarSesion,
+    .mensajeConfirmacion {
+        width: 90.0%;
+        box-sizing: border-box;
+        float: none;
+    }
+
+    #titulo {
+        width: 95.0%;
+    }
+
+    .botonPrincipal {
+        width: 85.0%;
+    }
+
+    .botonSecundario {
+        width: 15.0%;
+    }
+
+    #ctn-regiones {
+        grid-template-columns: 1fr;
+    }
+
+    #ctn-lista-preguntas,
+    #ctn-crear-pregunta,
+    #guiaBotones,
+    #guiaBotones + section {
+        width: 90.0%;
+        box-sizing: border-box;
+        float: none;
+        margin: 1rem auto;
+    }
+
+    #ctn-botones-preguntas,
+    .acciones {
+        flex-wrap: wrap;
+    }
+
+    table {
+        display: block;
+        max-width: 95.0%;
+        overflow-x: auto;
+    }
+
+    #barra,
+    .barra {
+        width: 55.0%;
+    }
+
+    .tarjetaMapa {
+        top: 20.0%;
+        width: 46.0%;
+        min-width: 0;
+        min-height: 0;
+        max-height: 75vh;
+        padding: 0.5rem;
+    }
+
+    .tarjetaIzquierda {
+        left: 2.0%;
+    }
+
+    .tarjetaDerecha {
+        right: 2.0%;
+    }
+
+    .tituloTarjeta,
+    .enunciadoPregunta {
+        font-size: 1rem;
+    }
+
+    .contenidoInfo {
+        min-height: 0;
+        font-size: 0.875rem;
+    }
+
+    .respuestaCaja {
+        font-size: 0.875rem;
+        padding: 0.375rem;
+    }
+
+    #tarjetaEstadisticas {
+        top: 16.0%;
+        right: 2.0%;
+        width: 90.0%;
+        min-width: 0;
+        height: 80vh;
+        max-height: none;
+        padding: 0.6875rem;
+    }
+
 }
