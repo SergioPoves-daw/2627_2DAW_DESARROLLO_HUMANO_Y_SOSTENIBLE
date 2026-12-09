@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <title>Impacto global</title>
     <link rel="stylesheet" href="style.css">
-    <meta name="viewport" content="width=device-width initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inicio</title>
 </head>
-<body style="background-image: url(img/fondo.gif);">
+<body class="paginaInicio">
     <header>
         <div id="titulo">
             <img src="img/titulo.png" alt="Título">
         </div>
     </header>
-    <main>
+    <main id="inicioContenido">
         <div id="ctnBotonesPrincipales">
             <div class="botonPrincipal">
                 <a href="mapa.html"><img src="img/nuevo_juego.png" alt="Botón nuevo juego"></a>
@@ -26,7 +26,59 @@
             <div class="botonPrincipal">
                 <img src="img/opc.png" alt="Botón opciones">
             </div>
-        </div>  
+        </div>
+        <!-- MINIRANKING -->
+        <section id="miniRanking">
+            <div class="marcoRanking">
+                <h2 id="tituloRanking">RANKING GLOBAL</h2>
+                <table id="tablaMiniRanking">
+                    <thead>
+                        <tr>
+                            <th>Nº</th>
+                            <th>Nombre</th>
+                            <th>Bienestar global</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="oro">
+                            <td><span class="puestoRanking">1º</span></td>
+                            <td>Pepe</td>
+                            <td>
+                                <div class="barraRanking">
+                                    <div class="rellenoRanking" style="width: 87.0%;"></div>
+                                    <span>87</span>
+                                </div>
+                            </td>
+                            <td>24/12</td>
+                        </tr>
+                        <tr class="plata">
+                            <td><span class="puestoRanking">2º</span></td>
+                            <td>Santi</td>
+                            <td>
+                                <div class="barraRanking">
+                                    <div class="rellenoRanking" style="width: 73.0%;"></div>
+                                    <span>73</span>
+                                </div>
+                            </td>
+                            <td>11/07</td>
+                        </tr>
+                        <tr class="bronce">
+                            <td><span class="puestoRanking">3º</span></td>
+                            <td>Luis</td>
+                            <td>
+                                <div class="barraRanking">
+                                    <div class="rellenoRanking" style="width: 67.0%;"></div>
+                                    <span>67</span>
+                                </div>
+                            </td>
+                            <td>23/04</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <a class="verRanking" href="ranking.html">Más...</a>
+        </section>  
     </main>
     <footer>
         <div id="ctnBotonesSecundarios">
