@@ -71,9 +71,11 @@ class cMapa {
         });
     }
     comprobarClickFuera(evento) {
-        // Si el clic fue dentro de una tarjeta o en el botón de estadísticas,
-        // no cerrar nada.
+
+        // NO CERRAR AL PULSAR UNA REGION O TARJETA
+
         if (
+            evento.target.closest(".botonRegion") ||
             evento.target.closest(".tarjetaMapa") ||
             evento.target.closest("#tarjetaEstadisticas") ||
             evento.target.closest("#btnEstadisticas")
@@ -84,7 +86,9 @@ class cMapa {
         this.vista.ocultarTarjetas();
 
         this.vista.tarjetaEstadisticas.classList.remove("visible");
+
         this.vista.tarjetaEstadisticas.setAttribute("aria-hidden", "true");
+
     }
 
     gestionarZoom(evento) {
