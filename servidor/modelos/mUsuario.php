@@ -66,7 +66,16 @@
         }
 
         function eliminar($id) {
+            try {
+                $sql = 'DELETE FROM usuarios WHERE idUsuario=' . $id . ';';
+                $res = $this->conexion->query($sql);
+                return true;
+            }
 
+            catch (Exception $e) {
+                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                return false;
+            }
         }
     }
 ?>

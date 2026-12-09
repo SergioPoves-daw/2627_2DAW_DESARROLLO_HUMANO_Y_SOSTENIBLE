@@ -11,8 +11,8 @@
         <li><a href="?controlador=cPartidas">Opciones de partida</a></li>
         <li><a href="?controlador=cRegiones">Opciones de región</a></li>
         <li><a href="?controlador=cRanking">Opciones de ranking</a></li>
-        <li><a href="?controlador=cUsuario">Opciones de usuario</a></li>
-        <li><a href="?controlador=cPreguntas">Opciones de preguntas</a></li>
+        <li><a href="?controlador=cUsuario&metodo=listar">Opciones de usuario</a></li>
+        <li><a href="?controlador=cProblemas&metodo=listar">Opciones de preguntas</a></li>
     </ul>
     <form method="post" action="?controlador=cAdmin&metodo=salir" id="formCerrarSesion">
         <?php require __DIR__ . '/tokenAdmin.php'; ?>
