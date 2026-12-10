@@ -47,10 +47,12 @@ class mMapa
             { id: 19, nombre: "Oceanía", x: 88, y: 80 }
         ];
     }
+
     obtenerRegiones()
     {
         return this.regiones;
     }
+
     configurarDimensiones(ancho, alto, anchoMapa, altoMapa)
     {
         this.anchoContenedor = ancho;
@@ -68,6 +70,7 @@ class mMapa
         this.objetivoY = this.y;
         return {ancho: this.anchoMapa,alto: this.altoMapa};
     }
+
     cambiarZoom(delta, ratonX, ratonY)
     {
         let zoomAnterior = this.zoomObjetivo;
@@ -87,6 +90,7 @@ class mMapa
         this.objetivoY += deltaY;
         this.limitarMovimiento();
     }
+
     limitarMovimiento()
     {
         let ancho = this.anchoMapa * this.zoomObjetivo;
@@ -113,17 +117,12 @@ class mMapa
             this.objetivoY = Math.max(minimoY,Math.min(0, this.objetivoY));
         }
     }
+
     actualizarMovimiento()
     {
         this.zoom +=(this.zoomObjetivo - this.zoom) * this.suavidad;
         this.x +=(this.objetivoX - this.x) * this.suavidad;
         this.y +=(this.objetivoY - this.y) * this.suavidad;
         return {zoom: this.zoom,x: this.x,y: this.y};
-    }
-    obtenerIntervaloBienestar(bienestar)
-    {
-        bienestar = Math.max(0, Math.min(100, bienestar));
-        let intervalo = Math.floor(bienestar / 10) * 10;
-        return intervalo;
     }
 }

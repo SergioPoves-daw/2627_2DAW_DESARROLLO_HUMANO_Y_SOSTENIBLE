@@ -1,7 +1,7 @@
 class vMapa {
     constructor() {
         this.contenedor = document.getElementById("contenedorMapa");
-        this.imagenBienestarGlobal = document.getElementById("imagenBienestarGlobal");
+
         this.mapa = document.getElementById("mapaZoom");
 
         this.imagen = document.getElementById("imagenMapa");
@@ -21,6 +21,7 @@ class vMapa {
         this.porcentajeGlobal = document.getElementById("porcentajeGlobal");
         this.listaEstadisticas = document.getElementById("listaEstadisticas");
     }
+
     mostrarRegiones(regiones) {
         this.botones.innerHTML = "";
         for (let region of regiones) {
@@ -35,26 +36,33 @@ class vMapa {
             this.botones.appendChild(boton);
         }
     }
+
     actualizarMapa(datos) {
         this.mapa.style.transform = "translate(" + datos.x + "px, " + datos.y + "px) scale(" + datos.zoom + ")";
     }
+
     cambiarDimensiones(ancho, alto) {
         this.mapa.style.width = ancho + "px";
         this.mapa.style.height = alto + "px";
     }
+
     obtenerDimensiones() {
         return { ancho: this.contenedor.clientWidth, alto: this.contenedor.clientHeight, anchoImagen: this.imagen.naturalWidth, altoImagen: this.imagen.naturalHeight };
     }
+
     obtenerPosicionRaton(evento) {
         let rect = this.contenedor.getBoundingClientRect();
         return { x: evento.clientX - rect.left, y: evento.clientY - rect.top };
     }
+
     mostrarArrastre() {
         this.contenedor.classList.add("arrastrando");
     }
+
     ocultarArrastre() {
         this.contenedor.classList.remove("arrastrando");
     }
+
     mostrarTarjetas(nombreRegion) {
         this.tituloInfo.textContent = nombreRegion;
         this.contenidoInfo.textContent = "";
@@ -71,80 +79,6 @@ class vMapa {
         this.tarjetaPregunta.classList.remove("visible");
     }
 
-    obtenerEstadoRegion(region) {
-        const estado = String(region.estado ?? "").trim().toLowerCase();
-        if (estado === "completada" || estado === "completado") {
-            const bienestar = Number(region.bienestar_actual ?? region.bienestar_inicial);
-            if (bienestar > 70) return {color: "verde", texto: "Completado bien"};
-            if (bienestar >= 40) return {color: "naranja", texto: "Completado regular"};
-            return {color: "rojo", texto: "Completado mal"};
-        }
-        if (estado === "bloqueada" || estado === "bloqueado") {
-            return {color: "negro", texto: "Bloqueado"};
-        }
-        if (estado === "desbloqueable") return {color: "gris", texto: "Desbloqueable"};
-        if (region.respondidos > 0) return {color: "blanco", texto: "En curso · " + region.respondidos + "/4"};
-        return {color: "blanco", texto: "Desbloqueado"};
-    }
-
-    formatearPuntos(puntos) {
-        return (puntos > 0 ? "+" : "") + puntos.toLocaleString("es-ES") + " puntos";
-    }
-
-    mostrarAvisoPuntos(cambios) {
-        const aviso = document.getElementById("avisoPuntos");
-        clearTimeout(this.temporizadorAviso);
-        const filas = cambios.map(({nombre, puntos}) => {
-            const fila = document.createElement("div");
-            fila.className = "avisoPuntosFila";
-            fila.dataset.signo = puntos > 0 ? "positivo" : puntos < 0 ? "negativo" : "neutro";
-            const cifra = document.createElement("strong");
-            cifra.textContent = this.formatearPuntos(puntos);
-            const region = document.createElement("span");
-            region.textContent = nombre;
-            fila.append(cifra, region);
-            return fila;
-        });
-        if (!filas.length) {
-            const fila = document.createElement("div");
-            fila.className = "avisoPuntosFila";
-            fila.textContent = "0 puntos · Sin cambios de bienestar";
-            filas.push(fila);
-        }
-        aviso.replaceChildren(...filas);
-        this.temporizadorAviso = setTimeout(() => aviso.replaceChildren(), 2000);
-    }
-
-    mostrarHistorial(preguntas, decisiones) {
-        const historial = document.getElementById("historialRespuestas");
-        const lista = document.getElementById("listaRespuestasAnteriores");
-        lista.replaceChildren();
-
-        for (const pregunta of preguntas) {
-            const decision = decisiones[pregunta.idProblema];
-            if (!decision) continue;
-            const opcion = pregunta.opciones.find(respuesta => respuesta.idSolucion === decision.idSolucion);
-            const fila = document.createElement("li");
-            const enunciado = document.createElement("p");
-            enunciado.textContent = pregunta.enunciado;
-            const respuesta = document.createElement("strong");
-            respuesta.textContent = "Elegiste " + opcion.opcion + ". " + opcion.texto;
-            const efectos = document.createElement("p");
-            efectos.textContent = decision.cambios.length
-                ? decision.cambios.map(({nombre, puntos}) => nombre + " · " + this.formatearPuntos(puntos)).join(" / ")
-                : "Sin cambios de bienestar";
-            fila.append(enunciado, respuesta, efectos);
-            lista.append(fila);
-        }
-
-        historial.hidden = lista.childElementCount === 0;
-        if (historial.hidden) historial.open = false;
-    }
-    actualizarBarraBienestar(intervalo, bienestar)
-    {
-        this.imagenBienestarGlobal.src = "img/bienestar_" + intervalo + ".png";
-        this.imagenBienestarGlobal.alt = "Bienestar global: " + bienestar.toFixed(2) + "%";
-    }
     mostrarEstadisticas(regiones) {
         const porcentajes = regiones
             .map(region => Number(region.bienestar_actual ?? region.bienestar_inicial ?? NaN))
@@ -159,9 +93,11 @@ class vMapa {
 
         for (const region of regiones) {
             const tarjeta = document.createElement("article");
-            const estado = this.obtenerEstadoRegion(region);
-            const bloqueada = estado.color === "negro" || estado.color === "gris";
+            const estado = String(region.estado ?? "").trim().toLowerCase();
+            const completada = estado === "completada" || estado === "completado";
+            const bloqueada = estado === "bloqueada" || estado === "bloqueado";
             tarjeta.className = "regionEstadistica";
+            tarjeta.classList.toggle("completada", completada);
             tarjeta.classList.toggle("bloqueada", bloqueada);
 
             const nombre = document.createElement("strong");
@@ -169,8 +105,7 @@ class vMapa {
 
             const indicador = document.createElement("span");
             indicador.className = "estadoRegion";
-            indicador.dataset.bienestar = estado.color;
-            indicador.textContent = estado.texto;
+            indicador.textContent = completada ? "Completado" : bloqueada ? "Bloqueado" : "Desbloqueado";
 
             const bienestar = Number(region.bienestar_actual ?? region.bienestar_inicial ?? NaN);
             const disponible = !bloqueada && Number.isFinite(bienestar);
