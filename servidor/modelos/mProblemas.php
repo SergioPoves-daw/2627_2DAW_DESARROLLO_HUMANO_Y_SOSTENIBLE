@@ -29,14 +29,14 @@
 
         function obtenerProblema($id) {
             $sql = "SELECT 
-                        P.idProblema,
-                        P.idRegion,
-                        P.enunciado,
-                        S.opcion,
-                        S.idSolucion,
-                        S.texto
+                        P.idProblema, -- idProblema de la tabla PROBLEMAS
+                        P.idRegion,   -- idRegion de la tabla PROBLEMAS (Región perteneciente al problema)
+                        P.enunciado,  -- Enunciado del problema de PROBLEMAS
+                        S.opcion,     -- Letra de la opción de una solución de SOLUCIONES
+                        S.idSolucion, -- idSolucion de la solución que coincide de SOLUCIONES
+                        S.texto       -- Enunciado de la solución de SOLUCIONES
                     FROM PROBLEMAS P
-                    LEFT JOIN SOLUCIONES S ON P.idProblema = S.idProblema
+                    INNER JOIN SOLUCIONES S ON P.idProblema = S.idProblema
                     WHERE P.idProblema = ?";
 
             $stmt = $this->conexion->prepare($sql);
@@ -60,6 +60,28 @@
             }
 
             return $problema;
+        }
+
+        function altaProblema($idRegion, $enunciado, $idOpcA, $idOpcB, $idOpcC, $idOpcD) {
+            $this->conexion->begin_transaction();
+
+            try {
+                // Guardar el problema (PROBLEMAS)
+                $sql = "INSERT INTO PROBLEMAS VALUES (?, ?)";
+                $stmt = $this->conexion->prepare($sql);
+                $stmt->bind_param('is', $idRegion, $enunciado);
+                $stmt->execute();
+
+                // Vincular la solución al problema (SOLUCIONES)
+                $sql = "INSERT INTO SOLUCIONES VALUES (?, ?, ?, ?)";
+                $stmt = $this->conexion->prepare($sql);
+                
+            }
+
+            catch (Exception $e) {
+                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                return false;
+            }
         }
     }
 ?>

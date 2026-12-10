@@ -25,7 +25,7 @@ return [
             'cPartidas' => ['listar', 'modificar', 'listarPartidas', 'verPartida', 'jugar'],
             'cRanking' => ['listar'],
             'cUsuario' => ['listar', 'obtenerMod', 'obtenerDel', 'eliminar'],
-            'cProblemas' => ['listar', 'altaProblema', 'modificarProblema']
+            'cProblemas' => ['listar', 'mostrarAltaProblema', 'mostrarModificarProblema']
         ],
 
         // Los formularios envían estas acciones por POST.
@@ -34,7 +34,8 @@ return [
             'cRegiones' => ['modificar'],
             'cPartidas' => ['modificar', 'borrarPartida'],
             'cRanking' => ['borrar'],
-            'cUsuario' => ['registro', 'alta', 'modificar']
+            'cUsuario' => ['registro', 'alta', 'modificar'],
+            'cProblemas' => ['altaProblema', 'modificarProblema']
         ],
     ],
 ];

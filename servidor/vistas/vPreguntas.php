@@ -21,7 +21,7 @@
         <a href="index.php" class="volver">Volver</a>
 
         <aside id="ctn-preguntas" class="contenedorPrincipal">
-            <h2>Preguntas <a href="?controlador=cProblemas&metodo=altaProblema">+ Nueva</a></h2>
+            <h2>Preguntas <a href="?controlador=cProblemas&metodo=mostrarAltaProblema">+ Nueva</a></h2>
             <hr>
             <div id="ctn-lista-preguntas">
                 <?php
@@ -29,7 +29,7 @@
                         echo '<p>' . $pregunta["enunciado"] . '</p>';
 
                         // Si se hace click al botón, se manda al form el modificar con el ID
-                        echo '<a href="?controlador=cProblemas&metodo=modificarProblema&id=' . $pregunta["idProblema"] . '">Modificar</a>';
+                        echo '<a href="?controlador=cProblemas&metodo=mostrarModificarProblema&id=' . $pregunta["idProblema"] . '">Modificar</a>';
                         echo '</br>';
                     }
                 ?>
@@ -45,12 +45,11 @@
             </h2>
             <hr>
 
-            <form action="?controlador=cProblemas&metodo=
-                <?php 
-                    // Si no existe un problema, action = alta. Si hay problema, action = modificar
-                    echo $problema == null ? "altaProblema" : "modificarProblema"; 
-                ?>
-            " method="POST">
+            <?php
+                // Si no existe un problema, action = alta. Si hay problema, action = modificar
+                echo '<form action="index.php?controlador=cProblemas&metodo=' . ($problema == null ? "altaProblema" : "modificarProblema") . '" method="POST">';  
+            ?>
+            
 
                 <?php require __DIR__ . '/tokenAdmin.php'; ?>
                 <input type="hidden" name="idProblema" value="<?php echo $problema["idProblema"] ?? ""; ?>">
@@ -80,10 +79,10 @@
                     foreach ($opciones as $opcion) {
                         echo '<label for="opc' . $opcion . '" class="letra">' . $opcion . '</label>';
 
-                        // Obtener el ID de la solución que ya tiene asignada esta opción
                         $idSolucionActual = $problema["soluciones"][$opcion] ?? "";
 
-                        echo '<select id="opc' . $opcion . '" name="opc' . $opcion . '" ' . ($editable ? "" : "disabled") . '>';
+                        echo '<select id="opc' . $opcion . '" name="opciones[' . $opcion . ']" '
+                            . ($editable ? "" : "disabled") . '>';
 
                         echo '<option value="">Selecciona una solución</option>';
 
@@ -91,7 +90,8 @@
                             foreach ($soluciones[$opcion] as $solucion) {
                                 $seleccionado = ($idSolucionActual == $solucion["idSolucion"]) ? "selected" : "";
 
-                                echo '<option value="' . $solucion["idSolucion"] . '" ' . $seleccionado . '>' . $solucion["texto"] . '</option>';
+                                echo '<option value="' . $solucion["idSolucion"] . '" ' . $seleccionado . '>'
+                                    . $solucion["texto"] . '</option>';
                             }
                         }
 

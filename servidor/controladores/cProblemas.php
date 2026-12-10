@@ -28,7 +28,7 @@
             return $datos;
         }
 
-        function altaProblema() {
+        function mostrarAltaProblema() {
             $modeloP = new mProblemas();
             $modeloR = new mRegiones();
             $modeloS = new mSoluciones();
@@ -50,7 +50,7 @@
             return $datos;
         }
 
-        function modificarProblema() {
+        function mostrarModificarProblema() {
             $modeloP = new mProblemas();
             $modeloR = new mRegiones();
             $modeloS = new mSoluciones();
@@ -72,6 +72,38 @@
             ];
 
             return $datos;
+        }
+
+        function altaProblema() {
+            if (isset($_POST["idRegion"])) $idRegion = $_POST["idRegion"];
+            if (isset($_POST["enunciado"])) $enunciado = trim($_POST["enunciado"]);
+            $opciones = $_POST["opciones"] ?? [];
+
+            $this->vista = "vAviso.php";
+
+            if ($this->validar($idRegion, $enunciado, $opciones)) {
+                $modelo = new mProblemas();
+                $val = $modelo->altaProblema($idRegion, $enunciado, $opciones);
+
+                if ($val) $this->mensaje = "Guardado correctamente";
+                else $this->mensaje = "Error al introducir los datos";
+            }
+
+            else {
+                $this->mensaje = "Error al validar los datos. Asegurate de rellenar todos los campos.";
+            }
+        }
+
+        function modificarProblema() {
+
+        }
+
+        function validar($idRegion, $enunciado, $opciones) {
+            if ($idRegion > 0 && !empty($enunciado) && ($opciones["A"] > 0) && ($opciones["B"] > 0) && ($opciones["C"] > 0) && ($opciones["D"] > 0)) {
+                return true;
+            }
+
+            return false;
         }
     }
 ?>
