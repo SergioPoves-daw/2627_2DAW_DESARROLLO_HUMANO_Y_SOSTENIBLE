@@ -1,0 +1,199 @@
+/* GESTION DE PREGUNTAS, TABLAS Y REGIONES */
+
+#ctn-preguntas {
+    font-size: 1.25rem;
+    margin: 0 1.25rem;
+}
+
+#ctn-preguntas h2 {
+    margin: 0.9375rem;
+}
+
+#ctn-preguntas a {
+    width: 40.0%;
+    font-size: 1.5625rem;
+    background-color: goldenrod;
+    padding: 0.3125rem;
+    border: 0.1875rem solid darkgoldenrod;
+    border-radius: 0.625rem;
+    color: black;
+}
+
+#ctn-lista-preguntas {
+    width: 100%;
+    height: 21rem;
+    float: left;
+    margin: 0 auto;
+    overflow: scroll;
+}
+
+#ctn-crear-pregunta {
+    width: 40.0%;
+    background-color: mediumaquamarine;
+    padding: 0.3125rem;
+    font-size: 1.25rem;
+    border: solid 0.625rem darkcyan;
+    border-radius: 1.25rem;
+    float: right;
+    margin: 0 1.25rem;
+}
+
+#ctn-crear-pregunta h2 {
+    margin: 0.625rem;
+}
+
+#ctn-crear-pregunta form {
+    width: 90.0%;
+    border: none;
+    font-size: 1.25rem;
+}
+
+#ctn-crear-pregunta form h3 {
+    margin: 0.625rem 0 0 0;
+}
+
+#ctn-crear-pregunta form select,
+input {
+    padding: 0.1875rem;
+    margin: 0.1875rem;
+}
+
+#ctn-crear-pregunta form select {
+    background-color: paleturquoise;
+    border: solid 0.0625rem darkturquoise;
+    border-radius: 0.625rem;
+}
+
+#ctn-crear-pregunta form input[type="submit"] {
+    padding: 0.625rem;
+    font-size: 0.9375rem;
+}
+
+#ctn-botones-preguntas {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100.0%;
+    margin: 0.625rem;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+#ctn-botones-preguntas input[type="submit"],
+#cancelar,
+#eliminar {
+    box-sizing: border-box;
+    width: 100.0%;
+    text-align: center;
+    padding: 0.625rem;
+    font-family: "Jersey 15";
+    font-size: 1.25rem;
+    border-radius: 0.625rem;
+}
+
+#ctn-botones-preguntas input[type="submit"] {
+    background-color: limegreen;
+    border: 0.0625rem solid green;
+    font-size: 1.25rem;
+}
+
+#cancelar {
+    background-color: skyblue;
+    border: 0.0625rem solid lightskyblue;
+}
+
+#eliminar {
+    background-color: lightcoral;
+    border: 0.0625rem solid darkred;
+    color: black;
+    text-decoration: none;
+}
+
+.alta {
+    background-color: greenyellow;
+    color: darkgreen;
+    padding: 0.3125rem;
+    margin: 0.625rem;
+    border: solid 0.0625rem green;
+    border-radius: 1.25rem;
+}
+
+table {
+    width: 90.0%;
+    background-image: linear-gradient(to right, #005230, #038166);
+    border-collapse: collapse;
+    color: white;
+    font-size: 1.25rem;
+    margin: 0.625rem auto;
+}
+
+table,
+th,
+td {
+    border: solid 0.125rem black;
+    padding: 0.3125rem;
+}
+
+table a {
+    color: #9DFF90;
+    text-decoration: none;
+    background-color: rgba(0, 0, 0, 0.288);
+    padding: 0.3125rem;
+    border-radius: 0.3125rem;
+}
+
+.acciones {
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.acciones a {
+    flex-shrink: 1;
+    flex-grow: 1;
+}
+
+#ctn-regiones {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-content: space-between;
+    justify-items: center;
+    width: 95.0%;
+    background-color: rgba(0, 0, 0, 0.096);
+    padding: 1.25rem;
+    margin: 0 auto;
+    border: solid 0.3125rem cyan;
+    border-radius: 3.125rem;
+}
+
+.tarjeta-region {
+    background-color: rgba(0, 209, 209, 0.5);
+    padding: 0.9375rem;
+    border: solid 0.125rem rgb(60, 60, 255);
+    border-radius: 1.25rem;
+    color: rgb(14, 1, 90);
+    font-size: 1.25rem;
+    margin: 0.3125rem;
+}
+
+.tarjeta-region h2 {
+    font-size: 1.875rem;
+    text-align: center;
+    margin: 0;
+}
+
+.tarjeta-region a {
+    text-align: center;
+    display: block;
+    width: 100.0%;
+    background-color: blue;
+    color: aquamarine;
+    text-decoration: none;
+    border-radius: 1.25rem;
+}
+
+

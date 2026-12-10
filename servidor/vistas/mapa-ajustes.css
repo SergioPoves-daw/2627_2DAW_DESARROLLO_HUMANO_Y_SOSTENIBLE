@@ -1,0 +1,159 @@
+/* AJUSTES DEL MAPA */
+
+#cabeceraMapa {
+    box-sizing: border-box;
+}
+
+.paginaMapa #cabeceraMapa {
+    justify-content: space-between;
+}
+
+.tarjetaMapa div,
+#tarjetaEstadisticas div {
+    box-sizing: border-box;
+}
+
+.tarjetaMapa .contenidoInfo,
+.tarjetaMapa .banderas,
+.tarjetaMapa .respuestas {
+    width: 100.0%;
+}
+
+#tarjetaEstadisticas .bienestarGlobal {
+    width: 100.0%;
+}
+
+
+/* TABLETS */
+
+@media (max-width: 64rem) {
+
+    #ctn-regiones {
+        grid-template-columns: repeat(2, 1fr);
+        box-sizing: border-box;
+    }
+
+    #titulo {
+        width: 80.0%;
+    }
+
+    .tarjetaMapa {
+        width: 30.0%;
+    }
+
+    #tarjetaEstadisticas {
+        width: 40.0%;
+    }
+
+}
+
+
+/* MOVILES */
+
+@media (max-width: 37.5rem) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    main:not(#contenedorMapa) div {
+        width: 90.0%;
+    }
+
+    aside,
+    form,
+    ul,
+    #formCerrarSesion,
+    .mensajeConfirmacion {
+        width: 90.0%;
+        box-sizing: border-box;
+        float: none;
+    }
+
+    #titulo {
+        width: 95.0%;
+    }
+
+    .botonPrincipal {
+        width: 85.0%;
+    }
+
+    .botonSecundario {
+        width: 15.0%;
+    }
+
+    #ctn-regiones {
+        grid-template-columns: 1fr;
+    }
+
+    #ctn-lista-preguntas,
+    #ctn-crear-pregunta,
+    #guiaBotones,
+    #guiaBotones + section {
+        width: 90.0%;
+        box-sizing: border-box;
+        float: none;
+        margin: 1rem auto;
+    }
+
+    #ctn-botones-preguntas,
+    .acciones {
+        flex-wrap: wrap;
+    }
+
+    table {
+        display: block;
+        max-width: 95.0%;
+        overflow-x: auto;
+    }
+
+    #barra,
+    .barra {
+        width: 55.0%;
+    }
+
+    .tarjetaMapa {
+        top: 20.0%;
+        width: 46.0%;
+        min-width: 0;
+        min-height: 0;
+        max-height: 75vh;
+        padding: 0.5rem;
+    }
+
+    .tarjetaIzquierda {
+        left: 2.0%;
+    }
+
+    .tarjetaDerecha {
+        right: 2.0%;
+    }
+
+    .tituloTarjeta,
+    .enunciadoPregunta {
+        font-size: 1rem;
+    }
+
+    .contenidoInfo {
+        min-height: 0;
+        font-size: 0.875rem;
+    }
+
+    .respuestaCaja {
+        font-size: 0.875rem;
+        padding: 0.375rem;
+    }
+
+    #tarjetaEstadisticas {
+        top: 16.0%;
+        right: 2.0%;
+        width: 90.0%;
+        min-width: 0;
+        height: 80vh;
+        max-height: none;
+        padding: 0.6875rem;
+    }
+
+}
+
+

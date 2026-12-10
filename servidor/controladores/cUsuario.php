@@ -63,7 +63,7 @@
         public function modificar() {
             $this->vista = "vAviso.php";
 
-            if (isset($_GET["id"] && isset($_POST["nombre"] && isset($_POST["contrasena"]) && isset["rol"]))) {
+            if (isset($_GET["id"]) && isset($_POST["nombre"]) && isset($_POST["contrasena"]) && isset($_POST["rol"])) {
                 $val = $this->modelo->modificar($_GET['id'], $_POST['nombre'], $_POST['contrasena'], $_POST["rol"]);
 
                 if ($val) $this->mensaje = "Modificado correctamente";
@@ -71,7 +71,7 @@
             }
 
             else {
-                $this->mensaje = "Los datos no son válidos"
+                $this->mensaje = "Los datos no son válidos";
             }
         }
 

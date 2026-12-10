@@ -1,0 +1,89 @@
+/* FORMULARIOS Y CONFIRMACIONES */
+
+form,
+ul {
+    width: 40.0%;
+    background-color: mediumaquamarine;
+    padding: 1.25rem;
+    margin: 0 auto;
+    font-size: 1.875rem;
+    border: solid 0.625rem darkcyan;
+    border-radius: 1.25rem;
+}
+
+ul li {
+    list-style: none;
+}
+
+hr {
+    padding: 0.125rem;
+    background-color: white;
+    border: none;
+    border-radius: 0.625rem;
+    margin: 0;
+}
+
+input,
+select {
+    width: 70.0%;
+}
+
+input[type="submit"],
+#formCerrarSesion button {
+    width: 100.0%;
+    background-color: paleturquoise;
+    padding: 0.3125rem;
+    font-family: "Jersey 15";
+    font-size: 1.875rem;
+    border: solid 0.1875rem darkcyan;
+    border-radius: 0.625rem;
+}
+
+#formCerrarSesion {
+    width: 40.0%;
+    background-color: transparent;
+    margin: 0 auto;
+    font-size: 1.875rem;
+    border: none;
+    border-radius: 1.25rem;
+}
+
+.mensajeConfirmacion {
+    text-align: center;
+    width: 40.0%;
+    background-color: darkred;
+    padding: 0.625rem;
+    border: solid 0.1875rem red;
+    border-radius: 1.25rem;
+    color: white;
+    font-size: 1.5625rem;
+    margin: 0 auto;
+}
+
+.mensajeConfirmacion a {
+    display: inline-block;
+    color: lightpink;
+    background-color: brown;
+    border-radius: 1.875rem;
+    width: 40.0%;
+    text-decoration: none;
+}
+
+#registro {
+    display: block;
+    width: 40.0%;
+    background-color: paleturquoise;
+    padding: 0.3125rem;
+    font-family: "Jersey 15";
+    font-size: 1.875rem;
+    border: solid 0.1875rem darkcyan;
+    border-radius: 0.625rem;
+    text-align: center;
+    margin: 1rem auto;
+}
+
+#jugar {
+    background-color: transparent;
+    border: none;
+    margin-top: 2rem;
+}

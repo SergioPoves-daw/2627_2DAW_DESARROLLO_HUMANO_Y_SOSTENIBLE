@@ -1,12 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&family=Pixelify+Sans:wght@400..700&display=swap');
 
 
-
 /* ESTILOS GENERALES */
 
 html {
     width: 100.0%;
-    font-size: 100.0%;
 }
 
 body {
@@ -16,10 +14,10 @@ body {
     background-repeat: no-repeat;
     margin: 0;
     font-family: "Jersey 15", sans-serif;
-    max-height: 100vh;
+    min-height: 100vh;
 }
 
-body.paginaMapa, body:has(#ctnBotonesPrincipales) {
+body.paginaMapa {
     background-image: url("img/fondo1.gif"), url("img/fondo.gif");
 }
 
@@ -32,13 +30,13 @@ header {
 h1 {
     font-size: 3.75rem;
     text-align: center;
-    background-image: linear-gradient(to right, darkblue, rgb(59, 0, 59));
+    background-image: linear-gradient(to right, rgb(233, 217, 1), rgb(215, 2, 215));
     background-clip: text;
     color: transparent;
     -webkit-background-clip: text;
 }
 
-main:not(#contenedorMapa) div {
+main div {
     width: 59.3031875463306152705707931801334321719792%;
     margin: 0 auto;
 }
@@ -77,7 +75,8 @@ a {
 
 /* FORMULARIOS Y CONFIRMACIONES */
 
-form, ul {
+form,
+ul {
     width: 40.0%;
     background-color: mediumaquamarine;
     padding: 1.25rem;
@@ -85,10 +84,6 @@ form, ul {
     font-size: 1.875rem;
     border: solid 0.625rem darkcyan;
     border-radius: 1.25rem;
-}
-
-#jugar {
-    margin-top: 2rem;
 }
 
 ul li {
@@ -103,11 +98,13 @@ hr {
     margin: 0;
 }
 
-input, select {
+input,
+select {
     width: 70.0%;
 }
 
-input[type="submit"], #formCerrarSesion button {
+input[type="submit"],
+#formCerrarSesion button {
     width: 100.0%;
     background-color: paleturquoise;
     padding: 0.3125rem;
@@ -124,19 +121,6 @@ input[type="submit"], #formCerrarSesion button {
     font-size: 1.875rem;
     border: none;
     border-radius: 1.25rem;
-}
-
-#registro {
-    display: block;
-    width: 40.0%;
-    background-color: paleturquoise;
-    padding: 0.3125rem;
-    font-family: "Jersey 15";
-    font-size: 1.875rem;
-    border: solid 0.1875rem darkcyan;
-    border-radius: 0.625rem;
-    text-align: center;
-    margin: 1rem auto;
 }
 
 .mensajeConfirmacion {
@@ -186,7 +170,7 @@ input[type="submit"], #formCerrarSesion button {
 
 .botonPrincipal img {
     width: 100.0%;
-    aspect-ratio: 600 / 130;
+    aspect-ratio:4.6153846154;
     object-fit: contain;
     display: block;
     -webkit-user-drag: none;
@@ -201,32 +185,6 @@ input[type="submit"], #formCerrarSesion button {
     content: url("img/continuar_pulsado.png");
 }
 
-    #ctn-lista-preguntas {
-        float: left;
-        width: 100%;
-        height: 330px;
-        overflow-y: auto; /* Scroll */
-    }
-
-
-    #ctn-crear-pregunta {
-        width: 40%;
-        background-color: mediumaquamarine;
-        padding: 5px;
-        font-size: 20px;
-        border: solid 10px darkcyan;
-        border-radius: 20px;
-        float: right;
-        margin: 0 20px;
-    }
-
-    #ctnBotonesSecundarios {
-        display: flex;
-        flex-direction: row;
-        justify-content: flex-end;
-        gap: 0.625rem;
-    }
-
 .botonPrincipal:active img[src="img/opc.png"] {
     content: url("img/opc_pulsado.png");
 }
@@ -235,10 +193,17 @@ input[type="submit"], #formCerrarSesion button {
     transform: scale(0.97);
 }
 
+#ctnBotonesSecundarios {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 0.625rem;
+}
+
 .botonSecundario {
     width: 5.9303187546330615270570793180133432171979%;
     padding: 0.3706449221645663454410674573758339510748%;
-    margin: 0 0.7412898443291326908821349147516679021497%;
+    margin: 0.0% 0.7412898443291326908821349147516679021497%;
     cursor: pointer;
     user-select: none;
 }
@@ -295,6 +260,11 @@ input[type="submit"], #formCerrarSesion button {
     color: black;
 }
 
+#ctn-lista-preguntas {
+    float: left;
+    margin: 0 auto;
+}
+
 #ctn-crear-pregunta {
     width: 40.0%;
     background-color: mediumaquamarine;
@@ -320,7 +290,8 @@ input[type="submit"], #formCerrarSesion button {
     margin: 0.625rem 0 0 0;
 }
 
-#ctn-crear-pregunta form select, #ctn-crear-pregunta form input {
+#ctn-crear-pregunta form select,
+input {
     padding: 0.1875rem;
     margin: 0.1875rem;
 }
@@ -347,7 +318,9 @@ input[type="submit"], #formCerrarSesion button {
     flex-shrink: 1;
 }
 
-#ctn-botones-preguntas input[type="submit"], #cancelar, #eliminar {
+#ctn-botones-preguntas input[type="submit"],
+#cancelar,
+#eliminar {
     box-sizing: border-box;
     width: 100.0%;
     text-align: center;
@@ -386,14 +359,16 @@ input[type="submit"], #formCerrarSesion button {
 
 table {
     width: 90.0%;
-    background-image: linear-gradient(to right,#005230, #038166);
+    background-image: linear-gradient(to right, #005230, #038166);
     border-collapse: collapse;
     color: white;
     font-size: 1.25rem;
     margin: 0.625rem auto;
 }
 
-table, th, td {
+table,
+th,
+td {
     border: solid 0.125rem black;
     padding: 0.3125rem;
 }
@@ -420,6 +395,7 @@ table a {
 }
 
 #ctn-regiones {
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     justify-content: space-between;
@@ -461,32 +437,91 @@ table a {
 
 /* GUIA */
 
+body.paginaGuia {
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.paginaGuia header {
+
+    padding: 1rem 0;
+
+}
+
+.paginaGuia h1 {
+
+    font-size: 3.75rem;
+    margin: 0.5rem 0;
+
+}
+
+.paginaGuia main {
+
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0 1rem 3rem;
+    box-sizing: border-box;
+
+}
+
 #guiaBotones {
+
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    float: left;
+    grid-template-columns: 20.0% 80.0%;
+    align-items: center;
     color: white;
     width: 45.0%;
-    margin: 1.25rem;
+    margin: 0;
     font-size: 1.8rem;
     border-right: solid 0.3125rem white;
+    box-sizing: border-box;
+    padding-right: 1.25rem;
+    row-gap: 1rem;
+
+}
+
+#guiaBotones p {
+
+    margin: 0;
+    line-height: 1.2;
+
 }
 
 #guiaBotones + section {
-    float: right;
+
     color: white;
     width: 45.0%;
-    font-size: 2rem;
+    font-size: 1.75rem;
     text-align: center;
-    margin: 1.25rem;
+    margin: 0;
+    line-height: 1.2;
+
 }
 
-#guiaBotones div {
-    width: 15.0%;
+#guiaBotones + section p {
+
+    margin: 0;
+
+}
+
+.paginaGuia #guiaBotones div {
+
+    width: 50.0%;
+    max-width: 3rem;
+    margin: 0 auto;
+
 }
 
 #guiaBotones div img {
+
     width: 100.0%;
+    display: block;
+
 }
 
 
@@ -506,46 +541,58 @@ table a {
     margin: 1.25rem;
 }
 
-#casa, #estadisticas, .casa, .estadisticas {
+#casa,
+#estadisticas,
+.casa,
+.estadisticas {
     width: 4.4477390659747961452928094885100074128984%;
     min-width: 2.5rem;
-    max-width: 3.75rem;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1;
     padding: 0.3125rem;
     border-radius: 1.25rem;
     margin-top: 0.625rem;
 }
 
-#casa img, #estadisticas img, .casa img, .estadisticas img {
+#casa img,
+#estadisticas img,
+.casa img,
+.estadisticas img {
     width: 100.0%;
     -webkit-user-drag: none;
 }
 
-#casa, .casa {
+#casa,
+.casa {
     background-color: red;
     border: 0.3125rem solid darkred;
 }
 
-#estadisticas, .estadisticas {
+#estadisticas,
+.estadisticas {
     float: right;
     background-color: goldenrod;
     border: 0.3125rem solid orangered;
 }
 
-#barra, .barra {
+#barra,
+.barra {
     width: 29.6515937731653076352853965900667160859896%;
-    max-width: 25rem;
+}
+
+#barra img,
+.barra img {
+    width: 100.0%;
+}
+
+#barra,
+.barra {
     border-radius: 2.5rem;
     margin-top: 1.25rem;
 }
 
-#barra img, .barra img {
-    width: 100.0%;
-    height: auto;
-}
-
-html:has(body.paginaMapa), body.paginaMapa {
+html:has(body.paginaMapa),
+body.paginaMapa {
     width: 100.0%;
     height: 100.0%;
     margin: 0;
@@ -553,49 +600,37 @@ html:has(body.paginaMapa), body.paginaMapa {
     overscroll-behavior: none;
 }
 
-.paginaMapa header, .paginaMapa #cabeceraMapa {
+.paginaMapa header,
+.paginaMapa #cabeceraMapa {
     position: absolute;
     top: 0;
     left: 0;
-
     width: 100.0%;
-
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
+    justify-content: center;
     background: transparent;
-
     z-index: 10;
     pointer-events: none;
-
     margin: 0;
 }
 
-.paginaMapa header a, .paginaMapa header button {
+.paginaMapa header a,
+.paginaMapa header button {
     pointer-events: auto;
 }
 
 #contenedorMapa {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-
+    inset: 0;
     width: 100.0%;
     height: 100.0%;
-
     margin: 0;
-
     padding: 0;
-
     overflow: hidden;
-
     cursor: grab;
     user-select: none;
     touch-action: none;
-
     z-index: 1;
 }
 
@@ -603,11 +638,8 @@ html:has(body.paginaMapa), body.paginaMapa {
     position: absolute;
     top: 0;
     left: 0;
-
     margin: 0;
-
     padding: 0;
-
     transform-origin: 0 0;
     will-change: transform;
 }
@@ -622,45 +654,31 @@ html:has(body.paginaMapa), body.paginaMapa {
 
 #botonesRegiones {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-
+    inset: 0;
     width: 100.0%;
     height: 100.0%;
-
     margin: 0;
-
     padding: 0;
     pointer-events: none;
 }
 
 .botonRegion {
     position: absolute;
-
     width: 32px;
     height: 32px;
-
     padding: 0;
     border: none;
-
     background-color: transparent;
-
     background-image: url("img/botonesMapa.png");
     background-repeat: no-repeat;
     background-size: 132.4px 90.5px;
     background-position: -6.6px -5.5px;
-
     transform: translate(-50.0%, -50.0%);
-
     image-rendering: pixelated;
-
     cursor: pointer;
     pointer-events: auto;
-
     transition: filter 0.15s ease,
-                transform 0.1s ease;
+        transform 0.1s ease;
 }
 
 .botonRegion:hover {
@@ -671,38 +689,30 @@ html:has(body.paginaMapa), body.paginaMapa {
     transform: translate(-50.0%, -50.0%) scale(0.9);
 }
 
-#contenedorMapa.arrastrando, #contenedorMapa.arrastrando .botonRegion {
+#contenedorMapa.arrastrando,
+#contenedorMapa.arrastrando .botonRegion {
     cursor: grabbing;
 }
 
 .tarjetaMapa {
     position: fixed;
     top: 31.0%;
-
     z-index: 20;
-
     width: 20.0148257968865826538176426982950333580429%;
-    max-width: 18rem;
-    min-height: 0;
-    max-height: 65.0%;
+    min-width: 15rem;
+    max-height: 65vh;
     overflow-y: auto;
-
+    touch-action: pan-y;
+    min-height: 25rem;
     background-color: #232a85;
     border: 0.3125rem solid #0f144d;
-
     border-radius: 1.125rem;
-
     box-sizing: border-box;
-
     padding: 0.875rem;
-
     color: white;
-
     font-family: "Pixelify Sans", sans-serif;
-
     opacity: 0;
     pointer-events: none;
-
     transition: transform 0.45s ease, opacity 0.45s ease;
 }
 
@@ -737,14 +747,12 @@ html:has(body.paginaMapa), body.paginaMapa {
 }
 
 .contenidoInfo {
-    width: 100.0%;
-    min-height: 10rem;
+    min-height: 12.5rem;
     font-size: 1rem;
     line-height: 1.5;
 }
 
 .banderas {
-    width: 100.0%;
     display: flex;
     gap: 1.125rem;
     margin-top: 1.375rem;
@@ -752,8 +760,7 @@ html:has(body.paginaMapa), body.paginaMapa {
 }
 
 .banderas img {
-    width: 21.5517241379310344827586206896551724137931%;
-    max-width: 3.125rem;
+    width: 3.125rem;
     height: auto;
     image-rendering: pixelated;
 }
@@ -765,7 +772,6 @@ html:has(body.paginaMapa), body.paginaMapa {
 }
 
 .respuestas {
-    width: 100.0%;
     display: flex;
     flex-direction: column;
     gap: 0.625rem;
@@ -774,25 +780,17 @@ html:has(body.paginaMapa), body.paginaMapa {
 .respuestaCaja {
     width: 100.0%;
     min-height: 3rem;
-
     border-radius: 0.875rem;
     border: 0.25rem solid #0f144d;
-
     background-color: #74a9e8;
-
     color: #0f144d;
-
     font-family: "Pixelify Sans", sans-serif;
     font-size: 1.0625rem;
     font-weight: 700;
     text-align: left;
-
     padding: 0.5rem 0.625rem;
-
     box-sizing: border-box;
-
     cursor: pointer;
-
     transition: filter 0.15s ease, transform 0.1s ease;
 }
 
@@ -807,7 +805,8 @@ html:has(body.paginaMapa), body.paginaMapa {
 
 /* COMPATIBILIDAD CON BOTONES DE MOCKUPS ANTIGUOS */
 
-.botones :hover, .botones2 :hover {
+.botones :hover,
+.botones2 :hover {
     transform: translateY(-0.3125rem);
     cursor: pointer;
 }
@@ -847,166 +846,1409 @@ html:has(body.paginaMapa), body.paginaMapa {
     transform: translateY(0.3125rem);
 }
 
+/* BOTON ESTADISTICAS */
 
-/* ADAPTACION A TABLET Y MOVIL */
+#estadisticas button {
+    display: block;
+    width: 100.0%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+#tarjetaEstadisticas {
+    position: fixed;
+    z-index: 30;
+    top: 16.0%;
+    right: 0.875rem;
+    width: 28.9103039288361749444032616753150481838398%;
+    height: 72vh;
+    box-sizing: border-box;
+    padding: 0.875rem;
+    color: #fff;
+    font-family: "Pixelify Sans", sans-serif;
+    background: #f39a00;
+    border: 0.375rem solid #a84200;
+    border-radius: 1.125rem;
+    box-shadow: 0 0 0 0.25rem #ffcf00;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(115.0%);
+    transition: transform .45s ease, opacity .45s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-width: 96.0%;
+    max-height: 38.75rem;
+    touch-action: pan-y;
+    min-width: 18rem;
+}
+
+#tarjetaEstadisticas.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.bienestarGlobal {
+    text-align: center;
+    padding: 0.625rem;
+    margin-bottom: 0.75rem;
+    color: #542400;
+    background: #ffd34e;
+    border: 0.25rem solid #a84200;
+    border-radius: 0.75rem;
+}
+
+.bienestarGlobal h3,
+.bienestarGlobal p {
+    margin: 0.25rem;
+}
+
+.regionEstadistica {
+    margin: 0 0 0.625rem;
+    padding: 0.625rem;
+    color: #fff;
+    background: #f39a00;
+    border: 0.25rem solid #a84200;
+    border-radius: 0.75rem;
+}
+
+.regionEstadistica strong {
+    display: block;
+    font-size: 1.0625rem;
+}
+
+.regionEstadistica .porcentaje {
+    margin-top: 0.3125rem;
+    font-size: 1.375rem;
+    font-weight: bold;
+}
+
+.regionEstadistica.bloqueada {
+    color: #d3d3d3;
+    background: #777;
+    border-color: #555;
+}
+
+.regionEstadistica.bloqueada .porcentaje {
+    visibility: hidden;
+}
+
+#tarjetaEstadisticas>.tituloTarjeta {
+    flex: 0 0 auto;
+    font-size: 1.5rem;
+}
+
+#tarjetaEstadisticas>.lineaTarjeta {
+    flex: 0 0 auto;
+    margin: 0.5rem 0 0.75rem;
+}
+
+#tarjetaEstadisticas .bienestarGlobal {
+    flex: 0 0 auto;
+    margin: 0 0 0.75rem;
+    padding: 0.5rem;
+}
+
+#tarjetaEstadisticas .bienestarGlobal h3 {
+    font-size: 1.1875rem;
+}
+
+#tarjetaEstadisticas .bienestarGlobal p {
+    font-size: 1.75rem;
+    line-height: 1.1;
+}
+
+#tarjetaEstadisticas #listaEstadisticas {
+    flex: 1 1 0;
+    width: 100.0%;
+    min-height: 0;
+    height: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 0.5rem 0 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #a84200 #ffd34e;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    display: block;
+    max-height: 100.0%;
+}
+
+#tarjetaEstadisticas #listaEstadisticas::-webkit-scrollbar {
+    width: 0.625rem;
+}
+
+#tarjetaEstadisticas #listaEstadisticas::-webkit-scrollbar-track {
+    background: #ffd34e;
+    border-radius: 0.625rem;
+}
+
+#tarjetaEstadisticas #listaEstadisticas::-webkit-scrollbar-thumb {
+    background: #a84200;
+    border: 0.125rem solid #ffd34e;
+    border-radius: 0.625rem;
+}
+
+#tarjetaEstadisticas .regionEstadistica {
+    width: 100.0%;
+    box-sizing: border-box;
+    margin: 0 0 0.5625rem;
+    padding: 0.5625rem 0.75rem;
+    text-align: left;
+}
+
+#tarjetaEstadisticas .regionEstadistica strong {
+    font-size: 1.0625rem;
+    line-height: 1.2;
+}
+
+#tarjetaEstadisticas .regionEstadistica .porcentaje {
+    margin-top: 0.25rem;
+    font-size: 1.3125rem;
+    text-align: right;
+}
+
+/* AJUSTES DEL MAPA */
+
+#cabeceraMapa {
+    box-sizing: border-box;
+}
+
+.paginaMapa #cabeceraMapa {
+    justify-content: space-between;
+}
+
+.tarjetaMapa div,
+#tarjetaEstadisticas div {
+    box-sizing: border-box;
+}
+
+.tarjetaMapa .contenidoInfo,
+.tarjetaMapa .banderas,
+.tarjetaMapa .respuestas {
+    width: 100.0%;
+}
+
+#tarjetaEstadisticas .bienestarGlobal {
+    width: 100.0%;
+}
+
+
+/* TABLETS */
 
 @media (max-width: 64rem) {
-    #titulo, main:not(#contenedorMapa) > div {
-        width: 75.0%;
-    }
-
-    form, ul, aside, #formCerrarSesion, .mensajeConfirmacion {
-        width: 70.0%;
-    }
 
     #ctn-regiones {
         grid-template-columns: repeat(2, 1fr);
+        box-sizing: border-box;
     }
 
-    #ctn-crear-pregunta {
-        width: 42.0%;
-    }
-
-    #ctn-lista-preguntas {
-        width: 100.0%;
-    }
-
-    .botonSecundario {
-        width: 9.0%;
+    #titulo {
+        width: 80.0%;
     }
 
     .tarjetaMapa {
-        width: 27.0%;
+        width: 30.0%;
     }
 
+    #tarjetaEstadisticas {
+        width: 40.0%;
+    }
+
+}
+
+
+/* MOVILES */
+
+@media (max-width: 37.5rem) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    main:not(#contenedorMapa) div {
+        width: 90.0%;
+    }
+
+    aside,
+    form,
+    ul,
+    #formCerrarSesion,
+    .mensajeConfirmacion {
+        width: 90.0%;
+        box-sizing: border-box;
+        float: none;
+    }
+
+    #titulo {
+        width: 95.0%;
+    }
+
+    .botonPrincipal {
+        width: 85.0%;
+    }
+
+    .botonSecundario {
+        width: 15.0%;
+    }
+
+    #ctn-regiones {
+        grid-template-columns: 1fr;
+    }
+
+    #ctn-lista-preguntas,
+    #ctn-crear-pregunta,
+    #guiaBotones,
+    #guiaBotones + section {
+        width: 90.0%;
+        box-sizing: border-box;
+        float: none;
+        margin: 1rem auto;
+    }
+
+    #ctn-botones-preguntas,
     .acciones {
         flex-wrap: wrap;
     }
 
-    .tarjeta-region {
-        min-width: 0;
-        overflow-wrap: anywhere;
-    }
-}
-
-@media (max-width: 48rem) {
-    h1 {
-        font-size: 2.25rem;
-    }
-
-    #titulo, main:not(#contenedorMapa) > div {
-        width: 90.0%;
-    }
-
-    .botonPrincipal {
-        width: 75.0%;
-    }
-
-    .botonSecundario {
-        width: 13.0%;
-    }
-
-    form, ul, aside, #formCerrarSesion, .mensajeConfirmacion {
-        width: 90.0%;
-        box-sizing: border-box;
-        font-size: 1.25rem;
-        float: none;
-    }
-
-    input, select {
-        max-width: 100.0%;
-        box-sizing: border-box;
-    }
-
-    input[type="submit"], #formCerrarSesion button {
-        font-size: 1.25rem;
-    }
-
-    #ctn-crear-pregunta, #guiaBotones, #guiaBotones + section {
-        width: 94.0%;
-        float: none;
-        margin: 1rem auto;
-        box-sizing: border-box;
-    }
-
-    #guiaBotones {
-        border-right: none;
-    }
-
-    #ctn-botones-preguntas {
-        flex-wrap: wrap;
-        margin: 0;
-    }
-
     table {
         display: block;
-        overflow-x: auto;
         max-width: 95.0%;
-        font-size: 1rem;
+        overflow-x: auto;
     }
 
-    #ctn-regiones {
-        box-sizing: border-box;
-        padding: 1rem;
-        gap: 0.5rem;
-    }
-
-    .tarjeta-region {
-        min-width: 0;
-        overflow-wrap: anywhere;
-    }
-
-    #mapa {
-        width: 95.0%;
-    }
-
-    #barra, .barra {
+    #barra,
+    .barra {
         width: 55.0%;
     }
 
     .tarjetaMapa {
+        top: 20.0%;
         width: 46.0%;
-        top: auto;
-        bottom: 1.0%;
-        max-height: 65.0%;
+        min-width: 0;
+        min-height: 0;
+        max-height: 75vh;
         padding: 0.5rem;
     }
 
     .tarjetaIzquierda {
-        left: 1.0%;
+        left: 2.0%;
     }
 
     .tarjetaDerecha {
-        right: 1.0%;
+        right: 2.0%;
     }
 
-    .tituloTarjeta {
-        font-size: 1.25rem;
-    }
-
-    .enunciadoPregunta, .respuestaCaja {
+    .tituloTarjeta,
+    .enunciadoPregunta {
         font-size: 1rem;
     }
 
     .contenidoInfo {
         min-height: 0;
+        font-size: 0.875rem;
     }
 
-    .banderas {
-        gap: 0.5rem;
+    .respuestaCaja {
+        font-size: 0.875rem;
+        padding: 0.375rem;
     }
+
+    #tarjetaEstadisticas {
+        top: 16.0%;
+        right: 2.0%;
+        width: 90.0%;
+        min-width: 0;
+        height: 80vh;
+        max-height: none;
+        padding: 0.6875rem;
+    }
+
 }
 
-@media (max-width: 30rem) {
-    #ctn-regiones {
-        grid-template-columns: 1fr;
+
+/* PAGINA DE INICIO */
+
+body.paginaInicio {
+
+    display: flex;
+    flex-direction: column;
+
+    background-image: url("img/fondo.gif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    height: 100vh;
+    overflow: hidden;
+
+}
+
+.paginaInicio header {
+
+    justify-content: flex-start;
+    padding-top: 1rem;
+
+}
+.paginaInicio #titulo {
+
+    width: 45.0%;
+    margin: 0 0 0 2.5%;
+
+}
+
+#inicioContenido {
+
+    width: 100.0%;
+    flex: 1;
+    min-height: 0;
+    padding: 1rem 0;
+    box-sizing: border-box;
+
+}
+
+.paginaInicio #ctnBotonesPrincipales {
+
+    float: left;
+    width: 50.0%;
+    margin: 0;
+    padding-top: 1rem;
+    box-sizing: border-box;
+
+}
+
+.paginaInicio .botonPrincipal {
+
+    width: 70.0%;
+    margin: 0 auto 1.25rem;
+    cursor: pointer;
+
+}
+
+.paginaInicio footer {
+
+    padding: 0.75rem 1rem;
+
+}
+
+/* MINIRANKING */
+
+#miniRanking {
+
+    float: right;
+    width: 37.5157629255989911727616645649432534678436%;
+    margin: 1rem 11.0340479192938209331651954602774274905422% 0 0;
+    font-family: "Pixelify Sans", sans-serif;
+    text-align: center;
+
+}
+
+#miniRanking .marcoRanking {
+
+    width: 100.0%;
+    box-sizing: border-box;
+    padding: 0.75rem;
+    background-color: #111d36;
+    border: 0.5rem ridge #548fc8;
+    border-radius: 1.25rem;
+    box-shadow: 0 0.375rem 0 #08152c;
+
+}
+
+#tituloRanking {
+
+    color: #fff1bd;
+    font-size: 2rem;
+    margin: 0 0 0.625rem;
+
+}
+
+#tablaMiniRanking {
+
+    display: table;
+    width: 100.0%;
+    max-width: 100.0%;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-collapse: separate;
+    border-spacing: 0.1875rem 0.25rem;
+    font-size: 1.25rem;
+    color: white;
+    table-layout: fixed;
+    text-shadow: 0.0625rem 0.125rem #111827;
+
+}
+
+#tablaMiniRanking th,
+#tablaMiniRanking td {
+
+    padding: 0.625rem 0.25rem;
+    border: 0.0625rem solid #a8c6e7;
+    border-radius: 0.375rem;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+
+}
+
+#tablaMiniRanking th {
+
+    background: linear-gradient(#467eb9, #254a7b);
+    font-size: 1rem;
+
+}
+
+#tablaMiniRanking th:first-child {
+
+    width: 12.0%;
+
+}
+
+#tablaMiniRanking th:nth-child(2) {
+
+    width: 24.0%;
+
+}
+
+#tablaMiniRanking th:nth-child(3) {
+
+    width: 38.0%;
+
+}
+
+#tablaMiniRanking th:last-child {
+
+    width: 26.0%;
+
+}
+
+#tablaMiniRanking .oro {
+
+    background: linear-gradient(#c9953e, #8b581b);
+
+}
+
+#tablaMiniRanking .plata {
+
+    background: linear-gradient(#879bb9, #465b7c);
+
+}
+
+#tablaMiniRanking .bronce {
+
+    background: linear-gradient(#b77b49, #784322);
+
+}
+
+.puestoRanking {
+
+    display: inline-block;
+    padding: 0.1875rem;
+    border: 0.125rem solid #f5dfb1;
+    border-radius: 50.0%;
+    background-color: #263248;
+
+}
+
+#miniRanking .barraRanking {
+
+    position: relative;
+    width: 95.0%;
+    height: 1.75rem;
+    margin: 0 auto;
+    background-color: #15243f;
+    border: 0.125rem solid #344d6a;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-sizing: border-box;
+
+}
+
+#miniRanking .rellenoRanking {
+
+    height: 100.0%;
+    margin: 0;
+    background: linear-gradient(#a8e46e, #54a338);
+    border-radius: 1rem;
+
+}
+
+.barraRanking span {
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100.0%;
+    line-height: 1.5rem;
+    font-weight: bold;
+
+}
+
+.verRanking {
+
+    display: inline-block;
+    padding: 0.5rem 1.75rem;
+    background-color: #424f79;
+    color: white;
+    font-family: "Jersey 15", sans-serif;
+    font-size: 1.5rem;
+    text-decoration: none;
+    border-radius: 0 0 1.25rem 1.25rem;
+
+}
+
+.verRanking:hover {
+
+    background-color: #526896;
+
+}
+
+
+/* INICIO EN TABLETS Y MOVILES */
+
+@media (max-width: 64rem) {
+
+    .paginaInicio header {
+
+        padding-top: 1.5rem;
+
     }
 
-    .botonPrincipal {
+    #tituloRanking {
+
+        font-size: 1.5rem;
+
+    }
+
+    #tablaMiniRanking {
+
+        font-size: 1rem;
+
+    }
+
+    #tablaMiniRanking th {
+
+        font-size: 0.875rem;
+
+    }
+
+}
+
+@media (max-width: 48rem) {
+
+    .paginaInicio header {
+
+        justify-content: center;
+
+    }
+
+    .paginaInicio #titulo {
+
         width: 90.0%;
+        margin: 0 auto;
+
     }
 
-    .tarjetaMapa {
-        width: 48.0%;
+    .paginaInicio #ctnBotonesPrincipales,
+    #miniRanking {
+
+        float: none;
+        width: 90.0%;
+        margin: 0 auto 1.5rem;
+
     }
+
+    .paginaInicio .botonPrincipal {
+
+        width: 75.0%;
+        margin: 0 auto 1rem;
+
+    }
+
+    .paginaInicio .botonSecundario {
+
+        width: 15.0%;
+
+    }
+
+    #tablaMiniRanking th,
+    #tablaMiniRanking td {
+
+        padding: 0.375rem 0.125rem;
+
+    }
+
+    #miniRanking .marcoRanking {
+
+        padding: 0.375rem;
+
+    }
+
+    .puestoRanking {
+
+        padding: 0.0625rem;
+
+    }
+
+}
+/* INICIO EN PANTALLAS CON POCA ALTURA */
+
+@media (max-height: 45rem) and (min-width: 48.01rem) {
+
+    .paginaInicio header {
+
+        padding-top: 0.5rem;
+
+    }
+
+    .paginaInicio #titulo {
+
+        width: 45.0%;
+        margin: 0 0 0 2.5%;
+
+    }
+
+    .paginaInicio .botonPrincipal {
+
+        width: 65.0%;
+        margin: 0 auto 1rem;
+
+    }
+
+    #inicioContenido {
+
+        padding: 0.5rem 0;
+
+    }
+
+    #tablaMiniRanking th,
+    #tablaMiniRanking td {
+
+        padding: 0.375rem 0.25rem;
+
+    }
+
+}
+
+
+/* DESPLAZAMIENTO EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    body.paginaInicio {
+
+        height: auto;
+        overflow: auto;
+
+    }
+
+}
+/* GUIA EN PANTALLAS CON POCA ALTURA */
+
+@media (max-height: 45rem) {
+
+    .paginaGuia h1 {
+
+        font-size: 2.75rem;
+
+    }
+
+    .paginaGuia header {
+
+        padding: 0.5rem 0;
+
+    }
+
+    #guiaBotones {
+
+        font-size: 1.4rem;
+        row-gap: 0.75rem;
+
+    }
+
+    #guiaBotones + section {
+
+        font-size: 1.4rem;
+
+    }
+
+    .paginaGuia #guiaBotones div {
+
+        width: 40.0%;
+
+    }
+
+}
+
+
+/* GUIA EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    .paginaGuia main {
+
+        flex-direction: column;
+
+    }
+
+    .paginaGuia h1 {
+
+        font-size: 2.5rem;
+
+    }
+
+    #guiaBotones {
+
+        width: 90.0%;
+        border-right: none;
+        border-bottom: solid 0.1875rem white;
+        padding: 1rem 0;
+
+    }
+
+    #guiaBotones + section {
+
+        width: 90.0%;
+        font-size: 1.25rem;
+        margin: 1rem auto;
+
+    }
+
+}
+/* GESTION DE SOLUCIONES */
+
+body.paginaSoluciones {
+
+    min-height: 100vh;
+    background-image: url("img/fondo.gif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+}
+
+.paginaSoluciones header {
+
+    justify-content: center;
+    padding-top: 0.625rem;
+
+}
+
+.paginaSoluciones h1 {
+
+    margin: 0;
+    font-size: 4rem;
+
+}
+
+#contenidoSoluciones {
+
+    width: 100.0%;
+    padding: 1rem 0 2rem 0;
+    box-sizing: border-box;
+    text-align: center;
+
+}
+
+#panelSoluciones {
+
+    width: 96.0%;
+    margin: 1rem auto 1.5rem auto;
+    padding: 1rem;
+    box-sizing: border-box;
+
+    background-color: #2c318c;
+    border: 1.25rem solid black;
+    border-radius: 2.25rem;
+    overflow: hidden;
+
+}
+
+#tablaSoluciones {
+
+    width: 100.0%;
+    margin: 0;
+    border-collapse: collapse;
+    background-color: transparent;
+    color: white;
+    font-family: "Pixelify Sans", sans-serif;
+    text-align: center;
+
+}
+
+#tablaSoluciones th {
+
+    padding: 0.625rem 0.5rem;
+    font-size: 1.5rem;
+    color: #f5efcf;
+    border-right: solid 0.1875rem white;
+    border-bottom: solid 0.1875rem white;
+
+}
+
+#tablaSoluciones th:last-child {
+
+    border-right: none;
+
+}
+
+#tablaSoluciones td {
+
+    padding: 1.125rem 0.5rem;
+    font-size: 1.625rem;
+    border-right: solid 0.1875rem white;
+    border-bottom: solid 0.1875rem white;
+
+}
+
+#tablaSoluciones td:last-child {
+
+    border-right: none;
+
+}
+
+#tablaSoluciones tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+#tablaSoluciones th:first-child,
+#tablaSoluciones td:first-child {
+
+    width: 6.0%;
+
+}
+
+#tablaSoluciones th:nth-child(2),
+#tablaSoluciones td:nth-child(2) {
+
+    width: 36.0%;
+
+}
+
+#tablaSoluciones th:nth-child(3),
+#tablaSoluciones td:nth-child(3) {
+
+    width: 18.0%;
+
+}
+
+#tablaSoluciones th:nth-child(4),
+#tablaSoluciones td:nth-child(4) {
+
+    width: 12.0%;
+
+}
+
+#tablaSoluciones th:nth-child(5),
+#tablaSoluciones td:nth-child(5) {
+
+    width: 12.0%;
+
+}
+
+#tablaSoluciones th:nth-child(6),
+#tablaSoluciones td:nth-child(6) {
+
+    width: 16.0%;
+
+}
+
+.numeroFila {
+
+    font-size: 2.25rem;
+    font-family: "Jersey 15", sans-serif;
+    color: #f5efcf;
+
+}
+
+.puntosPositivos {
+
+    color: #7ee35d;
+    font-size: 2rem;
+
+}
+
+.puntosNegativos {
+
+    color: #ff4a4a;
+    font-size: 2rem;
+
+}
+
+.btnEditar {
+
+    color: #f7f2df;
+    text-decoration: none;
+    font-size: 1.875rem;
+    font-family: "Jersey 15", sans-serif;
+
+}
+
+.btnEditar:hover {
+
+    color: #ffffff;
+
+}
+
+#btnNuevaSolucion {
+
+    display: inline-block;
+    padding: 0.75rem 2.5rem;
+    background: linear-gradient(#8cc2ff, #6da7f0);
+    color: #f7f2df;
+    text-decoration: none;
+    font-size: 2.25rem;
+    font-family: "Jersey 15", sans-serif;
+    border-radius: 2rem;
+    box-shadow: 0 0.375rem 0 #4e78b4;
+
+}
+
+#btnNuevaSolucion:hover {
+
+    filter: brightness(1.05);
+
+}
+
+#btnNuevaSolucion:active {
+
+    transform: translateY(0.125rem);
+
+}
+/* GESTION DE SOLUCIONES EN TABLETS */
+
+@media (max-width: 64rem) {
+
+    .paginaSoluciones h1 {
+
+        font-size: 3rem;
+
+    }
+
+    #tablaSoluciones th {
+
+        font-size: 1.125rem;
+
+    }
+
+    #tablaSoluciones td {
+
+        font-size: 1.25rem;
+
+    }
+
+    .numeroFila {
+
+        font-size: 1.75rem;
+
+    }
+
+    .puntosPositivos,
+    .puntosNegativos {
+
+        font-size: 1.5rem;
+
+    }
+
+    .btnEditar {
+
+        font-size: 1.5rem;
+
+    }
+
+}
+
+/* GESTION DE SOLUCIONES EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    #panelSoluciones {
+
+        width: 98.0%;
+        padding: 0.5rem;
+        border-width: 0.75rem;
+        border-radius: 1.25rem;
+        overflow-x: auto;
+
+    }
+
+    #tablaSoluciones {
+
+        min-width: 48rem;
+
+    }
+
+    .paginaSoluciones h1 {
+
+        font-size: 2.25rem;
+
+    }
+
+    #btnNuevaSolucion {
+
+        font-size: 1.75rem;
+        padding: 0.625rem 1.5rem;
+
+    }
+
+}
+/* ALTA DE SOLUCIONES */
+
+body.paginaAltaSolucion {
+
+    min-height: 100vh;
+    background-image: url("img/fondo.gif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+}
+
+.paginaAltaSolucion header {
+
+    justify-content: center;
+    padding-top: 1rem;
+
+}
+
+.paginaAltaSolucion h1 {
+
+    margin: 0;
+    font-size: 4rem;
+    color: #fff1bd;
+    background: none;
+    text-shadow: 0.1875rem 0.1875rem #111d36;
+
+}
+
+#contenidoAltaSolucion {
+
+    width: 100.0%;
+    padding: 1rem 0;
+    box-sizing: border-box;
+
+}
+
+#panelAltaSolucion {
+
+    width: 45.0%;
+    margin: 0 auto;
+    padding: 1.5rem;
+    box-sizing: border-box;
+
+    background: linear-gradient(#182944, #111d36);
+    border: 0.5rem ridge #548fc8;
+    border-radius: 1.25rem;
+    box-shadow: 0 0.375rem 0 #08152c;
+
+}
+
+
+/* FORMULARIO */
+
+#formAltaSolucion {
+
+    width: 100.0%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    box-sizing: border-box;
+
+}
+
+#formAltaSolucion label {
+
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #fff1bd;
+    font-size: 1.75rem;
+    font-family: "Pixelify Sans", sans-serif;
+
+}
+
+
+/* CAMPOS DEL FORMULARIO */
+
+#formAltaSolucion input[type="text"],
+#formAltaSolucion input[type="number"],
+#formAltaSolucion select {
+
+    width: 100.0%;
+    padding: 0.75rem;
+    margin: 0 0 1.5rem 0;
+    box-sizing: border-box;
+
+    background-color: #253b59;
+    color: white;
+
+    border: 0.125rem solid #6b93c1;
+    border-radius: 0.5rem;
+
+    font-size: 1.5rem;
+    font-family: "Pixelify Sans", sans-serif;
+
+    transition: border-color 0.2s ease;
+
+}
+
+#formAltaSolucion input:focus,
+#formAltaSolucion select:focus {
+
+    outline: 0.125rem solid #74a9e8;
+    border-color: #74a9e8;
+
+}
+
+#formAltaSolucion input::placeholder {
+
+    color: #b3c5db;
+
+}
+
+#formAltaSolucion select {
+
+    cursor: pointer;
+
+}
+
+
+/* PUNTOS POSITIVOS Y NEGATIVOS */
+
+#formAltaSolucion #filaPuntos {
+
+    display: flex;
+    justify-content: space-between;
+    width: 100.0%;
+    margin: 0;
+
+}
+
+#formAltaSolucion .bloquePuntos {
+
+    width: 47.5%;
+    margin: 0;
+
+}
+
+#formAltaSolucion .textoVerde {
+
+    color: #9be275;
+
+}
+
+#formAltaSolucion .textoRojo {
+
+    color: #ff8585;
+
+}
+
+#formAltaSolucion #puntosPositivos {
+
+    border-color: #83cb65;
+    text-align: center;
+
+}
+
+#formAltaSolucion #puntosNegativos {
+
+    border-color: #ef7373;
+    text-align: center;
+
+}
+
+
+/* BOTON GUARDAR */
+
+#btnGuardarSolucion {
+
+    display: block;
+    width: 45.0%;
+    margin: 0.5rem auto;
+    padding: 0.75rem;
+
+    background: linear-gradient(#95d66c, #428e3b);
+    color: #ffffff;
+
+    border: 0.25rem solid #25472d;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.375rem 0 #142d24;
+
+    font-family: "Jersey 15", sans-serif;
+    font-size: 2rem;
+    text-shadow: 0.125rem 0.125rem #25472d;
+    cursor: pointer;
+
+    transition: filter 0.15s ease,
+                transform 0.1s ease;
+
+}
+
+#btnGuardarSolucion:hover {
+
+    filter: brightness(1.1);
+
+}
+
+#btnGuardarSolucion:active {
+
+    transform: translateY(0.1875rem);
+    box-shadow: 0 0.1875rem 0 #142d24;
+
+}
+/* ALTA DE SOLUCIONES EN TABLETS */
+
+@media (max-width: 64rem) {
+
+    #panelAltaSolucion {
+
+        width: 65.0%;
+
+    }
+
+    .paginaAltaSolucion h1 {
+
+        font-size: 3rem;
+
+    }
+
+}
+
+
+/* ALTA DE SOLUCIONES EN PANTALLAS CON POCA ALTURA */
+
+@media (max-height: 45rem) {
+
+    .paginaAltaSolucion h1 {
+
+        font-size: 3rem;
+
+    }
+
+    #panelAltaSolucion {
+
+        padding: 1rem;
+
+    }
+
+    #formAltaSolucion label {
+
+        font-size: 1.5rem;
+
+    }
+
+    #formAltaSolucion input[type="text"],
+    #formAltaSolucion input[type="number"],
+    #formAltaSolucion select {
+
+        padding: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+
+    }
+
+}
+
+
+/* ALTA DE SOLUCIONES EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    #panelAltaSolucion {
+
+        width: 90.0%;
+
+    }
+
+    .paginaAltaSolucion h1 {
+
+        font-size: 2.25rem;
+
+    }
+
+    #btnGuardarSolucion {
+
+        width: 70.0%;
+        font-size: 1.75rem;
+
+    }
+
+}
+/* EDICION DE SOLUCIONES */
+
+#formAltaSolucion #botonesEditarSolucion {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100.0%;
+    margin: 0.5rem 0;
+
+}
+
+#botonesEditarSolucion #btnGuardarSolucion,
+#botonesEditarSolucion #btnCancelarSolucion {
+
+    display: block;
+    width: 47.5%;
+    margin: 0;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    font-family: "Jersey 15", sans-serif;
+    font-size: 2rem;
+    text-align: center;
+    border-radius: 0.75rem;
+    cursor: pointer;
+
+}
+
+
+/* BOTON CANCELAR */
+
+#btnCancelarSolucion {
+
+    background: linear-gradient(#b85a5a, #963c3c);
+    color: white;
+    text-decoration: none;
+
+    border: 0.25rem solid #652f2f;
+    box-shadow: 0 0.375rem 0 #482222;
+    text-shadow: 0.125rem 0.125rem #652f2f;
+
+    transition: filter 0.15s ease,transform 0.1s ease;
+
+}
+
+#btnCancelarSolucion:hover {
+
+    filter: brightness(1.1);
+
+}
+
+#btnCancelarSolucion:active {
+
+    transform: translateY(0.1875rem);
+    box-shadow: 0 0.1875rem 0 #482222;
+
+}
+/* EDICION DE SOLUCIONES EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    #botonesEditarSolucion #btnGuardarSolucion,
+    #botonesEditarSolucion #btnCancelarSolucion {
+
+        font-size: 1.25rem;
+        padding: 0.625rem;
+
+    }
+
 }
