@@ -107,7 +107,7 @@ input, select {
     width: 70.0%;
 }
 
-input[type="submit"], #formCerrarSesion button {
+input[type="submit"], #formCerrarSesion button, #registro {
     width: 100.0%;
     background-color: paleturquoise;
     padding: 0.3125rem;
@@ -117,13 +117,26 @@ input[type="submit"], #formCerrarSesion button {
     border-radius: 0.625rem;
 }
 
-#formCerrarSesion {
+#formCerrarSesion, #registro {
     width: 40.0%;
     background-color: transparent;
     margin: 0 auto;
     font-size: 1.875rem;
     border: none;
     border-radius: 1.25rem;
+}
+
+#registro {
+    display: inline-block;
+    width: 40.0%;
+    background-color: paleturquoise;
+    padding: 0.3125rem;
+    font-family: "Jersey 15";
+    font-size: 1.875rem;
+    border: solid 0.1875rem darkcyan;
+    border-radius: 0.625rem;
+    text-align: center;
+    margin: 0 auto;
 }
 
 .mensajeConfirmacion {

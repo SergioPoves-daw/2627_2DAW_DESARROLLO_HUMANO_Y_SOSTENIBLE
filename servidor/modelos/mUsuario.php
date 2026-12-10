@@ -18,6 +18,22 @@
             return $usuarios;
         }
 
+        function registro($nombre, $pw) {
+            try {
+                $sql = 'INSERT INTO USUARIOS(nombre, contrasena_hash) VALUES (?, ?)';
+                $stmt = $this->conexion->prepare($sql);
+                $hash = password_hash($contrasena, PASSWORD_DEFAULT);
+                $stmt->bind_param('ss', $nombre, $hash);
+                $stmt->execute();
+                return true;
+            }
+
+            catch (Exception $e) {
+                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                return false;
+            }
+        }
+
         function obtenerUsuario($id) {
             $sql = 'SELECT * FROM usuarios WHERE idUsuario =' . $id . ';';
             $res = $this->conexion->query($sql);

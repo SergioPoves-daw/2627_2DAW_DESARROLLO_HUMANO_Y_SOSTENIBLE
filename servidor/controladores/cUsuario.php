@@ -17,6 +17,23 @@
             return $this->modelo->listar();
         }
 
+        function registro() {
+            $nombre = $_POST["nombre"];
+
+            $this->vista = "vAviso.php";
+
+            if ($nombre && $_POST["pw"]) {
+                $val = $this->modelo->registro($nombre, $_POST["pw"]);
+
+                if ($val) $this->mensaje = "Usuario registrado correctamente";
+                else $this->mensaje = "Error";
+            }
+
+            else {
+                $this->mensaje = "Error";
+            }
+        }
+
         public function alta()
         {
             $val = $this->modelo->alta($_POST['nombre'], $_POST['contrasena'], $_POST["rol"]);
