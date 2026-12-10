@@ -122,10 +122,8 @@ class mMapa
     }
     obtenerIntervaloBienestar(bienestar)
     {
-
         bienestar = Math.max(0, Math.min(100, bienestar));
         let intervalo = Math.floor(bienestar / 10) * 10;
         return intervalo;
-
     }
 }
