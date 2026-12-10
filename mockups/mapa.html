@@ -32,7 +32,8 @@
         </div>
 
         <div id="barra" class="barra">
-            <img src="img/bienestar_global.png" alt="Barra de bienestar global">
+            <label for="barraBienestarGlobal" id="textoBienestarGlobal">Bienestar global</label>
+            <progress id="barraBienestarGlobal" class="barraRegion" max="100" value="0"></progress>
         </div>
 
         <div id="estadisticas" class="estadisticas">
@@ -77,14 +78,10 @@
 
             <div class="lineaTarjeta"></div>
 
+            <p id="resultadoRespuesta" role="status"></p>
             <p class="enunciadoPregunta" id="enunciadoPregunta"></p>
 
-            <div class="respuestas">
-                <button class="respuestaCaja">Respuesta 1</button>
-                <button class="respuestaCaja">Respuesta 2</button>
-                <button class="respuestaCaja">Respuesta 3</button>
-                <button class="respuestaCaja">Respuesta 4</button>
-            </div>
+            <div class="respuestas" id="respuestasMapa"></div>
 
         </div>
 
@@ -100,7 +97,7 @@
 
             <div id="listaEstadisticas" aria-live="polite"></div>
         </aside>
-        
+
     </main>
 
     <!-- MODELO -->

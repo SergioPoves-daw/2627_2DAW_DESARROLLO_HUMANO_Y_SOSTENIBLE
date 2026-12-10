@@ -3,9 +3,9 @@
 return [
     'bd' => [
         'host' => 'localhost',
-        'usuario' => 'root',
-        'contrasena' => '',
-        'nombre' => 'impacto_global',
+        'usuario' => 'user2dawgrupo05',
+        'contrasena' => 'FqYLQaf6cv3hA1!',
+        'nombre' => '2dawgrupo05',
         'puerto' => 3306,
         'charset' => 'utf8mb4',
     ],

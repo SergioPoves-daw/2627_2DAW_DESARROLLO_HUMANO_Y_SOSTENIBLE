@@ -51,9 +51,9 @@ BEGIN
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r2
-    FROM REGIONES WHERE nombre = 'América Central';
+    FROM REGIONES WHERE nombre = 'Centroamérica y Caribe';
     IF v_total <> 1 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: América Central';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Centroamérica y Caribe';
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r3
@@ -87,9 +87,9 @@ BEGIN
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r8
-    FROM REGIONES WHERE nombre = 'África Septentrional';
+    FROM REGIONES WHERE nombre = 'Norte de África';
     IF v_total <> 1 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: África Septentrional';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Norte de África';
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r9
@@ -111,15 +111,15 @@ BEGIN
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r12
-    FROM REGIONES WHERE nombre = 'África Meridional';
+    FROM REGIONES WHERE nombre = 'África Austral';
     IF v_total <> 1 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: África Meridional';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: África Austral';
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r13
-    FROM REGIONES WHERE nombre = 'Asia Septentrional';
+    FROM REGIONES WHERE nombre = 'Norte de Asia';
     IF v_total <> 1 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Asia Septentrional';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Norte de Asia';
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r14
@@ -129,9 +129,9 @@ BEGIN
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r15
-    FROM REGIONES WHERE nombre = 'Asia Occidental';
+    FROM REGIONES WHERE nombre = 'Oriente Medio';
     IF v_total <> 1 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Asia Occidental';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Oriente Medio';
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r16
