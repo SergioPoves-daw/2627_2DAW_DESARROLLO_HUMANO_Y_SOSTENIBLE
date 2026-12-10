@@ -3,6 +3,7 @@ class vMapa {
         this.contenedor = document.getElementById("contenedorMapa");
 
         this.mapa = document.getElementById("mapaZoom");
+        this.imagenBienestarGlobal = document.getElementById("imagenBienestarGlobal");
 
         this.imagen = document.getElementById("imagenMapa");
 
@@ -69,6 +70,11 @@ class vMapa {
     ocultarTarjetas() {
         this.tarjetaInfo.classList.remove("visible");
         this.tarjetaPregunta.classList.remove("visible");
+    }
+    actualizarBarraBienestar(intervalo, bienestar)
+    {
+        this.imagenBienestarGlobal.src = "img/bienestar_" + intervalo + ".png";
+        this.imagenBienestarGlobal.alt = "Bienestar global: " + bienestar.toFixed(2) + "%";
     }
 
     mostrarEstadisticas(regiones) {

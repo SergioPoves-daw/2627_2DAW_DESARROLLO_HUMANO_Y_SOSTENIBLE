@@ -120,4 +120,12 @@ class mMapa
         this.y +=(this.objetivoY - this.y) * this.suavidad;
         return {zoom: this.zoom,x: this.x,y: this.y};
     }
+    obtenerIntervaloBienestar(bienestar)
+    {
+
+        bienestar = Math.max(0, Math.min(100, bienestar));
+        let intervalo = Math.floor(bienestar / 10) * 10;
+        return intervalo;
+
+    }
 }

@@ -203,3 +203,11 @@
     background: #d3ecff;
     border-color: #ffe083;
 }
+.paginaMapa #barra img {
+
+    display: block;
+    width: 100.0%;
+    height: auto;
+    image-rendering: pixelated;
+
+}

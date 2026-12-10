@@ -208,9 +208,8 @@ class cMapa {
             const bienestar = Number(region.bienestar_actual);
             boton.dataset.bienestar = bienestar > 70 ? "verde" : bienestar >= 40 ? "naranja" : "rojo";
         }
-        document.getElementById("textoBienestarGlobal").textContent =
-            "Bienestar global · " + Math.round(media) + "%";
-        document.getElementById("barraBienestarGlobal").value = media;
+        let intervalo = this.modelo.obtenerIntervaloBienestar(media);
+        this.vista.actualizarBarraBienestar(intervalo, media);
     }
 
     async seleccionarRegion(evento) {
