@@ -300,3 +300,34 @@
         animation: none;
     }
 }
+/* IMAGEN DEL BIENESTAR GLOBAL */
+
+.paginaMapa #textoBienestarGlobal,
+.paginaMapa #barraBienestarGlobal {
+
+    display: none;
+
+}
+
+.paginaMapa #barra {
+
+    background: transparent;
+    border: none;
+    padding: 0;
+
+}
+
+.paginaMapa #imagenBienestarGlobal {
+
+    display: block;
+    width: 100.0%;
+    height: auto;
+    margin: 0 auto;
+    background: transparent;
+    image-rendering: pixelated;
+    pointer-events: none;
+
+    position: relative;
+    top: -1rem;
+
+}

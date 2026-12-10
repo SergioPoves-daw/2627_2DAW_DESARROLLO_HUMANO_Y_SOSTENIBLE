@@ -20,6 +20,7 @@ class vMapa {
         this.tarjetaEstadisticas = document.getElementById("tarjetaEstadisticas");
         this.porcentajeGlobal = document.getElementById("porcentajeGlobal");
         this.listaEstadisticas = document.getElementById("listaEstadisticas");
+        this.imagenBienestarGlobal = document.getElementById("imagenBienestarGlobal");
     }
     mostrarRegiones(regiones) {
         this.botones.innerHTML = "";
@@ -190,7 +191,17 @@ class vMapa {
             this.listaEstadisticas.appendChild(tarjeta);
         }
     }
-
+    actualizarBarraBienestar(media)
+    {
+        if (!this.imagenBienestarGlobal || !Number.isFinite(media))
+        {
+            return;
+        }
+        let bienestar = Math.max(0, Math.min(100, media));
+        let intervalo = Math.floor(bienestar / 10) * 10;
+        this.imagenBienestarGlobal.src = "img/bienestar_" + intervalo + ".png";
+        this.imagenBienestarGlobal.alt = "Bienestar global: " + bienestar.toFixed(2) + "%";
+    }
     alternarEstadisticas() {
         const visible = this.tarjetaEstadisticas.classList.toggle("visible");
         this.tarjetaEstadisticas.setAttribute("aria-hidden", String(!visible));

@@ -218,6 +218,7 @@ class cMapa {
         document.getElementById("textoBienestarGlobal").textContent =
             "Bienestar global · " + Math.round(media) + "%";
         document.getElementById("barraBienestarGlobal").value = media;
+        this.vista.actualizarBarraBienestar(media);
     }
 
     async seleccionarRegion(evento) {
