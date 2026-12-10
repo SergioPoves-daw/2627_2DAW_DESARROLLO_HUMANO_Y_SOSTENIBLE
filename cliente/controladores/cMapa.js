@@ -58,7 +58,6 @@ class cMapa {
             this.vista.alternarEstadisticas();
         });
     }
-
     comprobarClickFuera(evento) {
 
         // NO CERRAR AL PULSAR UNA REGION O TARJETA
@@ -164,7 +163,6 @@ class cMapa {
         if (dimensiones.anchoImagen === 0 || dimensiones.altoImagen === 0 || dimensiones.ancho === 0 || dimensiones.alto === 0) {
             return;
         }
-
         let tamaño = this.modelo.configurarDimensiones(dimensiones.ancho, dimensiones.alto, dimensiones.anchoImagen, dimensiones.altoImagen);
         this.vista.cambiarDimensiones(tamaño.ancho, tamaño.alto);
     }
@@ -177,7 +175,6 @@ class cMapa {
         if (!respuesta.ok) {
             throw new Error(datos.error || "No se pudo cargar el juego.");
         }
-
         return datos;
     }
 
@@ -200,7 +197,6 @@ class cMapa {
             this.vista.listaEstadisticas.textContent = error.message;
         }
     }
-
 
     actualizarJuego(juego) {
         this.juego = juego;

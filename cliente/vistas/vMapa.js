@@ -21,7 +21,6 @@ class vMapa {
         this.porcentajeGlobal = document.getElementById("porcentajeGlobal");
         this.listaEstadisticas = document.getElementById("listaEstadisticas");
     }
-
     mostrarRegiones(regiones) {
         this.botones.innerHTML = "";
         for (let region of regiones) {
@@ -36,33 +35,26 @@ class vMapa {
             this.botones.appendChild(boton);
         }
     }
-
     actualizarMapa(datos) {
         this.mapa.style.transform = "translate(" + datos.x + "px, " + datos.y + "px) scale(" + datos.zoom + ")";
     }
-
     cambiarDimensiones(ancho, alto) {
         this.mapa.style.width = ancho + "px";
         this.mapa.style.height = alto + "px";
     }
-
     obtenerDimensiones() {
         return { ancho: this.contenedor.clientWidth, alto: this.contenedor.clientHeight, anchoImagen: this.imagen.naturalWidth, altoImagen: this.imagen.naturalHeight };
     }
-
     obtenerPosicionRaton(evento) {
         let rect = this.contenedor.getBoundingClientRect();
         return { x: evento.clientX - rect.left, y: evento.clientY - rect.top };
     }
-
     mostrarArrastre() {
         this.contenedor.classList.add("arrastrando");
     }
-
     ocultarArrastre() {
         this.contenedor.classList.remove("arrastrando");
     }
-
     mostrarTarjetas(nombreRegion) {
         this.tituloInfo.textContent = nombreRegion;
         this.contenidoInfo.textContent = "";
