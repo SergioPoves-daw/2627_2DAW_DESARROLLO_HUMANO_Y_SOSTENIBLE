@@ -14,6 +14,12 @@ class cMapa {
 
         this.iniciarEventos();
 
+        this.regionAbierta = null;
+        this.enviandoRespuesta = false;
+        // IDs de MySQL en el orden de los marcadores del mapa.
+        this.idsRegionBD = [3, 9, 19, 4, 7, 1, 8, 2, 10, 11, 5, 13, 17, 16, 12, 14, 18, 6, 15];
+        this.cargaJuego = this.cargarJuego();
+
         // Esperar a que la imagen esté cargada
 
         if (this.vista.imagen.complete &&
@@ -46,27 +52,9 @@ class cMapa {
         this.vista.botones.addEventListener("click", this.seleccionarRegion.bind(this));
         //OCULTA TARJETA AL PICNHAR FUERA
         document.addEventListener("click", this.comprobarClickFuera.bind(this));
-        this.vista.botonEstadisticas.addEventListener("click", async evento => {
-            evento.stopPropagation();
-
-            if (!this.modelo.regionesEstadisticas) {
-                try {
-                    const respuesta = await fetch(
-                        "../servidor/index.php?controlador=cRegiones&metodo=listarRegiones"
-                    );
-
-                    if (!respuesta.ok) {
-                        throw new Error("No se pudieron cargar las regiones");
-                    }
-
-                    this.modelo.regionesEstadisticas = await respuesta.json();
-                    this.vista.mostrarEstadisticas(this.modelo.regionesEstadisticas);
-                } catch (error) {
-                    this.vista.porcentajeGlobal.textContent = "Error";
-                    this.vista.listaEstadisticas.textContent = error.message;
-                }
-            }
-
+        this.vista.botonEstadisticas.addEventListener("click", () => {
+            this.regionAbierta = null;
+            this.vista.ocultarTarjetas();
             this.vista.alternarEstadisticas();
         });
     }
@@ -85,6 +73,8 @@ class cMapa {
 
         this.vista.ocultarTarjetas();
 
+        this.regionAbierta = null;
+
         this.vista.tarjetaEstadisticas.classList.remove("visible");
 
         this.vista.tarjetaEstadisticas.setAttribute("aria-hidden", "true");
@@ -92,7 +82,7 @@ class cMapa {
     }
 
     gestionarZoom(evento) {
-        if (evento.target.closest("#tarjetaEstadisticas")) {
+        if (evento.target.closest(".tarjetaMapa, #tarjetaEstadisticas")) {
             return;
         }
         evento.preventDefault();
@@ -115,8 +105,8 @@ class cMapa {
         if (evento.button !== 0 || this.arrastrando) {
             return;
         }
-        // No arrastrar al pulsar una region
-        if (evento.target.closest(".botonRegion")) {
+        // Permitir los clics y el desplazamiento dentro de las tarjetas.
+        if (evento.target.closest(".botonRegion, .tarjetaMapa, #tarjetaEstadisticas")) {
             return;
         }
         evento.preventDefault();
@@ -178,27 +168,153 @@ class cMapa {
     }
 
 
-    seleccionarRegion(evento) {
-        let boton = evento.target.closest(".botonRegion");
+    async pedirJuego(opciones) {
+        const respuesta = await fetch("../servidor/juegoMapa.php", opciones);
+        const datos = await respuesta.json();
 
-        if (boton === null) {
-            return;
+        if (!respuesta.ok) {
+            throw new Error(datos.error || "No se pudo cargar el juego.");
         }
-
-        let idRegion = Number(boton.dataset.id);
-
-        let region = this.modelo.obtenerRegiones().find(
-            function (r) {
-                return r.id === idRegion;
-            }
-        );
-
-        if (!region) {
-            return;
-        }
-
-        this.vista.mostrarTarjetas(region.nombre);
+        return datos;
     }
+
+    async cargarJuego() {
+        try {
+            this.actualizarJuego(await this.pedirJuego());
+        } catch (error) {
+            this.errorJuego = error.message;
+            this.vista.porcentajeGlobal.textContent = "—";
+            this.vista.listaEstadisticas.textContent = error.message;
+        }
+    }
+
+    actualizarJuego(juego) {
+        this.juego = juego;
+        const regiones = Object.values(juego.regiones);
+        const media = regiones.length
+            ? regiones.reduce((total, region) => total + Number(region.bienestar_actual), 0) / regiones.length
+            : 0;
+
+        this.vista.mostrarEstadisticas(regiones);
+        for (const boton of this.vista.botones.querySelectorAll(".botonRegion")) {
+            const idRegion = this.idsRegionBD[Number(boton.dataset.id) - 1];
+            const region = juego.regiones[idRegion];
+
+            if (!region || !juego.decisiones[idRegion]) {
+                delete boton.dataset.bienestar;
+                continue;
+            }
+
+            const bienestar = Number(region.bienestar_actual);
+            boton.dataset.bienestar = bienestar > 70 ? "verde" : bienestar >= 40 ? "naranja" : "rojo";
+        }
+        document.getElementById("textoBienestarGlobal").textContent =
+            "Bienestar global · " + Math.round(media) + "%";
+        document.getElementById("barraBienestarGlobal").value = media;
+    }
+
+    async seleccionarRegion(evento) {
+        const boton = evento.target.closest(".botonRegion");
+        if (!boton) return;
+
+        // IDs de MySQL en el orden de los marcadores actuales.
+        const idsRegionBD = [3, 9, 19, 4, 7, 1, 8, 2, 10, 11, 5, 13, 17, 16, 12, 14, 18, 6, 15];
+        const idRegion = this.idsRegionBD[Number(boton.dataset.id) - 1];
+        if (!idRegion) return;
+
+        this.regionAbierta = idRegion;
+        this.vista.tarjetaEstadisticas.classList.remove("visible");
+        this.vista.tarjetaEstadisticas.setAttribute("aria-hidden", "true");
+        this.vista.mostrarTarjetas(boton.title);
+        this.vista.tarjetaPregunta.scrollTop = 0;
+        document.getElementById("respuestasMapa").replaceChildren();
+        document.getElementById("resultadoRespuesta").textContent = "";
+        this.vista.enunciadoPregunta.textContent = "Cargando pregunta…";
+
+        await this.cargaJuego;
+
+        if (this.regionAbierta === idRegion) {
+            this.pintarPregunta(idRegion);
+        }
+    }
+
+    pintarPregunta(idRegion) {
+        const contenedor = document.getElementById("respuestasMapa");
+        const resultado = document.getElementById("resultadoRespuesta");
+        contenedor.replaceChildren();
+        resultado.textContent = "";
+
+        const region = this.juego?.regiones[idRegion];
+        if (!region) {
+            this.vista.enunciadoPregunta.textContent = this.errorJuego || "Región no disponible.";
+            return;
+        }
+
+        const pregunta = this.juego.preguntas[idRegion];
+        const decision = this.juego.decisiones[idRegion];
+
+        this.vista.tituloInfo.textContent = region.nombre;
+        this.vista.contenidoInfo.textContent = region.contexto;
+        this.vista.tituloPregunta.textContent = region.nombre;
+        this.vista.enunciadoPregunta.textContent =
+            pregunta?.enunciado || "Esta región todavía no tiene una pregunta con respuestas.";
+
+        if (!pregunta) return;
+
+        for (const opcion of pregunta.opciones) {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "respuestaCaja";
+            boton.textContent = opcion.opcion + ". " + opcion.texto;
+            boton.disabled = Boolean(decision) || this.enviandoRespuesta;
+            if (decision?.idSolucion === opcion.idSolucion) {
+                boton.classList.add("respuestaSeleccionada");
+                boton.textContent += " · Seleccionada";
+            }
+            boton.addEventListener("click", () => this.responder(idRegion, opcion.idSolucion));
+            contenedor.append(boton);
+        }
+
+        if (decision) {
+            const cambios = decision.cambios.map(({ nombre, puntos }) => {
+                const signo = puntos > 0 ? "+" : "";
+                return nombre + " · " + signo + puntos + " puntos";
+            });
+            resultado.textContent = cambios.length
+                ? ["Consecuencias de tu respuesta", ...cambios].join("\n")
+                : "Respuesta guardada. Esta opción no cambia el bienestar.";
+        }
+    }
+
+    async responder(idRegion, idSolucion) {
+        if (this.enviandoRespuesta || this.juego.decisiones[idRegion]) return;
+
+        this.enviandoRespuesta = true;
+        this.pintarPregunta(idRegion);
+        document.getElementById("resultadoRespuesta").textContent = "Aplicando consecuencias…";
+        let mensajeError = "";
+
+        try {
+            const juego = await this.pedirJuego({
+                method: "POST",
+                headers: { "X-Juego-Token": this.juego.token },
+                body: new URLSearchParams({ idRegion, idSolucion })
+            });
+            this.actualizarJuego(juego);
+        } catch (error) {
+            mensajeError = error.message;
+        } finally {
+            this.enviandoRespuesta = false;
+            if (this.regionAbierta !== null) {
+                this.pintarPregunta(this.regionAbierta);
+                this.vista.tarjetaPregunta.scrollTop = 0;
+                if (mensajeError && this.regionAbierta === idRegion) {
+                    document.getElementById("resultadoRespuesta").textContent = mensajeError;
+                }
+            }
+        }
+    }
+
     animar() {
         let datos = this.modelo.actualizarMovimiento();
         this.vista.actualizarMapa(datos);

@@ -91,4 +91,20 @@
     transform: scale(0.97);
 }
 
+#barra {
+    text-align: center;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 2px 2px #172439;
+}
 
+#barraBienestarGlobal {
+    height: clamp(0.75rem, 2vw, 1.5rem);
+    margin-top: 0.25rem;
+}
+
+#tarjetaPregunta.visible {
+    overflow-y: auto;
+    max-height: 75vh;
+    touch-action: pan-y;
+}

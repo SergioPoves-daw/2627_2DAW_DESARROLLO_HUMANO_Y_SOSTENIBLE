@@ -56,13 +56,18 @@
 
         public function eliminar()
         {
-            // La cuenta que está usando el panel se conserva.
-            if ($_POST['id'] === $_SESSION['idAdmin']) {
-                $this->vista = "vAviso.php";
-                return "No puedes eliminar la cuenta con la que has iniciado sesión.";
-            }
-            $this->modelo->eliminar($_POST['idUsuario']);
             $this->vista = "vAviso.php";
+            // La cuenta que está usando el panel se conserva.
+            if ($_GET['id'] == $_SESSION['idAdmin']) {
+                $this->mensaje = "No puedes eliminar la cuenta con la que has iniciado sesión.";
+            }
+
+            else {
+                $val = $this->modelo->eliminar($_GET['id']);
+
+                if ($val) $this->mensaje = "Eliminado correctamente";
+                else $this->mensaje = "Error";
+            }
         }
     }
 ?>

@@ -32,7 +32,7 @@
                         echo '<td>';
                             echo '<div class="acciones">';
                                 echo '<a href="index.php?controlador=cUsuario&metodo=obtenerMod&id=' . $usuario["idUsuario"] . '">M</a>';
-                                echo '<a href=index.php?controlador=cUsuario&metodo=obtenerDel&id=' . $usuario["idUsuario"] . '">E</a>';
+                                echo '<a href="index.php?controlador=cUsuario&metodo=obtenerDel&id=' . $usuario["idUsuario"] . '">E</a>';
                             echo '</div>';
                         echo '</td>';
                     echo '</tr>';

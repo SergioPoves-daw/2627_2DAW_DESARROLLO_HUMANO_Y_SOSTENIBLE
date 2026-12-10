@@ -8,44 +8,44 @@
     width: 100.0%;
 }
 
-#cabeceraMapa {
-    display: flex;
-    justify-content: space-between;
-    margin: 1.25rem;
+body.paginaMapa {
+    --tamano-boton: clamp(2.75rem, 5.5vw, 5.5rem);
+    --margen-cabecera: clamp(0.5rem, 1.5vw, 1.5rem);
 }
 
-#casa,
-#estadisticas,
-.casa,
-.estadisticas {
-    width: 4.4477390659747961452928094885100074128984%;
-    min-width: 2.5rem;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    padding: 0.3125rem;
-    border-radius: 1.25rem;
-    margin-top: 0.625rem;
+#cabeceraMapa .casa,
+#cabeceraMapa .estadisticas {
+    flex: 0 0 var(--tamano-boton);
+}
+
+#casa a,
+#btnEstadisticas {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: clamp(0.1875rem, 0.35vw, 0.3125rem) solid;
+    border-radius: clamp(0.625rem, 1vw, 1rem);
+    cursor: pointer;
+}
+
+#casa a {
+    background: red;
+    border-color: darkred;
+}
+
+#btnEstadisticas {
+    background: goldenrod;
+    border-color: orangered;
 }
 
 #casa img,
-#estadisticas img,
-.casa img,
-.estadisticas img {
-    width: 100.0%;
+#btnEstadisticas img {
+    display: block;
+    width: 80%;
     -webkit-user-drag: none;
-}
-
-#casa,
-.casa {
-    background-color: red;
-    border: 0.3125rem solid darkred;
-}
-
-#estadisticas,
-.estadisticas {
-    float: right;
-    background-color: goldenrod;
-    border: 0.3125rem solid orangered;
 }
 
 #barra,
@@ -61,7 +61,6 @@
 #barra,
 .barra {
     border-radius: 2.5rem;
-    margin-top: 1.25rem;
 }
 
 html:has(body.paginaMapa),
@@ -81,7 +80,10 @@ body.paginaMapa {
     width: 100.0%;
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: var(--margen-cabecera);
     background: transparent;
     z-index: 10;
     pointer-events: none;

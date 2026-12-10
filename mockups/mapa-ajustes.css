@@ -4,10 +4,6 @@
     box-sizing: border-box;
 }
 
-.paginaMapa #cabeceraMapa {
-    justify-content: space-between;
-}
-
 .tarjetaMapa div,
 #tarjetaEstadisticas div {
     box-sizing: border-box;
@@ -145,15 +141,65 @@
     }
 
     #tarjetaEstadisticas {
-        top: 16.0%;
-        right: 2.0%;
-        width: 90.0%;
-        min-width: 0;
-        height: 80vh;
-        max-height: none;
         padding: 0.6875rem;
     }
 
 }
 
+.paginaMapa .tarjetaMapa {
+    --inicio-tarjeta: min(31dvh, 10rem);
+    top: var(--inicio-tarjeta);
+    min-height: 0;
+    max-height: calc(100dvh - var(--inicio-tarjeta) - 1rem);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+    cursor: auto;
+}
 
+.paginaMapa #contenedorMapa {
+    touch-action: auto;
+}
+
+.paginaMapa #mapaZoom {
+    touch-action: none;
+}
+
+.botonRegion[data-bienestar] {
+    background-size: contain;
+    background-position: center;
+}
+
+.botonRegion[data-bienestar="verde"] {
+    background-image: url("img/botones/botonVerde.png");
+}
+
+.botonRegion[data-bienestar="naranja"] {
+    background-image: url("img/botones/botonNaranja.png");
+}
+
+.botonRegion[data-bienestar="rojo"] {
+    background-image: url("img/botones/botonRojo.png");
+}
+
+#resultadoRespuesta {
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5rem;
+    background: #161b56;
+    white-space: pre-line;
+}
+
+#resultadoRespuesta:empty {
+    display: none;
+}
+
+.respuestaCaja:disabled {
+    cursor: default;
+    filter: none;
+    transform: none;
+}
+
+.respuestaCaja.respuestaSeleccionada {
+    background: #d3ecff;
+    border-color: #ffe083;
+}
