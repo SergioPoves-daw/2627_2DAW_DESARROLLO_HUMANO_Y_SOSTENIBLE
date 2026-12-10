@@ -4,10 +4,6 @@
     box-sizing: border-box;
 }
 
-.paginaMapa #cabeceraMapa {
-    justify-content: space-between;
-}
-
 .tarjetaMapa div,
 #tarjetaEstadisticas div {
     box-sizing: border-box;
@@ -145,12 +141,6 @@
     }
 
     #tarjetaEstadisticas {
-        top: 16.0%;
-        right: 2.0%;
-        width: 90.0%;
-        min-width: 0;
-        height: 80vh;
-        max-height: none;
         padding: 0.6875rem;
     }
 

@@ -73,7 +73,7 @@ class vMapa {
 
     mostrarEstadisticas(regiones) {
         const porcentajes = regiones
-            .map(r => Number(r.bienestar_inicial))
+            .map(region => Number(region.bienestar_actual ?? region.bienestar_inicial ?? NaN))
             .filter(Number.isFinite);
 
         const media = porcentajes.length
@@ -85,22 +85,39 @@ class vMapa {
 
         for (const region of regiones) {
             const tarjeta = document.createElement("article");
-            const estado = String(region.estado || "").toLowerCase();
-            const desbloqueada = !estado || estado === "desbloqueada" || estado === "completada";
-
-            tarjeta.className = "regionEstadistica" +
-                (desbloqueada ? "" : " bloqueada");
+            const estado = String(region.estado ?? "").trim().toLowerCase();
+            const completada = estado === "completada" || estado === "completado";
+            const bloqueada = estado === "bloqueada" || estado === "bloqueado";
+            tarjeta.className = "regionEstadistica";
+            tarjeta.classList.toggle("completada", completada);
+            tarjeta.classList.toggle("bloqueada", bloqueada);
 
             const nombre = document.createElement("strong");
             nombre.textContent = region.nombre;
 
-            const porcentaje = document.createElement("div");
-            porcentaje.className = "porcentaje";
-            porcentaje.textContent = desbloqueada
-                ? Number(region.bienestar_inicial) + "%"
-                : "—";
+            const indicador = document.createElement("span");
+            indicador.className = "estadoRegion";
+            indicador.textContent = completada ? "Completado" : bloqueada ? "Bloqueado" : "Desbloqueado";
 
-            tarjeta.append(nombre, porcentaje);
+            const bienestar = Number(region.bienestar_actual ?? region.bienestar_inicial ?? NaN);
+            const disponible = !bloqueada && Number.isFinite(bienestar);
+            const progreso = document.createElement("section");
+            progreso.className = "progresoRegion";
+
+            const barra = document.createElement("progress");
+            barra.className = "barraRegion";
+            barra.max = 100;
+            barra.value = disponible ? Math.min(100, Math.max(0, bienestar)) : 0;
+            barra.setAttribute("aria-label", "Bienestar de " + region.nombre);
+            if (!disponible) barra.setAttribute("aria-hidden", "true");
+
+            const porcentaje = document.createElement("span");
+            porcentaje.className = "porcentaje";
+            porcentaje.setAttribute("aria-hidden", "true");
+            porcentaje.textContent = disponible ? barra.value + "%" : "—";
+
+            progreso.append(barra, porcentaje);
+            tarjeta.append(nombre, indicador, progreso);
             this.listaEstadisticas.appendChild(tarjeta);
         }
     }
