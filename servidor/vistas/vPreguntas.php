@@ -1,6 +1,7 @@
 
 <?php
     $opciones = ['A', 'B', 'C', 'D'];
+    $soluciones = $datos["soluciones"];
     $problema = $datos["idProblema"];
     $editable = $datos["editable"];
 ?>
@@ -77,9 +78,24 @@
                 <h3>Respuestas</h3>
                 <?php
                     foreach ($opciones as $opcion) {
-                        // Por cada opción, si es 
                         echo '<label for="opc' . $opcion . '" class="letra">' . $opcion . '</label>';
-                        echo '<input type="text" id="opc' . $opcion . '" name="opc' . $opcion . '" value="' . ($problema["opc" . $opcion] ?? "") . '" ' . ($editable ? "" : "disabled") . '><br>';
+
+                        // Obtener el ID de la solución que ya tiene asignada esta opción
+                        $idSolucionActual = $problema["soluciones"][$opcion] ?? "";
+
+                        echo '<select id="opc' . $opcion . '" name="opc' . $opcion . '" ' . ($editable ? "" : "disabled") . '>';
+
+                        echo '<option value="">Selecciona una solución</option>';
+
+                        if (isset($soluciones[$opcion])) {
+                            foreach ($soluciones[$opcion] as $solucion) {
+                                $seleccionado = ($idSolucionActual == $solucion["idSolucion"]) ? "selected" : "";
+
+                                echo '<option value="' . $solucion["idSolucion"] . '" ' . $seleccionado . '>' . $solucion["texto"] . '</option>';
+                            }
+                        }
+
+                        echo '</select><br>';
                     }
                 ?>
 

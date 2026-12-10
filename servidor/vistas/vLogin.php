@@ -23,6 +23,6 @@
             
             <input type="submit" value="Entrar">
         </form>
-        <a href="vRegistro.php" id="registro">Regístrate</a>
+        <a href="vistas/vRegistro.html" id="registro">Regístrate</a>
     </body>
 </html>

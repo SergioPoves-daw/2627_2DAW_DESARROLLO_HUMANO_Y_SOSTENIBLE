@@ -16,7 +16,7 @@ body {
     background-repeat: no-repeat;
     margin: 0;
     font-family: "Jersey 15", sans-serif;
-    min-height: 100vh;
+    max-height: 100vh;
 }
 
 body.paginaMapa, body:has(#ctnBotonesPrincipales) {
@@ -107,7 +107,7 @@ input, select {
     width: 70.0%;
 }
 
-input[type="submit"], #formCerrarSesion button, #registro {
+input[type="submit"], #formCerrarSesion button {
     width: 100.0%;
     background-color: paleturquoise;
     padding: 0.3125rem;
@@ -117,7 +117,7 @@ input[type="submit"], #formCerrarSesion button, #registro {
     border-radius: 0.625rem;
 }
 
-#formCerrarSesion, #registro {
+#formCerrarSesion {
     width: 40.0%;
     background-color: transparent;
     margin: 0 auto;
@@ -127,7 +127,7 @@ input[type="submit"], #formCerrarSesion button, #registro {
 }
 
 #registro {
-    display: inline-block;
+    display: block;
     width: 40.0%;
     background-color: paleturquoise;
     padding: 0.3125rem;
@@ -136,7 +136,7 @@ input[type="submit"], #formCerrarSesion button, #registro {
     border: solid 0.1875rem darkcyan;
     border-radius: 0.625rem;
     text-align: center;
-    margin: 0 auto;
+    margin: 1rem auto;
 }
 
 .mensajeConfirmacion {

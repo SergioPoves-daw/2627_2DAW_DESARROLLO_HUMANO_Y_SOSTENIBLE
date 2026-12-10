@@ -20,9 +20,9 @@
 
         function registro($nombre, $pw) {
             try {
-                $sql = 'INSERT INTO USUARIOS(nombre, contrasena_hash) VALUES (?, ?)';
+                $sql = 'INSERT INTO USUARIOS(nombre_usuario, contrasena_hash) VALUES (?, ?)';
                 $stmt = $this->conexion->prepare($sql);
-                $hash = password_hash($contrasena, PASSWORD_DEFAULT);
+                $hash = password_hash($pw, PASSWORD_DEFAULT);
                 $stmt->bind_param('ss', $nombre, $hash);
                 $stmt->execute();
                 return true;
@@ -35,7 +35,7 @@
         }
 
         function obtenerUsuario($id) {
-            $sql = 'SELECT * FROM usuarios WHERE idUsuario =' . $id . ';';
+            $sql = 'SELECT * FROM USUARIOS WHERE idUsuario =' . $id . ';';
             $res = $this->conexion->query($sql);
             $usuario = $res->fetch_assoc();
             return $usuario;
@@ -97,7 +97,7 @@
 
         function eliminar($id) {
             try {
-                $sql = 'DELETE FROM usuarios WHERE idUsuario=' . $id . ';';
+                $sql = 'DELETE FROM USUARIOS WHERE idUsuario=' . $id . ';';
                 $res = $this->conexion->query($sql);
                 return true;
             }

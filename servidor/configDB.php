@@ -34,7 +34,7 @@ return [
             'cRegiones' => ['modificar'],
             'cPartidas' => ['modificar', 'borrarPartida'],
             'cRanking' => ['borrar'],
-            'cUsuario' => ['alta', 'modificar']
+            'cUsuario' => ['registro', 'alta', 'modificar']
         ],
     ],
 ];

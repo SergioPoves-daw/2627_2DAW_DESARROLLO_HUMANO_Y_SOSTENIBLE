@@ -18,11 +18,10 @@
         }
 
         function registro() {
-            $nombre = $_POST["nombre"];
-
             $this->vista = "vAviso.php";
 
-            if ($nombre && $_POST["pw"]) {
+            if (isset($_POST["nombre"]) && isset($_POST["pw"])) {
+                $nombre = $_POST["nombre"];
                 $val = $this->modelo->registro($nombre, $_POST["pw"]);
 
                 if ($val) $this->mensaje = "Usuario registrado correctamente";
@@ -34,13 +33,19 @@
             }
         }
 
-        public function alta()
-        {
-            $val = $this->modelo->alta($_POST['nombre'], $_POST['contrasena'], $_POST["rol"]);
+        public function alta() {
             $this->vista = "vAviso.php";
 
-            if ($val) {
-                $this->mensaje = "Guardado correctamente";
+            if (isset($_POST["nombre"], $_POST["contrasena"], $_POST["rol"])) {
+                $val = $this->modelo->alta($_POST['nombre'], $_POST['contrasena'], $_POST["rol"]);
+
+                if ($val) {
+                    $this->mensaje = "Guardado correctamente";
+                }
+
+                else {
+                    $this->mensaje = "Error";
+                }
             }
 
             else {
