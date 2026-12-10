@@ -6,6 +6,9 @@ session_start();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
+const PROBLEMAS_POR_REGION = 4;
+const VERSION_JUEGO_MAPA = 2;
+
 function enviar($datos, $codigo = 200)
 {
     http_response_code($codigo);
@@ -13,61 +16,92 @@ function enviar($datos, $codigo = 200)
     exit;
 }
 
-try {
+function enviarJuego(array $juego)
+{
+    unset($juego['efectos'], $juego['version']);
+    enviar($juego);
+}
+
+function crearJuego()
+{
     $bd = (new Conexion())->conectar();
-    $metodo = $_SERVER['REQUEST_METHOD'];
+    $regiones = [];
+    $preguntas = [];
+    $catalogo = [];
+    $efectos = [];
 
-    if ($metodo === 'GET') {
-        if (!isset($_SESSION['juegoMapa'])) {
-            $regiones = [];
-            $preguntas = [];
+    $filas = $bd->query(
+        'SELECT idRegion, nombre, contexto, bienestar_inicial FROM REGIONES ORDER BY idRegion'
+    );
+    foreach ($filas as $fila) {
+        $fila['bienestar_actual'] = (float) $fila['bienestar_inicial'];
+        $fila['estado'] = 'desbloqueada';
+        $fila['respondidos'] = 0;
+        $regiones[$fila['idRegion']] = $fila;
+    }
 
-            $filas = $bd->query(
-                'SELECT idRegion, nombre, contexto, bienestar_inicial
-                 FROM REGIONES ORDER BY idRegion'
-            );
+    $opciones = $bd->query(
+        'SELECT p.idRegion, p.idProblema, p.enunciado, s.idSolucion, s.opcion, s.texto
+         FROM PROBLEMAS p
+         JOIN SOLUCIONES s ON s.idProblema = p.idProblema
+         ORDER BY p.idProblema, s.opcion'
+    );
+    foreach ($opciones as $fila) {
+        $region = $fila['idRegion'];
+        $problema = $fila['idProblema'];
+        $catalogo[$region][$problema]['idProblema'] = (int) $problema;
+        $catalogo[$region][$problema]['enunciado'] = $fila['enunciado'];
+        $catalogo[$region][$problema]['opciones'][] = [
+            'idSolucion' => (int) $fila['idSolucion'],
+            'opcion' => $fila['opcion'],
+            'texto' => $fila['texto'],
+        ];
+    }
 
-            foreach ($filas as $fila) {
-                $fila['bienestar_actual'] = (float) $fila['bienestar_inicial'];
-                $fila['estado'] = 'desbloqueada';
-                $regiones[$fila['idRegion']] = $fila;
-            }
-
-            $opciones = $bd->query(
-                'SELECT p.idRegion, p.idProblema, p.enunciado,
-                        s.idSolucion, s.opcion, s.texto
-                 FROM PROBLEMAS p
-                 JOIN SOLUCIONES s ON s.idProblema = p.idProblema
-                 ORDER BY p.idProblema, s.opcion'
-            );
-
-            $catalogo = [];
-            foreach ($opciones as $fila) {
-                $region = $fila['idRegion'];
-                $problema = $fila['idProblema'];
-
-                $catalogo[$region][$problema]['idProblema'] = (int) $problema;
-                $catalogo[$region][$problema]['enunciado'] = $fila['enunciado'];
-                $catalogo[$region][$problema]['opciones'][] = [
-                    'idSolucion' => (int) $fila['idSolucion'],
-                    'opcion' => $fila['opcion'],
-                    'texto' => $fila['texto'],
-                ];
-            }
-
-            foreach ($catalogo as $region => $problemas) {
-                $preguntas[$region] = $problemas[array_rand($problemas)];
-            }
-
-            $_SESSION['juegoMapa'] = [
-                'token' => bin2hex(random_bytes(32)),
-                'regiones' => $regiones,
-                'preguntas' => $preguntas,
-                'decisiones' => [],
-            ];
+    foreach ($regiones as $idRegion => $region) {
+        $problemas = array_values($catalogo[$idRegion] ?? []);
+        if (count($problemas) < PROBLEMAS_POR_REGION) {
+            enviar(['error' => $region['nombre'] . ' necesita al menos cuatro problemas con respuestas.'], 422);
         }
 
-        enviar($_SESSION['juegoMapa']);
+        shuffle($problemas);
+        $preguntas[$idRegion] = array_slice($problemas, 0, PROBLEMAS_POR_REGION);
+        foreach ($preguntas[$idRegion] as $problema) {
+            foreach ($problema['opciones'] as $opcion) {
+                $efectos[$opcion['idSolucion']] = [];
+            }
+        }
+    }
+
+    // Conservar los efectos del mismo catálogo del que salieron las preguntas.
+    $consecuencias = $bd->query(
+        'SELECT idSolucion, idRegion, puntos_min, puntos_max FROM SOLUCIONES_CONSECUENCIAS'
+    );
+    foreach ($consecuencias as $fila) {
+        if (isset($efectos[$fila['idSolucion']], $regiones[$fila['idRegion']])) {
+            $efectos[$fila['idSolucion']][] = $fila;
+        }
+    }
+
+    return [
+        'version' => VERSION_JUEGO_MAPA,
+        'token' => bin2hex(random_bytes(32)),
+        'regiones' => $regiones,
+        'preguntas' => $preguntas,
+        'decisiones' => [],
+        'efectos' => $efectos,
+    ];
+}
+
+try {
+    $metodo = $_SERVER['REQUEST_METHOD'];
+    $juego = $_SESSION['juegoMapa'] ?? null;
+
+    if ($metodo === 'GET') {
+        if (($juego['version'] ?? null) !== VERSION_JUEGO_MAPA) {
+            $juego = $_SESSION['juegoMapa'] = crearJuego();
+        }
+        enviarJuego($juego);
     }
 
     if ($metodo !== 'POST') {
@@ -75,38 +109,39 @@ try {
         enviar(['error' => 'Método no permitido.'], 405);
     }
 
-    $juego = $_SESSION['juegoMapa'] ?? null;
-    if (!$juego || !hash_equals($juego['token'], $_SERVER['HTTP_X_JUEGO_TOKEN'] ?? '')) {
-        enviar(['error' => 'Recarga el mapa para recuperar tu sesión.'], 403);
+    // La cabecera personalizada distingue el inicio del juego de un envío de formulario externo.
+    if (($_SERVER['HTTP_X_JUEGO_ACCION'] ?? '') === 'nueva') {
+        $juego = $_SESSION['juegoMapa'] = crearJuego();
+        enviarJuego($juego);
+    }
+
+    if (($juego['version'] ?? null) !== VERSION_JUEGO_MAPA ||
+        !hash_equals($juego['token'], $_SERVER['HTTP_X_JUEGO_TOKEN'] ?? '')) {
+        enviar(['error' => 'La partida ha cambiado. Recarga el mapa.'], 403);
     }
 
     $idRegion = filter_input(INPUT_POST, 'idRegion', FILTER_VALIDATE_INT);
+    $idProblema = filter_input(INPUT_POST, 'idProblema', FILTER_VALIDATE_INT);
     $idSolucion = filter_input(INPUT_POST, 'idSolucion', FILTER_VALIDATE_INT);
-    $pregunta = $juego['preguntas'][$idRegion] ?? null;
 
-    if (!$pregunta || !in_array($idSolucion, array_column($pregunta['opciones'], 'idSolucion'), true)) {
-        enviar(['error' => 'La respuesta no pertenece a esta pregunta.'], 422);
+    if (isset($juego['decisiones'][$idRegion][$idProblema])) {
+        // Repetir un envío devuelve la decisión guardada sin aplicar puntos de nuevo.
+        enviarJuego($juego);
     }
 
-    if (isset($juego['decisiones'][$idRegion])) {
-        // Si el cliente repite el envío, devolver la decisión ya aplicada.
-        enviar($juego);
+    $indice = $juego['regiones'][$idRegion]['respondidos'] ?? 0;
+    $pregunta = $juego['preguntas'][$idRegion][$indice] ?? null;
+    if (!$pregunta || $pregunta['idProblema'] !== $idProblema ||
+        !in_array($idSolucion, array_column($pregunta['opciones'], 'idSolucion'), true)) {
+        enviar(['error' => 'La opción no pertenece al problema actual de la región.'], 422);
     }
-
-    $consulta = $bd->prepare(
-        'SELECT idRegion, puntos_min, puntos_max
-         FROM SOLUCIONES_CONSECUENCIAS WHERE idSolucion = ?'
-    );
-    $consulta->bind_param('i', $idSolucion);
-    $consulta->execute();
 
     $cambios = [];
-    foreach ($consulta->get_result() as $efecto) {
+    foreach ($juego['efectos'][$idSolucion] as $efecto) {
         $destino = $efecto['idRegion'];
         $antes = $juego['regiones'][$destino]['bienestar_actual'];
         $puntos = random_int((int) $efecto['puntos_min'], (int) $efecto['puntos_max']);
-        $despues = max(0, min(100, $antes + $puntos));
-
+        $despues = round(max(0, min(100, $antes + $puntos)), 2);
         $juego['regiones'][$destino]['bienestar_actual'] = $despues;
         $cambios[] = [
             'nombre' => $juego['regiones'][$destino]['nombre'],
@@ -114,14 +149,17 @@ try {
         ];
     }
 
-    $juego['regiones'][$idRegion]['estado'] = 'completada';
-    $juego['decisiones'][$idRegion] = [
+    $juego['decisiones'][$idRegion][$idProblema] = [
         'idSolucion' => $idSolucion,
         'cambios' => $cambios,
     ];
-    $_SESSION['juegoMapa'] = $juego;
+    $juego['regiones'][$idRegion]['respondidos'] = $indice + 1;
+    if ($indice + 1 === PROBLEMAS_POR_REGION) {
+        $juego['regiones'][$idRegion]['estado'] = 'completada';
+    }
 
-    enviar($juego);
+    $_SESSION['juegoMapa'] = $juego;
+    enviarJuego($juego);
 } catch (Throwable $error) {
     error_log($error->getMessage());
     enviar(['error' => 'No se pudo cargar o guardar la jugada.'], 500);

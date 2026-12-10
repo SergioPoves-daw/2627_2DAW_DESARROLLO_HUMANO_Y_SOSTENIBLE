@@ -180,7 +180,17 @@ class cMapa {
 
     async cargarJuego() {
         try {
-            this.actualizarJuego(await this.pedirJuego());
+            const url = new URL(window.location.href);
+            const nueva = url.searchParams.get("nueva") === "1";
+            const opciones = nueva
+                ? { method: "POST", headers: { "X-Juego-Accion": "nueva" } }
+                : undefined;
+
+            this.actualizarJuego(await this.pedirJuego(opciones));
+            if (nueva) {
+                url.searchParams.delete("nueva");
+                window.history.replaceState(null, "", url);
+            }
         } catch (error) {
             this.errorJuego = error.message;
             this.vista.porcentajeGlobal.textContent = "—";
@@ -200,13 +210,10 @@ class cMapa {
             const idRegion = this.idsRegionBD[Number(boton.dataset.id) - 1];
             const region = juego.regiones[idRegion];
 
-            if (!region || !juego.decisiones[idRegion]) {
-                delete boton.dataset.bienestar;
-                continue;
-            }
-
-            const bienestar = Number(region.bienestar_actual);
-            boton.dataset.bienestar = bienestar > 70 ? "verde" : bienestar >= 40 ? "naranja" : "rojo";
+            if (!region) continue;
+            const estado = this.vista.obtenerEstadoRegion(region);
+            boton.dataset.bienestar = estado.color;
+            boton.setAttribute("aria-label", region.nombre + " · " + estado.texto);
         }
         document.getElementById("textoBienestarGlobal").textContent =
             "Bienestar global · " + Math.round(media) + "%";
@@ -217,8 +224,6 @@ class cMapa {
         const boton = evento.target.closest(".botonRegion");
         if (!boton) return;
 
-        // IDs de MySQL en el orden de los marcadores actuales.
-        const idsRegionBD = [3, 9, 19, 4, 7, 1, 8, 2, 10, 11, 5, 13, 17, 16, 12, 14, 18, 6, 15];
         const idRegion = this.idsRegionBD[Number(boton.dataset.id) - 1];
         if (!idRegion) return;
 
@@ -226,6 +231,8 @@ class cMapa {
         this.vista.tarjetaEstadisticas.classList.remove("visible");
         this.vista.tarjetaEstadisticas.setAttribute("aria-hidden", "true");
         this.vista.mostrarTarjetas(boton.title);
+        document.getElementById("progresoPreguntas").textContent = "";
+        document.getElementById("historialRespuestas").hidden = true;
         this.vista.tarjetaPregunta.scrollTop = 0;
         document.getElementById("respuestasMapa").replaceChildren();
         document.getElementById("resultadoRespuesta").textContent = "";
@@ -241,8 +248,10 @@ class cMapa {
     pintarPregunta(idRegion) {
         const contenedor = document.getElementById("respuestasMapa");
         const resultado = document.getElementById("resultadoRespuesta");
+        const progreso = document.getElementById("progresoPreguntas");
         contenedor.replaceChildren();
         resultado.textContent = "";
+        progreso.textContent = "";
 
         const region = this.juego?.regiones[idRegion];
         if (!region) {
@@ -250,44 +259,38 @@ class cMapa {
             return;
         }
 
-        const pregunta = this.juego.preguntas[idRegion];
-        const decision = this.juego.decisiones[idRegion];
+        const preguntas = this.juego.preguntas[idRegion];
+        const decisiones = this.juego.decisiones[idRegion] ?? {};
+        const pregunta = preguntas[region.respondidos];
 
         this.vista.tituloInfo.textContent = region.nombre;
         this.vista.contenidoInfo.textContent = region.contexto;
         this.vista.tituloPregunta.textContent = region.nombre;
-        this.vista.enunciadoPregunta.textContent =
-            pregunta?.enunciado || "Esta región todavía no tiene una pregunta con respuestas.";
+        this.vista.mostrarHistorial(preguntas, decisiones);
 
-        if (!pregunta) return;
+        if (!pregunta) {
+            progreso.textContent = region.respondidos + "/" + preguntas.length + " problemas resueltos";
+            const estado = this.vista.obtenerEstadoRegion(region);
+            this.vista.enunciadoPregunta.textContent = estado.texto + " · " + region.bienestar_actual + "% de bienestar";
+            return;
+        }
+
+        progreso.textContent = "Problema " + (region.respondidos + 1) + " de " + preguntas.length;
+        this.vista.enunciadoPregunta.textContent = pregunta.enunciado;
 
         for (const opcion of pregunta.opciones) {
             const boton = document.createElement("button");
             boton.type = "button";
             boton.className = "respuestaCaja";
             boton.textContent = opcion.opcion + ". " + opcion.texto;
-            boton.disabled = Boolean(decision) || this.enviandoRespuesta;
-            if (decision?.idSolucion === opcion.idSolucion) {
-                boton.classList.add("respuestaSeleccionada");
-                boton.textContent += " · Seleccionada";
-            }
-            boton.addEventListener("click", () => this.responder(idRegion, opcion.idSolucion));
+            boton.disabled = this.enviandoRespuesta;
+            boton.addEventListener("click", () => this.responder(idRegion, pregunta.idProblema, opcion.idSolucion));
             contenedor.append(boton);
-        }
-
-        if (decision) {
-            const cambios = decision.cambios.map(({ nombre, puntos }) => {
-                const signo = puntos > 0 ? "+" : "";
-                return nombre + " · " + signo + puntos + " puntos";
-            });
-            resultado.textContent = cambios.length
-                ? ["Consecuencias de tu respuesta", ...cambios].join("\n")
-                : "Respuesta guardada. Esta opción no cambia el bienestar.";
         }
     }
 
-    async responder(idRegion, idSolucion) {
-        if (this.enviandoRespuesta || this.juego.decisiones[idRegion]) return;
+    async responder(idRegion, idProblema, idSolucion) {
+        if (this.enviandoRespuesta || this.juego.decisiones[idRegion]?.[idProblema]) return;
 
         this.enviandoRespuesta = true;
         this.pintarPregunta(idRegion);
@@ -298,9 +301,11 @@ class cMapa {
             const juego = await this.pedirJuego({
                 method: "POST",
                 headers: { "X-Juego-Token": this.juego.token },
-                body: new URLSearchParams({ idRegion, idSolucion })
+                body: new URLSearchParams({ idRegion, idProblema, idSolucion })
             });
             this.actualizarJuego(juego);
+            const decision = juego.decisiones[idRegion][idProblema];
+            this.vista.mostrarAvisoPuntos(decision.cambios);
         } catch (error) {
             mensajeError = error.message;
         } finally {
