@@ -84,9 +84,14 @@
             <div class="lineaTarjeta"></div>
 
             <p id="resultadoRespuesta" role="status"></p>
+            <p id="progresoPreguntas"></p>
             <p class="enunciadoPregunta" id="enunciadoPregunta"></p>
 
             <div class="respuestas" id="respuestasMapa"></div>
+            <details id="historialRespuestas" hidden>
+                <summary>Respuestas anteriores</summary>
+                <ol id="listaRespuestasAnteriores"></ol>
+            </details>
 
         </div>
 
@@ -104,6 +109,8 @@
         </aside>
 
     </main>
+
+    <div id="avisoPuntos" role="status" aria-atomic="true"></div>
 
     <!-- MODELO -->
     <script src="../cliente/modelos/mMapa.js"></script>

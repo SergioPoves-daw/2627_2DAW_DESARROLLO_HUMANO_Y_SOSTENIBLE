@@ -83,15 +83,7 @@
     content: "";
     flex: 0 0 1.125rem;
     aspect-ratio: 1;
-    background: url("img/botones/botonNaranja.png") center / contain no-repeat;
-}
-
-.completada .estadoRegion::before {
-    background-image: url("img/botones/botonVerde.png");
-}
-
-.bloqueada .estadoRegion::before {
-    background-image: url("img/botones/botonGris.png");
+    background: var(--icono-estado) center / contain no-repeat;
 }
 
 .progresoRegion {
