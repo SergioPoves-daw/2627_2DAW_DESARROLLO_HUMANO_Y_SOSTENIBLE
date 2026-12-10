@@ -50,11 +50,12 @@
             ];
 
             while ($fila = $res->fetch_assoc()) {
-                $problema["idProblema"] = $fila["idProblema"];
-                $problema["idRegion"] = $fila["idRegion"];
-                $problema["enunciado"] = $fila["enunciado"];
+                $problema["idProblema"] = $fila["idProblema"]; // Obtener el problema
+                $problema["idRegion"] = $fila["idRegion"];     // Obtener región perteneciente
+                $problema["enunciado"] = $fila["enunciado"];   // Obtener enunciado del problema
 
                 if ($fila["idSolucion"] != null) {
+                    // Si existe una solución, obtener el id de esta y asignarlo a su letra perteneciente
                     $problema["soluciones"][$fila["opcion"]] = $fila["idSolucion"];
                 }
             }
@@ -62,24 +63,32 @@
             return $problema;
         }
 
-        function altaProblema($idRegion, $enunciado, $idOpcA, $idOpcB, $idOpcC, $idOpcD) {
+        function altaProblema($idRegion, $enunciado, $opciones) {
             $this->conexion->begin_transaction();
 
             try {
                 // Guardar el problema (PROBLEMAS)
-                $sql = "INSERT INTO PROBLEMAS VALUES (?, ?)";
+                $sql = "INSERT INTO PROBLEMAS(idRegion, enunciado) VALUES (?, ?)";
                 $stmt = $this->conexion->prepare($sql);
                 $stmt->bind_param('is', $idRegion, $enunciado);
                 $stmt->execute();
 
+                $idProblema = $this->conexion->insert_id;
+
                 // Vincular la solución al problema (SOLUCIONES)
-                $sql = "INSERT INTO SOLUCIONES VALUES (?, ?, ?, ?)";
-                $stmt = $this->conexion->prepare($sql);
-                
+                foreach ($opciones as $letra => $solucion) {
+                    $sql = "INSERT INTO SOLUCIONES(opcion, texto, idProblema) VALUES (?, ?, ?)";
+                    $stmt = $this->conexion->prepare($sql);
+                    $stmt->bind_param('ssi', $letra, $solucion, $idProblema);
+                    $stmt->execute();
+                }
+                $this->conexion->commit();
+                return true;
             }
 
             catch (Exception $e) {
                 echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                $this->conexion->rollback();
                 return false;
             }
         }

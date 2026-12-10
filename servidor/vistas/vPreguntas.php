@@ -69,7 +69,7 @@
                 <select name="idRegion" id="idRegion" 
                     <?php 
                         // Si es editable, se queda vacío (se puede editar), si no, disabled
-                        echo $editable ? "" : "disabled" . '>'; 
+                        echo ($editable ? "" : "disabled") . '>'; 
 
                         foreach ($datos["regiones"] as $region) {
                             // Si hay problema y el id de región del problema coincide con una región existente, $seleccionado = "selected" (región elegida por defecto)
@@ -88,33 +88,19 @@
                 <h3>Respuestas</h3>
                 <?php
                     foreach ($opciones as $opcion) {
-                        echo '<label for="opc' . $opcion . '" class="letra">' . $opcion . '</label>';
 
-                        $idSolucionActual = $problema["soluciones"][$opcion] ?? "";
+                        echo '<label for="opc' . $opcion . '" class="letra">' . $opcion . ' </label>';
+                        $enunciado = $problema["soluciones"][$opcion] ?? "";
 
-                        echo '<select id="opc' . $opcion . '" name="opciones[' . $opcion . ']" '
-                            . ($editable ? "" : "disabled") . '>';
-
-                        echo '<option value="">Selecciona una solución</option>';
-
-                        if (isset($soluciones[$opcion])) {
-                            foreach ($soluciones[$opcion] as $solucion) {
-                                $seleccionado = ($idSolucionActual == $solucion["idSolucion"]) ? "selected" : "";
-
-                                echo '<option value="' . $solucion["idSolucion"] . '" ' . $seleccionado . '>'
-                                    . $solucion["texto"] . '</option>';
-                            }
-                        }
-
-                        echo '</select><br>';
+                        echo '<input type="text" id="opc' . $opcion . '" name="opciones[' . $opcion . ']"' . ($editable ? "" : "disabled") . '>';
+                        echo '<br>';
                     }
                 ?>
 
                 <div id="ctn-botones-preguntas">
                     <input type="submit" value="Guardar cambios" <?php echo $editable ? "" : "disabled"; ?>>
-                    <a href="?controlador=cProblemas&metodo=listar" id="cancelar">Cancelar</a>
-                    <a href="?controlador=cProblemas&metodo=eliminar&id=<?php echo $problema["idProblema"] ?? ""; ?>" id="eliminar" <?php echo $problema === null ? 'style="pointer-events:none; opacity:0.5;"' : ""; ?>>Eliminar</a>
-                </div>
+                    <a href="index.php?controlador=cProblemas&metodo=listar" id="cancelar">Cancelar</a>
+                    <a href="?controlador=cProblemas&metodo=eliminar&id=<?php echo $problema["idProblema"] ?? ""; ?>" id="eliminar" <?php echo $problema === null ? 'style="pointer-events:none; opacity:0.5;"' : ""; ?>>Eliminar</a>                </div>
             </form>
         </section>
     </main>

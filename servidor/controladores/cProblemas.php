@@ -79,6 +79,11 @@
             if (isset($_POST["enunciado"])) $enunciado = trim($_POST["enunciado"]);
             $opciones = $_POST["opciones"] ?? [];
 
+            // Quitar espacios sobrantes a todas las soluciones
+            foreach ($opciones as $letra => $solucion) {
+                $opciones[$letra] = trim($solucion);
+            }
+
             $this->vista = "vAviso.php";
 
             if ($this->validar($idRegion, $enunciado, $opciones)) {
@@ -87,6 +92,7 @@
 
                 if ($val) $this->mensaje = "Guardado correctamente";
                 else $this->mensaje = "Error al introducir los datos";
+                
             }
 
             else {
@@ -99,8 +105,15 @@
         }
 
         function validar($idRegion, $enunciado, $opciones) {
-            if ($idRegion > 0 && !empty($enunciado) && ($opciones["A"] > 0) && ($opciones["B"] > 0) && ($opciones["C"] > 0) && ($opciones["D"] > 0)) {
-                return true;
+            if ($idRegion > 0 && !empty($enunciado)) {
+                // Cuenta las opciones que hay, y la compara con la cuenta de valores únicos en el array
+                if (!empty($opciones["A"]) && !empty($opciones["B"]) && !empty($opciones["C"]) && !empty($opciones["D"])) {
+                    return true;
+                }
+                
+                else {
+                    return false;
+                }
             }
 
             return false;

@@ -28,7 +28,7 @@
                 <?php require __DIR__ . '/tokenAdmin.php'; // Para poder ejecutar la función si es admin ?>
 
                 <label for="nombre">Nombre: </label>
-                <input type="text" id="nombre" name="nombre" value=" <?php echo $datos["nombre_usuario"] ?>" required/><br/><br/>
+                <input type="text" id="nombre" name="nombre" value="<?php echo $datos["nombre_usuario"] ?>" required/><br/><br/>
 
                 <label for="pw">Contraseña: </label>
                 <input type="password" id="pw" name="contrasena" value="<?php echo $datos["contrasena_hash"]?>" required/><br/><br/>
