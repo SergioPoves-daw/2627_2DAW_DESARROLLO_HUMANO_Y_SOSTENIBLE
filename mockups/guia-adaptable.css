@@ -1,0 +1,72 @@
+/* GUIA EN PANTALLAS CON POCA ALTURA */
+
+@media (max-height: 45rem) {
+
+    .paginaGuia h1 {
+
+        font-size: 2.75rem;
+
+    }
+
+    .paginaGuia header {
+
+        padding: 0.5rem 0;
+
+    }
+
+    #guiaBotones {
+
+        font-size: 1.4rem;
+        row-gap: 0.75rem;
+
+    }
+
+    #guiaBotones + section {
+
+        font-size: 1.4rem;
+
+    }
+
+    .paginaGuia #guiaBotones div {
+
+        width: 40.0%;
+
+    }
+
+}
+
+
+/* GUIA EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    .paginaGuia main {
+
+        flex-direction: column;
+
+    }
+
+    .paginaGuia h1 {
+
+        font-size: 2.5rem;
+
+    }
+
+    #guiaBotones {
+
+        width: 90.0%;
+        border-right: none;
+        border-bottom: solid 0.1875rem white;
+        padding: 1rem 0;
+
+    }
+
+    #guiaBotones + section {
+
+        width: 90.0%;
+        font-size: 1.25rem;
+        margin: 1rem auto;
+
+    }
+
+}

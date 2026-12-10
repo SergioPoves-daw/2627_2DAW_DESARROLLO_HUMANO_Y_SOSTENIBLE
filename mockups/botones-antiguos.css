@@ -1,0 +1,43 @@
+/* COMPATIBILIDAD CON BOTONES DE MOCKUPS ANTIGUOS */
+
+.botones :hover,
+.botones2 :hover {
+    transform: translateY(-0.3125rem);
+    cursor: pointer;
+}
+
+.botones:active img[src="Imagenes/Nuevo juego.png"] {
+    content: url("Imagenes/Nuevo juego pulsado.png");
+    transform: translateY(0.3125rem);
+}
+
+.botones:active img[src="Imagenes/Continuar.png"] {
+    content: url("Imagenes/Continuar pulsado.png");
+    transform: translateY(0.3125rem);
+}
+
+.botones:active img[src="Imagenes/Opciones.png"] {
+    content: url("Imagenes/Opciones pulsado.png");
+    transform: translateY(0.3125rem);
+}
+
+.botones2:active img[src="Imagenes/Como jugar.png"] {
+    content: url("Imagenes/Como jugar pulsado.png");
+    transform: translateY(0.3125rem);
+}
+
+.botones2:active img[src="Imagenes/Opciones admin.png"] {
+    content: url("Imagenes/Opciones admin pulsado.png");
+    transform: translateY(0.3125rem);
+}
+
+.botones2:active img[src="Imagenes/Sin sonido.png"] {
+    content: url("Imagenes/Sin sonido pulsado.png");
+    transform: translateY(0.3125rem);
+}
+
+.botones2:visited img[src="Imagenes/Sin sonido.png"] {
+    content: url("Imagenes/Sonido.png");
+    transform: translateY(0.3125rem);
+}
+
