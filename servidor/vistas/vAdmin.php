@@ -24,6 +24,7 @@
         <li><a href="?controlador=cRanking">Opciones de ranking</a></li>
         <li><a href="?controlador=cUsuario&metodo=listar">Opciones de usuario</a></li>
         <li><a href="?controlador=cProblemas&metodo=listar">Opciones de preguntas</a></li>
+        <li><a href="?controlador=cSoluciones&metodo=listar">Opciones de soluciones</a></li>
     </ul>
 
     <form method="get" action="index.php" id="jugar">

@@ -157,12 +157,17 @@
 
         function eliminarProblema($idProblema) {
             $datosProblema = $this->obtenerProblema($idProblema);
-            $idSolucion = $datosProblema["idSoluciones"];
-            print_r($idSolucion);
+            $idSoluciones = $datosProblema["soluciones"];
             
-            /*try {
+            try {
                 // Eliminar las soluciones junto a sus puntos de consecuencia
-                $sql = "DELETE FROM SOLUCIONES_CONSECUENCIAS WHERE idSolucion";
+                $sql = "DELETE FROM SOLUCIONES_CONSECUENCIAS WHERE idSolucion = ?";
+
+                foreach ($idSoluciones as $idSolucion) {
+                    $stmt = $this->conexion->prepare($sql);
+                    $stmt->bind_param('i', $idSolucion);
+                    $stmt->execute();
+                }
 
                 // Eliminar problemas
                 $sql = "DELETE FROM PROBLEMAS WHERE idProblema = ?";
@@ -174,11 +179,16 @@
                 $stmt = $this->conexion->prepare($sql);
                 $stmt->bind_param('i', $idProblema);
                 $stmt->execute();
+
+                $this->conexion->commit();
+                return true;
             }
 
             catch (Exception $e) {
-
-            }*/
+                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                $this->conexion->rollback();
+                return false;
+            }
         }
     }
 ?>
