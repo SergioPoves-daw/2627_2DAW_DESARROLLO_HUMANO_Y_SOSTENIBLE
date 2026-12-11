@@ -285,7 +285,10 @@ class cMapa {
             boton.className = "respuestaCaja";
             boton.textContent = opcion.opcion + ". " + opcion.texto;
             boton.disabled = this.enviandoRespuesta;
-            boton.addEventListener("click", () => this.responder(idRegion, pregunta.idProblema, opcion.idSolucion));
+            boton.addEventListener("click", evento => {
+                evento.stopPropagation();
+                this.responder(idRegion, pregunta.idProblema, opcion.idSolucion);
+            });
             contenedor.append(boton);
         }
     }
