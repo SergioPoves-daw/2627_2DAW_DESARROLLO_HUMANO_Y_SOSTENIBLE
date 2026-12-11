@@ -244,7 +244,7 @@
     margin: 0.375rem 0;
 }
 
-#avisoPuntos {
+#avisosMapa {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -252,13 +252,18 @@
     width: max-content;
     max-width: calc(100vw - 2rem);
     max-height: 90dvh;
+    display: grid;
+    justify-items: center;
+    transform: translate(-50%, -50%);
+    font-family: "Pixelify Sans", sans-serif;
+    pointer-events: none;
+}
+
+#avisoPuntos {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem;
-    transform: translate(-50%, -50%);
-    font-family: "Pixelify Sans", sans-serif;
-    pointer-events: none;
 }
 
 .avisoPuntosFila {
@@ -330,4 +335,39 @@
     position: relative;
     top: -1rem;
 
+}
+
+#mensajeMapa,
+.avisoRegionTexto {
+    display: block;
+    margin: 0 0 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.75rem;
+    color: #fff;
+    background: #101638;
+    text-align: center;
+    font-size: clamp(1.125rem, 3vw, 1.75rem);
+}
+
+#mensajeMapa:empty {
+    display: none;
+}
+
+.avisoRegionTexto {
+    animation: avisoPuntos 4.5s both;
+}
+
+.avisoRegionTexto[data-bienestar="verde"] { color: #a7f586; }
+.avisoRegionTexto[data-bienestar="naranja"] { color: #ffd18c; }
+.avisoRegionTexto[data-bienestar="rojo"] { color: #ffa3a8; }
+
+.botonRegion[aria-disabled="true"] {
+    cursor: default;
+    filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .avisoRegionTexto {
+        animation: none;
+    }
 }

@@ -76,9 +76,9 @@ class vMapa {
         const estado = String(region.estado ?? "").trim().toLowerCase();
         if (estado === "completada" || estado === "completado") {
             const bienestar = Number(region.bienestar_actual ?? region.bienestar_inicial);
-            if (bienestar > 70) return {color: "verde", texto: "Completado bien"};
-            if (bienestar >= 40) return {color: "naranja", texto: "Completado regular"};
-            return {color: "rojo", texto: "Completado mal"};
+            if (bienestar > 70) return {color: "verde", texto: "Completado bien", resultado: "bien"};
+            if (bienestar >= 40) return {color: "naranja", texto: "Completado regular", resultado: "regular"};
+            return {color: "rojo", texto: "Completado mal", resultado: "mal"};
         }
         if (estado === "bloqueada" || estado === "bloqueado") {
             return {color: "negro", texto: "Bloqueado"};
@@ -92,7 +92,21 @@ class vMapa {
         return (puntos > 0 ? "+" : "") + puntos.toLocaleString("es-ES") + " puntos";
     }
 
-    mostrarAvisoPuntos(cambios) {
+    mostrarAvisoPuntos(cambios, solucionada) {
+        if (solucionada) {
+            const avisoRegion = document.getElementById("avisoRegion");
+            const estado = this.obtenerEstadoRegion(solucionada);
+            const bienestar = Number(solucionada.bienestar_actual).toLocaleString("es-ES");
+            const mensaje = document.createElement("strong");
+            mensaje.className = "avisoRegionTexto";
+            mensaje.dataset.bienestar = estado.color;
+            mensaje.textContent = "Región solucionada " + estado.resultado + " con " + bienestar + "% de bienestar";
+            clearTimeout(this.temporizadorRegion);
+            avisoRegion.replaceChildren(mensaje);
+            this.temporizadorRegion = setTimeout(() => avisoRegion.replaceChildren(), 4500);
+        }
+
+
         const aviso = document.getElementById("avisoPuntos");
         clearTimeout(this.temporizadorAviso);
         const filas = cambios.map(({nombre, puntos}) => {

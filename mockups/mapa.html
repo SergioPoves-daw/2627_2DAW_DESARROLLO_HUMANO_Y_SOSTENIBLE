@@ -106,7 +106,11 @@
 
     </main>
 
-    <div id="avisoPuntos" role="status" aria-atomic="true"></div>
+    <div id="avisosMapa">
+        <p id="mensajeMapa" role="status"></p>
+        <div id="avisoRegion" role="status" aria-atomic="true"></div>
+        <div id="avisoPuntos" role="status" aria-atomic="true"></div>
+    </div>
 
     <!-- MODELO -->
     <script src="../cliente/modelos/mMapa.js"></script>
@@ -119,6 +123,7 @@
 
     <!-- INICIAR APLICACIÓN -->
     <script src="../cliente/appMapa.js"></script>
+    <script type="module" src="../cliente/controladores/cLecturaPregunta.js"></script>
 
 </body>
 

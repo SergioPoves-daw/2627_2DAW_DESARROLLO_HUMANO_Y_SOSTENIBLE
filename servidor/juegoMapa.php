@@ -7,7 +7,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 const PROBLEMAS_POR_REGION = 4;
-const VERSION_JUEGO_MAPA = 2;
+const VERSION_JUEGO_MAPA = 3;
 
 function enviar($datos, $codigo = 200)
 {
@@ -18,7 +18,7 @@ function enviar($datos, $codigo = 200)
 
 function enviarJuego(array $juego)
 {
-    unset($juego['efectos'], $juego['version']);
+    unset($juego['efectos'], $juego['fronteras'], $juego['version']);
     enviar($juego);
 }
 
@@ -83,7 +83,18 @@ function crearJuego()
         }
     }
 
+    $fronteras = [];
+    foreach ($bd->query('SELECT idRegion1, idRegion2 FROM FRONTERAS') as $fila) {
+        $a = (int) $fila['idRegion1'];
+        $b = (int) $fila['idRegion2'];
+        $fronteras[$a][] = $b;
+        $fronteras[$b][] = $a;
+    }
+
     return [
+        'regionActiva' => null,
+        'ultimaRegion' => null,
+        'fronteras' => $fronteras,
         'version' => VERSION_JUEGO_MAPA,
         'token' => bin2hex(random_bytes(32)),
         'regiones' => $regiones,
@@ -91,6 +102,42 @@ function crearJuego()
         'decisiones' => [],
         'efectos' => $efectos,
     ];
+}
+
+function marcarVecinas(array &$juego, int $idRegion): bool
+{
+    $hayVecinas = false;
+    foreach ($juego['fronteras'][$idRegion] ?? [] as $vecina) {
+        if ($juego['regiones'][$vecina]['estado'] !== 'completada') {
+            $juego['regiones'][$vecina]['estado'] = 'desbloqueable';
+            $hayVecinas = true;
+        }
+    }
+    return $hayVecinas;
+}
+
+function abrirSiguienteFrontera(array &$juego, int $idRegion): void
+{
+    if (marcarVecinas($juego, $idRegion)) {
+        return;
+    }
+
+    // Al llegar a un extremo del mapa, retomar las fronteras pendientes.
+    $hayOpciones = false;
+    foreach ($juego['regiones'] as $id => $region) {
+        if ($region['estado'] === 'completada' && marcarVecinas($juego, (int) $id)) {
+            $hayOpciones = true;
+        }
+    }
+    if (!$hayOpciones) {
+        // Si el catálogo contiene zonas desconectadas, permitir llegar a ellas.
+        foreach ($juego['regiones'] as &$region) {
+            if ($region['estado'] === 'bloqueada') {
+                $region['estado'] = 'desbloqueable';
+            }
+        }
+        unset($region);
+    }
 }
 
 try {
@@ -121,6 +168,33 @@ try {
     }
 
     $idRegion = filter_input(INPUT_POST, 'idRegion', FILTER_VALIDATE_INT);
+    if (!isset($juego['regiones'][$idRegion])) {
+        enviar(['error' => 'Región no encontrada.'], 404);
+    }
+
+    if (($_SERVER['HTTP_X_JUEGO_ACCION'] ?? '') === 'elegir') {
+        if ($juego['regionActiva'] === $idRegion) {
+            enviarJuego($juego);
+        }
+
+        $estado = $juego['regiones'][$idRegion]['estado'];
+        $elegible = $estado === 'desbloqueada' || $estado === 'desbloqueable';
+        if ($juego['regionActiva'] !== null || !$elegible) {
+            enviar(['error' => 'Esta región no se puede elegir ahora.'], 409);
+        }
+
+        foreach ($juego['regiones'] as $id => &$region) {
+            if ($region['estado'] !== 'completada') {
+                $region['estado'] = (int) $id === $idRegion ? 'desbloqueada' : 'bloqueada';
+            }
+        }
+        unset($region);
+
+        $juego['regionActiva'] = $idRegion;
+        $_SESSION['juegoMapa'] = $juego;
+        enviarJuego($juego);
+    }
+
     $idProblema = filter_input(INPUT_POST, 'idProblema', FILTER_VALIDATE_INT);
     $idSolucion = filter_input(INPUT_POST, 'idSolucion', FILTER_VALIDATE_INT);
 
@@ -129,7 +203,11 @@ try {
         enviarJuego($juego);
     }
 
-    $indice = $juego['regiones'][$idRegion]['respondidos'] ?? 0;
+    if ($juego['regionActiva'] !== $idRegion) {
+        enviar(['error' => 'Solo puedes responder en la región activa.'], 409);
+    }
+
+    $indice = $juego['regiones'][$idRegion]['respondidos'];
     $pregunta = $juego['preguntas'][$idRegion][$indice] ?? null;
     if (!$pregunta || $pregunta['idProblema'] !== $idProblema ||
         !in_array($idSolucion, array_column($pregunta['opciones'], 'idSolucion'), true)) {
@@ -156,6 +234,9 @@ try {
     $juego['regiones'][$idRegion]['respondidos'] = $indice + 1;
     if ($indice + 1 === PROBLEMAS_POR_REGION) {
         $juego['regiones'][$idRegion]['estado'] = 'completada';
+        $juego['regionActiva'] = null;
+        $juego['ultimaRegion'] = $idRegion;
+        abrirSiguienteFrontera($juego, $idRegion);
     }
 
     $_SESSION['juegoMapa'] = $juego;

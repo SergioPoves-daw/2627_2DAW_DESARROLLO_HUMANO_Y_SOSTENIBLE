@@ -16,6 +16,7 @@ class cMapa {
 
         this.regionAbierta = null;
         this.enviandoRespuesta = false;
+        this.eligiendoRegion = false;
         // IDs de MySQL en el orden de los marcadores del mapa.
         this.idsRegionBD = [3, 9, 19, 4, 7, 1, 8, 2, 10, 11, 5, 13, 17, 16, 12, 14, 18, 6, 15];
         this.cargaJuego = this.cargarJuego();
@@ -200,6 +201,10 @@ class cMapa {
 
     actualizarJuego(juego) {
         this.juego = juego;
+        document.getElementById("mensajeMapa").textContent =
+            juego.regionActiva === null && juego.ultimaRegion === null
+                ? "Elige dónde empezar a mejorar el mundo"
+                : "";
         const regiones = Object.values(juego.regiones);
         const media = regiones.length
             ? regiones.reduce((total, region) => total + Number(region.bienestar_actual), 0) / regiones.length
@@ -213,6 +218,7 @@ class cMapa {
             if (!region) continue;
             const estado = this.vista.obtenerEstadoRegion(region);
             boton.dataset.bienestar = estado.color;
+            boton.setAttribute("aria-disabled", String(estado.color === "negro"));
             boton.setAttribute("aria-label", region.nombre + " · " + estado.texto);
         }
         document.getElementById("textoBienestarGlobal").textContent =
@@ -223,26 +229,40 @@ class cMapa {
 
     async seleccionarRegion(evento) {
         const boton = evento.target.closest(".botonRegion");
-        if (!boton) return;
+        if (!boton || this.eligiendoRegion) return;
 
         const idRegion = this.idsRegionBD[Number(boton.dataset.id) - 1];
         if (!idRegion) return;
 
-        this.regionAbierta = idRegion;
-        this.vista.tarjetaEstadisticas.classList.remove("visible");
-        this.vista.tarjetaEstadisticas.setAttribute("aria-hidden", "true");
-        this.vista.mostrarTarjetas(boton.title);
-        document.getElementById("progresoPreguntas").textContent = "";
-        document.getElementById("historialRespuestas").hidden = true;
-        this.vista.tarjetaPregunta.scrollTop = 0;
-        document.getElementById("respuestasMapa").replaceChildren();
-        document.getElementById("resultadoRespuesta").textContent = "";
-        this.vista.enunciadoPregunta.textContent = "Cargando pregunta…";
+        this.eligiendoRegion = true;
+        try {
+            await this.cargaJuego;
+            const region = this.juego?.regiones[idRegion];
+            if (!region) throw new Error(this.errorJuego || "Región no disponible.");
+            if (region.estado === "bloqueada") return;
 
-        await this.cargaJuego;
+            if (region.estado !== "completada" && this.juego.regionActiva !== idRegion) {
+                this.actualizarJuego(await this.pedirJuego({
+                    method: "POST",
+                    headers: {
+                        "X-Juego-Accion": "elegir",
+                        "X-Juego-Token": this.juego.token
+                    },
+                    body: new URLSearchParams({ idRegion })
+                }));
+            }
 
-        if (this.regionAbierta === idRegion) {
+            this.regionAbierta = idRegion;
+            this.vista.tarjetaEstadisticas.classList.remove("visible");
+            this.vista.tarjetaEstadisticas.setAttribute("aria-hidden", "true");
+            this.vista.mostrarTarjetas(region.nombre);
+            document.getElementById("historialRespuestas").open = false;
             this.pintarPregunta(idRegion);
+            this.vista.tarjetaPregunta.scrollTop = 0;
+        } catch (error) {
+            document.getElementById("mensajeMapa").textContent = error.message;
+        } finally {
+            this.eligiendoRegion = false;
         }
     }
 
@@ -309,7 +329,9 @@ class cMapa {
             });
             this.actualizarJuego(juego);
             const decision = juego.decisiones[idRegion][idProblema];
-            this.vista.mostrarAvisoPuntos(decision.cambios);
+            const region = juego.regiones[idRegion];
+            const solucionada = region.respondidos === juego.preguntas[idRegion].length ? region : null;
+            this.vista.mostrarAvisoPuntos(decision.cambios, solucionada);
         } catch (error) {
             mensajeError = error.message;
         } finally {
