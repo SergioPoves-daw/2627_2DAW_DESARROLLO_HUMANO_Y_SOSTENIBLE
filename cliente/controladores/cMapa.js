@@ -209,7 +209,6 @@ class cMapa {
         const media = regiones.length
             ? regiones.reduce((total, region) => total + Number(region.bienestar_actual), 0) / regiones.length
             : 0;
-
         this.vista.mostrarEstadisticas(regiones);
         for (const boton of this.vista.botones.querySelectorAll(".botonRegion")) {
             const idRegion = this.idsRegionBD[Number(boton.dataset.id) - 1];
