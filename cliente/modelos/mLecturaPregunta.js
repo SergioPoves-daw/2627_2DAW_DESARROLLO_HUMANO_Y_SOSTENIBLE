@@ -17,6 +17,8 @@ export class mLecturaPregunta {
 
         const locucion = new SpeechSynthesisUtterance(texto);
         locucion.lang = "es-ES";
+        const voz = this.motor.getVoices().find(voz => voz.name === "Google español");
+        if (voz) locucion.voice = voz;
         locucion.rate = 0.95;
 
         const terminar = () => {

@@ -6,7 +6,7 @@ export class vLecturaPregunta {
 
         this.boton = document.createElement("button");
         this.boton.type = "button";
-        this.boton.className = "respuestaCaja";
+        this.boton.className = "botonLectura";
         this.boton.hidden = true;
         this.mostrarLecturaActiva(false);
         this.respuestas.before(this.boton);
