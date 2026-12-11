@@ -86,13 +86,33 @@
                 <input type="text" id="enunciado" name="enunciado" value="<?php echo $problema["enunciado"] ?? ""; ?>" <?php echo $editable ? "" : "disabled"; ?>>
 
                 <h3>Respuestas</h3>
+
                 <?php
                     foreach ($opciones as $opcion) {
+                        $texto = "";
+                        $tieneSolucion = false;
 
-                        echo '<label for="opc' . $opcion . '" class="letra">' . $opcion . ' </label>';
-                        $enunciado = $problema["soluciones"][$opcion] ?? "";
+                        $texto = "";
+                        $idSolucion = "";
 
-                        echo '<input type="text" id="opc' . $opcion . '" name="opciones[' . $opcion . ']"' . ($editable ? "" : "disabled") . '>';
+                        // Por cada solución (opción), si el idProblema perteneciente a una SOLUCIÓN coincide con un PROBLEMA existente, guarda el ID de la solución
+                        foreach ($soluciones[$opcion] ?? [] as $solucion) {
+                            if ($solucion["idProblema"] == ($problema["idProblema"] ?? null)) {
+                                $texto = $solucion["texto"]; // Guarda el texto del problema existente
+                                $idSolucion = $solucion["idSolucion"]; // Guarda el id de la solución si encuentra un problema vinculado
+                            }
+                        }
+
+                        // Si no tiene solución y es un alta (no hay problema), lo habilita. Si es editable, lo invierte, y lo mismo si no es editable.
+                        $deshabilitado = (!$tieneSolucion && $problema != null) || !$editable;
+
+                        echo '<label for="opc' . $opcion . '" class="letra">' . $opcion . '</label>';
+
+                        // Saber el id de las soluciones mostradas
+                        echo '<input type="hidden" name="idSoluciones[' . $opcion . ']" value="' . ($idSolucion ?? '') . '">';
+                        
+                        // Asignar opción a la pregunta con sus respectivas soluciones
+                        echo '<input type="text" id="opc' . $opcion . '" name="opciones[' . $opcion . ']" value="' . $texto . '" ' . ($editable ? "" : "disabled") . '>';
                         echo '<br>';
                     }
                 ?>
@@ -100,7 +120,8 @@
                 <div id="ctn-botones-preguntas">
                     <input type="submit" value="Guardar cambios" <?php echo $editable ? "" : "disabled"; ?>>
                     <a href="index.php?controlador=cProblemas&metodo=listar" id="cancelar">Cancelar</a>
-                    <a href="?controlador=cProblemas&metodo=eliminar&id=<?php echo $problema["idProblema"] ?? ""; ?>" id="eliminar" <?php echo $problema === null ? 'style="pointer-events:none; opacity:0.5;"' : ""; ?>>Eliminar</a>                </div>
+                    <a href="?controlador=cProblemas&metodo=mostrarEliminarProblema&id=<?php echo $problema["idProblema"] ?? ""; ?>" id="eliminar" <?php echo $problema === null ? 'style="pointer-events:none; opacity:0.5;"' : ""; ?>>Eliminar</a>                </div>
+                </div>    
             </form>
         </section>
     </main>

@@ -37,7 +37,7 @@
                         S.texto       -- Enunciado de la solución de SOLUCIONES
                     FROM PROBLEMAS P
                     INNER JOIN SOLUCIONES S ON P.idProblema = S.idProblema
-                    WHERE P.idProblema = ?";
+                    WHERE P.idProblema = ?;";
 
             $stmt = $this->conexion->prepare($sql);
             $stmt->bind_param("i", $id);
@@ -68,7 +68,7 @@
 
             try {
                 // Guardar el problema (PROBLEMAS)
-                $sql = "INSERT INTO PROBLEMAS(idRegion, enunciado) VALUES (?, ?)";
+                $sql = "INSERT INTO PROBLEMAS(idRegion, enunciado) VALUES (?, ?);";
                 $stmt = $this->conexion->prepare($sql);
                 $stmt->bind_param('is', $idRegion, $enunciado);
                 $stmt->execute();
@@ -77,10 +77,72 @@
 
                 // Vincular la solución al problema (SOLUCIONES)
                 foreach ($opciones as $letra => $solucion) {
-                    $sql = "INSERT INTO SOLUCIONES(opcion, texto, idProblema) VALUES (?, ?, ?)";
+                    $sql = "INSERT INTO SOLUCIONES(opcion, texto, idProblema) VALUES (?, ?, ?);";
                     $stmt = $this->conexion->prepare($sql);
                     $stmt->bind_param('ssi', $letra, $solucion, $idProblema);
                     $stmt->execute();
+
+                    $idSolucion = $this->conexion->insert_id;
+
+                    $sql = "INSERT INTO SOLUCIONES_CONSECUENCIAS(idRegion, idSolucion, puntos_min, puntos_max) VALUES (?, ?, ?, ?);";
+                    $stmt = $this->conexion->prepare($sql);
+                    $pMin = 0; // Puntos mínimos por defecto
+                    $pMax = 0; // Puntos máximos por defecto
+                    $stmt->bind_param('iiii', $idRegion, $idSolucion, $pMin, $pMax);
+                    $stmt->execute();
+                }
+
+                
+                $this->conexion->commit();
+                return true;
+            }
+
+            catch (Exception $e) {
+                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                $this->conexion->rollback();
+                return false;
+            }
+        }
+
+        function modificarProblema($idProblema, $idRegion, $enunciado, $opciones, $idSoluciones) {
+            $this->conexion->begin_transaction();
+
+            try {
+                // Obtener región anterior, para posteriormente saber si necesito modificar SOLUCIONES_CONSECUENCIAS 
+                // si no coinciden la región anterior y la nueva seleccionada
+                $sql = "SELECT idRegion FROM PROBLEMAS WHERE idProblema = ?";
+                $stmt = $this->conexion->prepare($sql);
+                $stmt->bind_param('i', $idProblema);
+                $stmt->execute();
+
+                $resultado = $stmt->get_result(); // Obtener los datos
+                $problemaAnterior = $resultado->fetch_assoc();
+                $idRegionAnterior = $problemaAnterior["idRegion"]; // Obtener región del problema
+
+                // Modificar problema
+                $sql = "UPDATE PROBLEMAS SET idRegion = ?, enunciado = ? WHERE idProblema = ?;";
+                $stmt = $this->conexion->prepare($sql);
+                $stmt->bind_param('isi', $idRegion, $enunciado, $idProblema);
+                $stmt->execute();
+
+                // Modificar las soluciones
+                foreach ($opciones as $letra => $solucion) {
+                    $idSolucion = $idSoluciones[$letra]; // Guarda el id de la solución según la letra que coincide
+
+                    // Modificar la solución (texto)
+                    $sql = "UPDATE SOLUCIONES SET texto = ? WHERE idSolucion = ? AND idProblema = ?;";
+                    $stmt = $this->conexion->prepare($sql);
+                    $stmt->bind_param('sii', $solucion, $idSolucion, $idProblema);
+                    $stmt->execute();
+
+                    if ($idRegionAnterior != $idRegion) {
+                        // Modificar la región de la solución si ha sido cambiada. Los puntos se mantienen, se modifican en la gestión de soluciones
+                        $sql = "UPDATE SOLUCIONES_CONSECUENCIAS SET idRegion = ? WHERE idRegion = ? AND idSolucion = ?";
+
+                        $stmt = $this->conexion->prepare($sql);
+                        $stmt->bind_param('iii', $idRegion, $idRegionAnterior, $idSolucion);
+                        $stmt->execute();
+                    }
                 }
                 $this->conexion->commit();
                 return true;
@@ -91,6 +153,32 @@
                 $this->conexion->rollback();
                 return false;
             }
+        }
+
+        function eliminarProblema($idProblema) {
+            $datosProblema = $this->obtenerProblema($idProblema);
+            $idSolucion = $datosProblema["idSoluciones"];
+            print_r($idSolucion);
+            
+            /*try {
+                // Eliminar las soluciones junto a sus puntos de consecuencia
+                $sql = "DELETE FROM SOLUCIONES_CONSECUENCIAS WHERE idSolucion";
+
+                // Eliminar problemas
+                $sql = "DELETE FROM PROBLEMAS WHERE idProblema = ?";
+                $stmt = $this->conexion->prepare($sql);
+                $stmt->bind_param('i', $idProblema);
+                $stmt->execute();
+
+                $sql = "DELETE FROM SOLUCIONES WHERE idProblema = ?";
+                $stmt = $this->conexion->prepare($sql);
+                $stmt->bind_param('i', $idProblema);
+                $stmt->execute();
+            }
+
+            catch (Exception $e) {
+
+            }*/
         }
     }
 ?>
