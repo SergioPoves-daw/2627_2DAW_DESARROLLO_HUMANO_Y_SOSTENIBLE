@@ -16,8 +16,9 @@ export class vLecturaPregunta {
         if (!this.tarjeta.classList.contains("visible")) return "";
 
         const enunciado = this.enunciado.textContent.trim();
+        // INFORME REGIONAL. Lee únicamente opciones de respuesta, aunque el informe comparta su estilo.
         const opciones = Array.from(
-            this.respuestas.querySelectorAll(".respuestaCaja:not(:disabled)")
+            this.respuestas.querySelectorAll(".respuestaCaja[data-opcion]:not(:disabled)")
         );
         if (!enunciado || opciones.length === 0) return "";
 

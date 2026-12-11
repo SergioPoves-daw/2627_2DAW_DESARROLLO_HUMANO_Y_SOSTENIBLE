@@ -2,12 +2,16 @@
 
 require_once __DIR__ . '/conexionDB.php';
 
+// INFORME REGIONAL. Carga el generador que combina el historial con el catálogo JSON.
+require_once __DIR__ . '/informeRegion.php';
+
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 const PROBLEMAS_POR_REGION = 4;
-const VERSION_JUEGO_MAPA = 3;
+// INFORME REGIONAL. La sesión incluye el bienestar de entrada y el resultado guardado.
+const VERSION_JUEGO_MAPA = 4;
 
 function enviar($datos, $codigo = 200)
 {
@@ -191,6 +195,10 @@ try {
         unset($region);
 
         $juego['regionActiva'] = $idRegion;
+
+        // INFORME REGIONAL. Captura el bienestar al elegir la región, incluidos los efectos previos de sus vecinas.
+        $juego['regiones'][$idRegion]['bienestar_al_empezar'] =
+            $juego['regiones'][$idRegion]['bienestar_actual'];
         $_SESSION['juegoMapa'] = $juego;
         enviarJuego($juego);
     }
@@ -234,6 +242,9 @@ try {
     $juego['regiones'][$idRegion]['respondidos'] = $indice + 1;
     if ($indice + 1 === PROBLEMAS_POR_REGION) {
         $juego['regiones'][$idRegion]['estado'] = 'completada';
+
+        // INFORME REGIONAL. Guarda el resultado de la cuarta respuesta antes de que otras decisiones cambien el bienestar.
+        $juego['regiones'][$idRegion]['informe'] = crearInformeRegion($juego, $idRegion);
         $juego['regionActiva'] = null;
         $juego['ultimaRegion'] = $idRegion;
         abrirSiguienteFrontera($juego, $idRegion);

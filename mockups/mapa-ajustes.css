@@ -398,3 +398,156 @@
 .botonLectura[hidden] {
     display: none;
 }
+
+/* INFORME REGIONAL. Diálogo de resultado, fotografía y cambio de bienestar. */
+
+#informeRegion {
+    --color-informe: #86d885;
+    box-sizing: border-box;
+    width: min(42rem, calc(100vw - 2rem));
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: clamp(0.875rem, 3vw, 1.5rem);
+    border: 0.25rem solid var(--color-informe);
+    border-radius: 1rem;
+    background: #161b56;
+    color: #fff;
+    font: 1.0625rem/1.45 "Pixelify Sans", sans-serif;
+}
+
+#informeRegion[data-resultado="naranja"] {
+    --color-informe: #ffc073;
+}
+
+#informeRegion[data-resultado="rojo"] {
+    --color-informe: #ffa3a8;
+}
+
+#informeRegion::backdrop {
+    background: rgb(5 10 34 / 75%);
+}
+
+.etiquetaInforme {
+    margin: 0 0 0.375rem;
+    color: #d3ecff;
+}
+
+#nombreInforme {
+    margin: 0;
+}
+
+#resultadoInforme {
+    margin: 0.375rem 0 0.875rem;
+    color: var(--color-informe);
+}
+
+/* INFORME REGIONAL. Muestra el espacio de la foto cuando la vista aún la tiene oculta. */
+#resultadoInforme:has(+ #fotoInforme[hidden])::after {
+    content: "Imagen del relato pendiente";
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-height: 8rem;
+    margin-top: 0.875rem;
+    padding: 1rem;
+    border: 0.125rem dashed #536393;
+    border-radius: 0.75rem;
+    background: #101638;
+    color: #b6c4ee;
+    text-align: center;
+}
+
+#fotoInforme:not([hidden]) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    max-height: 15rem;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    animation: aparecerInforme 500ms ease-out both;
+}
+
+.pistaInforme {
+    height: 0.875rem;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: #47516d;
+}
+
+/* La vista cambia --nivel del bienestar de entrada al bienestar final. */
+#barraInforme {
+    height: 100%;
+    background: var(--color-informe);
+    transform: scaleX(var(--nivel, 0));
+    transform-origin: left center;
+    transition: transform 650ms ease-out;
+}
+
+/* INFORME REGIONAL. El diálogo usa su propio estilo de lista y formulario. */
+#informeRegion :is(ul, form) {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: inherit;
+}
+
+#efectosInforme:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
+}
+
+#efectosInforme li {
+    min-width: 0;
+    padding: 0.75rem 0.875rem;
+    border: 0.125rem solid #384478;
+    border-radius: 0.625rem;
+    background: #101638;
+    overflow-wrap: anywhere;
+}
+
+#efectosInforme [data-signo="positivo"] {
+    color: #a7f586;
+}
+
+#efectosInforme [data-signo="negativo"] {
+    color: #ffa3a8;
+}
+
+#efectosInforme p {
+    margin: 0.375rem 0 0;
+    line-height: 1.4;
+}
+
+#informeRegion form {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+#informeRegion form button {
+    width: auto;
+}
+
+#informeRegion form button:focus-visible {
+    outline: 0.125rem solid var(--color-informe);
+    outline-offset: 0.1875rem;
+}
+
+@keyframes aparecerInforme {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #fotoInforme:not([hidden]) {
+        animation: none;
+    }
+
+    #barraInforme {
+        transition: none;
+    }
+}

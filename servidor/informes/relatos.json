@@ -1,0 +1,393 @@
+{
+  "1": {
+    "nombre": "Europa Meridional",
+    "escenas": {
+      "verde": {
+        "imagen": "europa-meridional-verde.webp",
+        "alt": "Una plaza mediterránea con árboles de sombra y una fuente para rellenar botellas",
+        "relato": "A mediodía, la plaza sigue siendo un lugar de paso: hay sombra, agua para rellenar botellas y gente esperando el autobús. En las laderas, los senderos abiertos entre el matorral sirven tanto a los caminantes como a los equipos que vigilan el monte. El verano sigue siendo exigente, pero la vida del barrio ya no tiene que detenerse con la primera ola de calor."
+      },
+      "naranja": {
+        "imagen": "europa-meridional-naranja.webp",
+        "alt": "Una plaza con sombra junto a calles estrechas y un cartel de restricciones de agua",
+        "relato": "El mercado de la mañana funciona bajo toldos nuevos, pero al otro lado de la avenida todavía hay que cruzar varias calles sin sombra. Los pueblos anuncian por adelantado los turnos de riego. El agua alcanza para sostener parte de la cosecha, aunque algunos productores han renunciado a plantar en las parcelas más altas."
+      },
+      "rojo": {
+        "imagen": "europa-meridional-rojo.webp",
+        "alt": "Un embalse mediterráneo bajo y un pueblo cubierto por una neblina de humo",
+        "relato": "La línea que dejó el agua en las paredes del embalse queda varios metros por encima de la orilla. En el pueblo, una ola de calor coincide con el humo de un incendio cercano y el polideportivo se convierte en refugio. Las familias con vivienda fresca y coche tienen margen para marcharse; las demás dependen de que llegue el autobús."
+      }
+    }
+  },
+  "2": {
+    "nombre": "Norte de África",
+    "escenas": {
+      "verde": {
+        "imagen": "norte-de-africa-verde.webp",
+        "alt": "Un depósito de agua con paneles solares y puestos de mercado cercanos",
+        "relato": "El depósito del barrio se llena durante las horas de sol y la cooperativa anuncia los horarios de reparto con una semana de antelación. Las tiendas pueden abrir sin reservar cada mañana para hacer cola por agua. En el campo, los agricultores han acordado cuánto extraer del pozo para que siga dando servicio en los años secos."
+      },
+      "naranja": {
+        "imagen": "norte-de-africa-naranja.webp",
+        "alt": "Una fuente pública en una calle soleada con depósitos de agua frente a las viviendas",
+        "relato": "En el centro salen recibos de agua regulares. En los barrios que crecieron alrededor de la ciudad, cada familia todavía tiene que calcular qué día llenar sus depósitos. Los pequeños huertos sobreviven cerca de las conducciones reparadas; más lejos, el coste del agua decide qué se lleva al mercado."
+      },
+      "rojo": {
+        "imagen": "norte-de-africa-rojo.webp",
+        "alt": "Una calle con una cisterna de reparto y cultivos secos al fondo",
+        "relato": "El camión cisterna se retrasa y la cola ocupa toda la calle antes de que abra la escuela. En las afueras, los agricultores dejan descansar parcelas que ya no pueden regar y compran forraje a un precio que cambia cada semana. El agua se lleva una parte del sueldo que antes servía para la comida y el transporte."
+      }
+    }
+  },
+  "3": {
+    "nombre": "América del Norte",
+    "escenas": {
+      "verde": {
+        "imagen": "america-del-norte-verde.webp",
+        "alt": "Viviendas asequibles junto a una parada arbolada y comercios de barrio",
+        "relato": "El primer turno de la mañana empieza a unas pocas paradas de las viviendas nuevas. Bajo los árboles de la avenida, la espera del autobús se hace llevadera incluso cuando el asfalto acumula calor. En las zonas forestales, las cuadrillas pueden preparar el terreno y practicar evacuaciones antes de que llegue la temporada de incendios."
+      },
+      "naranja": {
+        "imagen": "america-del-norte-naranja.webp",
+        "alt": "Un barrio arbolado y una carretera con tráfico hacia viviendas de la periferia",
+        "relato": "El centro ha ganado sombra y lugares donde entrar a refrescarse, pero quienes viven más lejos siguen haciendo parte del trayecto a pie junto a carreteras expuestas. Las nuevas viviendas alivian la presión en algunas calles. Otras familias aún tienen que elegir entre un alquiler más bajo y dos horas diarias de desplazamiento."
+      },
+      "rojo": {
+        "imagen": "america-del-norte-rojo.webp",
+        "alt": "Un corredor urbano sin árboles con humo lejano y una parada de autobús expuesta",
+        "relato": "En los barrios más calurosos, quedarse en casa puede ser tan duro como salir a trabajar. Las alertas de humo se suceden y el trayecto a un espacio climatizado empieza con una larga espera al sol. Cuando el alquiler sube, quienes se mudan más lejos también pierden acceso a la red de apoyo que tenían cerca."
+      }
+    }
+  },
+  "4": {
+    "nombre": "Europa Septentrional",
+    "escenas": {
+      "verde": {
+        "imagen": "europa-septentrional-verde.webp",
+        "alt": "Un barrio nórdico nevado con viviendas rehabilitadas y un tranvía en servicio",
+        "relato": "Al anochecer, las ventanas iluminadas muestran edificios que conservan el calor sin disparar la factura. El último tranvía permite volver a casa incluso a quienes salen tarde del trabajo. En los barrios peor conectados todavía hay camino por recorrer, pero pasar el invierno ya no exige decidir entre calefacción y otros gastos básicos."
+      },
+      "naranja": {
+        "imagen": "europa-septentrional-naranja.webp",
+        "alt": "Viviendas renovadas y edificios pendientes de rehabilitación en una calle nevada",
+        "relato": "En la misma calle hay dos inviernos: los edificios renovados mantienen el calor, mientras los vecinos del bloque de al lado siguen pegando cinta en las ventanas. El transporte funciona bien en el corredor principal. Quienes viven en pueblos pequeños aún organizan las citas médicas según el horario del único autobús."
+      },
+      "rojo": {
+        "imagen": "europa-septentrional-rojo.webp",
+        "alt": "Edificios deteriorados y una parada sin servicio en un barrio cubierto de nieve",
+        "relato": "Algunas familias calientan una sola habitación y dejan cerradas las demás hasta primavera. En la parada, el cartel anuncia que se suspende el último servicio del día. Para quienes trabajan por turnos o cuidan a alguien, una noche de nieve se convierte en un problema de dinero y de tiempo."
+      }
+    },
+    "frases": {
+      "Rehabilitar edificios y electrificar la calefacción": {
+        "positivo": "La rehabilitación hizo que las viviendas perdieran menos calor durante el invierno."
+      },
+      "Coordinar tren, autobús y rutas seguras para bicicletas": {
+        "positivo": "Coordinar el transporte facilitó los desplazamientos entre los barrios y el centro."
+      },
+      "Reducir los servicios de transporte público": {
+        "negativo": "Con menos servicios de transporte, algunos vecinos tuvieron más dificultades para llegar al trabajo y a los centros de salud."
+      }
+    }
+  },
+  "5": {
+    "nombre": "África Oriental",
+    "escenas": {
+      "verde": {
+        "imagen": "africa-oriental-verde.webp",
+        "alt": "Parcelas con cultivos variados y depósitos de agua junto a un mercado rural",
+        "relato": "Cuando falla una tanda de lluvia, las parcelas con cultivos variados todavía dan algo que vender. Cerca del mercado hay depósitos que recogen el agua de los tejados, y los agricultores se turnan para decidir qué viveros la necesitan primero. En las semanas secas, el pueblo mantiene su mercado sin tener que consumir toda la reserva del pozo."
+      },
+      "naranja": {
+        "imagen": "africa-oriental-naranja.webp",
+        "alt": "Parcelas verdes y secas junto a un depósito compartido en una ladera",
+        "relato": "Desde el sendero se ve qué parcelas tuvieron acceso a una reserva de agua y cuáles dependían de la última tormenta. El mercado sigue abierto, aunque el precio de los alimentos cambia mucho entre una semana y la siguiente. Los turnos del depósito compartido ayudan a sembrar, pero todavía llegan tarde para parte de las familias."
+      },
+      "rojo": {
+        "imagen": "africa-oriental-rojo.webp",
+        "alt": "Un cauce seco junto a pequeñas parcelas y recipientes vacíos",
+        "relato": "La lluvia cae de golpe sobre suelo duro y se lleva parte de la tierra fértil antes de que nadie pueda recogerla. La siguiente semana, el cauce vuelve a estar seco. Las familias que han perdido varias cosechas venden herramientas o ganado para comprar comida, justo cuando más necesitan esos recursos para volver a sembrar."
+      }
+    }
+  },
+  "6": {
+    "nombre": "Sudeste Asiático",
+    "escenas": {
+      "verde": {
+        "imagen": "sudeste-asiatico-verde.webp",
+        "alt": "Una aldea junto a un manglar y un embarcadero elevado",
+        "relato": "Con la marea alta, el agua se abre paso entre las raíces del manglar y pierde fuerza antes de llegar al embarcadero. Las familias tienen un refugio elevado y conocen el camino para llegar incluso de noche. Cuando baja el agua, la pesca y el mercado permiten que el barrio retome su rutina."
+      },
+      "naranja": {
+        "imagen": "sudeste-asiatico-naranja.webp",
+        "alt": "Casas elevadas junto a una ribera con manglar discontinuo",
+        "relato": "El aviso de tormenta llega a los teléfonos a tiempo, pero algunas familias tienen que atravesar un tramo de camino que se inunda antes que el resto. Donde el manglar es ancho, las viviendas sufren menos daños. Donde se interrumpe, cada crecida vuelve a poner en duda la siguiente temporada de pesca."
+      },
+      "rojo": {
+        "imagen": "sudeste-asiatico-rojo.webp",
+        "alt": "Una carretera inundada junto a casas y una costa con poca vegetación",
+        "relato": "El agua corta la carretera de salida y el embarcadero queda cubierto. Sin una franja de vegetación que frene el oleaje, las mismas calles se limpian y se vuelven a inundar. Cuando las familias gastan sus ahorros en reparar viviendas, queda poco para reconstruir los negocios de los que viven."
+      }
+    }
+  },
+  "7": {
+    "nombre": "Europa Occidental",
+    "escenas": {
+      "verde": {
+        "imagen": "europa-occidental-verde.webp",
+        "alt": "Una estación con tren autobuses y aparcamiento para bicicletas",
+        "relato": "En la estación, los horarios del tren y el autobús encajan incluso después de la hora punta. El aparcamiento para bicicletas está lleno de gente que no necesita un coche para llegar al trabajo. En los barrios donde también se han rehabilitado edificios, los hogares tienen más margen para soportar una subida del precio de la energía."
+      },
+      "naranja": {
+        "imagen": "europa-occidental-naranja.webp",
+        "alt": "Un intercambiador moderno junto a barrios periféricos con menos conexiones",
+        "relato": "Cruzar el centro lleva menos tiempo y el billete sirve para varios medios de transporte. La mejora se diluye al llegar a los barrios donde las conexiones siguen siendo poco frecuentes. Para una familia de la periferia, perder el último autobús todavía puede convertir el día de trabajo en un gasto inesperado de taxi."
+      },
+      "rojo": {
+        "imagen": "europa-occidental-rojo.webp",
+        "alt": "Un atasco al amanecer junto a un bloque de viviendas y una parada de autobús",
+        "relato": "El atasco empieza antes de que amanezca. Quienes pueden pagar un coche pasan más tiempo en la carretera; quienes dependen del autobús pierden los mismos minutos en la parada. En invierno, las viviendas mal aisladas añaden otra carga a los hogares que ya gastan demasiado en desplazarse."
+      }
+    }
+  },
+  "8": {
+    "nombre": "Europa Oriental",
+    "escenas": {
+      "verde": {
+        "imagen": "europa-oriental-verde.webp",
+        "alt": "Bloques rehabilitados junto a una subestación de calefacción de barrio",
+        "relato": "Las fachadas recién aisladas destacan entre los bloques del barrio y los vecinos ya comparan facturas en lugar de turnarse para comprar calefactores. La red de calor puede mantenerse estable aun en las noches más frías. El ahorro permite que parte del presupuesto vuelva a pequeñas reparaciones que llevaban años aplazadas."
+      },
+      "naranja": {
+        "imagen": "europa-oriental-naranja.webp",
+        "alt": "Dos bloques de viviendas contiguos con distinto estado de rehabilitación",
+        "relato": "Los bloques renovados aguantan bien el frío, pero en los que quedaron fuera del programa aún hay humedad en las escaleras. Una ayuda al recibo permite pasar el invierno a algunos hogares. La diferencia se nota al cruzar el patio: quien no vive en un edificio rehabilitado volverá a depender de la misma ayuda el año que viene."
+      },
+      "rojo": {
+        "imagen": "europa-oriental-rojo.webp",
+        "alt": "Un bloque de viviendas con nieve acumulada y ventanas cubiertas por el frío",
+        "relato": "Cuando baja la temperatura, algunos hogares dejan de calentar el salón y se reúnen en la habitación más pequeña. Los equipos de mantenimiento van de un bloque a otro, priorizando las fugas urgentes. Cada avería deja un recibo pendiente y hace que la próxima reparación llegue con menos dinero y menos personal."
+      }
+    }
+  },
+  "9": {
+    "nombre": "Centroamérica y Caribe",
+    "escenas": {
+      "verde": {
+        "imagen": "centroamerica-y-caribe-verde.webp",
+        "alt": "Un puente sobre un río y un refugio comunitario en terreno elevado",
+        "relato": "Antes del primer temporal, los vecinos ensayan el recorrido hasta la escuela que sirve de refugio. El puente vuelve a abrir pronto y el mercado recibe mercancía sin esperar a que se seque el camino antiguo. En las laderas, las parcelas que retienen el suelo permiten recuperar parte de la cosecha después de la lluvia fuerte."
+      },
+      "naranja": {
+        "imagen": "centroamerica-y-caribe-naranja.webp",
+        "alt": "Casas junto a un río elevado y un camino parcialmente cortado tras la lluvia",
+        "relato": "Hay avisos y refugios, pero los caminos secundarios tardan en abrir tras cada tormenta. Las familias cerca del puente principal vuelven al mercado en pocos días. Las de las aldeas más altas tienen que decidir si esperan o aceptan un precio más bajo antes de que se estropee la cosecha."
+      },
+      "rojo": {
+        "imagen": "centroamerica-y-caribe-rojo.webp",
+        "alt": "Un puente dañado sobre un río crecido con viviendas aisladas",
+        "relato": "Tras el temporal quedan dos orillas que se ven y apenas pueden comunicarse. Un puente dañado deja atrás cosechas, trabajadores y personas que necesitan medicación. Las cuadrillas reconstruyen sobre terreno que acaba de perder otra capa de suelo, así que cada reparación nace pendiente de la próxima lluvia."
+      }
+    }
+  },
+  "10": {
+    "nombre": "África Occidental",
+    "escenas": {
+      "verde": {
+        "imagen": "africa-occidental-verde.webp",
+        "alt": "Un mercado costero con soportales de sombra y un canal de drenaje despejado",
+        "relato": "En el mercado cercano a la costa, los vendedores atienden bajo techo mientras la lluvia baja por canales despejados. El agua ya no inunda con la misma frecuencia los puestos de la cota más baja. Con calles transitables después del chaparrón, los pequeños negocios pueden planificar la semana en lugar de contar los días perdidos."
+      },
+      "naranja": {
+        "imagen": "africa-occidental-naranja.webp",
+        "alt": "Una calle de mercado seca junto a un barrio bajo con charcos de lluvia",
+        "relato": "La avenida nueva drena deprisa y los puestos abren por la mañana. Dos calles más abajo, los comerciantes levantan las cajas del suelo cada vez que cambia el tiempo. Los barrios con zonas de sombra han ganado horas de trabajo, pero los de las hondonadas todavía pierden varios días por cada temporada de lluvias."
+      },
+      "rojo": {
+        "imagen": "africa-occidental-rojo.webp",
+        "alt": "Una calle de mercado inundada con puestos cerrados y poca sombra",
+        "relato": "El agua entra por debajo de las puertas de los puestos y se queda varios días en las calles bajas. Cuando por fin baja, el calor vuelve a llenar el mercado antes de que lleguen las reparaciones. Quienes viven de ventas diarias pierden ingresos tanto cuando llueve como cuando el aire se vuelve irrespirable."
+      }
+    }
+  },
+  "11": {
+    "nombre": "África Central",
+    "escenas": {
+      "verde": {
+        "imagen": "africa-central-verde.webp",
+        "alt": "Un bosque continuo junto a una comunidad y un sendero de vigilancia forestal",
+        "relato": "El camino hacia el bosque sigue abierto para las comunidades que recogen alimentos y plantas, y las patrullas conocen dónde empiezan las nuevas talas. Los cursos de agua quedan a la sombra en los meses de calor. Cerca de los pueblos, parte del trabajo proviene de cuidar viveros y recuperar terrenos que habían quedado abandonados."
+      },
+      "naranja": {
+        "imagen": "africa-central-naranja.webp",
+        "alt": "Una comunidad junto a un bosque con claros y una carretera de tierra",
+        "relato": "Los árboles que rodean el río se conservan, pero al seguir la carretera aparecen claros cada vez más grandes. Algunos pueblos tienen acuerdos para cosechar apenas lo que pueden reponer. Otros dependen de empleos temporales en las zonas taladas, y cada decisión sobre el bosque divide a familias que necesitan ingresos este mismo mes."
+      },
+      "rojo": {
+        "imagen": "africa-central-rojo.webp",
+        "alt": "Un camino abierto entre claros de bosque y un río turbio",
+        "relato": "La carretera nueva llega a donde antes solo entraba el sendero del pueblo. Tras las lluvias, el río baja turbio y algunas familias tienen que caminar más para encontrar agua limpia. Los beneficios de la tala duran una temporada; recuperar el suelo que se llevó el agua exige mucho más tiempo."
+      }
+    }
+  },
+  "12": {
+    "nombre": "Oriente Medio",
+    "escenas": {
+      "verde": {
+        "imagen": "oriente-medio-verde.webp",
+        "alt": "Paneles solares junto a depósitos de agua y una calle con sombra",
+        "relato": "Al amanecer, la potencia de los paneles enciende las bombas que llevan agua a los depósitos. La calle comercial permanece transitable al mediodía gracias a las cubiertas y a las fuentes cercanas. Los hogares pueden organizar su día con horarios previsibles de suministro, incluso en las semanas de más calor."
+      },
+      "naranja": {
+        "imagen": "oriente-medio-naranja.webp",
+        "alt": "Edificios con instalaciones solares junto a una calle con poca sombra",
+        "relato": "Los edificios con autoconsumo aguantan mejor las horas punta, pero en varios barrios el horario del agua sigue escrito en un papel pegado a la entrada. Hay más puntos de sombra en las avenidas. Las cuadrillas que trabajan en las calles secundarias todavía tienen que detenerse sin un lugar fresco cerca."
+      },
+      "rojo": {
+        "imagen": "oriente-medio-rojo.webp",
+        "alt": "Una calle expuesta al sol con persianas bajadas y depósitos domésticos de agua",
+        "relato": "La calle queda vacía antes de mediodía, incluso frente a los comercios que antes aguantaban abiertos. Si coinciden un corte de luz y el reparto de agua, los edificios altos se quedan sin ninguna de las dos cosas. En los hogares que ya viven al día, cada compra urgente de agua o energía agranda el agujero del presupuesto."
+      }
+    }
+  },
+  "13": {
+    "nombre": "África Austral",
+    "escenas": {
+      "verde": {
+        "imagen": "africa-austral-verde.webp",
+        "alt": "Una cooperativa rural con bombeo solar y varias parcelas cultivadas",
+        "relato": "Cuando la sequía se alarga, el pueblo puede mantener un mínimo de riego sin agotar la reserva destinada a beber. El personal del centro de salud conserva los medicamentos durante los cortes de la red. Al final de la estación seca, la cooperativa aún tiene semilla, herramientas y margen para preparar la siguiente campaña."
+      },
+      "naranja": {
+        "imagen": "africa-austral-naranja.webp",
+        "alt": "Un depósito comunitario entre parcelas con distinto acceso al riego",
+        "relato": "El centro de salud y la escuela mantienen su suministro, aunque en algunas aldeas la bomba queda parada cuando falla la red. Los productores con riego compartido consiguen llevar cosecha al mercado. Los demás dependen de dos o tres lluvias a tiempo para llegar al final de la temporada."
+      },
+      "rojo": {
+        "imagen": "africa-austral-rojo.webp",
+        "alt": "Un depósito casi vacío y parcelas secas junto a una escuela rural",
+        "relato": "La escuela acorta el horario los días que no llega agua al depósito. En las parcelas, el suelo se agrieta antes de que madure la cosecha. Cuando falla también la electricidad, las familias tienen que viajar más lejos para guardar alimentos, conseguir medicación o cargar un teléfono."
+      }
+    }
+  },
+  "14": {
+    "nombre": "Asia Meridional",
+    "escenas": {
+      "verde": {
+        "imagen": "asia-meridional-verde.webp",
+        "alt": "Un barrio junto a un río con rutas elevadas y refugios de sombra",
+        "relato": "El aviso de crecida pone en marcha un recorrido que los vecinos ya han practicado. Quienes trabajan al aire libre pueden adelantar el turno y descansar bajo techo en las horas más duras. Cuando sube el río, las rutas elevadas mantienen conectados el mercado, el centro de salud y la escuela."
+      },
+      "naranja": {
+        "imagen": "asia-meridional-naranja.webp",
+        "alt": "Un barrio ribereño con un paseo elevado y calles bajas encharcadas",
+        "relato": "La ruta principal se mantiene abierta, pero llegar a ella desde el fondo del barrio todavía implica cruzar agua. Algunos talleres han adaptado horarios y lugares de descanso; los vendedores de la calle no siempre pueden hacerlo. Una misma alerta significa protección para unos y perder el jornal para otros."
+      },
+      "rojo": {
+        "imagen": "asia-meridional-rojo.webp",
+        "alt": "Una crecida fluvial entre viviendas densas y comercios con las persianas cerradas",
+        "relato": "La crecida llega en una semana de calor y varios refugios se quedan sin electricidad. Los puestos del mercado pierden mercancía mientras las familias cargan lo que pueden por las escaleras. Quienes trabajan al día tienen que elegir entre esperar a que baje el agua o arriesgarse a cruzarla para cobrar."
+      }
+    }
+  },
+  "15": {
+    "nombre": "Oceanía",
+    "escenas": {
+      "verde": {
+        "imagen": "oceania-verde.webp",
+        "alt": "Un poblado costero con dunas vegetadas y refugios en terreno alto",
+        "relato": "En las islas, las dunas recuperan vegetación y las rutas hacia los refugios están señalizadas desde el puerto. En los territorios propensos al fuego, las cuadrillas prefieren preparar el terreno en los días tranquilos. Las comunidades ganan tiempo para decidir dónde vivir y cómo proteger los lugares de los que dependen."
+      },
+      "naranja": {
+        "imagen": "oceania-naranja.webp",
+        "alt": "Una costa con dunas restauradas junto a un tramo de viviendas muy expuesto",
+        "relato": "Una parte de la costa vuelve a acumular arena, pero el siguiente tramo sigue perdiéndola con cada temporal. Algunos vecinos ya han preparado planes para mudarse a terreno más alto. Otros esperan a saber si conservarán el trabajo y el acceso al puerto cuando dejen atrás sus casas."
+      },
+      "rojo": {
+        "imagen": "oceania-rojo.webp",
+        "alt": "Una costa erosionada junto a casas y un camino interrumpido por el oleaje",
+        "relato": "El mar ha abierto una brecha en el camino que llevaba a la escuela. Varias casas pasan la temporada cerradas porque repararlas una vez más cuesta casi lo mismo que mudarse. En los lugares con poca tierra habitable, encontrar una parcela segura implica dejar atrás redes de apoyo que no se trasladan con los muebles."
+      }
+    }
+  },
+  "16": {
+    "nombre": "Asia Central",
+    "escenas": {
+      "verde": {
+        "imagen": "asia-central-verde.webp",
+        "alt": "Un canal de riego con compuertas y cultivos en parcelas de distintos tamaños",
+        "relato": "En la primera semana de calor, la gente del valle ya sabe cuándo le tocará abrir la compuerta. Las parcelas de aguas abajo reciben un caudal pactado y pueden preparar cultivos que necesitan menos agua. La región pasa la temporada con desacuerdos, pero esos desacuerdos se tramitan en reuniones en vez de publicarse como cortes de emergencia."
+      },
+      "naranja": {
+        "imagen": "asia-central-naranja.webp",
+        "alt": "Un canal de riego con caudal irregular y pueblos distribuidos a lo largo del valle",
+        "relato": "Las primeras parcelas consiguen regar a tiempo y sostienen el mercado. Más abajo, cada semana hay que renegociar el turno y parte de la tierra queda sin sembrar. Las reparaciones del canal han dado margen, pero el reparto sigue poniendo de mal humor a pueblos que dependen del mismo río."
+      },
+      "rojo": {
+        "imagen": "asia-central-rojo.webp",
+        "alt": "Un canal casi seco junto a tierras de regadío con surcos vacíos",
+        "relato": "El canal se ve lleno cerca de las primeras tomas y casi vacío al llegar a los pueblos de abajo. Algunas parcelas se dejan sin sembrar y otras se riegan demasiado tarde. Cuando el reparto se vuelve imprevisible, los agricultores se endeudan para perforar pozos, aunque el agua subterránea también es limitada."
+      }
+    }
+  },
+  "17": {
+    "nombre": "Norte de Asia",
+    "escenas": {
+      "verde": {
+        "imagen": "norte-de-asia-verde.webp",
+        "alt": "Una localidad del norte con viviendas sobre cimientos elevados y carretera señalizada",
+        "relato": "Las cuadrillas revisan durante el verano los tramos donde el suelo cede y desvían el tráfico antes de que se abran grietas. Los edificios reforzados todavía vibran con los cambios de temperatura, pero los vecinos saben qué señales vigilar. El abastecimiento llega con más regularidad y los pueblos pueden planificar el invierno con antelación."
+      },
+      "naranja": {
+        "imagen": "norte-de-asia-naranja.webp",
+        "alt": "Un tramo de carretera reparada junto a edificios con grietas por asentamientos",
+        "relato": "La carretera principal ha sido reparada, pero cada deshielo trae nuevas inspecciones de los cimientos. Los almacenes más grandes acumulan víveres en otoño. Las localidades pequeñas tienen menos espacio y aún dependen de que la ruta secundaria aguante hasta que vuelva el frío."
+      },
+      "rojo": {
+        "imagen": "norte-de-asia-rojo.webp",
+        "alt": "Una carretera agrietada sobre terreno hundido cerca de edificios inclinados",
+        "relato": "La carretera se hunde en un punto que el año pasado parecía firme y el camión de suministros se da la vuelta. Los vecinos señalan con tiza las grietas del edificio para saber si siguen creciendo. En los pueblos con una sola vía de salida, retrasar las reparaciones significa convivir con la posibilidad de quedarse aislado."
+      }
+    }
+  },
+  "18": {
+    "nombre": "Asia Oriental",
+    "escenas": {
+      "verde": {
+        "imagen": "asia-oriental-verde.webp",
+        "alt": "Un tren urbano junto a edificios con tejados solares y una avenida despejada",
+        "relato": "La hora punta sigue siendo densa, pero más gente puede completar el trayecto en tren y a pie. En los distritos industriales, los turnos de mayor consumo ya no coinciden tanto con las noches más calurosas. Los centros de salud pueden recomendar salir a hacer ejercicio más días sin que el aviso de mala calidad del aire cambie el plan."
+      },
+      "naranja": {
+        "imagen": "asia-oriental-naranja.webp",
+        "alt": "Un corredor de transporte limpio junto a un distrito industrial con bruma",
+        "relato": "La mejora se nota en las avenidas con transporte eléctrico y edificios eficientes. Cerca de las industrias que siguen usando equipos viejos, las alertas son más frecuentes. Las familias han aprendido a mirar los avisos antes de salir, y eso ha creado distintas rutinas en barrios separados por apenas unas paradas."
+      },
+      "rojo": {
+        "imagen": "asia-oriental-rojo.webp",
+        "alt": "Una ciudad bajo una capa de contaminación con tráfico y edificios industriales",
+        "relato": "A la salida de clase, parte de los patios sigue cerrado por el aire. En el siguiente pico de calor, la red eléctrica pide reducir el consumo justo cuando más personas necesitan refrigerarse. Los hogares con equipos viejos y ventanas hacia las avenidas cargan con buena parte del coste de un problema que se extiende por toda la ciudad."
+      }
+    }
+  },
+  "19": {
+    "nombre": "América del Sur",
+    "escenas": {
+      "verde": {
+        "imagen": "america-del-sur-verde.webp",
+        "alt": "Un río sudamericano rodeado de bosque y una comunidad asentada en una ribera elevada",
+        "relato": "Río arriba, las franjas de bosque sujetan el suelo y el agua baja más clara después de una tormenta. Las familias que viven de los cultivos de la ribera han acordado qué parcelas pueden rotar y cuáles quedan protegidas. La cosecha llega al mercado y los pueblos conservan sus fuentes sin tener que ampliar la frontera agrícola."
+      },
+      "naranja": {
+        "imagen": "america-del-sur-naranja.webp",
+        "alt": "Una ribera con tramos de bosque conservado y zonas de cultivo expuestas",
+        "relato": "Hay tributarios rodeados de árboles que todavía dan agua clara. En los valles donde aumenta la presión agrícola, las lluvias arrastran tierra y obligan a parar la toma de agua por horas. Algunas cooperativas ya protegen las riberas; la diferencia se nota corriente abajo, donde el río se vuelve más turbio tras cada temporal."
+      },
+      "rojo": {
+        "imagen": "america-del-sur-rojo.webp",
+        "alt": "Un río cargado de sedimentos entre laderas erosionadas y campos abandonados",
+        "relato": "Después de la lluvia, el río baja marrón y los filtros del pueblo se atascan antes de que termine el día. Las familias que cultivan en las laderas pierden tierra fértil cada temporada. Cuando se corta el agua de la escuela, el deterioro del bosque deja de ser un asunto lejano y pasa a decidir cómo se organiza toda la semana."
+      }
+    }
+  }
+}

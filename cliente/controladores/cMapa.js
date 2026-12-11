@@ -3,6 +3,9 @@ class cMapa {
         this.modelo = modelo;
         this.vista = vista;
 
+        // INFORME REGIONAL. La vista se encarga del diálogo, la imagen y la barra de bienestar.
+        this.vistaInforme = new vInformeRegion();
+
         this.arrastrando = false;
 
         this.anteriorX = 0;
@@ -61,13 +64,13 @@ class cMapa {
     }
     comprobarClickFuera(evento) {
 
-        // NO CERRAR AL PULSAR UNA REGION O TARJETA
+        // INFORME REGIONAL. Un clic en el diálogo cuenta como parte de la tarjeta y conserva la región abierta.
 
         if (
             evento.target.closest(".botonRegion") ||
             evento.target.closest(".tarjetaMapa") ||
             evento.target.closest("#tarjetaEstadisticas") ||
-            evento.target.closest("#btnEstadisticas")
+            evento.target.closest("#btnEstadisticas, #informeRegion")
         ) {
             return;
         }
@@ -292,6 +295,11 @@ class cMapa {
             progreso.textContent = region.respondidos + "/" + preguntas.length + " problemas resueltos";
             const estado = this.vista.obtenerEstadoRegion(region);
             this.vista.enunciadoPregunta.textContent = estado.texto + " · " + region.bienestar_actual + "% de bienestar";
+
+            // INFORME REGIONAL. Permite volver a abrir el resultado guardado desde una región completada.
+            if (region.informe) {
+                contenedor.append(this.vistaInforme.crearBoton(region.informe));
+            }
             return;
         }
 
@@ -302,6 +310,8 @@ class cMapa {
             const boton = document.createElement("button");
             boton.type = "button";
             boton.className = "respuestaCaja";
+            // INFORME REGIONAL. Distingue las opciones que puede leer el narrador del botón que abre el informe.
+            boton.dataset.opcion = opcion.opcion;
             boton.textContent = opcion.opcion + ". " + opcion.texto;
             boton.disabled = this.enviandoRespuesta;
             boton.addEventListener("click", evento => {
@@ -331,6 +341,17 @@ class cMapa {
             const region = juego.regiones[idRegion];
             const solucionada = region.respondidos === juego.preguntas[idRegion].length ? region : null;
             this.vista.mostrarAvisoPuntos(decision.cambios, solucionada);
+
+            // INFORME REGIONAL. Espera al aviso final y abre el diálogo si el jugador sigue en esa región.
+            if (solucionada?.informe) {
+                const informe = solucionada.informe;
+
+                setTimeout(() => {
+                    if (this.regionAbierta === idRegion) {
+                        this.vistaInforme.mostrar(informe);
+                    }
+                }, 4500);
+            }
         } catch (error) {
             mensajeError = error.message;
         } finally {

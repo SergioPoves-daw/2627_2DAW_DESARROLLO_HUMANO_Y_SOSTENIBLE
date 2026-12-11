@@ -101,6 +101,29 @@
 
     </main>
 
+    <!-- INFORME REGIONAL. La vista rellena el diálogo y pide la imagen al abrirlo. -->
+    <dialog id="informeRegion" aria-labelledby="nombreInforme">
+        <article>
+            <p class="etiquetaInforme">Resultado de la simulación</p>
+            <h2 id="nombreInforme"></h2>
+            <p id="resultadoInforme"></p>
+
+            <img id="fotoInforme" alt="" decoding="async" hidden>
+
+            <p id="bienestarInforme"></p>
+            <div class="pistaInforme" aria-hidden="true">
+                <div id="barraInforme"></div>
+            </div>
+
+            <p id="relatoInforme" hidden></p>
+            <ul id="efectosInforme" hidden></ul>
+
+            <form method="dialog">
+                <button type="submit" class="respuestaCaja">Volver al mapa</button>
+            </form>
+        </article>
+    </dialog>
+
     <div id="avisosMapa">
         <p id="mensajeMapa" role="status"></p>
         <div id="avisoRegion" role="status" aria-atomic="true"></div>
@@ -111,6 +134,8 @@
     <script src="../cliente/modelos/mMapa.js"></script>
     <!-- VISTA -->
     <script src="../cliente/vistas/vMapa.js"></script>
+    <!-- INFORME REGIONAL. Carga la vista antes de que el controlador del mapa la cree. -->
+    <script src="../cliente/vistas/vInformeRegion.js"></script>
     <!-- CONTROLADOR -->
     <script src="../cliente/controladores/cMapa.js"></script>
     <!-- INICIAR APLICACIÓN -->
