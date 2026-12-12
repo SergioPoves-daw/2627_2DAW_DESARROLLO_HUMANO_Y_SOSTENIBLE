@@ -3,18 +3,18 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="vistas/general.css">
-        <link rel="stylesheet" href="vistas/formularios.css">
-        <link rel="stylesheet" href="vistas/menu.css">
-        <link rel="stylesheet" href="vistas/gestion.css">
-        <link rel="stylesheet" href="vistas/guia.css">
-        <link rel="stylesheet" href="vistas/mapa.css">
-        <link rel="stylesheet" href="vistas/botones-antiguos.css">
-        <link rel="stylesheet" href="vistas/estadisticas.css">
-        <link rel="stylesheet" href="vistas/mapa-ajustes.css">
-        <link rel="stylesheet" href="vistas/inicio.css">
-        <link rel="stylesheet" href="vistas/guia-adaptable.css">
-        <link rel="stylesheet" href="vistas/soluciones.css">
+        <link rel="stylesheet" href="general.css">
+        <link rel="stylesheet" href="formularios.css">
+        <link rel="stylesheet" href="menu.css">
+        <link rel="stylesheet" href="gestion.css">
+        <link rel="stylesheet" href="guia.css">
+        <link rel="stylesheet" href="mapa.css">
+        <link rel="stylesheet" href="botones-antiguos.css">
+        <link rel="stylesheet" href="estadisticas.css">
+        <link rel="stylesheet" href="mapa-ajustes.css">
+        <link rel="stylesheet" href="inicio.css">
+        <link rel="stylesheet" href="guia-adaptable.css">
+        <link rel="stylesheet" href="soluciones.css">
         <title>Alta Usuario</title>
     </head>
     <body>

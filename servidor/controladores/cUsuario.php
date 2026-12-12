@@ -19,8 +19,9 @@
 
         function registro() {
             $this->vista = "vAviso.php";
+            if (isset($_POST["nombre"])) $nombre = trim($_POST["nombre"]);
 
-            if (isset($_POST["nombre"]) && isset($_POST["pw"])) {
+            if (!empty($nombre) && isset($_POST["pw"])) {
                 $nombre = $_POST["nombre"];
                 $val = $this->modelo->registro($nombre, $_POST["pw"]);
 
@@ -36,8 +37,11 @@
         public function alta() {
             $this->vista = "vAviso.php";
 
-            if (isset($_POST["nombre"], $_POST["contrasena"], $_POST["rol"])) {
-                $val = $this->modelo->alta($_POST['nombre'], $_POST['contrasena'], $_POST["rol"]);
+            if (isset($_POST["nombre"])) $nombre = trim($_POST["nombre"]);
+            if (isset($_POST["rol"])) $rol = $_POST["rol"];
+
+            if ($this->validar($nombre, $_POST["contrasena"], $rol)) {
+                $val = $this->modelo->alta($nombre, $_POST['contrasena'], $rol);
 
                 if ($val) {
                     $this->mensaje = "Guardado correctamente";
@@ -63,8 +67,11 @@
         public function modificar() {
             $this->vista = "vAviso.php";
 
-            if (isset($_GET["id"]) && isset($_POST["nombre"]) && isset($_POST["contrasena"]) && isset($_POST["rol"])) {
-                $val = $this->modelo->modificar($_GET['id'], $_POST['nombre'], $_POST['contrasena'], $_POST["rol"]);
+            if (isset($_POST["nombre"])) $nombre = trim($_POST["nombre"]);
+            if (isset($_POST["rol"])) $rol = $_POST["rol"];
+
+            if (isset($_GET["id"]) && $this->validar($nombre, $_POST["contrasena"], $rol)) {
+                $val = $this->modelo->modificar($_GET['id'], $nombre, $_POST["contrasena"], $rol);
 
                 if ($val) $this->mensaje = "Modificado correctamente";
                 else $this->mensaje = "Error al modificar";
@@ -102,6 +109,11 @@
             else {
                 $this->mensaje = "No se encuentra ningún ID";
             }
+        }
+
+        function validar($nombre, $pw, $rol) {
+            if (!empty($nombre) && !empty($pw) && ($rol == 0 || $rol == 1)) return true;
+            return false;
         }
     }
 ?>

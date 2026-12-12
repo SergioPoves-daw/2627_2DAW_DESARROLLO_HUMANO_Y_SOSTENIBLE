@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&family=Pixelify+Sans:wght@400..700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Jersey+15&family=Limelight&family=Story+Script&display=swap');
 
 /* ESTILOS GENERALES */
 
@@ -710,7 +709,6 @@ body.paginaMapa {
     box-sizing: border-box;
     padding: 0.875rem;
     color: white;
-    font-family: "Pixelify Sans", sans-serif;
     opacity: 0;
     pointer-events: none;
     transition: transform 0.45s ease, opacity 0.45s ease;
@@ -784,7 +782,6 @@ body.paginaMapa {
     border: 0.25rem solid #0f144d;
     background-color: #74a9e8;
     color: #0f144d;
-    font-family: "Pixelify Sans", sans-serif;
     font-size: 1.0625rem;
     font-weight: 700;
     text-align: left;
@@ -868,7 +865,6 @@ body.paginaMapa {
     box-sizing: border-box;
     padding: 0.875rem;
     color: #fff;
-    font-family: "Pixelify Sans", sans-serif;
     background: #f39a00;
     border: 0.375rem solid #a84200;
     border-radius: 1.125rem;
@@ -1244,7 +1240,6 @@ body.paginaInicio {
     float: right;
     width: 37.5157629255989911727616645649432534678436%;
     margin: 1rem 11.0340479192938209331651954602774274905422% 0 0;
-    font-family: "Pixelify Sans", sans-serif;
     text-align: center;
 
 }
@@ -1677,7 +1672,6 @@ body.paginaSoluciones {
     border-collapse: collapse;
     background-color: transparent;
     color: white;
-    font-family: "Pixelify Sans", sans-serif;
     text-align: center;
 
 }
@@ -1971,7 +1965,6 @@ body.paginaAltaSolucion {
     margin-bottom: 0.5rem;
     color: #fff1bd;
     font-size: 1.75rem;
-    font-family: "Pixelify Sans", sans-serif;
 
 }
 
@@ -1994,7 +1987,6 @@ body.paginaAltaSolucion {
     border-radius: 0.5rem;
 
     font-size: 1.5rem;
-    font-family: "Pixelify Sans", sans-serif;
 
     transition: border-color 0.2s ease;
 

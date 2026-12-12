@@ -57,7 +57,7 @@
 
             $problemas = $modeloP->obtenerProblemas();
             $regiones = $modeloR->listar(); // Obtener las regiones
-            $soluciones = $modeloS->obtenerSolucionesGeneral();
+            $soluciones = $modeloS->obtenerSolucionesLetras();
 
             $idProblema = $modeloP->obtenerProblema($_GET["id"]); // Obtener el id del problema
 

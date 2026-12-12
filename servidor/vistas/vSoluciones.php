@@ -23,6 +23,7 @@
         </header>
         <main id="contenidoSoluciones">
             <a href="index.php" class="volver">Volver</a>
+            <a href="index.php?controlador=cSoluciones&metodo=mostrarAlta" id="btnNuevaSolucion">AÑADIR NUEVO</a>
             <section id="panelSoluciones">
                 <table id="tablaSoluciones">
                     <thead>
@@ -42,15 +43,14 @@
                                     echo '<td class="numeroFila">' . $solucion["idSolucion"] . '</td>';
                                     echo '<td>' . $solucion["enunciadoSolucion"] . '</td>';
                                     echo '<td>' . $solucion["nombreRegion"] . '</td>';
-                                    echo '<td>' . $solucion["puntos_min"] . '</td>';
                                     echo '<td>' . $solucion["puntos_max"] . '</td>';
+                                    echo '<td>' . $solucion["puntos_min"] . '</td>';
                                     echo '<td><a href="index.php?controlador=cSoluciones&metodo=obtenerModSolucion&id=' . $solucion["idSolucion"] . '" class="btnEditar">EDITAR</a></td>';                               echo '</tr>';
                             }  
                         ?>
                     </tbody>
                 </table>
             </section>
-            <a href="altaSolucion.html" id="btnNuevaSolucion">AÑADIR NUEVO</a>
         </main>
     </body>
 </html>

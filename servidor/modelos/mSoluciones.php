@@ -25,10 +25,10 @@
 
         function obtenerSolucion($idSolucion) {
             try {
-                $sql = 'SELECT sc.idSolucion, r.nombre as nombreRegion, s.texto as enunciadoSolucion, puntos_min, puntos_max FROM SOLUCIONES_CONSECUENCIAS sc 
-                        WHERE sc.idSolucion = ' . $idSolucion . '
+                $sql = 'SELECT sc.idSolucion, sc.idRegion, r.nombre as nombreRegion, s.texto as enunciadoSolucion, puntos_min, puntos_max FROM SOLUCIONES_CONSECUENCIAS sc 
                         INNER JOIN REGIONES r ON sc.idRegion = r.idRegion
-                        INNER JOIN SOLUCIONES s ON sc.idSolucion = s.idSolucion';
+                        INNER JOIN SOLUCIONES s ON sc.idSolucion = s.idSolucion
+                        WHERE sc.idSolucion = ' . $idSolucion . ';';
                 $res = $this->conexion->query($sql);
                 $datos = $res->fetch_assoc();
                 return $datos;
@@ -131,6 +131,32 @@
             catch (Exception $e) {
                 echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
                 return;
+            }
+        }
+
+        function modificarSolucion($idRegion, $idSolucion, $solucion, $pMin, $pMax) {
+            $this->conexion->begin_transaction();
+
+            try {
+                $sql = 'UPDATE SOLUCIONES_CONSECUENCIAS SET idRegion = ?, puntos_min = ?, puntos_max = ? WHERE idSolucion = ?;';
+                $stmt = $this->conexion->prepare($sql);
+                $stmt->bind_param('iiii', $idRegion, $pMin, $pMax, $idSolucion);
+                $stmt->execute();
+
+                $sql = 'UPDATE SOLUCIONES SET texto = ? WHERE idSolucion = ?;';
+                $stmt = $this->conexion->prepare($sql);
+                $stmt->bind_param('si', $solucion, $idSolucion);
+                $stmt->execute();
+
+                $this->conexion->commit();
+                return true;
+            }
+
+            catch (Exception $e) {
+                if ($this->conexion->errno == 4025) echo '<p>El número de resta de puntos no puede ser mayor que la suma</p>';
+                else echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                $this->conexion->rollback();
+                return false;
             }
         }
     }

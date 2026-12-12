@@ -36,7 +36,8 @@ return [
             'cPartidas' => ['modificar', 'borrarPartida'],
             'cRanking' => ['borrar'],
             'cUsuario' => ['registro', 'alta', 'modificar'],
-            'cProblemas' => ['altaProblema', 'modificarProblema']
+            'cProblemas' => ['altaProblema', 'modificarProblema'],
+            'cSoluciones' => ['altaSolucion', 'modificarSolucion']
         ],
     ],
 ];

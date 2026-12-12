@@ -23,8 +23,11 @@
         </header>
         <main id="contenidoAltaSolucion">
             <section id="panelAltaSolucion">
-                <form id="formAltaSolucion" action="" method="post">
-                    <input type="hidden" name="idSolucion" value="1">
+                <!-- Si recibe M entonces es para modificar, si no, para alta de solución -->
+                <form id="formAltaSolucion" action="index.php?controlador=cSoluciones&metodo=<?php echo $accion = ($datos["accion"] == "m") ? "modificarSolucion" : "altaSolucion"?>" method="post">
+                    <?php require __DIR__ . '/tokenAdmin.php'; // Para poder ejecutar la función si es admin ?>
+                    <input type="hidden" name="idSolucion" value="<?php echo $datos["solucion"]["idSolucion"]?>">
+
                     <label for="solucion">SOLUCIÓN</label>
                     <input type="text" id="solucion" name="solucion"
                         value="Mejorar el acceso al agua potable" required>
@@ -32,30 +35,27 @@
                     <select id="region" name="region" required>
                         <?php
                             foreach ($datos["regiones"] as $region) {
-                                echo '<option>' . $region["nombre"] . '</option'>
+                                // Si la región del select coincide con la región de la solución, se selecciona automáticamente, si no, no.
+                                $seleccionado = ($datos["solucion"]["idRegion"] == $region["idRegion"]) ? "selected" : "";
+                                echo '<option value=' . $region["idRegion"] . ' ' . $seleccionado . '>' . $region["nombre"] . '</option>';
                             }
                         ?>
-                        <option value="1">Europa Meridional</option>
-                        <option value="2" selected>África Occidental</option>
-                        <option value="3">Asia Oriental</option>
                     </select>
                     <div id="filaPuntos">
                         <div class="bloquePuntos">
                             <label for="puntosPositivos" class="textoVerde">P+</label>
                             <input type="number" id="puntosPositivos"
-                                name="puntosPositivos" value="13" required>
+                                name="puntosPositivos" value="<?php echo $datos["solucion"]["puntos_max"]?>" required>
                         </div>
                         <div class="bloquePuntos">
                             <label for="puntosNegativos" class="textoRojo">P-</label>
                             <input type="number" id="puntosNegativos"
-                                name="puntosNegativos" value="6" required>
+                                name="puntosNegativos" value="<?php echo $datos["solucion"]["puntos_min"]?>" required>
                         </div>
                     </div>
                     <div id="botonesEditarSolucion">
-                        <a href="gestionSoluciones.html"
-                            id="btnCancelarSolucion">CANCELAR</a>
-                        <input type="submit" id="btnGuardarSolucion"
-                            value="GUARDAR">
+                        <a href="index.php?controlador=cSoluciones&metodo=listar" id="btnCancelarSolucion">CANCELAR</a>
+                        <input type="submit" id="btnGuardarSolucion" value="GUARDAR">
                     </div>
                 </form>
             </section>
