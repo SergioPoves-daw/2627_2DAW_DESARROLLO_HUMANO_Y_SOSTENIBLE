@@ -9,6 +9,37 @@
             $this->conexion = $conectar->conectar();
         }
 
+        function obtenerSoluciones() {
+            $sql = "SELECT sc.idSolucion, r.nombre as nombreRegion, s.texto as enunciadoSolucion, puntos_min, puntos_max FROM SOLUCIONES_CONSECUENCIAS sc
+                        INNER JOIN REGIONES r ON sc.idRegion = r.idRegion
+                        INNER JOIN SOLUCIONES s ON sc.idSolucion = s.idSolucion";
+            $res = $this->conexion->query($sql);
+            $soluciones = [];
+
+            while ($filas = $res->fetch_assoc()) {
+                $soluciones[] = $filas;
+            }
+
+            return $soluciones;
+        }
+
+        function obtenerSolucion($idSolucion) {
+            try {
+                $sql = 'SELECT sc.idSolucion, r.nombre as nombreRegion, s.texto as enunciadoSolucion, puntos_min, puntos_max FROM SOLUCIONES_CONSECUENCIAS sc 
+                        WHERE sc.idSolucion = ' . $idSolucion . '
+                        INNER JOIN REGIONES r ON sc.idRegion = r.idRegion
+                        INNER JOIN SOLUCIONES s ON sc.idSolucion = s.idSolucion';
+                $res = $this->conexion->query($sql);
+                $datos = $res->fetch_assoc();
+                return $datos;
+            }
+
+            catch (Exception $e) {
+                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                return;
+            }
+        }
+
         function obtenerSolucionesA() {
             try {
                 $sql = "SELECT * FROM SOLUCIONES WHERE opcion = 'A'";
@@ -85,7 +116,7 @@
             }
         }
 
-        function obtenerSolucionesGeneral() {
+        function obtenerSolucionesLetras() {
             try {
                 $soluciones = [
                     "A" => $this->obtenerSolucionesA(),

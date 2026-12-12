@@ -35,7 +35,7 @@
 
             $problemas = $modeloP->obtenerProblemas();
             $regiones = $modeloR->listar();
-            $soluciones = $modeloS->obtenerSolucionesGeneral();
+            $soluciones = $modeloS->obtenerSolucionesLetras();
 
             $this->vista = "vPreguntas.php";
 

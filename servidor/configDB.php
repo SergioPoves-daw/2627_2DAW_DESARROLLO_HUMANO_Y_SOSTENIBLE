@@ -25,7 +25,8 @@ return [
             'cPartidas' => ['listar', 'modificar', 'listarPartidas', 'verPartida', 'jugar'],
             'cRanking' => ['listar'],
             'cUsuario' => ['listar', 'obtenerMod', 'obtenerDel', 'eliminar'],
-            'cProblemas' => ['listar', 'mostrarAltaProblema', 'mostrarModificarProblema', 'mostrarEliminarProblema', 'eliminarProblema']
+            'cProblemas' => ['listar', 'mostrarAltaProblema', 'mostrarModificarProblema', 'mostrarEliminarProblema', 'eliminarProblema'],
+            'cSoluciones' => ['listar', 'obtenerModSolucion']
         ],
 
         // Los formularios envían estas acciones por POST.
