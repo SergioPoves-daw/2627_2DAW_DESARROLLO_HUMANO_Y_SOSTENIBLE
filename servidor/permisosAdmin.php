@@ -15,6 +15,12 @@ function comprobarAcceso($controlador, $metodo, $esPost, $esApi)
         return;
     }
 
+    // Registro de usuario
+    if ($controlador == "cUsuario" && $metodo == "registro") {
+        return;
+    }
+
+    // Login de administrador
     if ($controlador == "cAdmin" && $metodo == "entrar") {
         return;
     }
