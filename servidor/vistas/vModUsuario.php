@@ -31,7 +31,7 @@
                 <input type="text" id="nombre" name="nombre" value="<?php echo $datos["nombre_usuario"] ?>" required/><br/><br/>
 
                 <label for="pw">Contraseña: </label>
-                <input type="password" id="pw" name="contrasena" value="<?php echo $datos["contrasena_hash"]?>" required/><br/><br/>
+                <input type="password" id="pw" name="contrasena"/><br/><br/>
 
                 <label for="rol">Rol: </label>
                 <select name="rol" id="rol">

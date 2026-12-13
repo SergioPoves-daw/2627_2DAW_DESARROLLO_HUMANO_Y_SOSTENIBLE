@@ -52,7 +52,7 @@
                 $consulta->bind_param("ssi", $nombre, $hash, $rol);
                 $consulta->execute();
 
-                $res = $this->conexion->query("SELECT * FROM usuarios ORDER BY idUsuario DESC");
+                $res = $this->conexion->query("SELECT * FROM USUARIOS ORDER BY idUsuario DESC");
                 $usuario = $res->fetch_assoc();
 
                 if ($usuario) return true;
@@ -69,7 +69,7 @@
         {
             try {
                 // Una contraseña vacía conserva la contraseña actual.
-                if ($contrasena === '') {
+                if ($contrasena === '' || $contrasena == ' ') {
                     $sql = "UPDATE USUARIOS SET nombre_usuario = ?, es_admin = ? WHERE idUsuario = ?";
                     $consulta = $this->conexion->prepare($sql);
                     $consulta->bind_param("sii", $nombre, $rol, $id);
