@@ -18,6 +18,17 @@ class cPartidas
         return $this->modelo->listarCompletas();
     }
 
+    public function jugar()
+    {
+        $this->vista = "vJugar.php";
+        $partidas = $this->modelo->listar();
+        if (empty($partidas)) {
+            return null;
+        }
+
+        return $this->modelo->buscarPorId($partidas[0]["idPartida"]);
+    }
+
     public function modificar()
     {
         $this->vista = "vModificarPartida.php";

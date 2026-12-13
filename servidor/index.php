@@ -51,7 +51,7 @@ try {
         require __DIR__ . "/vistas/" . $objeto->vista;
     }
 } catch (Throwable $error) {
-    error_log($error->getMessage());
+    echo $error->getMessage();
     http_response_code(500);
-    echo "No se pudo completar la operación. Revisa el registro de errores de PHP.";
+    echo "<p>No se pudo completar la operación. Revisa el registro de errores de PHP.</p>";
 }

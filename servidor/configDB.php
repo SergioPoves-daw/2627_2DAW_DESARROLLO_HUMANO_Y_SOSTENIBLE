@@ -22,9 +22,11 @@ return [
         'rutas' => [
             'cAdmin' => ['listar'],
             'cRegiones' => ['listar', 'modificar', 'listarRegiones', 'verRegion'],
-            'cPartidas' => ['listar', 'modificar', 'listarPartidas', 'verPartida'],
+            'cPartidas' => ['listar', 'modificar', 'listarPartidas', 'verPartida', 'jugar'],
             'cRanking' => ['listar'],
-            'cUsuario' => ['listar', 'obtenerMod', 'obtenerDel']
+            'cUsuario' => ['listar', 'obtenerMod', 'obtenerDel', 'eliminar'],
+            'cProblemas' => ['listar', 'mostrarAltaProblema', 'mostrarModificarProblema', 'mostrarEliminarProblema', 'eliminarProblema'],
+            'cSoluciones' => ['listar', 'obtenerModSolucion']
         ],
 
         // Los formularios envían estas acciones por POST.
@@ -33,7 +35,9 @@ return [
             'cRegiones' => ['modificar'],
             'cPartidas' => ['modificar', 'borrarPartida'],
             'cRanking' => ['borrar'],
-            'cUsuario' => ['alta', 'modificar', 'eliminar']
+            'cUsuario' => ['registro', 'alta', 'modificar'],
+            'cProblemas' => ['altaProblema', 'modificarProblema'],
+            'cSoluciones' => ['altaSolucion', 'modificarSolucion']
         ],
     ],
 ];
