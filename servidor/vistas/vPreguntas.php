@@ -36,6 +36,8 @@
             <hr>
             <div id="ctn-lista-preguntas">
                 <?php
+                // Si contiene las regiones porque ha encontrado preguntas, las muestra, si no, muestra el mensaje de que no existe ninguna
+                if (isset($datos["regiones"])) {
                     foreach ($datos["problemas"] as $pregunta) {
                         echo '<p>' . $pregunta["enunciado"] . '</p>';
 
@@ -43,6 +45,11 @@
                         echo '<a href="?controlador=cProblemas&metodo=mostrarModificarProblema&id=' . $pregunta["idProblema"] . '">Modificar</a>';
                         echo '</br>';
                     }
+                }
+
+                else {
+                    echo '<p>' . $datos["problemas"] . '</p>';
+                }
                 ?>
             </div>
         </aside>

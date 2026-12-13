@@ -24,13 +24,13 @@
         <main id="contenidoAltaSolucion">
             <section id="panelAltaSolucion">
                 <!-- Si recibe M entonces es para modificar, si no, para alta de solución -->
-                <form id="formAltaSolucion" action="index.php?controlador=cSoluciones&metodo=<?php echo $accion = ($datos["accion"] == "m") ? "modificarSolucion" : "altaSolucion"?>" method="post">
+                <form id="formAltaSolucion" action="index.php?controlador=cSoluciones&metodo=modificarSolucion" method="post">
                     <?php require __DIR__ . '/tokenAdmin.php'; // Para poder ejecutar la función si es admin ?>
                     <input type="hidden" name="idSolucion" value="<?php echo $datos["solucion"]["idSolucion"]?>">
 
                     <label for="solucion">SOLUCIÓN</label>
                     <input type="text" id="solucion" name="solucion"
-                        value="Mejorar el acceso al agua potable" required>
+                        value="<?php echo $datos["solucion"]["enunciadoSolucion"]?>" required>
                     <label for="region">REGIÓN</label>
                     <select id="region" name="region" required>
                         <?php

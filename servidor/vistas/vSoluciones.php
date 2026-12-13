@@ -23,7 +23,6 @@
         </header>
         <main id="contenidoSoluciones">
             <a href="index.php" class="volver">Volver</a>
-            <a href="index.php?controlador=cSoluciones&metodo=mostrarAlta" id="btnNuevaSolucion">AÑADIR NUEVO</a>
             <section id="panelSoluciones">
                 <table id="tablaSoluciones">
                     <thead>
@@ -38,7 +37,8 @@
                     </thead>
                     <tbody>
                         <?php
-                            foreach ($datos as $solucion) {
+                        if (isset($datos) && $datos["valido"]) {
+                            foreach ($datos["soluciones"] as $solucion) {
                                 echo '<tr>';
                                     echo '<td class="numeroFila">' . $solucion["idSolucion"] . '</td>';
                                     echo '<td>' . $solucion["enunciadoSolucion"] . '</td>';
@@ -47,6 +47,10 @@
                                     echo '<td>' . $solucion["puntos_min"] . '</td>';
                                     echo '<td><a href="index.php?controlador=cSoluciones&metodo=obtenerModSolucion&id=' . $solucion["idSolucion"] . '" class="btnEditar">EDITAR</a></td>';                               echo '</tr>';
                             }  
+                        }
+                        else {
+                            echo '<td colspan=5>' . $datos["soluciones"] . '<td>';
+                        }
                         ?>
                     </tbody>
                 </table>

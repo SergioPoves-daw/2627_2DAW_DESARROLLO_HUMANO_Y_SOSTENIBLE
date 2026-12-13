@@ -17,13 +17,27 @@
 
             $this->vista = "vPreguntas.php";
 
-            $datos = [
-                "problemas" => $problemas,  // Lista de problemas para mostrar la lista
-                "regiones" => $regiones,    // Lista de regiones para asignar una región a un problema
-                "soluciones" => null,
-                "idProblema" => null,       // No hay ningún problema a gestionar
-                "editable" => false         // Si es editable en la vista será "", si no, disabled
-            ];
+            // Si existen problemas, los añade al array junto a su región
+            if (count($problemas) > 0) {
+                $datos = [
+                    "problemas" => $problemas,  // Lista de problemas para mostrar la lista
+                    "regiones" => $regiones,    // Lista de regiones para asignar una región a un problema
+                    "soluciones" => null,
+                    "idProblema" => null,       // No hay ningún problema a gestionar
+                    "editable" => false         // Si es editable en la vista será "", si no, disabled
+                ];
+            }
+
+            // Si no existen problemas, el valor de problemas será el mensaje a mostrar.
+            else {
+                $datos = [
+                    "problemas" => "No existe ninguna solución aún.",
+                    "regiones" => null,
+                    "soluciones" => null,
+                    "idProblema" => null,
+                    "editable" => false
+                ];
+            }
 
             return $datos;
         }
