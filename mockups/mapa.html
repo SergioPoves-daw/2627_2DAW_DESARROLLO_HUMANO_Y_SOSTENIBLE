@@ -1,49 +1,61 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Impacto Global</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="general.css">
+    <link rel="stylesheet" href="formularios.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="gestion.css">
+    <link rel="stylesheet" href="guia.css">
+    <link rel="stylesheet" href="mapa.css">
+    <link rel="stylesheet" href="botones-antiguos.css">
+    <link rel="stylesheet" href="estadisticas.css">
+    <link rel="stylesheet" href="mapa-ajustes.css">
+    <link rel="stylesheet" href="inicio.css">
+    <link rel="stylesheet" href="guia-adaptable.css">
+    <link rel="stylesheet" href="soluciones.css">
 </head>
-<<<<<<< HEAD:diseño/mapa.html
 
 <body class="paginaMapa">
 
-    <header>
-        <div class="casa">
-            <a href="index.html">
+    <header id="cabeceraMapa">
+
+        <div id="casa" class="casa">
+            <a href="inicio.html">
                 <img src="img/casa.png" alt="Casa">
             </a>
         </div>
 
-        <div class="barra">
-            <img src="img/bienestar_global.png"
-                 alt="Barra de bienestar global">
+        <div id="barra" class="barra">
+            <label for="barraBienestarGlobal" id="textoBienestarGlobal">Bienestar global</label>
+            <progress id="barraBienestarGlobal" class="barraRegion" max="100" value="0"></progress>
+            <img id="imagenBienestarGlobal" src="img/bienestar_0.png" alt="Bienestar global">
         </div>
 
-        <div class="estadisticas">
-            <a href="">
-                <img src="img/estadisticas.png"
-                     alt="Estadisticas">
-            </a>
+        <div id="estadisticas" class="estadisticas">
+            <button id="btnEstadisticas" type="button" aria-label="Mostrar estadísticas">
+                <img src="img/estadisticas.png" alt="">
+            </button>
         </div>
+
     </header>
 
     <main id="contenedorMapa">
 
+        <!-- MAPA INTERACTIVO -->
+
         <div class="mapa" id="mapaZoom">
 
-            <img src="img/mapa.png"
-                 id="imagenMapa"
-                 alt="Mapa"
-                 draggable="false">
+            <img src="img/mapa.png" id="imagenMapa" alt="Mapa" draggable="false">
 
             <div id="botonesRegiones"></div>
 
+<<<<<<< HEAD
 =======
 <body>
     <header id="cabeceraMapa">
@@ -62,47 +74,94 @@
         <div id="mapa">
             <img src="img/mapa.png" alt="Mapa">
 >>>>>>> equipo/devSergio:mockups/mapa.html
+=======
+>>>>>>> devSergio
         </div>
+
+        <!-- TARJETA DE INFORMACIÓN -->
+
         <div id="tarjetaInfo" class="tarjetaMapa tarjetaIzquierda">
+
             <h2 class="tituloTarjeta" id="tituloInfo"></h2>
+
             <div class="lineaTarjeta"></div>
 
             <div class="contenidoInfo" id="contenidoInfo"></div>
 
-            <div class="banderas" id="banderasInfo">
-                <!-- Opcionales -->
-                <!--
-                <img src="img/bandera1.png" alt="Bandera 1">
-                <img src="img/bandera2.png" alt="Bandera 2">
-                <img src="img/bandera3.png" alt="Bandera 3">
-                -->
-            </div>
-        </div>
+            <div class="banderas" id="banderasInfo"></div>
 
+        </div>
+        <!-- TARJETA DE PREGUNTAS -->
         <div id="tarjetaPregunta" class="tarjetaMapa tarjetaDerecha">
+
             <h2 class="tituloTarjeta" id="tituloPregunta"></h2>
+
             <div class="lineaTarjeta"></div>
 
+            <p id="resultadoRespuesta" role="status"></p>
+            <p id="progresoPreguntas"></p>
             <p class="enunciadoPregunta" id="enunciadoPregunta"></p>
 
-            <div class="respuestas">
-                <button class="respuestaCaja">Respuesta 1</button>
-                <button class="respuestaCaja">Respuesta 2</button>
-                <button class="respuestaCaja">Respuesta 3</button>
-                <button class="respuestaCaja">Respuesta 4</button>
-            </div>
+            <div class="respuestas" id="respuestasMapa"></div>
+            <details id="historialRespuestas" hidden>
+                <summary>Respuestas anteriores</summary>
+                <ol id="listaRespuestasAnteriores"></ol>
+            </details>
+
         </div>
+        <!-- TARJETA DE ESTADÍSTICAS -->
+        <aside id="tarjetaEstadisticas" aria-hidden="true">
+            <h2 class="tituloTarjeta">Estadísticas</h2>
+            <div class="lineaTarjeta"></div>
+            <section class="bienestarGlobal">
+                <h3>Bienestar global</h3>
+                <p id="porcentajeGlobal">Calculando…</p>
+            </section>
+            <div id="listaEstadisticas" aria-live="polite"></div>
+        </aside>
 
     </main>
 
-    <!-- Modelo -->
+    <!-- INFORME REGIONAL. La vista rellena el diálogo y pide la imagen al abrirlo. -->
+    <dialog id="informeRegion" aria-labelledby="nombreInforme">
+        <article>
+            <p class="etiquetaInforme">Resultado de la simulación</p>
+            <h2 id="nombreInforme"></h2>
+            <p id="resultadoInforme"></p>
+
+            <img id="fotoInforme" alt="" decoding="async" hidden>
+
+            <p id="bienestarInforme"></p>
+            <div class="pistaInforme" aria-hidden="true">
+                <div id="barraInforme"></div>
+            </div>
+
+            <p id="relatoInforme" hidden></p>
+            <ul id="efectosInforme" hidden></ul>
+
+            <form method="dialog">
+                <button type="submit" class="respuestaCaja">Volver al mapa</button>
+            </form>
+        </article>
+    </dialog>
+
+    <div id="avisosMapa">
+        <p id="mensajeMapa" role="status"></p>
+        <div id="avisoRegion" role="status" aria-atomic="true"></div>
+        <div id="avisoPuntos" role="status" aria-atomic="true"></div>
+    </div>
+
+    <!-- MODELO -->
     <script src="../cliente/modelos/mMapa.js"></script>
-    <!-- Vista -->
+    <!-- VISTA -->
     <script src="../cliente/vistas/vMapa.js"></script>
-    <!-- Controlador -->
+    <!-- INFORME REGIONAL. Carga la vista antes de que el controlador del mapa la cree. -->
+    <script src="../cliente/vistas/vInformeRegion.js"></script>
+    <!-- CONTROLADOR -->
     <script src="../cliente/controladores/cMapa.js"></script>
-    <!-- Iniciar -->
+    <!-- INICIAR APLICACIÓN -->
     <script src="../cliente/appMapa.js"></script>
+    <script type="module" src="../cliente/controladores/cLecturaPregunta.js"></script>
 
 </body>
 </html>
