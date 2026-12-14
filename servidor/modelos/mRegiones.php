@@ -31,16 +31,26 @@ class mRegiones
 
         // Modificar la ficha de REGIONES usando su ID.
         $consulta = $this->conexion->prepare(
-            'UPDATE REGIONES SET nombre = ?, bienestar_inicial = ?, contexto = ?, imagen = ?
-             WHERE idRegion = ?'
+            'UPDATE REGIONES SET
+                nombre = ?,
+                bienestar_inicial = ?,
+                contexto = ?,
+                bandera1 = ?,
+                bandera2 = ?,
+                bandera3 = ?
+            WHERE idRegion = ?'
         );
-        $imagen = $datos["imagen"];
-        if ($imagen === "") {
-            $imagen = null;
-        }
+        $consulta->bind_param(
+            "sdssssi",
+            $datos["nombre"],
+            $datos["bienestar_inicial"],
+            $datos["contexto"],
+            $datos["bandera1"],
+            $datos["bandera2"],
+            $datos["bandera3"],
+            $idRegion
+        );
 
-        $consulta->bind_param("sdssi", $datos["nombre"], $datos["bienestar_inicial"],
-            $datos["contexto"], $imagen, $idRegion);
-        $consulta->execute();
+        return $consulta->execute();
     }
 }
