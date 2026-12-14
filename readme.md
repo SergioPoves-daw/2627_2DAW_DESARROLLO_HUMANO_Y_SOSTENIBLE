@@ -14,7 +14,9 @@ según la opción que elijas para solucionar un problema.
 - Juego y guía en [juego/](juego/).
 - Panel de administración en [administracion/](administracion/).
 
-El juego usa la misma conexión PHP que el panel. La configuración está en
-administracion/config/ y los scripts SQL se conservan en administracion/sql/.
+El juego y el panel comparten la conexión. Después de clonar, copia
+administracion/config/configDB.example.php a administracion/config/configDB.php.
+La plantilla apunta a la base local impacto_global de XAMPP. Ajusta la copia
+local si usas otros datos de conexión. Los scripts SQL están en administracion/sql/.
 Los relatos se leen desde juego/api/informes/relatos.json y sus imágenes se
 guardan en juego/img/relatos/.
