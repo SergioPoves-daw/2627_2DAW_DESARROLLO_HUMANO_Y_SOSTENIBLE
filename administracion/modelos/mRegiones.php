@@ -17,9 +17,7 @@ class mRegiones
 
     public function listar()
     {
-        $consulta = $this->conexion->query(
-            "SELECT * FROM REGIONES ORDER BY idRegion"
-        );
+        $consulta = $this->conexion->query("SELECT * FROM REGIONES ORDER BY idRegion");
 
         return $consulta->fetch_all(MYSQLI_ASSOC);
     }
@@ -39,17 +37,14 @@ class mRegiones
     }
 
 
-    public function modificar($idRegion, $datos)
+    public function modificar($idRegion, $nombre, $bienestar, $contexto)
     {
         $consulta = $this->conexion->prepare(
 
             "UPDATE REGIONES SET
                 nombre = ?,
                 bienestar_inicial = ?,
-                contexto = ?,
-                bandera1 = ?,
-                bandera2 = ?,
-                bandera3 = ?
+                contexto = ?
 
             WHERE idRegion = ?"
 
@@ -57,22 +52,15 @@ class mRegiones
 
 
         $consulta->bind_param(
-
-            "sdssssi",
-
-            $datos["nombre"],
-            $datos["bienestar_inicial"],
-            $datos["contexto"],
-            $datos["bandera1"],
-            $datos["bandera2"],
-            $datos["bandera3"],
+            "sdsi",
+            $nombre,
+            $bienestar,
+            $contexto,
             $idRegion
-
         );
 
 
         return $consulta->execute();
-
     }
 
 }
