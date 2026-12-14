@@ -14,7 +14,7 @@
     <?php if ($datos === null) { ?>
         <p>Región no encontrada.</p>
     <?php } else { ?>
-        <form method="post" action="?controlador=cRegiones&metodo=modificar">
+        <form method="post" enctype="multipart/form-data" action="?controlador=cRegiones&metodo=modificar">
             <?php require __DIR__ . '/tokenAdmin.php'; ?>
             <input type="hidden" name="idRegion" value="<?php echo $datos["idRegion"]; ?>">
             
@@ -22,7 +22,7 @@
             <input type="text" id="nombre" name="nombre" value="<?php echo $datos["nombre"] ?>"/><br/><br>
             
             <label for="bienestar">Bienestar: </label>
-            <input type="number" min="0" max="100" id="bienestar" name="bienestar" value="<?php echo $datos["bienestar_inicial"] ?>"/><br/><br/>
+            <input type="number" min="0" max="100" id="bienestar" name="bienestar_inicial" value="<?php echo $datos["bienestar_inicial"] ?>"/><br/><br/>
 
             <label for="contexto">Contexto: </label><br/>
             <textarea id="contexto" name="contexto" rows="3" cols="50" value="<?php echo $datos["contexto"] ?>"></textarea><br/><br/>
@@ -30,7 +30,7 @@
             <label for="imagen">Imagen: </label><br/>
             <img src="<?php echo $datos["imagen"]?>" alt="imagen de la región">
 
-            <input type="submit" value="Modificar"/>
+            <input type="submit" name="guardar" value="Modificar"/>
         </form>
     <?php } ?>
 </body>

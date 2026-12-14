@@ -14,10 +14,8 @@ class mRegiones
 
     public function listar()
     {
-
         // Leer todas las columnas para el listado de regiones.
-        return $this->conexion->query('SELECT * FROM REGIONES ORDER BY idRegion')
-            ->fetch_all(MYSQLI_ASSOC);
+        return $this->conexion->query('SELECT * FROM REGIONES ORDER BY idRegion')->fetch_all(MYSQLI_ASSOC);
     }
 
     public function buscarPorId($idRegion)
