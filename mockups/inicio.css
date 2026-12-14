@@ -1,0 +1,376 @@
+/* PAGINA DE INICIO */
+
+body.paginaInicio {
+
+    display: flex;
+    flex-direction: column;
+
+    background-image: url("img/fondo.gif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    height: 100vh;
+    overflow: hidden;
+
+}
+
+.paginaInicio header {
+
+    justify-content: flex-start;
+    padding-top: 1rem;
+
+}
+.paginaInicio #titulo {
+
+    width: 45.0%;
+    margin: 0 0 0 2.5%;
+
+}
+
+#inicioContenido {
+
+    width: 100.0%;
+    flex: 1;
+    min-height: 0;
+    padding: 1rem 0;
+    box-sizing: border-box;
+
+}
+
+.paginaInicio #ctnBotonesPrincipales {
+
+    float: left;
+    width: 50.0%;
+    margin: 0;
+    padding-top: 1rem;
+    box-sizing: border-box;
+
+}
+
+.paginaInicio .botonPrincipal {
+
+    width: 70.0%;
+    margin: 0 auto 1.25rem;
+    cursor: pointer;
+
+}
+
+.paginaInicio footer {
+
+    padding: 0.75rem 1rem;
+
+}
+
+/* MINIRANKING */
+
+#miniRanking {
+
+    float: right;
+    width: 37.5157629255989911727616645649432534678436%;
+    margin: 1rem 11.0340479192938209331651954602774274905422% 0 0;
+    font-family: "Pixelify Sans", sans-serif;
+    text-align: center;
+
+}
+
+#miniRanking .marcoRanking {
+
+    width: 100.0%;
+    box-sizing: border-box;
+    padding: 0.75rem;
+    background-color: #111d36;
+    border: 0.5rem ridge #548fc8;
+    border-radius: 1.25rem;
+    box-shadow: 0 0.375rem 0 #08152c;
+
+}
+
+#tituloRanking {
+
+    color: #fff1bd;
+    font-size: 2rem;
+    margin: 0 0 0.625rem;
+
+}
+
+#tablaMiniRanking {
+
+    display: table;
+    width: 100.0%;
+    max-width: 100.0%;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-collapse: separate;
+    border-spacing: 0.1875rem 0.25rem;
+    font-size: 1.25rem;
+    color: white;
+    table-layout: fixed;
+    text-shadow: 0.0625rem 0.125rem #111827;
+
+}
+
+#tablaMiniRanking th,
+#tablaMiniRanking td {
+
+    padding: 0.625rem 0.25rem;
+    border: 0.0625rem solid #a8c6e7;
+    border-radius: 0.375rem;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+
+}
+
+#tablaMiniRanking th {
+
+    background: linear-gradient(#467eb9, #254a7b);
+    font-size: 1rem;
+
+}
+
+#tablaMiniRanking th:first-child {
+
+    width: 12.0%;
+
+}
+
+#tablaMiniRanking th:nth-child(2) {
+
+    width: 24.0%;
+
+}
+
+#tablaMiniRanking th:nth-child(3) {
+
+    width: 38.0%;
+
+}
+
+#tablaMiniRanking th:last-child {
+
+    width: 26.0%;
+
+}
+
+#tablaMiniRanking .oro {
+
+    background: linear-gradient(#c9953e, #8b581b);
+
+}
+
+#tablaMiniRanking .plata {
+
+    background: linear-gradient(#879bb9, #465b7c);
+
+}
+
+#tablaMiniRanking .bronce {
+
+    background: linear-gradient(#b77b49, #784322);
+
+}
+
+.puestoRanking {
+
+    display: inline-block;
+    padding: 0.1875rem;
+    border: 0.125rem solid #f5dfb1;
+    border-radius: 50.0%;
+    background-color: #263248;
+
+}
+
+#miniRanking .barraRanking {
+
+    position: relative;
+    width: 95.0%;
+    height: 1.75rem;
+    margin: 0 auto;
+    background-color: #15243f;
+    border: 0.125rem solid #344d6a;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-sizing: border-box;
+
+}
+
+#miniRanking .rellenoRanking {
+
+    height: 100.0%;
+    margin: 0;
+    background: linear-gradient(#a8e46e, #54a338);
+    border-radius: 1rem;
+
+}
+
+.barraRanking span {
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100.0%;
+    line-height: 1.5rem;
+    font-weight: bold;
+
+}
+
+.verRanking {
+
+    display: inline-block;
+    padding: 0.5rem 1.75rem;
+    background-color: #424f79;
+    color: white;
+    font-family: "Jersey 15", sans-serif;
+    font-size: 1.5rem;
+    text-decoration: none;
+    border-radius: 0 0 1.25rem 1.25rem;
+
+}
+
+.verRanking:hover {
+
+    background-color: #526896;
+
+}
+
+
+/* INICIO EN TABLETS Y MOVILES */
+
+@media (max-width: 64rem) {
+
+    .paginaInicio header {
+
+        padding-top: 1.5rem;
+
+    }
+
+    #tituloRanking {
+
+        font-size: 1.5rem;
+
+    }
+
+    #tablaMiniRanking {
+
+        font-size: 1rem;
+
+    }
+
+    #tablaMiniRanking th {
+
+        font-size: 0.875rem;
+
+    }
+
+}
+
+@media (max-width: 48rem) {
+
+    .paginaInicio header {
+
+        justify-content: center;
+
+    }
+
+    .paginaInicio #titulo {
+
+        width: 90.0%;
+        margin: 0 auto;
+
+    }
+
+    .paginaInicio #ctnBotonesPrincipales,
+    #miniRanking {
+
+        float: none;
+        width: 90.0%;
+        margin: 0 auto 1.5rem;
+
+    }
+
+    .paginaInicio .botonPrincipal {
+
+        width: 75.0%;
+        margin: 0 auto 1rem;
+
+    }
+
+    .paginaInicio .botonSecundario {
+
+        width: 15.0%;
+
+    }
+
+    #tablaMiniRanking th,
+    #tablaMiniRanking td {
+
+        padding: 0.375rem 0.125rem;
+
+    }
+
+    #miniRanking .marcoRanking {
+
+        padding: 0.375rem;
+
+    }
+
+    .puestoRanking {
+
+        padding: 0.0625rem;
+
+    }
+
+}
+/* INICIO EN PANTALLAS CON POCA ALTURA */
+
+@media (max-height: 45rem) and (min-width: 48.01rem) {
+
+    .paginaInicio header {
+
+        padding-top: 0.5rem;
+
+    }
+
+    .paginaInicio #titulo {
+
+        width: 45.0%;
+        margin: 0 0 0 2.5%;
+
+    }
+
+    .paginaInicio .botonPrincipal {
+
+        width: 65.0%;
+        margin: 0 auto 1rem;
+
+    }
+
+    #inicioContenido {
+
+        padding: 0.5rem 0;
+
+    }
+
+    #tablaMiniRanking th,
+    #tablaMiniRanking td {
+
+        padding: 0.375rem 0.25rem;
+
+    }
+
+}
+
+
+/* DESPLAZAMIENTO EN MOVILES */
+
+@media (max-width: 48rem) {
+
+    body.paginaInicio {
+
+        height: auto;
+        overflow: auto;
+
+    }
+
+}
