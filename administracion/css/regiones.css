@@ -1,0 +1,292 @@
+/* MODIFICACION DE REGIONES */
+
+.paginaModificarRegion h1 {
+
+    background: none;
+    color: #fff0c4;
+    text-shadow: 0.1875rem 0.1875rem #11182f;
+
+}
+
+
+#formModificarRegion {
+
+    width: 65.0%;
+    max-width: 55rem;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #151e3b;
+
+    border: 0.3125rem solid #75a9e8;
+    border-radius: 1.25rem;
+
+    color: #fff0c4;
+
+    padding: 1.5rem;
+    margin: 0 auto 2rem auto;
+
+    box-sizing: border-box;
+
+    font-size: 1.5rem;
+
+}
+
+
+#formModificarRegion label {
+
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+
+}
+
+
+#formModificarRegion input[type="text"],
+#formModificarRegion input[type="number"],
+#formModificarRegion textarea {
+
+    width: 100.0%;
+
+    background-color: #2b4262;
+
+    color: white;
+
+    border: 0.125rem solid #729ac6;
+    border-radius: 0.5rem;
+
+    padding: 0.625rem;
+
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 1.125rem;
+
+    box-sizing: border-box;
+
+}
+
+
+#formModificarRegion textarea {
+
+    resize: vertical;
+
+}
+
+
+#formModificarRegion h2 {
+
+    text-align: center;
+    font-size: 1.875rem;
+    margin: 1rem 0;
+
+}
+
+
+/* CONTENEDOR DE BANDERAS */
+
+#ctnEditarBanderas {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 1rem;
+
+    width: 100.0%;
+
+}
+
+
+.editarBandera {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: #253552;
+
+    border: 0.125rem solid #729ac6;
+    border-radius: 0.625rem;
+
+    padding: 0.75rem;
+
+    min-width: 0;
+
+    text-align: center;
+
+}
+
+
+.editarBandera img {
+
+    width: 80.0%;
+    height: 5rem;
+
+    object-fit: contain;
+
+    image-rendering: pixelated;
+
+    margin: 0.5rem 0;
+
+}
+
+
+.editarBandera input[type="file"] {
+
+    width: 100.0%;
+
+    color: white;
+
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 0.875rem;
+
+    margin: 0.5rem 0;
+
+}
+
+
+.editarBandera small {
+
+    font-size: 0.875rem;
+
+    color: #bed0e8;
+
+}
+
+
+/* BOTON GUARDAR */
+
+#formModificarRegion input[type="submit"] {
+
+    width: 100.0%;
+
+    background-color: #377b40;
+
+    border: 0.1875rem solid #77bb69;
+    border-radius: 0.625rem;
+
+    color: white;
+
+    font-size: 1.5rem;
+
+    margin-top: 1.5rem;
+    padding: 0.625rem;
+
+    cursor: pointer;
+
+}
+
+
+#formModificarRegion input[type="submit"]:hover {
+
+    background-color: #489b53;
+
+}
+
+
+/* MENSAJES DE ERROR */
+
+.mensajeErrorRegion {
+
+    width: 65.0%;
+
+    background-color: #842d35;
+    border: 0.125rem solid #ff8585;
+
+    color: white;
+
+    padding: 0.75rem;
+
+    margin: 1rem auto;
+
+    border-radius: 0.625rem;
+
+    text-align: center;
+
+    font-size: 1.25rem;
+
+    box-sizing: border-box;
+
+}
+
+
+/* BANDERAS DEL LISTADO DE REGIONES */
+
+.banderasListado {
+
+    display: flex;
+    flex-direction: row;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 0.5rem;
+
+    width: 100.0%;
+
+}
+
+
+.banderasListado img {
+
+    width: 30.0%;
+    max-width: 4rem;
+
+    height: 2.5rem;
+
+    object-fit: contain;
+
+    image-rendering: pixelated;
+
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 64rem) {
+
+    #formModificarRegion {
+
+        width: 85.0%;
+
+    }
+
+    .mensajeErrorRegion {
+
+        width: 85.0%;
+
+    }
+
+}
+
+
+@media (max-width: 48rem) {
+
+    #formModificarRegion {
+
+        width: 95.0%;
+
+        padding: 1rem;
+
+    }
+
+
+    #ctnEditarBanderas {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .editarBandera img {
+
+        width: 40.0%;
+
+    }
+
+
+    .mensajeErrorRegion {
+
+        width: 95.0%;
+
+    }
+
+}

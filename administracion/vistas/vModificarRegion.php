@@ -1,5 +1,7 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,35 +9,91 @@
     <link rel="stylesheet" href="css/formularios.css">
     <link rel="stylesheet" href="css/gestion.css">
     <link rel="stylesheet" href="css/soluciones.css">
-    <title>Modificación de Región</title>
+    <link rel="stylesheet" href="css/regiones.css">
+    <title>Modificar región</title>
 </head>
-
-<body>
+<body class="paginaModificarRegion">
     <h1>MODIFICAR REGIÓN</h1>
-    <p><a href="?controlador=cRegiones&metodo=listar" class="volver">Volver</a></p>
-
-    <?php if ($datos === null) { ?>
-        <p>Región no encontrada.</p>
+    <p>
+        <a href="index.php?controlador=cRegiones&metodo=listar" class="volver">
+            Volver
+        </a>
+    </p>
+    <?php if ($datos == null) { ?>
+        <p class="mensajeErrorRegion">
+            Región no encontrada.
+        </p>
     <?php } else { ?>
-        <form method="post" action="?controlador=cRegiones&metodo=modificar">
-            <?php require __DIR__ . '/tokenAdmin.php'; ?>
-            <input type="hidden" name="idRegion" value="<?php echo $datos["idRegion"]; ?>">
-            
-            <label for="nombre">Nombre: </label>
-            <input type="text" id="nombre" name="nombre" value="<?php echo $datos["nombre"] ?>"/><br/><br>
-            
-            <label for="bienestar">Bienestar: </label>
-            <input type="number" min="0" max="100" id="bienestar" name="bienestar" value="<?php echo $datos["bienestar_inicial"] ?>"/><br/><br/>
+        <?php if (isset($datos["error"])) { ?>
 
-            <label for="contexto">Contexto: </label><br/>
-            <textarea id="contexto" name="contexto" rows="3" cols="50" value="<?php echo $datos["contexto"] ?>"></textarea><br/><br/>
+            <p class="mensajeErrorRegion">
+                <?php echo $datos["error"]; ?>
+            </p>
+        <?php } ?>
+        <form id="formModificarRegion"
+        enctype="multipart/form-data"
+        method="post"
+        action="index.php?controlador=cRegiones&metodo=modificar">
+              
+              
+            <?php require __DIR__ . "/tokenAdmin.php"; ?>
+            <input type="hidden" name="idRegion" value="<?php echo (int) $datos["idRegion"]; ?>">
+            <!-- NOMBRE -->
+            <label for="nombre">Nombre:</label>
+            <input type="text"
+                   name="nombre"
+                   id="nombre"
+                   maxlength="100"
+                   value="<?php echo $datos["nombre"]; ?>"
+                   required>
+            <!-- BIENESTAR -->
+            <label for="bienestar">Bienestar inicial:</label>
+            <input type="number"
+                   name="bienestar_inicial"
+                   id="bienestar"
+                   min="0"
+                   max="100"
+                   step="0.01"
+                   value="<?php echo (float) $datos["bienestar_inicial"]; ?>"
+                   required>
+            <!-- CONTEXTO -->
+            <label for="contexto">Contexto:</label>
+            <textarea name="contexto" id="contexto" rows="5" required>
+            <?php
 
-            <label for="imagen">Imagen: </label><br/>
-            <img src="<?php echo $datos["imagen"]?>" alt="imagen de la región">
+                if (isset($datos["contexto"])) 
+                {
 
-            <input type="submit" value="Modificar"/>
+                    echo $datos["contexto"];
+
+                }
+            ?></textarea>
+            <!-- BANDERAS -->
+            <h2>Banderas de la región</h2>
+            <section id="ctnEditarBanderas">
+                <?php for ($i = 1; $i <= 3; $i++) { ?>
+                    <?php $campo = "bandera" . $i; ?>
+                    <div class="editarBandera">
+                        <label for="<?php echo $campo; ?>">
+
+                            Bandera <?php echo $i; ?>
+                        </label>
+
+                        <?php if (!empty($datos[$campo])) { ?>
+
+                            <img src="../juego/<?php echo $datos[$campo]; ?>"
+                                 alt="Bandera <?php echo $i; ?>">
+
+                        <?php } else { ?>
+                            <p>Sin bandera</p>
+                        <?php } ?>
+                        <input type="file" id="<?php echo $campo; ?>" name="<?php echo $campo; ?>" accept=".png,image/png">
+                        <small>Formato PNG. Máximo 15 MB.</small>
+                    </div>
+                <?php } ?>
+            </section>
+            <input type="submit" name="guardar" value="Guardar cambios">
         </form>
     <?php } ?>
 </body>
-
 </html>
