@@ -21,6 +21,11 @@ document.addEventListener("click", evento => {
         return;
     }
 
+    if (enlace.closest("#ctnBotonesSecundarios")) {
+        window.efectos.reproducir("boton");
+        return;
+    }
+
     evento.preventDefault();
 
     if (navegando) return;
