@@ -31,7 +31,8 @@ El indicador de **bienestar global** muestra la media del bienestar de las regio
 
 - **Juego.** Menú principal, [guía](juego/guia.html), [mapa interactivo](juego/mapa.html), decisiones, estadísticas e informes regionales. El mapa mantiene el progreso en la sesión de PHP. **Nuevo juego** inicia una partida nueva en esa sesión.
 - **Administración.** Panel con acceso de administrador y apartados para gestionar usuarios, regiones, preguntas, soluciones y partidas, además de consultar el ranking.
-- **Interfaz en desarrollo.** Los botones **Continuar**, **Opciones** y **Sonido** del menú son visuales en esta versión. El minirranking del menú muestra datos de ejemplo. El ranking del panel de administración es una vista distinta.
+- **Audio.** El menú tiene su propia música y el mapa cambia de pista con el bienestar global. El botón **Opciones** permite controlar por separado la música y los efectos. Los volúmenes se conservan en el navegador.
+- **Interfaz en desarrollo.** El botón **Continuar** es visual en esta versión. El minirranking del menú muestra datos de ejemplo. El ranking del panel de administración es una vista distinta.
 
 ## Instalación local con XAMPP
 
