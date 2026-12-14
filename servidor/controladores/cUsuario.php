@@ -70,13 +70,8 @@
             if (isset($_POST["nombre"])) $nombre = trim($_POST["nombre"]);
             if (isset($_POST["rol"])) $rol = $_POST["rol"];
 
-<<<<<<< HEAD
             if (isset($_GET["id"]) && $this->validar($nombre, trim($_POST["contrasena"]), $rol)) {
                 $val = $this->modelo->modificar($_GET['id'], $nombre, trim($_POST["contrasena"]), $rol);
-=======
-            if (isset($_GET["id"]) && $this->validar($nombre, $_POST["contrasena"], $rol)) {
-                $val = $this->modelo->modificar($_GET['id'], $nombre, $_POST["contrasena"], $rol);
->>>>>>> devSergio
 
                 if ($val) $this->mensaje = "Modificado correctamente";
                 else $this->mensaje = "Error al modificar";
@@ -117,11 +112,7 @@
         }
 
         function validar($nombre, $pw, $rol) {
-<<<<<<< HEAD
             if (!empty($nombre) && isset($pw) && ($rol == 0 || $rol == 1)) return true;
-=======
-            if (!empty($nombre) && !empty($pw) && ($rol == 0 || $rol == 1)) return true;
->>>>>>> devSergio
             return false;
         }
     }

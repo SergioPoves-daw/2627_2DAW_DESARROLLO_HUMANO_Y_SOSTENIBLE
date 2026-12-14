@@ -6,11 +6,7 @@
 -- Si falta una región, hay nombres duplicados o el banco ya existe, se cancela la carga.
 -- Fuentes de contexto: IPCC AR6 y Banco Mundial (ver el banco de lectura).
 
-<<<<<<< HEAD
-USE impacto_global;
-=======
 USE `2dawgrupo05`;
->>>>>>> devSergio
 SET NAMES utf8mb4;
 
 DROP PROCEDURE IF EXISTS cargar_banco_impacto_global_133;
@@ -55,15 +51,9 @@ BEGIN
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r2
-<<<<<<< HEAD
-    FROM REGIONES WHERE nombre = 'América Central';
-    IF v_total <> 1 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: América Central';
-=======
     FROM REGIONES WHERE nombre = 'Centroamérica y Caribe';
     IF v_total <> 1 THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Centroamérica y Caribe';
->>>>>>> devSergio
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r3
@@ -97,15 +87,9 @@ BEGIN
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r8
-<<<<<<< HEAD
-    FROM REGIONES WHERE nombre = 'África Septentrional';
-    IF v_total <> 1 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: África Septentrional';
-=======
     FROM REGIONES WHERE nombre = 'Norte de África';
     IF v_total <> 1 THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Norte de África';
->>>>>>> devSergio
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r9
@@ -127,17 +111,6 @@ BEGIN
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r12
-<<<<<<< HEAD
-    FROM REGIONES WHERE nombre = 'África Meridional';
-    IF v_total <> 1 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: África Meridional';
-    END IF;
-
-    SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r13
-    FROM REGIONES WHERE nombre = 'Asia Septentrional';
-    IF v_total <> 1 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Asia Septentrional';
-=======
     FROM REGIONES WHERE nombre = 'África Austral';
     IF v_total <> 1 THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: África Austral';
@@ -147,7 +120,6 @@ BEGIN
     FROM REGIONES WHERE nombre = 'Norte de Asia';
     IF v_total <> 1 THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Norte de Asia';
->>>>>>> devSergio
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r14
@@ -157,15 +129,9 @@ BEGIN
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r15
-<<<<<<< HEAD
-    FROM REGIONES WHERE nombre = 'Asia Occidental';
-    IF v_total <> 1 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Asia Occidental';
-=======
     FROM REGIONES WHERE nombre = 'Oriente Medio';
     IF v_total <> 1 THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Falta o está duplicada la región: Oriente Medio';
->>>>>>> devSergio
     END IF;
 
     SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r16
@@ -425,19 +391,11 @@ BEGIN
     VALUES (v_r1, v_solucion, -3, 5);
 
 
-<<<<<<< HEAD
-    -- ========== AMÉRICA CENTRAL ==========
-
-    -- Problema 1 de 7
-    IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r2 AND enunciado = 'Un huracán ha dañado viviendas y puentes en la costa centroamericana. ¿Cómo distribuirías la reconstrucción?') THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: América Central 1';
-=======
     -- ========== CENTROAMÉRICA Y CARIBE ==========
 
     -- Problema 1 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r2 AND enunciado = 'Un huracán ha dañado viviendas y puentes en la costa centroamericana. ¿Cómo distribuirías la reconstrucción?') THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Centroamérica y Caribe 1';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r2, 'Un huracán ha dañado viviendas y puentes en la costa centroamericana. ¿Cómo distribuirías la reconstrucción?');
@@ -471,11 +429,7 @@ BEGIN
 
     -- Problema 2 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r2 AND enunciado = 'Las cosechas del Corredor Seco son irregulares y familias campesinas pierden ingresos. ¿Qué medida priorizarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: América Central 2';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Centroamérica y Caribe 2';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r2, 'Las cosechas del Corredor Seco son irregulares y familias campesinas pierden ingresos. ¿Qué medida priorizarías?');
@@ -509,11 +463,7 @@ BEGIN
 
     -- Problema 3 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r2 AND enunciado = 'Una localidad rural dispone de escuelas pero muchos jóvenes abandonan por costes de transporte y trabajo familiar. ¿Qué harías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: América Central 3';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Centroamérica y Caribe 3';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r2, 'Una localidad rural dispone de escuelas pero muchos jóvenes abandonan por costes de transporte y trabajo familiar. ¿Qué harías?');
@@ -545,11 +495,7 @@ BEGIN
 
     -- Problema 4 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r2 AND enunciado = 'Una bahía con manglares recibe ofertas de complejos turísticos. ¿Qué desarrollo aceptarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: América Central 4';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Centroamérica y Caribe 4';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r2, 'Una bahía con manglares recibe ofertas de complejos turísticos. ¿Qué desarrollo aceptarías?');
@@ -581,11 +527,7 @@ BEGIN
 
     -- Problema 5 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r2 AND enunciado = 'El transporte de mercancías entre países centroamericanos sufre demoras fronterizas. ¿Cómo mejorarías el comercio?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: América Central 5';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Centroamérica y Caribe 5';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r2, 'El transporte de mercancías entre países centroamericanos sufre demoras fronterizas. ¿Cómo mejorarías el comercio?');
@@ -619,11 +561,7 @@ BEGIN
 
     -- Problema 6 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r2 AND enunciado = 'Un municipio costero registra contaminación por aguas residuales. ¿Qué solución aplicarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: América Central 6';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Centroamérica y Caribe 6';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r2, 'Un municipio costero registra contaminación por aguas residuales. ¿Qué solución aplicarías?');
@@ -655,11 +593,7 @@ BEGIN
 
     -- Problema 7 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r2 AND enunciado = 'Los pequeños productores de café reciben ingresos inestables ante cambios de precios. ¿Cómo reforzarías su economía?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: América Central 7';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Centroamérica y Caribe 7';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r2, 'Los pequeños productores de café reciben ingresos inestables ante cambios de precios. ¿Cómo reforzarías su economía?');
@@ -1854,19 +1788,11 @@ BEGIN
     VALUES (v_r7, v_solucion, 5, 8);
 
 
-<<<<<<< HEAD
-    -- ========== ÁFRICA SEPTENTRIONAL ==========
-
-    -- Problema 1 de 7
-    IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r8 AND enunciado = 'Una ciudad del norte de África sufre cortes de agua y pérdidas en tuberías. ¿Cómo asegurarías el suministro?') THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Septentrional 1';
-=======
     -- ========== NORTE DE ÁFRICA ==========
 
     -- Problema 1 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r8 AND enunciado = 'Una ciudad del norte de África sufre cortes de agua y pérdidas en tuberías. ¿Cómo asegurarías el suministro?') THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de África 1';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r8, 'Una ciudad del norte de África sufre cortes de agua y pérdidas en tuberías. ¿Cómo asegurarías el suministro?');
@@ -1899,11 +1825,7 @@ BEGIN
 
     -- Problema 2 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r8 AND enunciado = 'El avance de la salinización amenaza tierras agrícolas del delta del Nilo. ¿Qué inversión elegirías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Septentrional 2';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de África 2';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r8, 'El avance de la salinización amenaza tierras agrícolas del delta del Nilo. ¿Qué inversión elegirías?');
@@ -1935,11 +1857,7 @@ BEGIN
 
     -- Problema 3 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r8 AND enunciado = 'Jóvenes de ciudades norteafricanas tienen formación pero encuentran pocos empleos estables. ¿Qué programa financiarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Septentrional 3';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de África 3';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r8, 'Jóvenes de ciudades norteafricanas tienen formación pero encuentran pocos empleos estables. ¿Qué programa financiarías?');
@@ -1971,11 +1889,7 @@ BEGIN
 
     -- Problema 4 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r8 AND enunciado = 'Una zona desértica atrae grandes proyectos solares para exportar electricidad. ¿Qué condiciones pondrías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Septentrional 4';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de África 4';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r8, 'Una zona desértica atrae grandes proyectos solares para exportar electricidad. ¿Qué condiciones pondrías?');
@@ -2009,11 +1923,7 @@ BEGIN
 
     -- Problema 5 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r8 AND enunciado = 'La subida del precio de cereales importados encarece alimentos básicos. ¿Qué harías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Septentrional 5';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de África 5';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r8, 'La subida del precio de cereales importados encarece alimentos básicos. ¿Qué harías?');
@@ -2046,11 +1956,7 @@ BEGIN
 
     -- Problema 6 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r8 AND enunciado = 'Una ciudad turística costera debe mejorar la gestión de residuos. ¿Qué medida elegirías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Septentrional 6';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de África 6';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r8, 'Una ciudad turística costera debe mejorar la gestión de residuos. ¿Qué medida elegirías?');
@@ -2082,11 +1988,7 @@ BEGIN
 
     -- Problema 7 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r8 AND enunciado = 'El calor estival aumenta la demanda de refrigeración en barrios de bajos ingresos. ¿Cómo actuarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Septentrional 7';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de África 7';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r8, 'El calor estival aumenta la demanda de refrigeración en barrios de bajos ingresos. ¿Cómo actuarías?');
@@ -2814,16 +2716,6 @@ BEGIN
     VALUES (v_r11, v_solucion, 7, 10);
 
 
-<<<<<<< HEAD
-    -- ========== ÁFRICA MERIDIONAL ==========
-
-    -- Problema 1 de 7
-    IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r12 AND enunciado = 'En África Meridional, cortes eléctricos afectan empresas y servicios. ¿Qué transición energética financiarías?') THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Meridional 1';
-    END IF;
-    INSERT INTO PROBLEMAS (idRegion, enunciado)
-    VALUES (v_r12, 'En África Meridional, cortes eléctricos afectan empresas y servicios. ¿Qué transición energética financiarías?');
-=======
     -- ========== ÁFRICA AUSTRAL ==========
 
     -- Problema 1 de 7
@@ -2832,7 +2724,6 @@ BEGIN
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r12, 'En África Austral, cortes eléctricos afectan empresas y servicios. ¿Qué transición energética financiarías?');
->>>>>>> devSergio
     SET v_problema = LAST_INSERT_ID();
 
     INSERT INTO SOLUCIONES (opcion, texto, idProblema)
@@ -2862,11 +2753,7 @@ BEGIN
 
     -- Problema 2 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r12 AND enunciado = 'Una ciudad de clima seco debe reducir riesgo de escasez de agua. ¿Qué medida aplicarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Meridional 2';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Austral 2';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r12, 'Una ciudad de clima seco debe reducir riesgo de escasez de agua. ¿Qué medida aplicarías?');
@@ -2898,11 +2785,7 @@ BEGIN
 
     -- Problema 3 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r12 AND enunciado = 'El cierre de minas deja terrenos contaminados y trabajadores sin empleo. ¿Cómo actuarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Meridional 3';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Austral 3';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r12, 'El cierre de minas deja terrenos contaminados y trabajadores sin empleo. ¿Cómo actuarías?');
@@ -2934,11 +2817,7 @@ BEGIN
 
     -- Problema 4 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r12 AND enunciado = 'La desigualdad urbana obliga a muchos trabajadores a realizar largos desplazamientos. ¿Qué plan urbanístico adoptarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Meridional 4';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Austral 4';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r12, 'La desigualdad urbana obliga a muchos trabajadores a realizar largos desplazamientos. ¿Qué plan urbanístico adoptarías?');
@@ -2970,11 +2849,7 @@ BEGIN
 
     -- Problema 5 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r12 AND enunciado = 'Una reserva natural comparte límites con comunidades ganaderas. ¿Cómo reducirías conflictos con fauna?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Meridional 5';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Austral 5';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r12, 'Una reserva natural comparte límites con comunidades ganaderas. ¿Cómo reducirías conflictos con fauna?');
@@ -3006,11 +2881,7 @@ BEGIN
 
     -- Problema 6 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r12 AND enunciado = 'La disponibilidad irregular de lluvia afecta cosechas de maíz en zonas de secano. ¿Qué apoyo ofrecerías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Meridional 6';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Austral 6';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r12, 'La disponibilidad irregular de lluvia afecta cosechas de maíz en zonas de secano. ¿Qué apoyo ofrecerías?');
@@ -3043,11 +2914,7 @@ BEGIN
 
     -- Problema 7 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r12 AND enunciado = 'Zonas industriales necesitan atraer inversión sin agravar contaminación. ¿Qué política elegirías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Meridional 7';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: África Austral 7';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r12, 'Zonas industriales necesitan atraer inversión sin agravar contaminación. ¿Qué política elegirías?');
@@ -3078,19 +2945,11 @@ BEGIN
     VALUES (v_r12, v_solucion, -7, 1);
 
 
-<<<<<<< HEAD
-    -- ========== ASIA SEPTENTRIONAL ==========
-
-    -- Problema 1 de 7
-    IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r13 AND enunciado = 'El deshielo del permafrost en Siberia está dañando carreteras y edificios. ¿Cómo adaptarías las infraestructuras?') THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Septentrional 1';
-=======
     -- ========== NORTE DE ASIA ==========
 
     -- Problema 1 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r13 AND enunciado = 'El deshielo del permafrost en Siberia está dañando carreteras y edificios. ¿Cómo adaptarías las infraestructuras?') THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de Asia 1';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r13, 'El deshielo del permafrost en Siberia está dañando carreteras y edificios. ¿Cómo adaptarías las infraestructuras?');
@@ -3122,11 +2981,7 @@ BEGIN
 
     -- Problema 2 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r13 AND enunciado = 'Varias poblaciones del norte asiático dependen de suministros que llegan por rutas estacionales. ¿Qué inversión elegirías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Septentrional 2';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de Asia 2';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r13, 'Varias poblaciones del norte asiático dependen de suministros que llegan por rutas estacionales. ¿Qué inversión elegirías?');
@@ -3158,11 +3013,7 @@ BEGIN
 
     -- Problema 3 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r13 AND enunciado = 'Una comunidad siberiana depende de la industria extractiva para su empleo. ¿Cómo diversificarías su economía?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Septentrional 3';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de Asia 3';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r13, 'Una comunidad siberiana depende de la industria extractiva para su empleo. ¿Cómo diversificarías su economía?');
@@ -3196,11 +3047,7 @@ BEGIN
 
     -- Problema 4 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r13 AND enunciado = 'Incendios en bosques boreales generan humo que afecta a poblaciones lejanas. ¿Qué medidas tomarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Septentrional 4';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de Asia 4';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r13, 'Incendios en bosques boreales generan humo que afecta a poblaciones lejanas. ¿Qué medidas tomarías?');
@@ -3234,11 +3081,7 @@ BEGIN
 
     -- Problema 5 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r13 AND enunciado = 'Se propone ampliar una ruta comercial en aguas árticas con temporadas de navegación cambiantes. ¿Qué condiciones exigirías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Septentrional 5';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de Asia 5';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r13, 'Se propone ampliar una ruta comercial en aguas árticas con temporadas de navegación cambiantes. ¿Qué condiciones exigirías?');
@@ -3274,11 +3117,7 @@ BEGIN
 
     -- Problema 6 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r13 AND enunciado = 'Los pueblos remotos afrontan falta de atención médica especializada durante el invierno. ¿Cómo reforzarías los servicios?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Septentrional 6';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de Asia 6';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r13, 'Los pueblos remotos afrontan falta de atención médica especializada durante el invierno. ¿Cómo reforzarías los servicios?');
@@ -3310,11 +3149,7 @@ BEGIN
 
     -- Problema 7 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r13 AND enunciado = 'Los asentamientos septentrionales dependen de calefacción y combustible transportado a gran distancia. ¿Cómo reducirías su vulnerabilidad?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Septentrional 7';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Norte de Asia 7';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r13, 'Los asentamientos septentrionales dependen de calefacción y combustible transportado a gran distancia. ¿Cómo reducirías su vulnerabilidad?');
@@ -3576,19 +3411,11 @@ BEGIN
     VALUES (v_r14, v_solucion, 6, 15);
 
 
-<<<<<<< HEAD
-    -- ========== ASIA OCCIDENTAL ==========
-
-    -- Problema 1 de 7
-    IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r15 AND enunciado = 'Una ciudad de la península arábiga depende de desalación para beber. ¿Cómo reducirías sus costes y riesgos ambientales?') THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Occidental 1';
-=======
     -- ========== ORIENTE MEDIO ==========
 
     -- Problema 1 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r15 AND enunciado = 'Una ciudad de la península arábiga depende de desalación para beber. ¿Cómo reducirías sus costes y riesgos ambientales?') THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Oriente Medio 1';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r15, 'Una ciudad de la península arábiga depende de desalación para beber. ¿Cómo reducirías sus costes y riesgos ambientales?');
@@ -3620,11 +3447,7 @@ BEGIN
 
     -- Problema 2 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r15 AND enunciado = 'Una economía exportadora de petróleo quiere prepararse para cambios de demanda. ¿Qué inversión priorizarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Occidental 2';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Oriente Medio 2';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r15, 'Una economía exportadora de petróleo quiere prepararse para cambios de demanda. ¿Qué inversión priorizarías?');
@@ -3657,11 +3480,7 @@ BEGIN
 
     -- Problema 3 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r15 AND enunciado = 'El calor estival aumenta riesgos para trabajadores al aire libre. ¿Qué política adoptarías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Occidental 3';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Oriente Medio 3';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r15, 'El calor estival aumenta riesgos para trabajadores al aire libre. ¿Qué política adoptarías?');
@@ -3693,11 +3512,7 @@ BEGIN
 
     -- Problema 4 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r15 AND enunciado = 'Una ciudad con crecimiento rápido necesita vivienda y transporte. ¿Qué plan urbano elegirías?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Occidental 4';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Oriente Medio 4';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r15, 'Una ciudad con crecimiento rápido necesita vivienda y transporte. ¿Qué plan urbano elegirías?');
@@ -3728,19 +3543,11 @@ BEGIN
     VALUES (v_r15, v_solucion, 9, 12);
 
     -- Problema 5 de 7
-<<<<<<< HEAD
-    IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r15 AND enunciado = 'Un río compartido por países de Asia Occidental presenta demandas agrícolas y urbanas crecientes. ¿Qué acuerdo impulsarías?') THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Occidental 5';
-    END IF;
-    INSERT INTO PROBLEMAS (idRegion, enunciado)
-    VALUES (v_r15, 'Un río compartido por países de Asia Occidental presenta demandas agrícolas y urbanas crecientes. ¿Qué acuerdo impulsarías?');
-=======
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r15 AND enunciado = 'Un río compartido por países de Oriente Medio presenta demandas agrícolas y urbanas crecientes. ¿Qué acuerdo impulsarías?') THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Oriente Medio 5';
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r15, 'Un río compartido por países de Oriente Medio presenta demandas agrícolas y urbanas crecientes. ¿Qué acuerdo impulsarías?');
->>>>>>> devSergio
     SET v_problema = LAST_INSERT_ID();
 
     INSERT INTO SOLUCIONES (opcion, texto, idProblema)
@@ -3769,11 +3576,7 @@ BEGIN
 
     -- Problema 6 de 7
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r15 AND enunciado = 'Una región árida importa gran parte de sus alimentos. ¿Cómo mejorarías la seguridad alimentaria?') THEN
-<<<<<<< HEAD
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Occidental 6';
-=======
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Oriente Medio 6';
->>>>>>> devSergio
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r15, 'Una región árida importa gran parte de sus alimentos. ¿Cómo mejorarías la seguridad alimentaria?');
@@ -3806,19 +3609,11 @@ BEGIN
     VALUES (v_r15, v_solucion, -7, 4);
 
     -- Problema 7 de 7
-<<<<<<< HEAD
-    IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r15 AND enunciado = 'El tráfico comercial marítimo de Asia Occidental presiona ecosistemas costeros. ¿Qué política elegirías?') THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Asia Occidental 7';
-    END IF;
-    INSERT INTO PROBLEMAS (idRegion, enunciado)
-    VALUES (v_r15, 'El tráfico comercial marítimo de Asia Occidental presiona ecosistemas costeros. ¿Qué política elegirías?');
-=======
     IF EXISTS (SELECT 1 FROM PROBLEMAS WHERE idRegion = v_r15 AND enunciado = 'El tráfico comercial marítimo de Oriente Medio presiona ecosistemas costeros. ¿Qué política elegirías?') THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Problema ya existente: Oriente Medio 7';
     END IF;
     INSERT INTO PROBLEMAS (idRegion, enunciado)
     VALUES (v_r15, 'El tráfico comercial marítimo de Oriente Medio presiona ecosistemas costeros. ¿Qué política elegirías?');
->>>>>>> devSergio
     SET v_problema = LAST_INSERT_ID();
 
     INSERT INTO SOLUCIONES (opcion, texto, idProblema)
