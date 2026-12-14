@@ -18,8 +18,24 @@
             return $usuarios;
         }
 
+        function registro($nombre, $pw) {
+            try {
+                $sql = 'INSERT INTO USUARIOS(nombre_usuario, contrasena_hash) VALUES (?, ?)';
+                $stmt = $this->conexion->prepare($sql);
+                $hash = password_hash($pw, PASSWORD_DEFAULT);
+                $stmt->bind_param('ss', $nombre, $hash);
+                $stmt->execute();
+                return true;
+            }
+
+            catch (Exception $e) {
+                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+                return false;
+            }
+        }
+
         function obtenerUsuario($id) {
-            $sql = 'SELECT * FROM usuarios WHERE idUsuario =' . $id . ';';
+            $sql = 'SELECT * FROM USUARIOS WHERE idUsuario =' . $id . ';';
             $res = $this->conexion->query($sql);
             $usuario = $res->fetch_assoc();
             return $usuario;
@@ -36,7 +52,7 @@
                 $consulta->bind_param("ssi", $nombre, $hash, $rol);
                 $consulta->execute();
 
-                $res = $this->conexion->query("SELECT * FROM usuarios ORDER BY idUsuario DESC");
+                $res = $this->conexion->query("SELECT * FROM USUARIOS ORDER BY idUsuario DESC");
                 $usuario = $res->fetch_assoc();
 
                 if ($usuario) return true;
@@ -53,7 +69,7 @@
         {
             try {
                 // Una contraseña vacía conserva la contraseña actual.
-                if ($contrasena === '') {
+                if ($contrasena === '' || $contrasena == ' ') {
                     $sql = "UPDATE USUARIOS SET nombre_usuario = ?, es_admin = ? WHERE idUsuario = ?";
                     $consulta = $this->conexion->prepare($sql);
                     $consulta->bind_param("sii", $nombre, $rol, $id);
@@ -81,7 +97,7 @@
 
         function eliminar($id) {
             try {
-                $sql = 'DELETE FROM usuarios WHERE idUsuario=' . $id . ';';
+                $sql = 'DELETE FROM USUARIOS WHERE idUsuario=' . $id . ';';
                 $res = $this->conexion->query($sql);
                 return true;
             }

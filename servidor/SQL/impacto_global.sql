@@ -43,7 +43,7 @@ CREATE TABLE SOLUCIONES (
     idProblema INT UNSIGNED NOT NULL,
     UNIQUE (idProblema, opcion),
     UNIQUE (idProblema, idSolucion),
-    FOREIGN KEY (idProblema) REFERENCES PROBLEMAS (idProblema)
+    FOREIGN KEY (idProblema) REFERENCES PROBLEMAS (idProblema) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE FRONTERAS (
@@ -75,7 +75,7 @@ CREATE TABLE SOLUCIONES_CONSECUENCIAS (
     puntos_max SMALLINT NOT NULL,
     PRIMARY KEY (idRegion, idSolucion),
     FOREIGN KEY (idRegion) REFERENCES REGIONES (idRegion),
-    FOREIGN KEY (idSolucion) REFERENCES SOLUCIONES (idSolucion),
+    FOREIGN KEY (idSolucion) REFERENCES SOLUCIONES (idSolucion) ON DELETE CASCADE ON UPDATE CASCADE,
     CHECK (puntos_min <= puntos_max)
 ) ENGINE=InnoDB;
 
