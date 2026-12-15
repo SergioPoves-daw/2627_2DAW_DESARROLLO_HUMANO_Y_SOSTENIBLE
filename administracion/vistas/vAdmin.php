@@ -29,5 +29,6 @@
         <?php require __DIR__ . '/tokenAdmin.php'; ?>
         <input type="submit" value="Cerrar sesión"/>
     </form>
+    <a href="../juego/index.html" class="volver">Volver al juego</a>
 </body>
 </html>

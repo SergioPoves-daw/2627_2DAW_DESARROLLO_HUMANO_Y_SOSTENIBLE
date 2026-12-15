@@ -1,5 +1,5 @@
 -- Ejecutar una vez en una base existente. Una instalación nueva ya incluye el campo.
-USE impacto_global;
+USE 2dawgrupo05;
 ALTER TABLE USUARIOS ADD COLUMN IF NOT EXISTS es_admin BOOLEAN NOT NULL DEFAULT FALSE;
 
 -- Después de crear una cuenta, sustituir el nombre y ejecutar esta línea:

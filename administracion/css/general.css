@@ -51,20 +51,33 @@ aside {
     float: left;
 }
 
-.volver {
-    color: black;
-    text-decoration: none;
+a.volver {
     position: fixed;
-    background-color: plum;
-    border: solid 0.0625rem purple;
+    left: max(0.75rem, env(safe-area-inset-left));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border: 0.25rem solid purple;
     border-radius: 0.625rem;
-    padding: 0.3125rem;
-    bottom: 0.3125rem;
-    left: 0.625rem;
+    background-color: plum;
+    color: #28182a;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a.volver:hover {
+    background-color: #edb8e4;
+}
+
+a.volver:focus-visible {
+    outline: 2px solid purple;
+    outline-offset: 3px;
 }
 
 a {
     -webkit-user-drag: none;
 }
-
-

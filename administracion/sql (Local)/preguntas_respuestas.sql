@@ -6,7 +6,7 @@
 -- Si falta una región, hay nombres duplicados o el banco ya existe, se cancela la carga.
 -- Fuentes de contexto: IPCC AR6 y Banco Mundial (ver el banco de lectura).
 
-USE `2dawgrupo05`;
+USE 2dawgrupo05;
 SET NAMES utf8mb4;
 
 DROP PROCEDURE IF EXISTS cargar_banco_impacto_global_133;
