@@ -220,4 +220,8 @@ class vMapa {
         const visible = this.tarjetaEstadisticas.classList.toggle("visible");
         this.tarjetaEstadisticas.setAttribute("aria-hidden", String(!visible));
     }
+
+    mostrarLogro() {
+        
+    }
 }

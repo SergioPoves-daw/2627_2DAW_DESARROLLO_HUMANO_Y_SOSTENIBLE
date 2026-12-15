@@ -1,30 +1,30 @@
 -- Los usuarios de prueba son demo_abraham y demo_sergio, ambos con la contraseña ImpactoLocal2026!
-USE impacto_global;
+USE 2dawgrupo05;
 SET NAMES utf8mb4;
 
 START TRANSACTION;
 
 -- 1. Las 19 regiones del mapamundi.
-INSERT INTO REGIONES (idRegion, nombre, bienestar_inicial, contexto, imagen) VALUES
-    (1, 'Europa Meridional', 70, 'El Mediterráneo europeo afronta olas de calor, sequías, incendios y presión sobre la vivienda y el agua. Las energías limpias y la cooperación pueden ayudar.', NULL),
-    (2, 'Norte de África', 58, 'El agua escasea y las ciudades crecen. La energía solar ofrece oportunidades para mejorar el abastecimiento.', NULL),
-    (3, 'América del Norte', 76, 'La región reúne grandes ciudades, bosques y zonas agrícolas expuestas al calor y a incendios.', NULL),
-    (4, 'Europa Septentrional', 80, 'Los ecosistemas del norte cambian con rapidez. Las ciudades necesitan calefacción fiable y limpia.', NULL),
-    (5, 'África Oriental', 57, 'Las lluvias son variables y las comunidades agrícolas necesitan proteger sus cosechas y suelos.', NULL),
-    (6, 'Sudeste Asiático', 64, 'Las costas tropicales y los deltas concentran población. Los manglares ayudan a protegerlos.', NULL),
-    (7, 'Europa Occidental', 77, 'Las redes de transporte están muy conectadas. El reto es mejorar la movilidad con menos emisiones.', NULL),
-    (8, 'Europa Oriental', 65, 'Parte de los edificios requiere mejoras térmicas y muchas familias dependen de calefacción cara.', NULL),
-    (9, 'Centroamérica y Caribe', 63, 'Las tormentas tropicales amenazan vías, cosechas y comunidades situadas cerca de la costa.', NULL),
-    (10, 'África Occidental', 54, 'Las ciudades costeras crecen deprisa y necesitan reducir la exposición a inundaciones y calor.', NULL),
-    (11, 'África Central', 59, 'Los bosques de la región sostienen una enorme biodiversidad y forman parte del sustento de muchas comunidades.', NULL),
-    (12, 'Oriente Medio', 56, 'El calor y la escasez de agua condicionan el desarrollo. La energía solar puede cubrir parte de la demanda.', NULL),
-    (13, 'África Austral', 61, 'El acceso al agua y a la energía varía por zonas. Las sequías afectan tanto a ciudades como al campo.', NULL),
-    (14, 'Asia Meridional', 58, 'Las olas de calor y las crecidas afectan a zonas densamente pobladas y a trabajadores al aire libre.', NULL),
-    (15, 'Oceanía', 72, 'Las islas del Pacífico y Australia afrontan problemas distintos, como incendios, erosión marina y sequías.', NULL),
-    (16, 'Asia Central', 60, 'La agricultura de regadío depende de ríos compartidos por varios países.', NULL),
-    (17, 'Norte de Asia', 67, 'El deshielo del suelo congelado afecta a edificios y carreteras en las zonas más frías.', NULL),
-    (18, 'Asia Oriental', 68, 'La densidad urbana y la actividad industrial plantean retos de calidad del aire y consumo energético.', NULL),
-    (19, 'América del Sur', 66, 'La región reúne bosques tropicales, montañas y grandes cuencas que sostienen agua y biodiversidad.', NULL);
+INSERT INTO REGIONES (idRegion, nombre, bienestar_inicial, contexto) VALUES
+    (1, 'Europa Meridional', 70, 'El Mediterráneo europeo afronta olas de calor, sequías, incendios y presión sobre la vivienda y el agua. Las energías limpias y la cooperación pueden ayudar.'),
+    (2, 'Norte de África', 58, 'El agua escasea y las ciudades crecen. La energía solar ofrece oportunidades para mejorar el abastecimiento.'),
+    (3, 'América del Norte', 76, 'La región reúne grandes ciudades, bosques y zonas agrícolas expuestas al calor y a incendios.'),
+    (4, 'Europa Septentrional', 80, 'Los ecosistemas del norte cambian con rapidez. Las ciudades necesitan calefacción fiable y limpia.'),
+    (5, 'África Oriental', 57, 'Las lluvias son variables y las comunidades agrícolas necesitan proteger sus cosechas y suelos.'),
+    (6, 'Sudeste Asiático', 64, 'Las costas tropicales y los deltas concentran población. Los manglares ayudan a protegerlos.'),
+    (7, 'Europa Occidental', 77, 'Las redes de transporte están muy conectadas. El reto es mejorar la movilidad con menos emisiones.'),
+    (8, 'Europa Oriental', 65, 'Parte de los edificios requiere mejoras térmicas y muchas familias dependen de calefacción cara.'),
+    (9, 'Centroamérica y Caribe', 63, 'Las tormentas tropicales amenazan vías, cosechas y comunidades situadas cerca de la costa.'),
+    (10, 'África Occidental', 54, 'Las ciudades costeras crecen deprisa y necesitan reducir la exposición a inundaciones y calor.'),
+    (11, 'África Central', 59, 'Los bosques de la región sostienen una enorme biodiversidad y forman parte del sustento de muchas comunidades.'),
+    (12, 'Oriente Medio', 56, 'El calor y la escasez de agua condicionan el desarrollo. La energía solar puede cubrir parte de la demanda.'),
+    (13, 'África Austral', 61, 'El acceso al agua y a la energía varía por zonas. Las sequías afectan tanto a ciudades como al campo.'),
+    (14, 'Asia Meridional', 58, 'Las olas de calor y las crecidas afectan a zonas densamente pobladas y a trabajadores al aire libre.'),
+    (15, 'Oceanía', 72, 'Las islas del Pacífico y Australia afrontan problemas distintos, como incendios, erosión marina y sequías.'),
+    (16, 'Asia Central', 60, 'La agricultura de regadío depende de ríos compartidos por varios países.'),
+    (17, 'Norte de Asia', 67, 'El deshielo del suelo congelado afecta a edificios y carreteras en las zonas más frías.'),
+    (18, 'Asia Oriental', 68, 'La densidad urbana y la actividad industrial plantean retos de calidad del aire y consumo energético.'),
+    (19, 'América del Sur', 66, 'La región reúne bosques tropicales, montañas y grandes cuencas que sostienen agua y biodiversidad.');
 
 -- Conexiones del juego, incluidas rutas marítimas.
 INSERT INTO FRONTERAS (idRegion1, idRegion2) VALUES
@@ -270,8 +270,8 @@ SET @demo_usuario_2 = LAST_INSERT_ID();
 INSERT INTO USUARIOS (nombre_usuario, contrasena_hash, es_admin) VALUES ('admin', '$2y$10$r2QWb0vly4w/Imz4rJTIYOaDaJ.p/2iLngXRqnZOoRnaqXxfqi9c.', TRUE);
 
 -- 6. Primera partida, con Europa Meridional y Norte de África resueltas.
-INSERT INTO PARTIDAS (fecha, modo_inicio, idUsuario) VALUES
-    (DATE_SUB(NOW(), INTERVAL 2 DAY), 'defecto', @demo_usuario_1);
+INSERT INTO PARTIDAS (nombre, fecha, modo_inicio, idUsuario) VALUES
+    ('Partida de demostración', DATE_SUB(NOW(), INTERVAL 2 DAY), 'defecto', @demo_usuario_1);
 
 SET @demo_partida_1 = LAST_INSERT_ID();
 
@@ -295,8 +295,8 @@ INSERT INTO DECISIONES (idPartida, idProblema, idSolucion) VALUES
     (@demo_partida_1, 3, 12);
 
 -- 7. Segunda partida, con Sudeste Asiático y Asia Meridional resueltas.
-INSERT INTO PARTIDAS (fecha, modo_inicio, idUsuario) VALUES
-    (DATE_SUB(NOW(), INTERVAL 1 DAY), 'defecto', @demo_usuario_2);
+INSERT INTO PARTIDAS (nombre, fecha, modo_inicio, idUsuario) VALUES
+    ('Partida de demostración', DATE_SUB(NOW(), INTERVAL 1 DAY), 'defecto', @demo_usuario_2);
 
 SET @demo_partida_2 = LAST_INSERT_ID();
 
@@ -320,8 +320,8 @@ INSERT INTO DECISIONES (idPartida, idProblema, idSolucion) VALUES
     (@demo_partida_2, 28, 110);
 
 -- 8. Tercera partida, recién iniciada en América del Norte.
-INSERT INTO PARTIDAS (fecha, modo_inicio, idUsuario) VALUES
-    (DATE_SUB(NOW(), INTERVAL 20 MINUTE), 'defecto', @demo_usuario_1);
+INSERT INTO PARTIDAS (nombre, fecha, modo_inicio, idUsuario) VALUES
+    ('Partida de demostración', DATE_SUB(NOW(), INTERVAL 20 MINUTE), 'defecto', @demo_usuario_1);
 
 SET @demo_partida_3 = LAST_INSERT_ID();
 

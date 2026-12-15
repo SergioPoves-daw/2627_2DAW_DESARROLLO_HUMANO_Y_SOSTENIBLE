@@ -1,8 +1,8 @@
-USE impacto_global;
+USE 2dawgrupo05;
 
 -- Añadir la primera partida de cada usuario de prueba si aún no figura en el ranking.
 INSERT INTO RANKING (idUsuario, idPartida, bienestar_global, duracion_seg)
-SELECT demo.idUsuario, demo.idPartida, ROUND(AVG(rp.bienestar_actual), 2), demo.duracion_seg
+SELECT demo.idUsuario, demo.idPartida, ROUND(AVG(rp.bienestar_actual)), demo.duracion_seg
 FROM (
     SELECT u.idUsuario, MIN(p.idPartida) AS idPartida,
            CASE u.nombre_usuario WHEN 'demo_abraham' THEN 685 ELSE 742 END AS duracion_seg
