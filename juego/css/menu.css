@@ -71,20 +71,36 @@
     transition: transform 0.1s ease, filter 0.15s ease;
 }
 
+#ctnBotonesSecundarios .botonSecundario > a {
+    display: block;
+    aspect-ratio: 1;
+}
+
+#ctnBotonesSecundarios .botonSecundario > a > img {
+    display: block;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
 .botonSecundario:hover img {
     filter: brightness(1.1);
 }
 
-.botonSecundario:active img[src="img/guia.png"] {
+.botonSecundario > a:active img[src="img/guia.png"] {
     content: url("../img/guia_pulsado.png");
 }
 
-.botonSecundario:active img[src="img/opc_admin.png"] {
+.botonSecundario > a:active img[src="img/opc_admin.png"] {
     content: url("../img/opc_admin_pulsado.png");
 }
 
-.botonSecundario:active img[src="img/sinSonido.png"] {
+#interruptorMusica:active img[src="img/Sonido.png"] {
     content: url("../img/sonido_pulsado.png");
+}
+
+#interruptorMusica:active img[src="img/sinSonido.png"] {
+    content: url("../img/sinSonido_pulsado.png");
 }
 
 .botonSecundario:active img {

@@ -1,21 +1,36 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Impacto global</title>
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/formularios.css">
     <link rel="stylesheet" href="css/menu.css">
+    <link rel="preload" as="image" href="img/guia_pulsado.png">
+    <link rel="preload" as="image" href="img/opc_admin_pulsado.png">
     <link rel="stylesheet" href="css/guia.css">
     <link rel="stylesheet" href="css/mapa.css">
     <link rel="stylesheet" href="css/estadisticas.css">
     <link rel="stylesheet" href="css/mapa-ajustes.css">
     <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="css/audio.css">
     <link rel="stylesheet" href="css/guia-adaptable.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="css/juego-tactil.css">
+    <link rel="stylesheet" href="css/orientacion-juego.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Inicio</title>
 </head>
+
 <body class="paginaInicio">
+    <section class="aviso-orientacion" aria-labelledby="titulo-orientacion">
+        <div class="aviso-orientacion__contenido">
+            <span class="aviso-orientacion__dispositivo" aria-hidden="true"></span>
+            <h1 id="titulo-orientacion">Gira el dispositivo para jugar</h1>
+            <p>Pon el móvil o la tableta en horizontal. Si la pantalla no gira, revisa el bloqueo de rotación.</p>
+        </div>
+    </section>
+
     <header>
         <div id="titulo">
             <img src="img/titulo.png" alt="Título">
@@ -32,7 +47,10 @@
             </div>
 
             <div class="botonPrincipal">
-                <img src="img/opc.png" alt="Botón opciones">
+                <button type="button" class="botonAbrirAudio" data-abrir-audio aria-haspopup="dialog"
+                    aria-controls="opcionesAudio">
+                    <img src="img/opc.png" alt="Opciones">
+                </button>
             </div>
         </div>
         <!-- MINIRANKING -->
@@ -85,7 +103,7 @@
                     </tbody>
                 </table>
             </div>
-        </section>  
+        </section>
     </main>
     <footer>
         <div id="ctnBotonesSecundarios">
@@ -98,9 +116,33 @@
             </div>
 
             <div class="botonSecundario">
-                <img src="img/sinSonido.png" alt="Botón sonido">
+                <button type="button" id="interruptorMusica" class="botonAbrirAudio" role="switch" aria-label="Música"
+                    aria-checked="false">
+                    <img src="img/sinSonido.png" alt="">
+                </button>
             </div>
         </div>
     </footer>
+    <dialog id="opcionesAudio" aria-labelledby="tituloOpcionesAudio">
+        <h2 id="tituloOpcionesAudio">Opciones de sonido</h2>
+        <div class="ajusteAudio">
+            <label for="volumenMusica">Música</label>
+            <output id="nivelMusica" for="volumenMusica"></output>
+            <input id="volumenMusica" type="range" min="0" max="100" step="1" autofocus>
+        </div>
+        <div class="ajusteAudio">
+            <label for="volumenEfectos">Efectos</label>
+            <output id="nivelEfectos" for="volumenEfectos"></output>
+            <input id="volumenEfectos" type="range" min="0" max="100" step="1">
+        </div>
+        <form method="dialog">
+            <button type="submit">Cerrar</button>
+        </form>
+    </dialog>
+
+    <script src="js/audio/musica.js"></script>
+    <script src="js/audio/efectos.js"></script>
+    <script src="js/audio/menu.js"></script>
 </body>
+
 </html>

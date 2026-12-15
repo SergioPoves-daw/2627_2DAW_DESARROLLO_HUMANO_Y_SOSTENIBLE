@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <title>Impacto Global</title>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="icon" type="image/png" href="img/logo.png">
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/formularios.css">
@@ -16,9 +16,19 @@
     <link rel="stylesheet" href="css/mapa-ajustes.css">
     <link rel="stylesheet" href="css/inicio.css">
     <link rel="stylesheet" href="css/guia-adaptable.css">
+    <link rel="stylesheet" href="css/juego-tactil.css">
+    <link rel="stylesheet" href="css/orientacion-juego.css">
 </head>
 
 <body class="paginaMapa">
+    <section class="aviso-orientacion" aria-labelledby="titulo-orientacion">
+        <div class="aviso-orientacion__contenido">
+            <span class="aviso-orientacion__dispositivo" aria-hidden="true"></span>
+            <h1 id="titulo-orientacion">Gira el dispositivo para jugar</h1>
+            <p>Pon el móvil o la tableta en horizontal. Si la pantalla no gira, revisa el bloqueo de rotación.</p>
+        </div>
+    </section>
+
 
     <header id="cabeceraMapa">
 
@@ -70,6 +80,7 @@
         <!-- TARJETA DE PREGUNTAS -->
         <div id="tarjetaPregunta" class="tarjetaMapa tarjetaDerecha">
 
+            <button type="button" id="cerrarTarjetas">Cerrar</button>
             <h2 class="tituloTarjeta" id="tituloPregunta"></h2>
 
             <div class="lineaTarjeta"></div>
@@ -97,6 +108,11 @@
         </aside>
 
     </main>
+
+    <div id="zoomTactil" role="group" aria-label="Zoom del mapa">
+        <button type="button" data-zoom="-120" aria-label="Acercar el mapa">+</button>
+        <button type="button" data-zoom="120" aria-label="Alejar el mapa">−</button>
+    </div>
 
     <!-- INFORME REGIONAL. La vista rellena el diálogo y pide la imagen al abrirlo. -->
     <dialog id="informeRegion" aria-labelledby="nombreInforme">
@@ -134,6 +150,8 @@
     <!-- INFORME REGIONAL. Carga la vista antes de que el controlador del mapa la cree. -->
     <script src="js/vistas/vInformeRegion.js"></script>
     <!-- CONTROLADOR -->
+    <script src="js/audio/musica.js"></script>
+    <script src="js/audio/efectos.js"></script>
     <script src="js/controladores/cMapa.js"></script>
     <!-- INICIAR APLICACIÓN -->
     <script src="js/appMapa.js"></script>

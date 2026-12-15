@@ -41,6 +41,21 @@ class cMapa {
     iniciarEventos() {
         // RUEDA DEL RATON
         this.vista.contenedor.addEventListener("wheel", this.gestionarZoom.bind(this), { passive: false });
+
+        document.getElementById("zoomTactil")?.addEventListener("click", evento => {
+            const boton = evento.target.closest("button[data-zoom]");
+            if (!boton) return;
+
+            evento.stopPropagation();
+            const { clientWidth, clientHeight } = this.vista.contenedor;
+            if (!clientWidth || !clientHeight) return;
+
+            this.modelo.cambiarZoom(
+                Number(boton.dataset.zoom),
+                clientWidth / 2,
+                clientHeight / 2
+            );
+        });
         // COMENZAR ARRASTRE
         this.vista.contenedor.addEventListener("pointerdown", this.iniciarArrastre.bind(this));
         // MOVER MAPA
@@ -57,11 +72,34 @@ class cMapa {
         //OCULTA TARJETA AL PICNHAR FUERA
         document.addEventListener("click", this.comprobarClickFuera.bind(this));
         this.vista.botonEstadisticas.addEventListener("click", () => {
+            window.efectos.reproducir("boton");
             this.regionAbierta = null;
             this.vista.ocultarTarjetas();
             this.vista.alternarEstadisticas();
         });
+        document.getElementById("cerrarTarjetas").addEventListener("click", () => {
+            this.regionAbierta = null;
+            this.vista.ocultarTarjetas();
+        });
+        this.iniciarSonidoTarjetas();
     }
+
+    iniciarSonidoTarjetas() {
+        const tarjetas = [this.vista.tarjetaPregunta, this.vista.tarjetaEstadisticas];
+        const visibilidad = () => tarjetas.map(tarjeta => tarjeta.classList.contains("visible"));
+        let anterior = visibilidad();
+        const observador = new MutationObserver(() => {
+            const actual = visibilidad();
+            if (actual.some((visible, indice) => visible !== anterior[indice])) {
+                window.efectos.reproducir("tarjeta");
+            }
+            anterior = actual;
+        });
+        for (const tarjeta of tarjetas) {
+            observador.observe(tarjeta, { attributes: true, attributeFilter: ["class"] });
+        }
+    }
+
     comprobarClickFuera(evento) {
 
         // INFORME REGIONAL. Un clic en el diálogo cuenta como parte de la tarjeta y conserva la región abierta.
@@ -227,15 +265,17 @@ class cMapa {
             "Bienestar global · " + Math.round(media) + "%";
         document.getElementById("barraBienestarGlobal").value = media;
         this.vista.actualizarBarraBienestar(media);
+        window.musica.reproducirMapa(media);
     }
 
     async seleccionarRegion(evento) {
         const boton = evento.target.closest(".botonRegion");
-        if (!boton || this.eligiendoRegion) return;
+        if (!boton || this.eligiendoRegion || boton.getAttribute("aria-disabled") === "true") return;
 
         const idRegion = this.idsRegionBD[Number(boton.dataset.id) - 1];
         if (!idRegion) return;
 
+        window.efectos.reproducir("region");
         this.eligiendoRegion = true;
         try {
             await this.cargaJuego;
@@ -323,11 +363,16 @@ class cMapa {
     }
 
     async responder(idRegion, idProblema, idSolucion) {
-        if (this.enviandoRespuesta || this.juego.decisiones[idRegion]?.[idProblema]) return;
+        if (this.enviandoRespuesta || this.juego.decisiones[idRegion]?.[idProblema]) {
+            return;
+        }
 
+        window.efectos.reproducir("respuesta");
         this.enviandoRespuesta = true;
         this.pintarPregunta(idRegion);
-        document.getElementById("resultadoRespuesta").textContent = "Aplicando consecuencias…";
+        document.getElementById("resultadoRespuesta").textContent =
+            "Aplicando consecuencias…";
+
         let mensajeError = "";
 
         try {
@@ -336,29 +381,32 @@ class cMapa {
                 headers: { "X-Juego-Token": this.juego.token },
                 body: new URLSearchParams({ idRegion, idProblema, idSolucion })
             });
+
             this.actualizarJuego(juego);
+
             const decision = juego.decisiones[idRegion][idProblema];
             const region = juego.regiones[idRegion];
-            const solucionada = region.respondidos === juego.preguntas[idRegion].length ? region : null;
+            const solucionada = region.respondidos === juego.preguntas[idRegion].length
+                ? region
+                : null;
+
             this.vista.mostrarAvisoPuntos(decision.cambios, solucionada);
 
-            // INFORME REGIONAL. Espera al aviso final y abre el diálogo si el jugador sigue en esa región.
-            if (solucionada?.informe) {
-                const informe = solucionada.informe;
+            if (solucionada) {
+                const color = solucionada.informe?.color
+                    ?? this.vista.obtenerEstadoRegion(solucionada).color;
 
-                setTimeout(() => {
-                    if (this.regionAbierta === idRegion) {
-                        this.vistaInforme.mostrar(informe);
-                    }
-                }, 4500);
+                window.efectos.reproducir(color);
             }
         } catch (error) {
             mensajeError = error.message;
         } finally {
             this.enviandoRespuesta = false;
+
             if (this.regionAbierta !== null) {
                 this.pintarPregunta(this.regionAbierta);
                 this.vista.tarjetaPregunta.scrollTop = 0;
+
                 if (mensajeError && this.regionAbierta === idRegion) {
                     document.getElementById("resultadoRespuesta").textContent = mensajeError;
                 }
