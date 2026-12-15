@@ -330,6 +330,7 @@ class cMapa {
 
         this.vista.tituloInfo.textContent = region.nombre;
         this.vista.contenidoInfo.textContent = region.contexto;
+        this.vista.mostrarBanderas(region.banderas ?? []);
         this.vista.tituloPregunta.textContent = region.nombre;
         this.vista.mostrarHistorial(preguntas, decisiones);
 

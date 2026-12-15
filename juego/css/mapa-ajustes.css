@@ -273,7 +273,7 @@
     box-sizing: border-box;
     padding: 0.5rem 1rem;
     border-radius: 0.75rem;
-    background: #101638;
+    background: rgb(16 22 56 / 82%);
     color: #fff;
     text-align: center;
     overflow-wrap: anywhere;
@@ -344,7 +344,7 @@
     padding: 0.625rem 1rem;
     border-radius: 0.75rem;
     color: #fff;
-    background: #101638;
+    background: rgb(16 22 56 / 82%);
     text-align: center;
     font-size: clamp(1.125rem, 3vw, 1.75rem);
 }

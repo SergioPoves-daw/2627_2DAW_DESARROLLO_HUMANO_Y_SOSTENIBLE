@@ -12,6 +12,7 @@ class vMapa {
 
         this.tituloInfo = document.getElementById("tituloInfo");
         this.contenidoInfo = document.getElementById("contenidoInfo");
+        this.banderasInfo = document.getElementById("banderasInfo");
 
         this.tituloPregunta = document.getElementById("tituloPregunta");
         this.enunciadoPregunta = document.getElementById("enunciadoPregunta");
@@ -59,12 +60,24 @@ class vMapa {
     mostrarTarjetas(nombreRegion) {
         this.tituloInfo.textContent = nombreRegion;
         this.contenidoInfo.textContent = "";
+        this.mostrarBanderas([]);
 
         this.tituloPregunta.textContent = nombreRegion;
         this.enunciadoPregunta.textContent = "";
 
         this.tarjetaInfo.classList.add("visible");
         this.tarjetaPregunta.classList.add("visible");
+    }
+
+    mostrarBanderas(banderas) {
+        const imagenes = banderas.map(({ archivo, pais }) => {
+            const imagen = document.createElement("img");
+            imagen.src = "img/banderas/" + encodeURIComponent(archivo);
+            imagen.alt = "Bandera de " + pais;
+            return imagen;
+        });
+        this.banderasInfo.replaceChildren(...imagenes);
+        this.banderasInfo.hidden = imagenes.length === 0;
     }
 
     ocultarTarjetas() {

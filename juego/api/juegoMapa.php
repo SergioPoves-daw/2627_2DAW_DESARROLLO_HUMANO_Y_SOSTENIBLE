@@ -24,6 +24,12 @@ function enviar($datos, $codigo = 200)
 function enviarJuego(array $juego)
 {
     unset($juego['efectos'], $juego['fronteras'], $juego['version']);
+
+    $banderas = json_decode(file_get_contents(__DIR__ . '/banderas-regiones.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($juego['regiones'] as $id => $region) {
+        $juego['regiones'][$id]['banderas'] = $banderas[$id] ?? [];
+    }
+
     enviar($juego);
 }
 

@@ -222,22 +222,29 @@ body.paginaMapa {
 }
 
 .contenidoInfo {
-    min-height: 12.5rem;
     font-size: 1rem;
     line-height: 1.5;
 }
 
 .banderas {
+    --separacion-banderas: clamp(.35rem, 1vw, .75rem);
     display: flex;
-    gap: 1.125rem;
-    margin-top: 1.375rem;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--separacion-banderas);
+    margin-top: clamp(.65rem, 2vh, 1.125rem);
+}
+
+.banderas[hidden] {
+    display: none;
 }
 
 .banderas img {
-    width: 3.125rem;
-    height: auto;
+    display: block;
+    width: min(clamp(2rem, 6vw, 4.25rem), calc((100% - 2 * var(--separacion-banderas)) / 3));
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
     image-rendering: pixelated;
+    flex: none;
 }
 
 .enunciadoPregunta {
