@@ -10,6 +10,10 @@
     <link rel="stylesheet" href="../juego/css/login.css">
 
     <title>Iniciar sesión - Impacto Global</title>
+    <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/formularios.css">
+        <link rel="stylesheet" href="css/gestion.css">
+        <link rel="stylesheet" href="css/soluciones.css">
 
 </head>
 

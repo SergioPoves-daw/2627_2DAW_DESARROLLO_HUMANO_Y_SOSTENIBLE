@@ -1,49 +1,86 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
     <title>Continuar partida | Impacto Global</title>
+
     <link rel="icon" type="image/png" href="img/logo.png">
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/continuar.css">
+
 </head>
 
 <body class="paginaContinuar">
+
     <header class="cabeceraContinuar">
+
         <h1>Continuar partida</h1>
+
     </header>
 
     <main class="contenidoContinuar" aria-label="Partidas guardadas">
-        <ol class="listaPartidas">
-            <li class="recuadroPartida">
+
+        <ol class="listaPartidas" id="listaPartidas">
+
+            <li class="recuadroPartida" id="partida1">
+
                 <span class="numeroPartida">01</span>
                 <span class="nombrePartida">Bloque vacío</span>
+
             </li>
-            <li class="recuadroPartida">
+
+            <li class="recuadroPartida" id="partida2">
+
                 <span class="numeroPartida">02</span>
                 <span class="nombrePartida">Bloque vacío</span>
+
             </li>
-            <li class="recuadroPartida">
+
+            <li class="recuadroPartida" id="partida3">
+
                 <span class="numeroPartida">03</span>
                 <span class="nombrePartida">Bloque vacío</span>
+
             </li>
-            <li class="recuadroPartida">
+
+            <li class="recuadroPartida" id="partida4">
+
                 <span class="numeroPartida">04</span>
                 <span class="nombrePartida">Bloque vacío</span>
+
             </li>
+
         </ol>
+
+        <p id="mensajePartidas" role="status"></p>
+
     </main>
 
     <footer class="pieContinuar">
+
         <a class="volverContinuar" href="index.php">Volver al menú</a>
+
     </footer>
+
+    <!-- MUSICA -->
 
     <script src="js/audio/musica.js"></script>
     <script>
         window.musica.reproducir("menu");
     </script>
+    <!-- MODELO -->
+    <script src="js/modelos/mPartidas.js"></script>
+    <!-- VISTA -->
+    <script src="js/vistas/vPartidas.js"></script>
+    <!-- CONTROLADOR -->
+    <script src="js/controladores/cPartidas.js"></script>
+    <!-- INICIAR APLICACION -->
+    <script src="js/appPartidas.js"></script>
+
 </body>
 
 </html>
