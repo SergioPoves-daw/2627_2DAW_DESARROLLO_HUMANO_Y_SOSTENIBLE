@@ -12,10 +12,18 @@ class cPartidas
         $this->modelo = new mPartidas();
     }
 
-    public function listar()
+    public function listarPartidas()
     {
-        $this->vista = "vPartidas.php";
-        return $this->modelo->listarCompletas();
+        if (!isset($_SESSION["idJugador"]))
+        {
+            http_response_code(401);
+
+            return ["error" => "Debes iniciar sesión."];
+        }
+
+        $idUsuario = $_SESSION["idJugador"];
+
+        return $this->modelo->listar($idUsuario);
     }
 
     public function jugar()
@@ -83,10 +91,41 @@ class cPartidas
 
     public function verPartida()
     {
-        $partida = $this->modelo->buscarPorId($_GET["idPartida"], $_SESSION["idUsuario"]);
-        if ($partida !== null) {
-            $partida["regiones"] = $partida["REGIONES_PARTIDA"];
+        if (!isset($_SESSION["idJugador"]))
+        {
+            http_response_code(401);
+
+            return ["error" => "Debes iniciar sesión."];
         }
+
+        if (!isset($_GET["idPartida"]))
+        {
+            http_response_code(400);
+
+            return ["error" => "No se ha seleccionado una partida."];
+        }
+
+        $idPartida = filter_var($_GET["idPartida"], FILTER_VALIDATE_INT);
+
+        if ($idPartida === false || $idPartida <= 0)
+        {
+            http_response_code(400);
+
+            return ["error" => "Identificador incorrecto."];
+        }
+
+        $idUsuario = $_SESSION["idJugador"];
+
+        $partida = $this->modelo->buscarPorId($idPartida, $idUsuario);
+
+        if ($partida == null)
+        {
+            http_response_code(404);
+
+            return ["error" => "Partida no encontrada."];
+        }
+
+        $partida["regiones"] = $partida["REGIONES_PARTIDA"];
 
         return $partida;
     }
