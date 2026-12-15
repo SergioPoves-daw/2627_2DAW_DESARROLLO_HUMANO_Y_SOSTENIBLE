@@ -7,7 +7,10 @@ window.efectos = (() => {
         respuesta: "Impacto Global - Pulsacion de respuesta.wav",
         naranja: "Impacto Global - Resultado naranja.wav",
         verde: "Impacto Global - Resultado verde.wav",
-        rojo: "Impacto Global - Resultado rojo.wav"
+        rojo: "Impacto Global - Resultado rojo.wav",
+        finalVerde: "Impacto Global - Final verde.wav",
+        finalNaranja: "Impacto Global - Final naranja.wav",
+        finalRojo: "Impacto Global - Final rojo.wav"
     };
     const clave = "impactoGlobal.volumenEfectos";
     let volumen = 0.65;

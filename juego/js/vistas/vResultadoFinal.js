@@ -8,15 +8,17 @@ class vResultadoFinal {
         this.formato = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2 });
         this.animacion = 0;
         this.disponible = false;
+        this.finalSonado = false;
 
         this.boton.addEventListener("click", () => this.mostrar());
         this.dialogo.addEventListener("close", () => {
             cancelAnimationFrame(this.animacion);
             this.particulas.replaceChildren();
+            if (!this.dialogo.open) window.musica.volverAlMapa(this.color);
         });
     }
 
-    actualizar(regiones, bienestar) {
+    actualizar(regiones, bienestar, token) {
         const terminada = regiones.length > 0
             && regiones.every(region => region.estado === "completada");
 
@@ -27,6 +29,9 @@ class vResultadoFinal {
         }
 
         this.disponible = true;
+        this.claveSonido = "impactoGlobal.ultimoFinalSonado";
+        this.tokenPartida = token;
+        this.finalSonado = false;
         this.bienestar = Math.round(bienestar * 100) / 100;
         this.color = bienestar > 70 ? "verde" : bienestar >= 40 ? "naranja" : "rojo";
         const titulos = {
@@ -55,7 +60,8 @@ class vResultadoFinal {
         if (!this.disponible || this.dialogo.open) return;
 
         this.dialogo.showModal();
-        window.efectos.reproducir(this.color);
+        const espera = this.reproducirFinalUnaVez();
+        window.musica.reproducirFinal(this.color, espera);
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
             this.pintarPuntuacion(this.bienestar);
             return;
@@ -71,6 +77,26 @@ class vResultadoFinal {
             if (avance < 1) this.animacion = requestAnimationFrame(avanzar);
         };
         this.animacion = requestAnimationFrame(avanzar);
+    }
+
+    reproducirFinalUnaVez() {
+        if (this.finalSonado) return 0;
+        this.finalSonado = true;
+
+        if (this.tokenPartida) {
+            try {
+                if (sessionStorage.getItem(this.claveSonido) === this.tokenPartida) return 0;
+                sessionStorage.setItem(this.claveSonido, this.tokenPartida);
+            } catch {
+                // En esta página se conserva el control mediante finalSonado.
+            }
+        }
+
+        const sonidos = { verde: "finalVerde", naranja: "finalNaranja", rojo: "finalRojo" };
+        if (window.efectos.obtenerVolumen() === 0) return 0;
+
+        window.efectos.reproducir(sonidos[this.color]);
+        return { verde: 3130, naranja: 2980, rojo: 3160 }[this.color];
     }
 
     pintarPuntuacion(valor) {

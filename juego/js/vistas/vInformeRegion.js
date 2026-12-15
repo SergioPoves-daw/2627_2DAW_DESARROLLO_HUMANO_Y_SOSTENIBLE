@@ -3,6 +3,7 @@ class vInformeRegion {
         this.dialogo = document.getElementById("informeRegion");
         this.foto = document.getElementById("fotoInforme");
         this.barra = document.getElementById("barraInforme");
+        this.titulo = document.getElementById("nombreInforme");
 
         this.foto.addEventListener("error", () => {
             this.foto.hidden = true;
@@ -15,7 +16,7 @@ class vInformeRegion {
         const porcentaje = valor => Number(valor).toLocaleString("es-ES") + "%";
 
         this.dialogo.dataset.resultado = informe.color;
-        document.getElementById("nombreInforme").textContent = informe.region;
+        this.titulo.textContent = informe.region;
         document.getElementById("resultadoInforme").textContent = informe.resultado;
         document.getElementById("bienestarInforme").textContent =
             "Bienestar: " + porcentaje(informe.antes) + " → " + porcentaje(informe.despues);
@@ -54,6 +55,8 @@ class vInformeRegion {
 
         this.barra.style.setProperty("--nivel", informe.antes / 100);
         this.dialogo.showModal();
+        this.titulo.focus({ preventScroll: true });
+        this.dialogo.scrollTop = 0;
 
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {

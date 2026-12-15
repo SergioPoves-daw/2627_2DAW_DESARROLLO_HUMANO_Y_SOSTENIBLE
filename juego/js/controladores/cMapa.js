@@ -267,7 +267,7 @@ class cMapa {
         document.getElementById("barraBienestarGlobal").value = media;
         this.vista.actualizarBarraBienestar(media);
         window.musica.reproducirMapa(media);
-        this.vistaFinal.actualizar(regiones, media);
+        this.vistaFinal.actualizar(regiones, media, juego.token);
     }
 
     async seleccionarRegion(evento) {
