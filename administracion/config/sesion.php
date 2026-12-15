@@ -1,9 +1,10 @@
 <?php
 
-function iniciarSesionImpactoGlobal(): void
+// El juego y el panel comparten la sesión y los permisos del usuario.
+function iniciarSesionImpactoGlobal()
 {
     if (session_status() === PHP_SESSION_NONE) {
-        // La copia tiene su propia sesión cuando ambas versiones se usan desde localhost.
+        // Evitamos mezclarla con otras aplicaciones instaladas en localhost.
         session_name("ImpactoGlobalReorganizado");
         session_start();
     }

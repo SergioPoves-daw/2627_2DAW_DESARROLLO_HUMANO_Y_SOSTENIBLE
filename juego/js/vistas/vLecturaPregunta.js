@@ -12,24 +12,30 @@ export class vLecturaPregunta {
         this.respuestas.before(this.boton);
     }
 
+    // Leemos solo las respuestas disponibles de la tarjeta visible.
     obtenerTexto() {
-        if (!this.tarjeta.classList.contains("visible")) return "";
-
+        if (!this.tarjeta.classList.contains("visible")) {
+            return "";
+        }
         const enunciado = this.enunciado.textContent.trim();
-        // INFORME REGIONAL. Lee únicamente opciones de respuesta, aunque el informe comparta su estilo.
-        const opciones = Array.from(
-            this.respuestas.querySelectorAll(".respuestaCaja[data-opcion]:not(:disabled)")
-        );
-        if (!enunciado || opciones.length === 0) return "";
 
-        const textos = opciones.map(boton =>
-            boton.textContent.trim().replace(/^([A-Z])\.\s*/, "Opción $1. ")
-        );
-
-        return [enunciado, ...textos].join("\n");
+        const opciones = this.respuestas.querySelectorAll(".respuestaCaja[data-opcion]:not(:disabled)");
+        if (!enunciado || opciones.length === 0) {
+            return "";
+        }
+        const textos = [enunciado];
+        for (const boton of opciones) {
+            const texto = boton.textContent.trim();
+            textos.push(texto.replace(/^([A-Z])\.\s*/, "Opción $1. "));
+        }
+        return textos.join("\n");
     }
 
     mostrarLecturaActiva(activa) {
-        this.boton.textContent = activa ? "Detener lectura" : "Escuchar pregunta";
+        if (activa) {
+            this.boton.textContent = "Detener lectura";
+        } else {
+            this.boton.textContent = "Escuchar pregunta";
+        }
     }
 }

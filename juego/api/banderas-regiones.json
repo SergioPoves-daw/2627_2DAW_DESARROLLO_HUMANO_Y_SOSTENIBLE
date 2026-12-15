@@ -1,0 +1,260 @@
+{
+  "1": [
+    {
+      "archivo": "bandera_italia.png",
+      "pais": "Italia"
+    },
+    {
+      "archivo": "bandera_espana.png",
+      "pais": "España"
+    },
+    {
+      "archivo": "bandera_grecia.png",
+      "pais": "Grecia"
+    }
+  ],
+  "2": [
+    {
+      "archivo": "bandera_egipto.png",
+      "pais": "Egipto"
+    },
+    {
+      "archivo": "bandera_argelia.png",
+      "pais": "Argelia"
+    },
+    {
+      "archivo": "bandera_marruecos.png",
+      "pais": "Marruecos"
+    }
+  ],
+  "3": [
+    {
+      "archivo": "bandera_estados unidos.png",
+      "pais": "Estados Unidos"
+    },
+    {
+      "archivo": "bandera_canada.png",
+      "pais": "Canadá"
+    },
+    {
+      "archivo": "bandera_mexico.png",
+      "pais": "México"
+    }
+  ],
+  "4": [
+    {
+      "archivo": "bandera_reino unido.png",
+      "pais": "Reino Unido"
+    },
+    {
+      "archivo": "bandera_suecia.png",
+      "pais": "Suecia"
+    },
+    {
+      "archivo": "bandera_noruega.png",
+      "pais": "Noruega"
+    }
+  ],
+  "5": [
+    {
+      "archivo": "bandera_etiopia.png",
+      "pais": "Etiopía"
+    },
+    {
+      "archivo": "bandera_kenia.png",
+      "pais": "Kenia"
+    },
+    {
+      "archivo": "bandera_tanzania.png",
+      "pais": "Tanzania"
+    }
+  ],
+  "6": [
+    {
+      "archivo": "bandera_indonesia.png",
+      "pais": "Indonesia"
+    },
+    {
+      "archivo": "bandera_vietnam.png",
+      "pais": "Vietnam"
+    },
+    {
+      "archivo": "bandera_tailandia.png",
+      "pais": "Tailandia"
+    }
+  ],
+  "7": [
+    {
+      "archivo": "bandera_alemania.png",
+      "pais": "Alemania"
+    },
+    {
+      "archivo": "bandera_francia.png",
+      "pais": "Francia"
+    },
+    {
+      "archivo": "bandera_holanda.png",
+      "pais": "Países Bajos"
+    }
+  ],
+  "8": [
+    {
+      "archivo": "bandera_polonia.png",
+      "pais": "Polonia"
+    },
+    {
+      "archivo": "bandera_ucrania.png",
+      "pais": "Ucrania"
+    },
+    {
+      "archivo": "bandera_rumania.png",
+      "pais": "Rumanía"
+    }
+  ],
+  "9": [
+    {
+      "archivo": "bandera_guatemala.png",
+      "pais": "Guatemala"
+    },
+    {
+      "archivo": "bandera_cuba.png",
+      "pais": "Cuba"
+    },
+    {
+      "archivo": "bandera_republica dominicana.png",
+      "pais": "República Dominicana"
+    }
+  ],
+  "10": [
+    {
+      "archivo": "bandera_nigeria.png",
+      "pais": "Nigeria"
+    },
+    {
+      "archivo": "bandera_ghana.png",
+      "pais": "Ghana"
+    },
+    {
+      "archivo": "bandera_senegal.png",
+      "pais": "Senegal"
+    }
+  ],
+  "11": [
+    {
+      "archivo": "bandera_congo.png",
+      "pais": "Congo"
+    },
+    {
+      "archivo": "bandera_camerun.png",
+      "pais": "Camerún"
+    },
+    {
+      "archivo": "bandera_chad.png",
+      "pais": "Chad"
+    }
+  ],
+  "12": [
+    {
+      "archivo": "bandera_arabia saudi.png",
+      "pais": "Arabia Saudí"
+    },
+    {
+      "archivo": "bandera_iran.png",
+      "pais": "Irán"
+    },
+    {
+      "archivo": "bandera_turquia.png",
+      "pais": "Turquía"
+    }
+  ],
+  "13": [
+    {
+      "archivo": "bandera_sudafrica.png",
+      "pais": "Sudáfrica"
+    },
+    {
+      "archivo": "bandera_angola.png",
+      "pais": "Angola"
+    },
+    {
+      "archivo": "bandera_mozambique.png",
+      "pais": "Mozambique"
+    }
+  ],
+  "14": [
+    {
+      "archivo": "bandera_india.png",
+      "pais": "India"
+    },
+    {
+      "archivo": "bandera_pakistan.png",
+      "pais": "Pakistán"
+    },
+    {
+      "archivo": "bandera_banglades.png",
+      "pais": "Bangladés"
+    }
+  ],
+  "15": [
+    {
+      "archivo": "bandera_australia.png",
+      "pais": "Australia"
+    },
+    {
+      "archivo": "bandera_nueva zelanda.png",
+      "pais": "Nueva Zelanda"
+    },
+    {
+      "archivo": "bandera_papua nueva guinea.png",
+      "pais": "Papúa Nueva Guinea"
+    }
+  ],
+  "16": [
+    {
+      "archivo": "bandera_kazajistan.png",
+      "pais": "Kazajistán"
+    },
+    {
+      "archivo": "bandera_uzbekistan.png",
+      "pais": "Uzbekistán"
+    },
+    {
+      "archivo": "bandera_turkmenistan.png",
+      "pais": "Turkmenistán"
+    }
+  ],
+  "17": [
+    {
+      "archivo": "bandera_rusia.png",
+      "pais": "Rusia"
+    }
+  ],
+  "18": [
+    {
+      "archivo": "bandera_china.png",
+      "pais": "China"
+    },
+    {
+      "archivo": "bandera_japon.png",
+      "pais": "Japón"
+    },
+    {
+      "archivo": "bandera_corea del sur.png",
+      "pais": "Corea del Sur"
+    }
+  ],
+  "19": [
+    {
+      "archivo": "bandera_brasil.png",
+      "pais": "Brasil"
+    },
+    {
+      "archivo": "bandera_argentina.png",
+      "pais": "Argentina"
+    },
+    {
+      "archivo": "bandera_colombia.png",
+      "pais": "Colombia"
+    }
+  ]
+}

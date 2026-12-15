@@ -1,12 +1,12 @@
-/* MENU PRINCIPAL Y ANIMACIONES */
+/* Menú principal y animaciones */
 
 #titulo {
-    width: 59.3031875463306152705707931801334321719792%;
-    margin-top: 1.4825796886582653817642698295033358042994%;
+    width: 59.30318754633061%;
+    margin-top: 1.4825796886582654%;
 }
 
 #titulo img {
-    width: 100.0%;
+    width: 100%;
 }
 
 #ctnBotonesPrincipales {
@@ -17,13 +17,13 @@
 }
 
 .botonPrincipal {
-    width: 50.0%;
+    width: 50%;
     margin-top: 3.75%;
 }
 
 .botonPrincipal img {
-    width: 100.0%;
-    aspect-ratio:4.6153846154;
+    width: 100%;
+    aspect-ratio: 4.6153846154;
     object-fit: contain;
     display: block;
     -webkit-user-drag: none;
@@ -54,9 +54,9 @@
 }
 
 .botonSecundario {
-    width: 5.9303187546330615270570793180133432171979%;
-    padding: 0.3706449221645663454410674573758339510748%;
-    margin: 0.0% 0.7412898443291326908821349147516679021497%;
+    width: 5.930318754633062%;
+    padding: 0.37064492216456635%;
+    margin: 0% 0.7412898443291327%;
     cursor: pointer;
     user-select: none;
 }
@@ -66,7 +66,7 @@
 }
 
 .botonSecundario img {
-    width: 100.0%;
+    width: 100%;
     -webkit-user-drag: none;
     transition: transform 0.1s ease, filter 0.15s ease;
 }

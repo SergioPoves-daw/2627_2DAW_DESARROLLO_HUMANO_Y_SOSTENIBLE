@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -38,15 +38,25 @@
             <!-- Mostrar solo los campos editables. El servidor añade los IDs de partida y usuario. -->
             <?php foreach ($objeto->obtenerTablas() as $tabla => $campos) {
                 $filas = [];
-                foreach ($datos[$tabla] ?? [] as $fila) {
-                    $filas[] = array_intersect_key($fila, array_flip($campos));
+                if (isset($datos[$tabla])) {
+                    foreach ($datos[$tabla] as $fila) {
+                        $editables = [];
+                        foreach ($fila as $campo => $valor) {
+                            if (in_array($campo, $campos, true)) {
+                                $editables[$campo] = $valor;
+                            }
+                        }
+                        $filas[] = $editables;
+                    }
                 }
                 $json = json_encode($filas, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-                ?>
-                <p><label><?php echo $tabla; ?><br>
+            ?>
+                <p>
+                    <label><?php echo $tabla; ?><br>
                         Campos: <?php echo implode(', ', $campos); ?><br>
                         <textarea name="<?php echo $tabla; ?>" rows="6" cols="65"><?php echo htmlentities($json); ?></textarea>
-                    </label></p>
+                    </label>
+                </p>
             <?php } ?>
             <button type="submit" name="guardar">Guardar</button>
         </form>

@@ -1,6 +1,7 @@
 <?php
 
-function crearInformeRegion(array $juego, int $idRegion): array
+// Preparamos la escena y destacamos la mayor mejora y el mayor coste de las decisiones.
+function crearInformeRegion($juego, $idRegion)
 {
     $region = $juego['regiones'][$idRegion];
     $antes = (float) $region['bienestar_al_empezar'];
@@ -17,7 +18,7 @@ function crearInformeRegion(array $juego, int $idRegion): array
         $resultado = 'Región solucionada con un resultado insatisfactorio';
     }
 
-    // INFORME REGIONAL. Los 57 relatos se guardan en un catálogo local, ajeno a MySQL.
+    // Si no se puede leer el catálogo, mostramos el balance sin relato ni imagen.
     $archivo = __DIR__ . '/informes/relatos.json';
     $contenido = [];
 
@@ -26,21 +27,31 @@ function crearInformeRegion(array $juego, int $idRegion): array
         $json = @file_get_contents($archivo);
         if ($json !== false) {
             $catalogo = json_decode($json, true);
-            $contenido = $catalogo[$idRegion] ?? [];
+            if (isset($catalogo[$idRegion])) {
+                $contenido = $catalogo[$idRegion];
+            }
         }
     }
 
     // Obtiene el resultado final según el color obtenido
-    $escena = $contenido['escenas'][$color] ?? [];
-    $decisiones = $juego['decisiones'][$idRegion] ?? [];
+    $escena = [];
+    if (isset($contenido['escenas'][$color])) {
+        $escena = $contenido['escenas'][$color];
+    }
+
+    $decisiones = [];
+    if (isset($juego['decisiones'][$idRegion])) {
+        $decisiones = $juego['decisiones'][$idRegion];
+    }
     $mejora = null;
     $coste = null;
 
     foreach ($juego['preguntas'][$idRegion] as $pregunta) {
-        $decision = $decisiones[$pregunta['idProblema']] ?? null;
-        if ($decision === null) {
+        $idProblema = $pregunta['idProblema'];
+        if (!isset($decisiones[$idProblema])) {
             continue;
         }
+        $decision = $decisiones[$idProblema];
 
         $opciones = array_column($pregunta['opciones'], 'texto', 'idSolucion');
         $opcion = $opciones[$decision['idSolucion']];
@@ -51,12 +62,15 @@ function crearInformeRegion(array $juego, int $idRegion): array
                 continue;
             }
 
-            $signo = $puntos > 0 ? 'positivo' : 'negativo';
+            $signo = 'negativo';
+            if ($puntos > 0) {
+                $signo = 'positivo';
+            }
             $frase = null;
 
             // Una frase sobre esta región no se atribuye a una vecina.
-            if ($cambio['nombre'] === $region['nombre']) {
-                $frase = $contenido['frases'][$opcion][$signo] ?? null;
+            if ($cambio['nombre'] === $region['nombre'] && isset($contenido['frases'][$opcion][$signo])) {
+                $frase = $contenido['frases'][$opcion][$signo];
             }
 
             $efecto = [
@@ -76,15 +90,31 @@ function crearInformeRegion(array $juego, int $idRegion): array
         }
     }
 
-    return [
+    $efectos = [];
+    if ($mejora !== null) {
+        $efectos[] = $mejora;
+    }
+    if ($coste !== null) {
+        $efectos[] = $coste;
+    }
+
+    $informe = [
         'region' => $region['nombre'],
         'antes' => $antes,
         'despues' => $despues,
         'color' => $color,
         'resultado' => $resultado,
-        'relato' => $escena['relato'] ?? '',
-        'imagen' => $escena['imagen'] ?? null,
-        'alt' => $escena['alt'] ?? '',
-        'efectos' => array_values(array_filter([$mejora, $coste])),
+        'relato' => '',
+        'imagen' => null,
+        'alt' => '',
+        'efectos' => $efectos,
     ];
+
+    foreach (['relato', 'imagen', 'alt'] as $campo) {
+        if (isset($escena[$campo])) {
+            $informe[$campo] = $escena[$campo];
+        }
+    }
+
+    return $informe;
 }

@@ -6,9 +6,9 @@ class cLecturaPregunta {
         this.modelo = modelo;
         this.vista = vista;
 
-        this.vista.boton.addEventListener("click", () => this.alternar());
+        this.vista.boton.addEventListener("click", this.alternar.bind(this));
 
-        const observador = new MutationObserver(() => this.actualizar());
+        const observador = new MutationObserver(this.actualizar.bind(this));
         observador.observe(this.vista.tarjeta, {
             attributes: true,
             attributeFilter: ["class"]
@@ -25,15 +25,17 @@ class cLecturaPregunta {
             attributeFilter: ["disabled"]
         });
 
-        window.addEventListener("pagehide", () => this.detener());
+        window.addEventListener("pagehide", this.detener.bind(this));
         this.actualizar();
     }
 
+    // Al cambiar la pregunta detenemos la lectura de la anterior.
     actualizar() {
         this.detener();
         this.vista.boton.hidden = !this.vista.obtenerTexto();
     }
 
+    // El mismo botón inicia o interrumpe la lectura.
     alternar() {
         if (this.modelo.estaLeyendo()) {
             this.detener();
@@ -41,10 +43,14 @@ class cLecturaPregunta {
         }
 
         const texto = this.vista.obtenerTexto();
-        if (!texto) return;
-
+        if (!texto) {
+            return;
+        }
         this.vista.mostrarLecturaActiva(true);
-        this.modelo.leer(texto, () => this.vista.mostrarLecturaActiva(false));
+        const vista = this.vista;
+        this.modelo.leer(texto, function () {
+            vista.mostrarLecturaActiva(false);
+        });
     }
 
     detener() {

@@ -1,8 +1,15 @@
-window.musica.reproducir("menu");
+const opcionesAudio = document.getElementById("opcionesAudio");
+const interruptor = document.getElementById("interruptorMusica");
+const iconoMusica = interruptor.querySelector("img");
 
+const controlMusica = document.getElementById("volumenMusica");
+const nivelMusica = document.getElementById("nivelMusica");
+const controlEfectos = document.getElementById("volumenEfectos");
+const nivelEfectos = document.getElementById("nivelEfectos");
 let navegando = false;
 
-document.addEventListener("click", evento => {
+// Damos tiempo al sonido del botón sin interferir en los clics con teclas especiales.
+function pulsarEnlace(evento) {
     const enlace = evento.target.closest(
         "#ctnBotonesPrincipales a, #ctnBotonesSecundarios a"
     );
@@ -28,29 +35,29 @@ document.addEventListener("click", evento => {
 
     evento.preventDefault();
 
-    if (navegando) return;
+    if (navegando) {
+        return;
+    }
     navegando = true;
 
     window.efectos.reproducir("boton");
 
     const destino = enlace.href;
-    setTimeout(() => window.location.assign(destino), 170);
-});
+    setTimeout(function () {
+        window.location.assign(destino);
+    }, 170);
+}
 
-const opcionesAudio = document.getElementById("opcionesAudio");
-const interruptor = document.getElementById("interruptorMusica");
-const iconoMusica = interruptor.querySelector("img");
-
-const controlMusica = document.getElementById("volumenMusica");
-const nivelMusica = document.getElementById("nivelMusica");
-const controlEfectos = document.getElementById("volumenEfectos");
-const nivelEfectos = document.getElementById("nivelEfectos");
-
+// Sincronizamos el icono, el interruptor y el porcentaje de volumen.
 function actualizarControlesMusica() {
     const activada = window.musica.estaActivada();
 
     interruptor.setAttribute("aria-checked", String(activada));
-    iconoMusica.src = activada ? "img/Sonido.png" : "img/sinSonido.png";
+    if (activada) {
+        iconoMusica.src = "img/Sonido.png";
+    } else {
+        iconoMusica.src = "img/sinSonido.png";
+    }
 
     controlMusica.value = Math.round(window.musica.obtenerVolumen() * 100);
     nivelMusica.value = controlMusica.value + " %";
@@ -61,34 +68,38 @@ function actualizarControlesEfectos() {
     nivelEfectos.value = controlEfectos.value + " %";
 }
 
-interruptor.addEventListener("click", () => {
+// Iniciamos la música y conectamos los controles del menú.
+window.musica.reproducir("menu");
+document.addEventListener("click", pulsarEnlace);
+
+interruptor.addEventListener("click", function () {
     window.efectos.reproducir("boton");
     window.musica.alternar();
     actualizarControlesMusica();
 });
 
-controlMusica.addEventListener("input", () => {
+controlMusica.addEventListener("input", function () {
     window.musica.ajustarVolumen(controlMusica.valueAsNumber / 100);
     actualizarControlesMusica();
 });
 
-controlEfectos.addEventListener("input", () => {
+controlEfectos.addEventListener("input", function () {
     window.efectos.ajustarVolumen(controlEfectos.valueAsNumber / 100);
     actualizarControlesEfectos();
 });
 
 for (const boton of document.querySelectorAll("[data-abrir-audio]")) {
-    boton.addEventListener("click", () => {
+    boton.addEventListener("click", function () {
         window.efectos.reproducir("boton");
         opcionesAudio.showModal();
     });
 }
 
-opcionesAudio.addEventListener("close", () => {
+opcionesAudio.addEventListener("close", function () {
     window.efectos.reproducir("boton");
 });
 
-window.addEventListener("pageshow", () => {
+window.addEventListener("pageshow", function () {
     navegando = false;
 });
 

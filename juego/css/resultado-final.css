@@ -1,3 +1,5 @@
+/* Resultado de la partida y animación del bienestar */
+
 #verResultadoFinal[hidden] {
     display: none;
 }
@@ -252,34 +254,75 @@
 }
 
 @keyframes entradaFinal {
-    from { opacity: 0; transform: translateY(1.25rem) scale(.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from {
+        opacity: 0;
+        transform: translateY(1.25rem) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 @keyframes apareceMapaFinal {
-    from { opacity: 0; transform: scale(.86); }
-    to { opacity: 1; transform: scale(1); }
+    from {
+        opacity: 0;
+        transform: scale(.86);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 @keyframes particulaFinal {
-    0% { opacity: 0; transform: translate(0, 0) scale(.5); }
-    14% { opacity: 1; }
-    72% { opacity: .95; }
-    100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--giro)) scale(.35); }
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(.5);
+    }
+    14% {
+        opacity: 1;
+    }
+    72% {
+        opacity: .95;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) rotate(var(--giro)) scale(.35);
+    }
 }
 
 @media (orientation: landscape) and (max-height: 32rem) {
-    .resultado-final__arte { min-height: 0; }
-    .resultado-final__datos { padding: .8rem 1rem; }
-    #tituloFinal { margin-bottom: .65rem; }
-    .resultado-final__resumen { margin: .65rem 0; }
-    .resultado-final__resumen > div { padding-top: .25rem; }
+    .resultado-final__arte {
+        min-height: 0;
+    }
+    .resultado-final__datos {
+        padding: .8rem 1rem;
+    }
+    #tituloFinal {
+        margin-bottom: .65rem;
+    }
+    .resultado-final__resumen {
+        margin: .65rem 0;
+    }
+    .resultado-final__resumen > div {
+        padding-top: .25rem;
+    }
 }
 
 @media (orientation: portrait) and (max-width: 42rem) {
-    .resultado-final__interior { grid-template-columns: minmax(0, 1fr); }
-    .resultado-final__arte { min-height: 9rem; max-height: 26vh; }
-    .resultado-final__arte img { max-height: 24vh; width: auto; max-width: 90%; }
+    .resultado-final__interior {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .resultado-final__arte {
+        min-height: 9rem;
+        max-height: 26vh;
+    }
+    .resultado-final__arte img {
+        max-height: 24vh;
+        width: auto;
+        max-width: 90%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

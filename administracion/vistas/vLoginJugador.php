@@ -2,41 +2,32 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="icon" type="image/png" href="../juego/img/logo.png">
-    <link rel="stylesheet" href="../juego/css/login.css">
 
     <title>Iniciar sesión - Impacto Global</title>
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/formularios.css">
+    <link rel="stylesheet" href="css/gestion.css">
+    <link rel="stylesheet" href="css/soluciones.css">
 
 </head>
 
 <body class="paginaLoginJugador">
-
     <header>
-
         <div id="titulo">
-
             <img src="../juego/img/titulo.png" alt="Impacto Global">
-
         </div>
-
     </header>
 
     <main id="ctnLoginJugador">
-
         <h1>INICIAR SESIÓN</h1>
 
-        <?php
-
-        if (!empty($datos))
-        {
-            echo '<p class="mensajeError">Usuario o contraseña incorrectos.</p>';
-        }
-
-        ?>
+        <?php if (!empty($datos)) { ?>
+            <p class="mensajeError">Usuario o contraseña incorrectos.</p>
+        <?php } ?>
 
         <form id="formLoginJugador" method="post" action="index.php?controlador=cUsuario&metodo=iniciarSesion">
 
@@ -44,18 +35,13 @@
 
             <input type="text" name="nombre" id="nombre" maxlength="50" autocomplete="username" required>
 
-
             <label for="contrasena">Contraseña:</label>
 
             <input type="password" name="contrasena" id="contrasena" autocomplete="current-password" required>
 
-
             <input type="submit" name="entrar" value="Iniciar sesión">
-
         </form>
-
     </main>
-
 </body>
 
 </html>

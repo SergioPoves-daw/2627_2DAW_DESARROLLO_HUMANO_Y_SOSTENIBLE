@@ -1,9 +1,9 @@
 <?php
-
 require_once __DIR__ . "/../administracion/config/sesion.php";
 iniciarSesionImpactoGlobal();
-if (!isset($_SESSION["idJugador"]))
-{
+
+// El menú necesita una sesión de jugador.
+if (!isset($_SESSION["idJugador"])) {
     header("Location: ../administracion/index.php?controlador=cUsuario&metodo=iniciarSesion");
     exit;
 }
@@ -14,8 +14,10 @@ if (!isset($_SESSION["idJugador"]))
 
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/cargando-juego.css">
+    <script src="js/cargandoJuego.js"></script>
     <link rel="icon" type="image/png" href="img/logo.png">
-    <title>Impacto global</title>
+    <title>Impacto Global</title>
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/formularios.css">
     <link rel="stylesheet" href="css/menu.css">
@@ -29,12 +31,19 @@ if (!isset($_SESSION["idJugador"]))
     <link rel="stylesheet" href="css/audio.css">
     <link rel="stylesheet" href="css/guia-adaptable.css">
     <link rel="stylesheet" href="css/juego-tactil.css">
+    <link rel="stylesheet" href="css/pantalla-completa.css">
+    <link rel="preload" as="image" href="img/pantalla-completa-pulsado.png" media="(any-pointer: coarse)">
     <link rel="stylesheet" href="css/orientacion-juego.css">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Inicio</title>
 </head>
 
 <body class="paginaInicio">
+    <section class="cargandoJuego" role="status">
+        <p>Cargando juego…</p>
+        <div class="cargandoJuego__bloques" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+        </div>
+    </section>
     <section class="aviso-orientacion" aria-labelledby="titulo-orientacion">
         <div class="aviso-orientacion__contenido">
             <span class="aviso-orientacion__dispositivo" aria-hidden="true"></span>
@@ -47,6 +56,14 @@ if (!isset($_SESSION["idJugador"]))
         <div id="titulo">
             <img src="img/titulo.png" alt="Título">
         </div>
+        <form id="formCerrarSesion" method="post" action="../administracion/index.php?controlador=cUsuario&metodo=cerrarSesion">
+            <input type="hidden" name="tokenJugador" value="<?php echo $_SESSION["tokenJugador"]; ?>">
+
+            <button type="submit" id="botonCerrarSesion" aria-label="Cerrar sesión" title="Cerrar sesión">
+                <img class="cerrarNormal" src="img/cerrar_sesion.png" alt="Cerrar sesión">
+                <img class="cerrarPulsado" src="img/cerrar_sesion_pulsado.png" alt="">
+            </button>
+        </form>
     </header>
     <main id="inicioContenido">
         <div id="ctnBotonesPrincipales">
@@ -55,7 +72,9 @@ if (!isset($_SESSION["idJugador"]))
             </div>
 
             <div class="botonPrincipal">
-                <img src="img/continuar.png" alt="Botón continuar">
+                <a href="continuar.html">
+                    <img src="img/continuar.png" alt="Continuar partida">
+                </a>
             </div>
 
             <div class="botonPrincipal">
@@ -65,7 +84,7 @@ if (!isset($_SESSION["idJugador"]))
                 </button>
             </div>
         </div>
-        <!-- MINIRANKING -->
+        <!-- Puntuaciones de ejemplo del menú -->
         <section id="miniRanking">
             <div class="marcoRanking">
                 <h2 id="tituloRanking">RANKING GLOBAL</h2>
@@ -123,9 +142,16 @@ if (!isset($_SESSION["idJugador"]))
                 <a href="guia.html"><img src="img/guia.png" alt="Botón como jugar"></a>
             </div>
 
-            <div class="botonSecundario">
-                <a href="../administracion/index.php"><img src="img/opc_admin.png" alt="Administración"></a>
-            </div>
+            <?php if (isset($_SESSION["idAdmin"]) && $_SESSION["idAdmin"] == $_SESSION["idJugador"]) { ?>
+                <div class="botonSecundario">
+                    <a href="../administracion/index.php"><img src="img/opc_admin.png" alt="Administración"></a>
+                </div>
+            <?php } ?>
+
+            <button type="button" class="botonSecundario botonPantallaMenu"
+                    data-pantalla-completa aria-label="Pantalla completa" aria-pressed="false">
+                <img src="img/pantalla-completa.png" alt="">
+            </button>
 
             <div class="botonSecundario">
                 <button type="button" id="interruptorMusica" class="botonAbrirAudio" role="switch" aria-label="Música"
@@ -135,6 +161,8 @@ if (!isset($_SESSION["idJugador"]))
             </div>
         </div>
     </footer>
+    <p id="mensajePantallaCompleta" class="mensajePantalla" role="status" hidden></p>
+
     <dialog id="opcionesAudio" aria-labelledby="tituloOpcionesAudio">
         <h2 id="tituloOpcionesAudio">Opciones de sonido</h2>
         <div class="ajusteAudio">
@@ -155,6 +183,8 @@ if (!isset($_SESSION["idJugador"]))
     <script src="js/audio/musica.js"></script>
     <script src="js/audio/efectos.js"></script>
     <script src="js/audio/menu.js"></script>
+    <script src="js/pantallaCompleta.js"></script>
+
 </body>
 
 </html>

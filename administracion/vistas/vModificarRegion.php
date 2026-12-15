@@ -16,86 +16,47 @@
 </head>
 
 <body class="paginaModificarRegion">
-
     <h1>MODIFICAR REGIÓN</h1>
 
     <a href="index.php?controlador=cRegiones&metodo=listar" class="volver">
         Volver
     </a>
 
-    <?php
+    <?php if ($datos == null) { ?>
+        <p>Región no encontrada.</p>
+    <?php } else { ?>
+        <?php if (isset($datos["error"])) { ?>
+            <p class="mensajeErrorRegion"><?php echo $datos["error"]; ?></p>
+        <?php } ?>
 
-    if ($datos == null)
-    {
-        echo '<p>Región no encontrada.</p>';
-    }
-    else
-    {
-        if (isset($datos["error"]))
-        {
-            echo '<p class="mensajeErrorRegion">' . $datos["error"] . '</p>';
-        }
+        <form id="formModificarRegion" method="post" action="index.php?controlador=cRegiones&metodo=modificar">
+            <?php require __DIR__ . "/tokenAdmin.php"; ?>
+            <input type="hidden" name="idRegion" value="<?php echo $datos["idRegion"]; ?>">
 
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" maxlength="100" value="<?php echo $datos["nombre"]; ?>" required>
 
-        echo '<form id="formModificarRegion" method="post" action="index.php?controlador=cRegiones&metodo=modificar">';
+            <label for="bienestar">Bienestar inicial:</label>
+            <input type="number" id="bienestar" name="bienestar_inicial" min="0" max="100" step="0.01"
+                value="<?php echo $datos["bienestar_inicial"]; ?>" required>
 
+            <label for="contexto">Contexto:</label>
+            <textarea name="contexto" id="contexto" rows="5" required><?php echo $datos["contexto"]; ?></textarea>
 
-        require __DIR__ . "/tokenAdmin.php";
+            <h2>Banderas de la región</h2>
+            <section class="banderasEstaticas">
+                <?php
+                for ($i = 1; $i <= 3; $i++) {
+                    $campo = "bandera" . $i;
+                    if (!empty($datos[$campo])) {
+                        echo '<img src="../juego/' . $datos[$campo] . '" alt="Bandera">';
+                    }
+                }
+                ?>
+            </section>
 
-
-        echo '<input type="hidden" name="idRegion" value="' . $datos["idRegion"] . '">';
-
-
-        // NOMBRE
-
-        echo '<label for="nombre">Nombre:</label>';
-
-        echo '<input type="text" id="nombre" name="nombre" maxlength="100" value="' . $datos["nombre"] . '" required>';
-
-
-        // BIENESTAR
-
-        echo '<label for="bienestar">Bienestar inicial:</label>';
-
-        echo '<input type="number" id="bienestar" name="bienestar_inicial" min="0" max="100" step="0.01" value="' . $datos["bienestar_inicial"] . '" required>';
-
-
-        // CONTEXTO
-
-        echo '<label for="contexto">Contexto:</label>';
-
-        echo '<textarea name="contexto" id="contexto" rows="5" required>' . $datos["contexto"] . '</textarea>';
-
-
-        // BANDERAS ESTATICAS
-
-        echo '<h2>Banderas de la región</h2>';
-
-        echo '<section class="banderasEstaticas">';
-
-
-        for ($i = 1; $i <= 3; $i++)
-        {
-            $campo = "bandera" . $i;
-
-            if (!empty($datos[$campo]))
-            {
-                echo '<img src="../juego/' . $datos[$campo] . '" alt="Bandera">';
-            }
-        }
-
-
-        echo '</section>';
-
-
-        // BOTON GUARDAR
-
-        echo '<input type="submit" name="guardar" value="Guardar cambios">';
-
-        echo '</form>';
-    }
-
-    ?>
-
+            <input type="submit" name="guardar" value="Guardar cambios">
+        </form>
+    <?php } ?>
 </body>
 </html>

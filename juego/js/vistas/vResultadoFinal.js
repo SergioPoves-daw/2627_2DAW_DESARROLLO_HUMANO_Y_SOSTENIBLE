@@ -8,17 +8,29 @@ class vResultadoFinal {
         this.formato = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2 });
         this.animacion = 0;
         this.disponible = false;
+        this.finalSonado = false;
 
-        this.boton.addEventListener("click", () => this.mostrar());
-        this.dialogo.addEventListener("close", () => {
-            cancelAnimationFrame(this.animacion);
-            this.particulas.replaceChildren();
-        });
+        this.boton.addEventListener("click", this.mostrar.bind(this));
+        this.dialogo.addEventListener("close", this.cerrar.bind(this));
     }
 
-    actualizar(regiones, bienestar) {
-        const terminada = regiones.length > 0
-            && regiones.every(region => region.estado === "completada");
+    cerrar() {
+        cancelAnimationFrame(this.animacion);
+        this.particulas.replaceChildren();
+        if (!this.dialogo.open) {
+            window.musica.volverAlMapa(this.color);
+        }
+    }
+
+    // Abrimos el resultado al completar todas las regiones y cerrar el informe pendiente.
+    actualizar(regiones, bienestar, token) {
+        let terminada = regiones.length > 0;
+        for (const region of regiones) {
+            if (region.estado !== "completada") {
+                terminada = false;
+                break;
+            }
+        }
 
         this.boton.hidden = !terminada;
         if (!terminada || this.disponible) {
@@ -27,8 +39,17 @@ class vResultadoFinal {
         }
 
         this.disponible = true;
+        this.claveSonido = "impactoGlobal.ultimoFinalSonado";
+        this.tokenPartida = token;
+        this.finalSonado = false;
         this.bienestar = Math.round(bienestar * 100) / 100;
-        this.color = bienestar > 70 ? "verde" : bienestar >= 40 ? "naranja" : "rojo";
+        if (bienestar > 70) {
+            this.color = "verde";
+        } else if (bienestar >= 40) {
+            this.color = "naranja";
+        } else {
+            this.color = "rojo";
+        }
         const titulos = {
             verde: "Un mundo que prospera",
             naranja: "Un equilibrio frágil",
@@ -40,22 +61,28 @@ class vResultadoFinal {
         this.medidor.setAttribute("aria-valuenow", this.bienestar);
         this.medidor.setAttribute("aria-valuetext", this.formato.format(this.bienestar) + " %");
         document.getElementById("regionesFinal").textContent = this.formato.format(regiones.length);
-        const decisiones = regiones.reduce((total, region) => total + Number(region.respondidos), 0);
+        let decisiones = 0;
+        for (const region of regiones) {
+            decisiones += Number(region.respondidos);
+        }
         document.getElementById("decisionesFinal").textContent = this.formato.format(decisiones);
 
         const informe = document.getElementById("informeRegion");
         if (informe.open) {
-            informe.addEventListener("close", () => this.mostrar(), { once: true });
+            informe.addEventListener("close", this.mostrar.bind(this), { once: true });
         } else {
             this.mostrar();
         }
     }
 
+    // Respetamos la preferencia del usuario de reducir las animaciones.
     mostrar() {
-        if (!this.disponible || this.dialogo.open) return;
-
+        if (!this.disponible || this.dialogo.open) {
+            return;
+        }
         this.dialogo.showModal();
-        window.efectos.reproducir(this.color);
+        const espera = this.reproducirFinalUnaVez();
+        window.musica.reproducirFinal(this.color, espera);
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
             this.pintarPuntuacion(this.bienestar);
             return;
@@ -65,21 +92,58 @@ class vResultadoFinal {
         this.lanzarParticulas();
         const inicio = performance.now();
 
-        const avanzar = tiempo => {
+        const vista = this;
+        function avanzar(tiempo) {
             const avance = Math.min(1, (tiempo - inicio) / 1100);
-            this.pintarPuntuacion(this.bienestar * (1 - (1 - avance) ** 3));
-            if (avance < 1) this.animacion = requestAnimationFrame(avanzar);
-        };
+            // Al acercarse al resultado, el contador avanza cada vez más despacio.
+            const proporcion = 1 - (1 - avance) ** 3;
+            vista.pintarPuntuacion(vista.bienestar * proporcion);
+            if (avance < 1) {
+                vista.animacion = requestAnimationFrame(avanzar);
+            }
+        }
         this.animacion = requestAnimationFrame(avanzar);
     }
 
+    // Recordamos la partida para no repetir el sonido al reabrir el resultado.
+    reproducirFinalUnaVez() {
+        if (this.finalSonado) {
+            return 0;
+        }
+        this.finalSonado = true;
+
+        if (this.tokenPartida) {
+            try {
+                if (sessionStorage.getItem(this.claveSonido) === this.tokenPartida) {
+                    return 0;
+                }
+                sessionStorage.setItem(this.claveSonido, this.tokenPartida);
+            } catch {
+                // En esta página se conserva el control mediante finalSonado.
+            }
+        }
+
+        const sonidos = { verde: "finalVerde", naranja: "finalNaranja", rojo: "finalRojo" };
+        if (window.efectos.obtenerVolumen() === 0) {
+            return 0;
+        }
+        window.efectos.reproducir(sonidos[this.color]);
+        const duraciones = { verde: 3130, naranja: 2980, rojo: 3160 };
+        return duraciones[this.color];
+    }
+
+    // La cifra y la barra avanzan al mismo tiempo.
     pintarPuntuacion(valor) {
         this.cifra.textContent = this.formato.format(valor);
         this.medidor.style.setProperty("--nivel-final", valor + "%");
     }
 
+    // Repartimos las partículas alrededor del centro con distintas distancias y retrasos.
     lanzarParticulas() {
-        const cantidad = this.color === "verde" ? 32 : 18;
+        let cantidad = 18;
+        if (this.color === "verde") {
+            cantidad = 32;
+        }
         const fragmento = document.createDocumentFragment();
 
         for (let indice = 0; indice < cantidad; indice++) {

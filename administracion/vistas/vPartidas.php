@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -32,12 +32,16 @@
         </form>
 
         <!-- Mostrar las filas guardadas en cada tabla del proceso de partidas. -->
-        <?php foreach (array_keys($objeto->obtenerTablas()) as $tabla) { ?>
+        <?php
+        $tablas = $objeto->obtenerTablas();
+        foreach (array_keys($tablas) as $tabla) {
+            $json = json_encode($partida[$tabla], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        ?>
 
             <h3><?php echo $tabla; ?></h3>
 
-            <pre><?php echo htmlentities(json_encode($partida[$tabla], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)); ?></pre>
-            
+            <pre><?php echo htmlentities($json); ?></pre>
+
         <?php } ?>
     <?php } ?>
 </body>

@@ -5,8 +5,17 @@ $api = $config["api"];
 require_once __DIR__ . "/config/sesion.php";
 iniciarSesionImpactoGlobal();
 
-$controlador = $_GET["controlador"] ?? $api["controladorPorDefecto"];
-$metodo = $_GET["metodo"] ?? $api["metodoPorDefecto"];
+// Si no se indica una ruta, abrimos la pantalla inicial del panel.
+$controlador = $api["controladorPorDefecto"];
+if (isset($_GET["controlador"])) {
+    $controlador = $_GET["controlador"];
+}
+
+$metodo = $api["metodoPorDefecto"];
+if (isset($_GET["metodo"])) {
+    $metodo = $_GET["metodo"];
+}
+
 $esPost = $_SERVER["REQUEST_METHOD"] == "POST";
 
 // Admitir también los enlaces anteriores del panel.
@@ -17,6 +26,7 @@ if ($metodo == "formulario") {
     $metodo = "modificar";
 }
 
+// Solo permitimos las acciones incluidas en la lista de cada método HTTP.
 $rutas = $api["rutas"];
 if ($esPost) {
     $rutas = $api["rutasPost"];

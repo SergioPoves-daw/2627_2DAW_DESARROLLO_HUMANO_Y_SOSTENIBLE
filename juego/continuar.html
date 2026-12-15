@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/cargando-juego.css">
+    <script src="js/cargandoJuego.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Continuar partida | Impacto Global</title>
+
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/continuar.css">
+
+</head>
+
+<body class="paginaContinuar">
+    <section class="cargandoJuego" role="status">
+        <p>Cargando juego…</p>
+        <div class="cargandoJuego__bloques" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+        </div>
+    </section>
+
+    <header class="cabeceraContinuar">
+        <h1>Continuar partida</h1>
+    </header>
+
+    <main class="contenidoContinuar" aria-label="Partidas guardadas">
+        <ol class="listaPartidas" id="listaPartidas">
+
+            <li class="recuadroPartida" id="partida1">
+
+                <span class="numeroPartida">01</span>
+                <span class="nombrePartida">Bloque vacío</span>
+
+            </li>
+
+            <li class="recuadroPartida" id="partida2">
+
+                <span class="numeroPartida">02</span>
+                <span class="nombrePartida">Bloque vacío</span>
+
+            </li>
+
+            <li class="recuadroPartida" id="partida3">
+
+                <span class="numeroPartida">03</span>
+                <span class="nombrePartida">Bloque vacío</span>
+
+            </li>
+
+            <li class="recuadroPartida" id="partida4">
+
+                <span class="numeroPartida">04</span>
+                <span class="nombrePartida">Bloque vacío</span>
+
+            </li>
+
+        </ol>
+
+        <p id="mensajePartidas" role="status"></p>
+    </main>
+
+    <footer class="pieContinuar">
+
+        <a class="volverContinuar" href="index.php">Volver al menú</a>
+
+    </footer>
+
+    <!-- Música -->
+    <script src="js/audio/musica.js"></script>
+    <script>
+        window.musica.reproducir("menu");
+    </script>
+    <!-- Modelo -->
+    <script src="js/modelos/mPartidas.js"></script>
+    <!-- Vista -->
+    <script src="js/vistas/vPartidas.js"></script>
+    <!-- Controlador -->
+    <script src="js/controladores/cPartidas.js"></script>
+    <!-- Iniciar aplicación -->
+    <script src="js/appPartidas.js"></script>
+</body>
+
+</html>

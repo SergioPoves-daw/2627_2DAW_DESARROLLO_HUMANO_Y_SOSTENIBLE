@@ -249,11 +249,14 @@ SELECT opciones.idRegion, opciones.idSolucion,
            ELSE -5
        END
 FROM (
-    SELECT p.idRegion, s.idSolucion,
-           MOD(ASCII(s.opcion) - 65 + p.idRegion + MOD(p.idProblema, 2), 4) AS nivel
-    FROM SOLUCIONES s
-    INNER JOIN PROBLEMAS p ON p.idProblema = s.idProblema
-    WHERE s.idSolucion BETWEEN 1 AND 152
+    SELECT PROBLEMAS.idRegion, SOLUCIONES.idSolucion,
+           MOD(
+               ASCII(SOLUCIONES.opcion) - 65 + PROBLEMAS.idRegion + MOD(PROBLEMAS.idProblema, 2),
+               4
+           ) AS nivel
+    FROM SOLUCIONES
+    INNER JOIN PROBLEMAS ON PROBLEMAS.idProblema = SOLUCIONES.idProblema
+    WHERE SOLUCIONES.idSolucion BETWEEN 1 AND 152
 ) AS opciones;
 
 -- 5. Usuarios de prueba. Contraseña de ambos: ImpactoLocal2026!
@@ -341,21 +344,29 @@ WHERE idProblema BETWEEN 1 AND 38 AND MOD(idProblema, 2) = 1;
 
 -- 9. Registrar las consecuencias de las decisiones ya jugadas.
 INSERT INTO RESULTADO (idPartida, idRegion, idSolucion)
-SELECT d.idPartida, sc.idRegion, d.idSolucion
-FROM DECISIONES d
-INNER JOIN SOLUCIONES_CONSECUENCIAS sc ON sc.idSolucion = d.idSolucion
-WHERE d.idPartida IN (@demo_partida_1, @demo_partida_2, @demo_partida_3);
+SELECT DECISIONES.idPartida, SOLUCIONES_CONSECUENCIAS.idRegion, DECISIONES.idSolucion
+FROM DECISIONES
+INNER JOIN SOLUCIONES_CONSECUENCIAS
+    ON SOLUCIONES_CONSECUENCIAS.idSolucion = DECISIONES.idSolucion
+WHERE DECISIONES.idPartida IN (@demo_partida_1, @demo_partida_2, @demo_partida_3);
 
 -- Usar el punto medio del intervalo para que la demo sea reproducible.
-UPDATE REGIONES_PARTIDA rp
-INNER JOIN RESULTADO r ON r.idPartida = rp.idPartida AND r.idRegion = rp.idRegion
-INNER JOIN SOLUCIONES_CONSECUENCIAS sc
-    ON sc.idRegion = r.idRegion AND sc.idSolucion = r.idSolucion
-SET rp.bienestar_actual = LEAST(
+UPDATE REGIONES_PARTIDA
+INNER JOIN RESULTADO
+    ON RESULTADO.idPartida = REGIONES_PARTIDA.idPartida
+    AND RESULTADO.idRegion = REGIONES_PARTIDA.idRegion
+INNER JOIN SOLUCIONES_CONSECUENCIAS
+    ON SOLUCIONES_CONSECUENCIAS.idRegion = RESULTADO.idRegion
+    AND SOLUCIONES_CONSECUENCIAS.idSolucion = RESULTADO.idSolucion
+SET REGIONES_PARTIDA.bienestar_actual = LEAST(
     100,
-    GREATEST(0, rp.bienestar_inicial + (sc.puntos_min + sc.puntos_max) / 2)
+    GREATEST(
+        0,
+        REGIONES_PARTIDA.bienestar_inicial
+            + (SOLUCIONES_CONSECUENCIAS.puntos_min + SOLUCIONES_CONSECUENCIAS.puntos_max) / 2
+    )
 )
-WHERE rp.idPartida IN (@demo_partida_1, @demo_partida_2, @demo_partida_3);
+WHERE REGIONES_PARTIDA.idPartida IN (@demo_partida_1, @demo_partida_2, @demo_partida_3);
 
 -- Las tres partidas siguen abiertas, así que el ranking queda vacío.
 COMMIT;
