@@ -374,3 +374,67 @@ body.paginaInicio {
     }
 
 }
+/* CERRAR SESION */
+
+#formCerrarSesion {
+    position: fixed;
+    top: 0.25rem;
+    right: 0.5%;
+    width: 10.5%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    z-index: 20;
+}
+
+#botonCerrarSesion {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+#botonCerrarSesion img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#botonCerrarSesion .cerrarPulsado {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    object-fit: contain;
+    visibility: hidden;
+}
+
+#botonCerrarSesion:active .cerrarNormal {
+    visibility: hidden;
+}
+
+#botonCerrarSesion:active .cerrarPulsado {
+    visibility: visible;
+}
+/* QUITAR FONDO DEL BOTON CERRAR SESION */
+
+#formCerrarSesion,
+#formCerrarSesion #botonCerrarSesion,
+#formCerrarSesion #botonCerrarSesion:hover,
+#formCerrarSesion #botonCerrarSesion:active {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}

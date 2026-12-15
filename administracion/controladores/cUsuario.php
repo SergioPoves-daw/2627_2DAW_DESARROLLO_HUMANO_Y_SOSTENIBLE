@@ -178,8 +178,15 @@
             unset($_SESSION["nombreJugador"]);
             unset($_SESSION["tokenJugador"]);
             unset($_SESSION["juegoMapa"]);
+
+            unset($_SESSION["idAdmin"]);
+            unset($_SESSION["idUsuario"]);
+            unset($_SESSION["tokenAdmin"]);
+
             session_regenerate_id(true);
+
             header("Location: index.php?controlador=cUsuario&metodo=iniciarSesion");
+
             exit;
         }
     }
