@@ -6,6 +6,7 @@ class cMapa {
         // INFORME REGIONAL. La vista se encarga del diálogo, la imagen y la barra de bienestar.
         this.vistaInforme = new vInformeRegion();
         this.vistaFinal = new vResultadoFinal();
+        this.vistaLogro = new vLogro();
 
         this.arrastrando = false;
 
@@ -230,10 +231,16 @@ class cMapa {
                 : undefined;
 
             this.actualizarJuego(await this.pedirJuego(opciones));
+
             if (nueva) {
                 url.searchParams.delete("nueva");
                 window.history.replaceState(null, "", url);
+
+                // Mostrar el logro de nueva partida
+                let logros = this.logros("inicio");
+                this.vistaLogro.mostrar(logros);
             }
+
         } catch (error) {
             this.errorJuego = error.message;
             this.vista.porcentajeGlobal.textContent = "—";
@@ -280,7 +287,7 @@ class cMapa {
         window.efectos.reproducir("region");
         this.eligiendoRegion = true;
         try {
-            await this.cargaJuego;
+            const partidaNueva = await this.cargaJuego;
             const region = this.juego?.regiones[idRegion];
             if (!region) throw new Error(this.errorJuego || "Región no disponible.");
             if (region.estado === "bloqueada") return;
@@ -400,6 +407,40 @@ class cMapa {
 
                 window.efectos.reproducir(color);
             }
+
+            // Si se soluciona una región, se devuelve su nueva información
+            if (solucionada) {
+                const historialDecisiones = [];
+
+                // Por cada región con las decisiones tomadas
+                for (const [idRegion, decisiones] of Object.entries(this.juego.decisiones)) {
+                    // Se guardan las decisiones tomadas de la región
+                    for (const decision of Object.values(decisiones)) {
+                        historialDecisiones.push({
+                            region: this.juego.regiones[idRegion].nombre,
+                            cambios: decision.cambios
+                        });
+                    }
+                }
+
+                const datos = {
+                    regiones: Object.values(this.juego.regiones),
+
+                    // Cuenta cuántos problemas se han resuelto
+                    problemasResueltos: Object.values(this.juego.decisiones)
+                        .reduce((total, decisiones) =>
+                            total + Object.keys(decisiones).length, 0),
+
+                    bienestarGlobal: this.obtenerResultadoFinal().bienestarGlobal,
+                    bienestarRegiones: this.obtenerResultadoFinal.bienestarRegiones,
+
+                    historialDecisiones: historialDecisiones,
+
+                    bienestarAnteriorMinimo: 100
+                };
+
+                this.logros(datos);
+            }
         } catch (error) {
             mensajeError = error.message;
         } finally {
@@ -416,11 +457,91 @@ class cMapa {
         }
     }
 
+    obtenerResultadosBienestar() {
+        // Obtener regiones
+        const regiones = Object.values(this.juego.regiones);
+
+        // Calcular el total de bienestar global
+        const bienestarGlobal = regiones.reduce((total, region) => total + Number(region.bienestar_actual), 0) / regiones.length;
+
+        // Obtener el bienestar de todas las regiones
+        const bienestarPorRegion = regiones.map(region => ({
+            nombre: region.nombre,
+            bienestar: Number(region.bienestar_actual)
+        }));
+
+        // Devolver el bienestar global limitado a 2 decimales, y todas las regiones junto a su bienestar
+        return {
+            bienestarGlobal: Number(bienestarGlobal.toFixed(2)),
+            bienestarRegiones: bienestarPorRegion
+        };
+    }
+
     animar() {
         let datos = this.modelo.actualizarMovimiento();
         this.vista.actualizarMapa(datos);
         requestAnimationFrame(this.animar.bind(this));
     }
 
+    
+    async logros(datos) {
+        let logrosObtenidos = [];
 
+        try {
+            // Cargar el catálogo de logros
+            const resp = await fetch("./js/modelos/logros.json");
+
+            if (!resp.ok) {
+                throw new Error("Error al obtener los logros");
+            }
+
+            const datosLogros = await resp.json();
+
+            // INICIO DE PARTIDA
+            if (datos === "inicio") {
+                logrosObtenidos.push("primer_paso");
+            } 
+
+            else {
+                const bienestarGlobal = datos.bienestarGlobal;
+                const bienestarRegiones = datos.bienestarRegiones;
+                const problemasResueltos = datos.problemasResueltos;
+                const historialDecisiones = datos.historialDecisiones;
+
+                // RESOLVER PROBLEMAS
+                if (problemasResueltos >= 1) {
+                    logrosObtenidos.push("primera_decision");
+                }
+
+                if (problemasResueltos >= 25) {
+                    logrosObtenidos.push("decisiones_estrategicas");
+                }
+
+                if (problemasResueltos >= 76) {
+                    logrosObtenidos.push("experto_decisiones");
+                }
+            }
+
+            // Buscar los datos completos de cada logro en el JSON
+            const logrosMostrar = [];
+
+            for (const id of logrosObtenidos) {
+                const logro = datosLogros.find(
+                    elemento => elemento.id === id
+                );
+
+                if (logro) {
+                    logrosMostrar.push(logro);
+                }
+            }
+
+            // Enviar los logros a la vista
+            this.vistaLogro.mostrar(logrosMostrar);
+
+        } 
+        
+        catch (error) {
+            console.error("Error al comprobar logros:", error);
+        }
+    }
 }

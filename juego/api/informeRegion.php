@@ -21,6 +21,7 @@ function crearInformeRegion(array $juego, int $idRegion): array
     $archivo = __DIR__ . '/informes/relatos.json';
     $contenido = [];
 
+    // Obtiene todos los datos del JSON y lo guarda en $contenido
     if (is_file($archivo)) {
         $json = @file_get_contents($archivo);
         if ($json !== false) {
@@ -29,6 +30,7 @@ function crearInformeRegion(array $juego, int $idRegion): array
         }
     }
 
+    // Obtiene el resultado final según el color obtenido
     $escena = $contenido['escenas'][$color] ?? [];
     $decisiones = $juego['decisiones'][$idRegion] ?? [];
     $mejora = null;
