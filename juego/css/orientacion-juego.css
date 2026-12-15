@@ -1,0 +1,79 @@
+/* Aviso para girar el dispositivo */
+
+.aviso-orientacion {
+    display: none;
+}
+
+@media (orientation: portrait) and (any-pointer: coarse) {
+    body:is(.paginaInicio, .paginaMapa, .paginaGuia) {
+        overflow: hidden;
+    }
+
+    body:is(.paginaInicio, .paginaMapa, .paginaGuia)
+        > :not(.aviso-orientacion, script, noscript) {
+        display: none;
+    }
+
+    body:is(.paginaInicio, .paginaMapa, .paginaGuia) > dialog::backdrop {
+        display: none;
+    }
+
+    body:is(.paginaInicio, .paginaMapa, .paginaGuia) > .aviso-orientacion {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        box-sizing: border-box;
+        padding:
+            max(1.5rem, env(safe-area-inset-top))
+            max(1.5rem, env(safe-area-inset-right))
+            max(1.5rem, env(safe-area-inset-bottom))
+            max(1.5rem, env(safe-area-inset-left));
+        overflow-y: auto;
+        background: radial-gradient(ellipse at center, #202a64, #0b1128 72%);
+        color: #fff;
+        text-align: center;
+    }
+
+    .aviso-orientacion__contenido {
+        width: min(100%, 24rem);
+    }
+
+    .aviso-orientacion__dispositivo {
+        position: relative;
+        display: block;
+        width: 3.25rem;
+        height: 5.25rem;
+        margin: 0 auto 2rem;
+        border: 0.2rem solid #80e7ff;
+        border-radius: 0.7rem;
+        box-shadow: 0 0 1.25rem rgb(128 231 255 / 28%);
+        transform: rotate(65deg);
+    }
+
+    .aviso-orientacion__dispositivo::after {
+        position: absolute;
+        bottom: 0.35rem;
+        left: 50%;
+        width: 0.85rem;
+        height: 0.15rem;
+        border-radius: 1rem;
+        background: currentColor;
+        transform: translateX(-50%);
+        content: "";
+    }
+
+    .aviso-orientacion h1 {
+        margin: 0 0 0.75rem;
+        background: none;
+        color: #fff;
+        font: 700 clamp(1.6rem, 7vw, 2.3rem)/1.1 "Pixelify Sans", sans-serif;
+    }
+
+    .aviso-orientacion p {
+        margin: 0;
+        color: #cad7f6;
+        font: 1rem/1.5 system-ui, sans-serif;
+    }
+}
