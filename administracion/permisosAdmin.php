@@ -19,6 +19,44 @@ function comprobarAcceso($controlador, $metodo, $esPost, $esApi)
     if ($controlador == "cUsuario" && $metodo == "registro") {
         return;
     }
+    // INICIO DE SESION DEL JUGADOR
+
+    if ($controlador == "cUsuario" && $metodo == "iniciarSesion")
+    {
+        return;
+    }
+
+
+    // CIERRE DE SESION DEL JUGADOR
+
+    if ($controlador == "cUsuario" && $metodo == "cerrarSesion")
+    {
+        if (!$esPost || !isset($_SESSION["idJugador"]))
+        {
+            http_response_code(403);
+
+            exit("Acceso no permitido.");
+        }
+
+
+        if (!isset($_POST["tokenJugador"])|| !isset($_SESSION["tokenJugador"]))
+        {
+            http_response_code(403);
+
+            exit("Formulario no válido.");
+        }
+
+
+        if (!is_string($_POST["tokenJugador"])|| !hash_equals($_SESSION["tokenJugador"], $_POST["tokenJugador"]))
+        {
+            http_response_code(403);
+
+            exit("Token incorrecto.");
+        }
+
+
+        return;
+    }
 
     // Login de administrador
     if ($controlador == "cAdmin" && $metodo == "entrar") {

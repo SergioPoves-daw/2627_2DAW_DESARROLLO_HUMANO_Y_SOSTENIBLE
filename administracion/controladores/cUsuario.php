@@ -115,5 +115,51 @@
             if (!empty($nombre) && isset($pw) && ($rol == 0 || $rol == 1)) return true;
             return false;
         }
+        public function iniciarSesion()
+        {
+            $this->vista = "vLoginJugador.php";
+
+            if (isset($_POST["nombre"]) && isset($_POST["contrasena"]))
+            {
+                $nombre = trim($_POST["nombre"]);
+                $contrasena = $_POST["contrasena"];
+
+                $usuario = $this->modelo->validarInicio($nombre);
+
+                if ($usuario != null)
+                {
+                    if (password_verify($contrasena, $usuario["contrasena_hash"]))
+                    {
+                        session_regenerate_id(true);
+
+                        unset($_SESSION["juegoMapa"]);
+
+                        $_SESSION["idJugador"] = $usuario["idUsuario"];
+
+                        $_SESSION["nombreJugador"] = $usuario["nombre_usuario"];
+
+                        $_SESSION["tokenJugador"] = bin2hex(random_bytes(32));
+
+                        header("Location: ../juego/index.html");
+
+                        exit;
+                    }
+                }
+
+                return "Usuario o contraseña incorrectos.";
+            }
+
+            return null;
+        }
+        public function cerrarSesion()
+        {
+            unset($_SESSION["idJugador"]);
+            unset($_SESSION["nombreJugador"]);
+            unset($_SESSION["tokenJugador"]);
+            unset($_SESSION["juegoMapa"]);
+            session_regenerate_id(true);
+            header("Location: index.php?controlador=cUsuario&metodo=iniciarSesion");
+            exit;
+        }
     }
 ?>
