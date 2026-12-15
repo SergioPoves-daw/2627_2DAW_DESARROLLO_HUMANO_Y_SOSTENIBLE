@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../administracion/config/conexionDB.php';
+require_once __DIR__ . '/../../administracion/modelos/mPartidas.php';
 
 // INFORME REGIONAL. Carga el generador que combina el historial con el catálogo JSON.
 require_once __DIR__ . '/informeRegion.php';
@@ -20,7 +21,10 @@ function enviar($datos, $codigo = 200)
     echo json_encode($datos, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     exit;
 }
-
+if (!isset($_SESSION["idJugador"])) 
+{
+    enviar(["error" => "Debes iniciar sesión."], 401);
+}
 function enviarJuego(array $juego)
 {
     unset($juego['efectos'], $juego['fronteras'], $juego['version']);
@@ -32,7 +36,25 @@ function enviarJuego(array $juego)
 
     enviar($juego);
 }
+function guardarJuego(array $juego)
+{
+    if (!isset($juego["idPartida"])) {
+        enviar(["error" => "No hay ninguna partida seleccionada."], 409);
+    }
 
+    $idPartida = $juego["idPartida"];
+    $idUsuario = $_SESSION["idJugador"];
+
+    $modelo = new mPartidas();
+
+    $resultado = $modelo->guardarPartida($idPartida, $idUsuario, $juego);
+
+    if ($resultado == false) {
+        enviar(["error" => "No se pudo guardar la partida."], 500);
+    }
+
+    $_SESSION["juegoMapa"] = $juego;
+}
 function crearJuego()
 {
     $bd = (new Conexion())->conectar();
@@ -156,9 +178,11 @@ try {
     $juego = $_SESSION['juegoMapa'] ?? null;
 
     if ($metodo === 'GET') {
-        if (($juego['version'] ?? null) !== VERSION_JUEGO_MAPA) {
-            $juego = $_SESSION['juegoMapa'] = crearJuego();
+        if (!isset($juego["idPartida"]) ||($juego["version"] ?? null) !== VERSION_JUEGO_MAPA) 
+        {
+            enviar(["error" => "No hay ninguna partida seleccionada."], 404);
         }
+
         enviarJuego($juego);
     }
 
@@ -168,8 +192,26 @@ try {
     }
 
     // La cabecera personalizada distingue el inicio del juego de un envío de formulario externo.
-    if (($_SERVER['HTTP_X_JUEGO_ACCION'] ?? '') === 'nueva') {
-        $juego = $_SESSION['juegoMapa'] = crearJuego();
+    if (($_SERVER['HTTP_X_JUEGO_ACCION'] ?? '') === 'nueva') 
+    {
+        $idUsuario = $_SESSION["idJugador"];
+
+        $modelo = new mPartidas();
+
+        $juego = crearJuego();
+
+        $idPartida = $modelo->crearPartida($idUsuario, $juego);
+
+        if ($idPartida === false) {
+            enviar([
+                "error" => "Ya tienes cuatro partidas guardadas. Debes eliminar una para empezar otra."
+            ], 409);
+        }
+
+        $juego["idPartida"] = $idPartida;
+
+        $_SESSION["juegoMapa"] = $juego;
+
         enviarJuego($juego);
     }
 
@@ -206,7 +248,7 @@ try {
         // INFORME REGIONAL. Captura el bienestar al elegir la región, incluidos los efectos previos de sus vecinas.
         $juego['regiones'][$idRegion]['bienestar_al_empezar'] =
             $juego['regiones'][$idRegion]['bienestar_actual'];
-        $_SESSION['juegoMapa'] = $juego;
+        guardarJuego($juego);
         enviarJuego($juego);
     }
 
@@ -257,7 +299,7 @@ try {
         abrirSiguienteFrontera($juego, $idRegion);
     }
 
-    $_SESSION['juegoMapa'] = $juego;
+    guardarJuego($juego);
     enviarJuego($juego);
 } catch (Throwable $error) {
     error_log($error->getMessage());

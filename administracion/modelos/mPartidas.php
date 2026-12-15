@@ -203,4 +203,98 @@ class mPartidas
             $consulta->execute();
         }
     }
+    public function crearPartida($idUsuario, $juego)
+    {
+        $this->conexion->begin_transaction();
+
+        try {
+            $consulta = $this->conexion->prepare(
+                "SELECT idUsuario FROM USUARIOS
+                WHERE idUsuario = ? FOR UPDATE"
+            );
+
+            $consulta->bind_param("i", $idUsuario);
+            $consulta->execute();
+
+            if ($consulta->get_result()->num_rows == 0) {
+                throw new Exception("El usuario no existe.");
+            }
+
+            $consulta = $this->conexion->prepare(
+                "SELECT ranura FROM PARTIDAS
+                WHERE idUsuario = ? ORDER BY ranura"
+            );
+
+            $consulta->bind_param("i", $idUsuario);
+            $consulta->execute();
+
+            $resultado = $consulta->get_result();
+
+            $ocupadas = [];
+
+            while ($fila = $resultado->fetch_assoc()) {
+                $ocupadas[] = (int) $fila["ranura"];
+            }
+
+            $ranura = 0;
+
+            for ($i = 1; $i <= 4; $i++) {
+                if (!in_array($i, $ocupadas)) {
+                    $ranura = $i;
+                    break;
+                }
+            }
+
+            if ($ranura == 0) {
+                $this->conexion->rollback();
+                return false;
+            }
+
+            $estadoJuego = json_encode($juego, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+
+            $consulta = $this->conexion->prepare(
+                "INSERT INTO PARTIDAS
+                (idUsuario, ranura, fecha, ultimo_guardado, modo_inicio, estado, estado_juego)
+                VALUES (?, ?, NOW(), NOW(), 'defecto', 'en_curso', ?)"
+            );
+
+            $consulta->bind_param("iis", $idUsuario, $ranura, $estadoJuego);
+            $consulta->execute();
+
+            $idPartida = $this->conexion->insert_id;
+
+            $this->conexion->commit();
+
+            return $idPartida;
+
+        } catch (Throwable $error) {
+            $this->conexion->rollback();
+            throw $error;
+        }
+    }
+    public function guardarPartida($idPartida, $idUsuario, $juego)
+    {
+        $estadoJuego = json_encode($juego, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+
+        $estado = "finalizada";
+
+        foreach ($juego["regiones"] as $region) {
+            if ($region["estado"] != "completada") {
+                $estado = "en_curso";
+                break;
+            }
+        }
+
+        $consulta = $this->conexion->prepare(
+            "UPDATE PARTIDAS SET
+                estado_juego = ?,
+                ultimo_guardado = NOW(),
+                estado = ?
+            WHERE idPartida = ? AND idUsuario = ?"
+        );
+
+        $consulta->bind_param("ssii", $estadoJuego, $estado, $idPartida, $idUsuario);
+
+        return $consulta->execute();
+    }
 }
