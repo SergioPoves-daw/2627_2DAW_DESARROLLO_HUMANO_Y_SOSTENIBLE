@@ -51,8 +51,8 @@ if (!isset($_SESSION["idJugador"])) {
             <input type="hidden" name="tokenJugador" value="<?php echo $_SESSION["tokenJugador"]; ?>">
 
             <button type="submit" id="botonCerrarSesion" aria-label="Cerrar sesión" title="Cerrar sesión">
-                <img class="cerrarNormal" src="img/cerrar_sesion.webp" alt="Cerrar sesión">
-                <img class="cerrarPulsado" src="img/cerrar_sesion_pulsado.webp" alt="">
+                <img class="cerrarNormal" src="img/cerrar_sesion.png" alt="Cerrar sesión">
+                <img class="cerrarPulsado" src="img/cerrar_sesion_pulsado.png" alt="">
             </button>
         </form>
     </header>
