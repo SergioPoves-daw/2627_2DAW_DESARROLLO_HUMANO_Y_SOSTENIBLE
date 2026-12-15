@@ -12,19 +12,7 @@ class cPartidas
         $this->modelo = new mPartidas();
     }
 
-    public function listarPartidas()
-    {
-        if (!isset($_SESSION["idJugador"]))
-        {
-            http_response_code(401);
-
-            return ["error" => "Debes iniciar sesión."];
-        }
-
-        $idUsuario = $_SESSION["idJugador"];
-
-        return $this->modelo->listar($idUsuario);
-    }
+    
 
     public function jugar()
     {
@@ -86,7 +74,16 @@ class cPartidas
 
     public function listarPartidas()
     {
-        return $this->modelo->listar($_SESSION["idUsuario"]);
+        if (!isset($_SESSION["idJugador"]))
+        {
+            http_response_code(401);
+
+            return ["error" => "Debes iniciar sesión."];
+        }
+
+        $idUsuario = $_SESSION["idJugador"];
+
+        return $this->modelo->listar($idUsuario);
     }
 
     public function verPartida()
