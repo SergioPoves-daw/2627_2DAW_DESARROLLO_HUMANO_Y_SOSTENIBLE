@@ -14,7 +14,7 @@ if (!isset($_SESSION["idJugador"])) {
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="img/logo.png">
-    <title>Impacto global</title>
+    <title>Impacto Global</title>
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/formularios.css">
     <link rel="stylesheet" href="css/menu.css">
@@ -32,7 +32,6 @@ if (!isset($_SESSION["idJugador"])) {
     <link rel="preload" as="image" href="img/pantalla-completa-pulsado.png" media="(any-pointer: coarse)">
     <link rel="stylesheet" href="css/orientacion-juego.css">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Inicio</title>
 </head>
 
 <body class="paginaInicio">
@@ -126,9 +125,15 @@ if (!isset($_SESSION["idJugador"])) {
                 <a href="guia.html"><img src="img/guia.png" alt="Botón como jugar"></a>
             </div>
 
-            <div class="botonSecundario">
-                <a href="../administracion/index.php"><img src="img/opc_admin.png" alt="Administración"></a>
-            </div>
+            <?php
+            if (isset($_SESSION["idAdmin"]) && $_SESSION["idAdmin"] == $_SESSION["idJugador"]) {
+                echo '
+                    <div class="botonSecundario">
+                        <a href="../administracion/index.php"><img src="img/opc_admin.png" alt="Administración"></a>
+                    </div>
+                ';
+            }
+            ?>
 
             <button type="button" class="botonSecundario botonPantallaMenu"
                     data-pantalla-completa aria-label="Pantalla completa" aria-pressed="false">

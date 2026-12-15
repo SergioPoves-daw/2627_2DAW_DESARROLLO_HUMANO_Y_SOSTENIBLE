@@ -4,14 +4,19 @@ require_once __DIR__ . "/config/conexionDB.php";
 
 function comprobarAcceso($controlador, $metodo, $esPost, $esApi)
 {
-    if ($esApi) {
-        if ($controlador == "cPartidas" && !isset($_SESSION["idUsuario"])) {
-            http_response_code(401);
-            header("Content-Type: application/json");
-            echo json_encode(["error" => "Inicia sesión para ver tus partidas."], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
+    if ($esApi)
+    {
+        if ($controlador == "cPartidas")
+        {
+            if (!isset($_SESSION["idJugador"]))
+            {
+                http_response_code(401);
+                header("Content-Type: application/json");
+                echo json_encode(["error" => "Debes iniciar sesión."]);
 
+                exit;
+            }
+        }
         return;
     }
 
