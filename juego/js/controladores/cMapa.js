@@ -5,6 +5,7 @@ class cMapa {
 
         // INFORME REGIONAL. La vista se encarga del diálogo, la imagen y la barra de bienestar.
         this.vistaInforme = new vInformeRegion();
+        this.vistaFinal = new vResultadoFinal();
 
         this.arrastrando = false;
 
@@ -266,6 +267,7 @@ class cMapa {
         document.getElementById("barraBienestarGlobal").value = media;
         this.vista.actualizarBarraBienestar(media);
         window.musica.reproducirMapa(media);
+        this.vistaFinal.actualizar(regiones, media);
     }
 
     async seleccionarRegion(evento) {
@@ -392,7 +394,7 @@ class cMapa {
 
             this.vista.mostrarAvisoPuntos(decision.cambios, solucionada);
 
-            if (solucionada) {
+            if (solucionada && !this.vistaFinal.disponible) {
                 const color = solucionada.informe?.color
                     ?? this.vista.obtenerEstadoRegion(solucionada).color;
 
