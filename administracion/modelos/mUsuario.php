@@ -109,19 +109,19 @@
         }
         public function validarInicio($nombre)
         {
-            $sql = "SELECT idUsuario, nombre_usuario, contrasena_hash
-                    FROM USUARIOS
-                    WHERE nombre_usuario = ?";
-
-            $consulta = $this->conexion->prepare($sql);
+            $consulta = $this->conexion->prepare(
+                "SELECT idUsuario, nombre_usuario, contrasena_hash, es_admin
+                FROM USUARIOS
+                WHERE nombre_usuario = ?"
+            );
 
             $consulta->bind_param("s", $nombre);
 
             $consulta->execute();
 
-            $usuario = $consulta->get_result()->fetch_assoc();
+            $resultado = $consulta->get_result();
 
-            return $usuario;
+            return $resultado->fetch_assoc();
         }
     }
 ?>

@@ -122,6 +122,7 @@
             if (isset($_POST["nombre"]) && isset($_POST["contrasena"]))
             {
                 $nombre = trim($_POST["nombre"]);
+
                 $contrasena = $_POST["contrasena"];
 
                 $usuario = $this->modelo->validarInicio($nombre);
@@ -134,11 +135,31 @@
 
                         unset($_SESSION["juegoMapa"]);
 
+                        unset($_SESSION["idAdmin"]);
+                        unset($_SESSION["idUsuario"]);
+                        unset($_SESSION["tokenAdmin"]);
+
+
+                        // SESION DEL JUGADOR
+
                         $_SESSION["idJugador"] = $usuario["idUsuario"];
 
                         $_SESSION["nombreJugador"] = $usuario["nombre_usuario"];
 
                         $_SESSION["tokenJugador"] = bin2hex(random_bytes(32));
+
+
+                        // COMPROBAR SI ES ADMINISTRADOR
+
+                        if ($usuario["es_admin"] == 1)
+                        {
+                            $_SESSION["idAdmin"] = $usuario["idUsuario"];
+
+                            $_SESSION["idUsuario"] = $usuario["idUsuario"];
+
+                            $_SESSION["tokenAdmin"] = bin2hex(random_bytes(32));
+                        }
+
 
                         header("Location: ../juego/index.php");
 
