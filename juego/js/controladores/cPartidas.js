@@ -9,7 +9,7 @@ class cPartidas
         this.partidas = [];
 
 
-        this.cargarPartidas();
+        this.cargaPartidas = this.cargarPartidas();
 
         this.eventos();
     }

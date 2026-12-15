@@ -1,4 +1,1 @@
-document.addEventListener("DOMContentLoaded", function()
-{
-    const controlador = new cPartidas();
-});
+const controladorPartidas = new cPartidas();

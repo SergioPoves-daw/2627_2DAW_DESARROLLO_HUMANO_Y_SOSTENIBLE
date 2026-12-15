@@ -166,6 +166,24 @@ window.musica = (() => {
             reproducir(anterior?.pista ?? color, 0, anterior?.posicion ?? 0);
         },
 
+        esperarCarga(limite) {
+            if (!pistaActual || !estaActivada() || audio.readyState >= 2 || audio.error) {
+                return Promise.resolve();
+            }
+
+            return new Promise(resolver => {
+                const terminar = () => {
+                    clearTimeout(temporizador);
+                    audio.removeEventListener("loadeddata", terminar);
+                    audio.removeEventListener("error", terminar);
+                    resolver();
+                };
+                const temporizador = setTimeout(terminar, limite);
+                audio.addEventListener("loadeddata", terminar);
+                audio.addEventListener("error", terminar);
+            });
+        },
+
         obtenerVolumen: () => audio.volume,
         ajustarVolumen,
         estaActivada,

@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/cargando-juego.css">
+    <script src="js/cargandoJuego.js"></script>
     <title>Impacto Global</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,6 +25,12 @@
 </head>
 
 <body class="paginaMapa">
+    <section class="cargandoJuego" role="status">
+        <p>Cargando juego…</p>
+        <div class="cargandoJuego__bloques" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+        </div>
+    </section>
     <section class="aviso-orientacion" aria-labelledby="titulo-orientacion">
         <div class="aviso-orientacion__contenido">
             <span class="aviso-orientacion__dispositivo" aria-hidden="true"></span>

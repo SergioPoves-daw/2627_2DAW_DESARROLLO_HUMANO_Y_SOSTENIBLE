@@ -13,6 +13,8 @@ if (!isset($_SESSION["idJugador"])) {
 
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/cargando-juego.css">
+    <script src="js/cargandoJuego.js"></script>
     <link rel="icon" type="image/png" href="img/logo.png">
     <title>Impacto Global</title>
     <link rel="stylesheet" href="css/general.css">
@@ -35,6 +37,12 @@ if (!isset($_SESSION["idJugador"])) {
 </head>
 
 <body class="paginaInicio">
+    <section class="cargandoJuego" role="status">
+        <p>Cargando juego…</p>
+        <div class="cargandoJuego__bloques" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+        </div>
+    </section>
     <section class="aviso-orientacion" aria-labelledby="titulo-orientacion">
         <div class="aviso-orientacion__contenido">
             <span class="aviso-orientacion__dispositivo" aria-hidden="true"></span>
