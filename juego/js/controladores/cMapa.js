@@ -1,11 +1,11 @@
 class cMapa {
-    constructor(modelo, vista) {
+    constructor(modelo, vista, controladorLogros) {
         this.modelo = modelo;
         this.vista = vista;
+        this.controladorLogros = controladorLogros; // Conexión con los logros para mandarle únicamente los datos necesarios
 
         this.vistaInforme = new vInformeRegion();
         this.vistaFinal = new vResultadoFinal();
-        this.vistaLogro = new vLogro();
 
         this.arrastrando = false;
         this.anteriorX = 0;
@@ -222,20 +222,20 @@ class cMapa {
             const url = new URL(window.location.href);
             const nueva = url.searchParams.get("nueva") === "1";
             let opciones;
-            if (nueva) {
-                opciones = { method: "POST", headers: { "X-Juego-Accion": "nueva" } };
-            }
 
+            if (nueva) opciones = { method: "POST", headers: { "X-Juego-Accion": "nueva" } };
+
+            // Confirmar que el juego se ha cargado
             const juego = await this.pedirJuego(opciones);
             this.actualizarJuego(juego);
-            
-            if (nueva) {
-                url.searchParams.delete("nueva");
-                window.history.replaceState(null, "", url);
 
-                // Mostrar el logro de nueva partida
-                let logros = this.logros("inicio");
-                this.vistaLogro.mostrar(logros);
+            // Si es nueva partida
+            if (nueva) {
+                url.searchParams.delete("nueva"); // Borrar parámetro "nueva" de la URL
+                window.history.replaceState(null, "", url); // Actualizar dirección sin recargar la página para no crear otra partida nueva
+
+                // Si se inicia una nueva partida, se desbloquea un logro
+                this.controladorLogros.logros("inicio");
             }
 
         } catch (error) {
@@ -380,38 +380,22 @@ class cMapa {
                 window.efectos.reproducir(color);
             }
 
-            // Si se soluciona una región, se devuelve su nueva información
+            // Si se soluciona una región
             if (solucionada) {
-                const historialDecisiones = [];
-
-                // Por cada región con las decisiones tomadas
-                for (const [idRegion, decisiones] of Object.entries(this.juego.decisiones)) {
-                    // Se guardan las decisiones tomadas de la región
-                    for (const decision of Object.values(decisiones)) {
-                        historialDecisiones.push({
-                            region: this.juego.regiones[idRegion].nombre,
-                            cambios: decision.cambios
-                        });
-                    }
-                }
+                // Se traen los datos de bienestar de la partida
+                const resultados = this.obtenerResultadosBienestar();
 
                 const datos = {
-                    regiones: Object.values(this.juego.regiones),
+                    // Obtener total de problemas respuestos
+                    problemasResueltos: Object.values(this.juego.decisiones).reduce((total, decisiones) => total + Object.keys(decisiones).length, 0),
 
-                    // Cuenta cuántos problemas se han resuelto
-                    problemasResueltos: Object.values(this.juego.decisiones)
-                        .reduce((total, decisiones) =>
-                            total + Object.keys(decisiones).length, 0),
-
-                    bienestarGlobal: this.obtenerResultadoFinal().bienestarGlobal,
-                    bienestarRegiones: this.obtenerResultadoFinal.bienestarRegiones,
-
-                    historialDecisiones: historialDecisiones,
-
-                    bienestarAnteriorMinimo: 100
+                    // Obtener bienestar global y de las regiones
+                    bienestarGlobal: resultados.bienestarGlobal,
+                    bienestarRegiones: resultados.bienestarRegiones,
                 };
 
-                this.logros(datos);
+                // Mandar la información a los logros por si se cumple una condición
+                this.controladorLogros.logros(datos);
             }
         } catch (error) {
             mensajeError = error.message;
@@ -429,20 +413,16 @@ class cMapa {
         }
     }
 
+    // Obtener el bienestar de cada región
     obtenerResultadosBienestar() {
-        // Obtener regiones
         const regiones = Object.values(this.juego.regiones);
 
-        // Calcular el total de bienestar global
+        // Obtener el bienestar global (empieza desde 0 y va calculando el total con el bienestar de cada región. Acaba dividiendo el total entre todas las regiones que hay)
         const bienestarGlobal = regiones.reduce((total, region) => total + Number(region.bienestar_actual), 0) / regiones.length;
 
-        // Obtener el bienestar de todas las regiones
-        const bienestarPorRegion = regiones.map(region => ({
-            nombre: region.nombre,
-            bienestar: Number(region.bienestar_actual)
-        }));
+        // Obtener el bienestar de cada región y guardarlo en un map
+        const bienestarPorRegion = regiones.map(region => ({nombre: region.nombre, bienestar: Number(region.bienestar_actual)}));
 
-        // Devolver el bienestar global limitado a 2 decimales, y todas las regiones junto a su bienestar
         return {
             bienestarGlobal: Number(bienestarGlobal.toFixed(2)),
             bienestarRegiones: bienestarPorRegion
@@ -453,66 +433,5 @@ class cMapa {
         const datos = this.modelo.actualizarMovimiento();
         this.vista.actualizarMapa(datos);
         requestAnimationFrame(this.animar.bind(this));
-    }
-    
-    async logros(datos) {
-        let logrosObtenidos = [];
-
-        try {
-            // Cargar el catálogo de logros
-            const resp = await fetch("./js/modelos/logros.json");
-
-            if (!resp.ok) {
-                throw new Error("Error al obtener los logros");
-            }
-
-            const datosLogros = await resp.json();
-
-            // INICIO DE PARTIDA
-            if (datos === "inicio") {
-                logrosObtenidos.push("primer_paso");
-            } 
-
-            else {
-                const bienestarGlobal = datos.bienestarGlobal;
-                const bienestarRegiones = datos.bienestarRegiones;
-                const problemasResueltos = datos.problemasResueltos;
-                const historialDecisiones = datos.historialDecisiones;
-
-                // RESOLVER PROBLEMAS
-                if (problemasResueltos >= 1) {
-                    logrosObtenidos.push("primera_decision");
-                }
-
-                if (problemasResueltos >= 25) {
-                    logrosObtenidos.push("decisiones_estrategicas");
-                }
-
-                if (problemasResueltos >= 76) {
-                    logrosObtenidos.push("experto_decisiones");
-                }
-            }
-
-            // Buscar los datos completos de cada logro en el JSON
-            const logrosMostrar = [];
-
-            for (const id of logrosObtenidos) {
-                const logro = datosLogros.find(
-                    elemento => elemento.id === id
-                );
-
-                if (logro) {
-                    logrosMostrar.push(logro);
-                }
-            }
-
-            // Enviar los logros a la vista
-            this.vistaLogro.mostrar(logrosMostrar);
-
-        } 
-        
-        catch (error) {
-            console.error("Error al comprobar logros:", error);
-        }
     }
 }
