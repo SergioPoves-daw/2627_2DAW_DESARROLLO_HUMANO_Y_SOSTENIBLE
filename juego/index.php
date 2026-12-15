@@ -2,8 +2,7 @@
 
 require_once __DIR__ . "/../administracion/config/sesion.php";
 iniciarSesionImpactoGlobal();
-if (!isset($_SESSION["idJugador"]))
-{
+if (!isset($_SESSION["idJugador"])) {
     header("Location: ../administracion/index.php?controlador=cUsuario&metodo=iniciarSesion");
     exit;
 }
@@ -55,7 +54,11 @@ if (!isset($_SESSION["idJugador"]))
             </div>
 
             <div class="botonPrincipal">
-                <img src="img/continuar.png" alt="Botón continuar">
+                <div class="botonPrincipal">
+                    <a href="continuar.html">
+                        <img src="img/continuar.png" alt="Continuar partida">
+                    </a>
+                </div>
             </div>
 
             <div class="botonPrincipal">

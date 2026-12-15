@@ -1,0 +1,108 @@
+body.paginaContinuar {
+    --fondo-recuadro: #111d36;
+    --borde-recuadro: #548fc8;
+    --texto-recuadro: #fff1bd;
+    --texto-numero: #cbdcf1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 100dvh;
+    padding:
+        max(0.75rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    background-color: #111d36;
+    background-position: center;
+}
+
+.paginaContinuar .cabeceraContinuar {
+    width: 100%;
+}
+
+.cabeceraContinuar h1 {
+    margin: 0.25rem 0 0.75rem;
+    font-size: clamp(2.1rem, 7vw, 3.75rem);
+    line-height: 1;
+}
+
+.paginaContinuar .contenidoContinuar {
+    display: block;
+    width: min(100%, 48rem);
+    margin-block: auto;
+}
+
+.listaPartidas {
+    display: grid;
+    gap: clamp(0.5rem, 2dvh, 1rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recuadroPartida {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.65rem, 2vw, 1.25rem);
+    box-sizing: border-box;
+    min-height: clamp(3rem, 9dvh, 5rem);
+    padding: 0.45rem clamp(0.7rem, 3vw, 1.25rem);
+    border: 0.1875rem solid var(--borde-recuadro);
+    border-radius: 0.65rem;
+    background-color: var(--fondo-recuadro);
+    color: var(--texto-recuadro);
+    box-shadow: 0 0.2rem 0 #08152c;
+}
+
+.numeroPartida {
+    padding-right: clamp(0.65rem, 2vw, 1.25rem);
+    border-right: 1px solid var(--borde-recuadro);
+    color: var(--texto-numero);
+    font-size: clamp(1.05rem, 3vw, 1.4rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.nombrePartida {
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.pieContinuar {
+    width: min(100%, 48rem);
+    margin-top: 0.75rem;
+}
+
+.volverContinuar {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0.35rem 0.9rem;
+    border: 2px solid purple;
+    border-radius: 0.625rem;
+    background-color: plum;
+    color: #28182a;
+    font-size: 1.15rem;
+    text-decoration: none;
+}
+
+.volverContinuar:hover {
+    background-color: #edb8e4;
+}
+
+.volverContinuar:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@media (orientation: landscape) and (max-height: 420px) {
+    .cabeceraContinuar h1 {
+        font-size: clamp(1.85rem, 9dvh, 2.4rem);
+        margin: 0 0 0.5rem;
+    }
+
+    .listaPartidas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
