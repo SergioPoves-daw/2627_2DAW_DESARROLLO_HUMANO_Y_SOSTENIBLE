@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="../juego/img/logo.png">
     <title>Opciones de administrador</title>
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/formularios.css">
@@ -29,5 +30,6 @@
         <?php require __DIR__ . '/tokenAdmin.php'; ?>
         <input type="submit" value="Cerrar sesión"/>
     </form>
+    <a href="../juego/index.php" class="volver">Volver al juego</a>
 </body>
 </html>

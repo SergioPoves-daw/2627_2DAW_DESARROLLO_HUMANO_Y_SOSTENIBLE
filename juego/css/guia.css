@@ -55,7 +55,7 @@ body.paginaGuia {
 
 }
 
-#guiaBotones + section {
+#guiaBotones+section {
 
     color: white;
     width: 45.0%;
@@ -66,7 +66,7 @@ body.paginaGuia {
 
 }
 
-#guiaBotones + section p {
+#guiaBotones+section p {
 
     margin: 0;
 
@@ -87,4 +87,29 @@ body.paginaGuia {
 
 }
 
+a.volver {
+    position: fixed;
+    left: max(0.75rem, env(safe-area-inset-left));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border: 0.25rem solid purple;
+    border-radius: 0.625rem;
+    background-color: plum;
+    color: #28182a;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
 
+a.volver:hover {
+    background-color: #edb8e4;
+}
+
+a.volver:focus-visible {
+    outline: 2px solid purple;
+    outline-offset: 3px;
+}

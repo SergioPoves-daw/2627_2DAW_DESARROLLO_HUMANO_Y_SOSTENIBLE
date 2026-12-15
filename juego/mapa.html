@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/inicio.css">
     <link rel="stylesheet" href="css/guia-adaptable.css">
     <link rel="stylesheet" href="css/juego-tactil.css">
+    <link rel="stylesheet" href="css/resultado-final.css">
     <link rel="stylesheet" href="css/orientacion-juego.css">
 </head>
 
@@ -33,7 +34,7 @@
     <header id="cabeceraMapa">
 
         <div id="casa" class="casa">
-            <a href="index.html">
+            <a href="index.php">
                 <img src="img/casa.png" alt="Casa">
             </a>
         </div>
@@ -137,6 +138,37 @@
         </article>
     </dialog>
 
+
+    <button id="verResultadoFinal" type="button" aria-haspopup="dialog" hidden>Ver resultado final</button>
+
+    <dialog id="resultadoFinal" aria-labelledby="tituloFinal">
+        <article class="resultado-final__interior">
+            <div class="resultado-final__arte" aria-hidden="true">
+                <img src="img/mapa.png" alt="">
+                <div id="particulasFinal"></div>
+            </div>
+
+            <div class="resultado-final__datos">
+                <p class="resultado-final__fin">Partida completada</p>
+                <h2 id="tituloFinal"></h2>
+                <p class="resultado-final__etiqueta" id="etiquetaBienestarFinal">Bienestar global</p>
+                <p class="resultado-final__puntuacion" aria-hidden="true"><span id="cifraFinal"></span><span>%</span></p>
+                <div id="medidorFinal" role="meter" aria-labelledby="etiquetaBienestarFinal"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+                <dl class="resultado-final__resumen">
+                    <div><dt>Regiones completadas</dt><dd id="regionesFinal"></dd></div>
+                    <div><dt>Decisiones tomadas</dt><dd id="decisionesFinal"></dd></div>
+                </dl>
+
+                <form method="dialog" class="resultado-final__acciones">
+                    <a href="index.php">Volver al menú</a>
+                    <button type="submit" autofocus>Volver al mapa</button>
+                </form>
+            </div>
+        </article>
+    </dialog>
+
     <div id="avisosMapa">
         <p id="mensajeMapa" role="status"></p>
         <div id="avisoRegion" role="status" aria-atomic="true"></div>
@@ -149,6 +181,7 @@
     <script src="js/vistas/vMapa.js"></script>
     <!-- INFORME REGIONAL. Carga la vista antes de que el controlador del mapa la cree. -->
     <script src="js/vistas/vInformeRegion.js"></script>
+    <script src="js/vistas/vResultadoFinal.js"></script>
     <!-- CONTROLADOR -->
     <script src="js/audio/musica.js"></script>
     <script src="js/audio/efectos.js"></script>

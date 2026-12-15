@@ -11,6 +11,7 @@ iniciarSesionImpactoGlobal();
         <link rel="stylesheet" href="../css/formularios.css">
         <link rel="stylesheet" href="../css/gestion.css">
         <link rel="stylesheet" href="../css/soluciones.css">
+        <link rel="icon" type="image/png" href="../../juego/img/logo.png">
         <title>Alta Usuario</title>
     </head>
     <body>

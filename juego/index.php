@@ -1,8 +1,20 @@
+<?php
+
+require_once __DIR__ . "/../administracion/config/sesion.php";
+iniciarSesionImpactoGlobal();
+if (!isset($_SESSION["idJugador"]))
+{
+    header("Location: ../administracion/index.php?controlador=cUsuario&metodo=iniciarSesion");
+    exit;
+}
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="img/logo.png">
     <title>Impacto global</title>
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/formularios.css">

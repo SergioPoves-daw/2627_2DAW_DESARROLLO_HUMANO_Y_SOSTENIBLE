@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/soluciones.css">
     <link rel="stylesheet" href="css/regiones.css">
 
+    <link rel="icon" type="image/png" href="../juego/img/logo.png">
     <title>Gestión de regiones</title>
 </head>
 

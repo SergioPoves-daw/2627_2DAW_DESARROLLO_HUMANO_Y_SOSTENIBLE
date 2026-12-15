@@ -6,11 +6,12 @@
     <link rel="stylesheet" href="css/formularios.css">
     <link rel="stylesheet" href="css/gestion.css">
     <link rel="stylesheet" href="css/soluciones.css">
+    <link rel="icon" type="image/png" href="../juego/img/logo.png">
     <title>Jugar</title>
 </head>
 <body>
     <h1>Jugar</h1>
-    <p><a href="../juego/index.html">Abrir Impacto Global</a></p>
+    <p><a href="../juego/index.php">Abrir Impacto Global</a></p>
     <a href="index.php">Volver a administración</a>
     <?php if ($datos === null) { ?>
         <p>No hay partidas guardadas.</p>
