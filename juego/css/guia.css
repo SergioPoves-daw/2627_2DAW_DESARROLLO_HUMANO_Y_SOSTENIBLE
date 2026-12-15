@@ -1,0 +1,95 @@
+/* Guía */
+
+body.paginaGuia {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.paginaGuia header {
+    padding: 1rem 0;
+}
+
+.paginaGuia h1 {
+    font-size: 3.75rem;
+    margin: 0.5rem 0;
+}
+
+.paginaGuia main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0 1rem 3rem;
+    box-sizing: border-box;
+}
+
+#guiaBotones {
+    display: grid;
+    grid-template-columns: 20% 80%;
+    align-items: center;
+    color: white;
+    width: 45%;
+    margin: 0;
+    font-size: 1.8rem;
+    border-right: solid 0.3125rem white;
+    box-sizing: border-box;
+    padding-right: 1.25rem;
+    row-gap: 1rem;
+}
+
+#guiaBotones p {
+    margin: 0;
+    line-height: 1.2;
+}
+
+#guiaBotones+section {
+    color: white;
+    width: 45%;
+    font-size: 1.75rem;
+    text-align: center;
+    margin: 0;
+    line-height: 1.2;
+}
+
+#guiaBotones+section p {
+    margin: 0;
+}
+
+.paginaGuia #guiaBotones div {
+    width: 50%;
+    max-width: 3rem;
+    margin: 0 auto;
+}
+
+#guiaBotones div img {
+    width: 100%;
+    display: block;
+}
+
+a.volver {
+    position: fixed;
+    left: max(0.75rem, env(safe-area-inset-left));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border: 0.25rem solid purple;
+    border-radius: 0.625rem;
+    background-color: plum;
+    color: #28182a;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a.volver:hover {
+    background-color: #edb8e4;
+}
+
+a.volver:focus-visible {
+    outline: 2px solid purple;
+    outline-offset: 3px;
+}

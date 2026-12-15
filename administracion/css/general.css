@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Jersey+15&family=Limelight&family=Story+Script&display=swap');
+
+/* Estilos generales */
+
+html {
+    width: 100%;
+}
+
+body {
+    width: 100%;
+    background-image: url("../img/fondo.gif");
+    background-size: cover;
+    background-repeat: no-repeat;
+    margin: 0;
+    font-family: "Jersey 15", sans-serif;
+    min-height: 90vh;
+}
+
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+h1 {
+    font-size: 3.75rem;
+    text-align: center;
+    background-image: linear-gradient(to right, rgb(233, 217, 1), rgb(215, 2, 215));
+    background-clip: text;
+    color: transparent;
+    -webkit-background-clip: text;
+}
+
+main div {
+    width: 59.30318754633061%;
+    margin: 0 auto;
+}
+
+main {
+    display: flow-root;
+}
+
+aside {
+    width: 40%;
+    background-color: mediumaquamarine;
+    padding: 1.25rem;
+    margin: 0 auto;
+    font-size: 1.875rem;
+    border: solid 0.625rem darkcyan;
+    border-radius: 1.25rem;
+    float: left;
+}
+
+a.volver {
+    position: fixed;
+    left: max(0.75rem, env(safe-area-inset-left));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border: 0.25rem solid purple;
+    border-radius: 0.625rem;
+    background-color: plum;
+    color: #28182a;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a.volver:hover {
+    background-color: #edb8e4;
+}
+
+a.volver:focus-visible {
+    outline: 2px solid purple;
+    outline-offset: 3px;
+}
+
+a {
+    -webkit-user-drag: none;
+}

@@ -1,0 +1,112 @@
+{
+  "logros": [
+    {
+      "id": "primer_paso",
+      "nombre": "Un pequeño comienzo",
+      "descripcion": "Completa tu primera región.",
+      "icono": "🌍"
+    },
+    {
+      "id": "viajero",
+      "nombre": "Viajero mundial",
+      "descripcion": "Completa 5 regiones diferentes.",
+      "icono": "🧭"
+    },
+    {
+      "id": "explorador",
+      "nombre": "Explorador global",
+      "descripcion": "Completa 10 regiones.",
+      "icono": "🗺️"
+    },
+    {
+      "id": "conquistador_pacifico",
+      "nombre": "Un mundo por descubrir",
+      "descripcion": "Completa las 19 regiones del planeta.",
+      "icono": "🏆"
+    },
+    {
+      "id": "primeras_decisiones",
+      "nombre": "Todo empieza con una decisión",
+      "descripcion": "Resuelve tu primer problema.",
+      "icono": "💡"
+    },
+    {
+      "id": "decisiones_estrategicas",
+      "nombre": "Pensando en el futuro",
+      "descripcion": "Resuelve 25 problemas.",
+      "icono": "🧠"
+    },
+    {
+      "id": "experto_decisiones",
+      "nombre": "Agente del cambio",
+      "descripcion": "Resuelve los 76 problemas de la partida.",
+      "icono": "🎓"
+    },
+    {
+      "id": "mundo_equilibrado",
+      "nombre": "Un mundo mejor",
+      "descripcion": "Termina una partida con al menos un 60% de bienestar global.",
+      "icono": "🌱"
+    },
+    {
+      "id": "mundo_feliz",
+      "nombre": "Esperanza para todos",
+      "descripcion": "Termina una partida con al menos un 75% de bienestar global.",
+      "icono": "🌳"
+    },
+    {
+      "id": "utopia_global",
+      "nombre": "Un planeta extraordinario",
+      "descripcion": "Termina una partida con al menos un 90% de bienestar global.",
+      "icono": "🌟"
+    },
+    {
+      "id": "rescate_mundial",
+      "nombre": "Nunca rendirse",
+      "descripcion": "Consigue terminar con al menos un 60% de bienestar global después de haber bajado del 40%.",
+      "icono": "❤️"
+    },
+    {
+      "id": "primer_aliado",
+      "nombre": "Una mano amiga",
+      "descripcion": "Ayuda por primera vez a una región diferente de aquella en la que estás jugando.",
+      "icono": "🤝"
+    },
+    {
+      "id": "solidaridad",
+      "nombre": "Solidaridad sin fronteras",
+      "descripcion": "Beneficia a otras regiones en 10 decisiones diferentes.",
+      "icono": "🫂"
+    },
+    {
+      "id": "beneficio_mutuo",
+      "nombre": "Todos ganamos",
+      "descripcion": "Realiza 5 decisiones que beneficien a dos o más regiones sin perjudicar a ninguna.",
+      "icono": "🌐"
+    },
+    {
+      "id": "equilibrio_global",
+      "nombre": "El mundo es un equipo",
+      "descripcion": "Consigue que las 19 regiones terminen con al menos un 50% de bienestar.",
+      "icono": "⚖️"
+    },
+    {
+      "id": "verde_es_el_camino",
+      "nombre": "Un planeta más verde",
+      "descripcion": "Consigue que 5 regiones alcancen al menos un 80% de bienestar.",
+      "icono": "🌿"
+    },
+    {
+      "id": "renacimiento",
+      "nombre": "Renacimiento regional",
+      "descripcion": "Consigue que una región pase de menos del 40% a más del 80% de bienestar.",
+      "icono": "🌻"
+    },
+    {
+      "id": "ninguna_region_atras",
+      "nombre": "Nadie se queda atrás",
+      "descripcion": "Termina una partida sin ninguna región por debajo del 30% de bienestar.",
+      "icono": "🌎"
+    }
+  ]
+}

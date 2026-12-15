@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/cargando-juego.css">
+    <script src="js/cargandoJuego.js"></script>
+    <title>Impacto Global</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/formularios.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/guia.css">
+    <link rel="stylesheet" href="css/mapa.css">
+    <link rel="stylesheet" href="css/estadisticas.css">
+    <link rel="stylesheet" href="css/mapa-ajustes.css">
+    <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="css/guia-adaptable.css">
+    <link rel="stylesheet" href="css/juego-tactil.css">
+    <link rel="stylesheet" href="css/resultado-final.css">
+    <link rel="stylesheet" href="css/pantalla-completa.css">
+    <link rel="stylesheet" href="css/orientacion-juego.css">
+</head>
+
+<body class="paginaMapa">
+    <section class="cargandoJuego" role="status">
+        <p>Cargando juego…</p>
+        <div class="cargandoJuego__bloques" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+        </div>
+    </section>
+    <section class="aviso-orientacion" aria-labelledby="titulo-orientacion">
+        <div class="aviso-orientacion__contenido">
+            <span class="aviso-orientacion__dispositivo" aria-hidden="true"></span>
+            <h1 id="titulo-orientacion">Gira el dispositivo para jugar</h1>
+            <p>Pon el móvil o la tableta en horizontal. Si la pantalla no gira, revisa el bloqueo de rotación.</p>
+        </div>
+    </section>
+
+    <header id="cabeceraMapa">
+        <div id="casa" class="casa">
+            <a href="index.php">
+                <img src="img/casa.png" alt="Casa">
+            </a>
+        </div>
+
+        <div id="barra" class="barra">
+            <label for="barraBienestarGlobal" id="textoBienestarGlobal">Bienestar global</label>
+            <progress id="barraBienestarGlobal" class="barraRegion" max="100" value="0"></progress>
+            <img id="imagenBienestarGlobal" src="img/bienestar_0.png" alt="Bienestar global">
+        </div>
+
+        <div class="controlesMapaDerecha">
+            <div id="estadisticas" class="estadisticas">
+                <button id="btnEstadisticas" type="button" aria-label="Mostrar estadísticas">
+                    <img src="img/estadisticas.png" alt="">
+                </button>
+            </div>
+            <button type="button" id="pantallaCompletaMapa" data-pantalla-completa
+                    aria-label="Pantalla completa" aria-pressed="false">
+                <img src="img/icono-pantalla-completa.png" alt="">
+            </button>
+        </div>
+    </header>
+
+    <p id="mensajePantallaCompleta" class="mensajePantalla" role="status" hidden></p>
+
+    <main id="contenedorMapa">
+        <!-- Mapa interactivo -->
+        <div class="mapa" id="mapaZoom">
+            <img src="img/mapa.png" id="imagenMapa" alt="Mapa" draggable="false">
+
+            <div id="botonesRegiones"></div>
+        </div>
+
+        <!-- Tarjeta de información -->
+        <div id="tarjetaInfo" class="tarjetaMapa tarjetaIzquierda">
+            <h2 class="tituloTarjeta" id="tituloInfo"></h2>
+
+            <div class="lineaTarjeta"></div>
+            <div class="contenidoInfo" id="contenidoInfo"></div>
+            <div class="banderas" id="banderasInfo" role="group" aria-label="Banderas de la región" hidden></div>
+        </div>
+        <!-- Tarjeta de preguntas -->
+        <div id="tarjetaPregunta" class="tarjetaMapa tarjetaDerecha">
+            <button type="button" id="cerrarTarjetas">Cerrar</button>
+            <h2 class="tituloTarjeta" id="tituloPregunta"></h2>
+
+            <div class="lineaTarjeta"></div>
+            <p id="resultadoRespuesta" role="status"></p>
+            <p id="progresoPreguntas"></p>
+            <p class="enunciadoPregunta" id="enunciadoPregunta"></p>
+
+            <div class="respuestas" id="respuestasMapa"></div>
+            <details id="historialRespuestas" hidden>
+                <summary>Respuestas anteriores</summary>
+                <ol id="listaRespuestasAnteriores"></ol>
+            </details>
+        </div>
+        <!-- Tarjeta de estadísticas -->
+        <aside id="tarjetaEstadisticas" aria-hidden="true">
+            <h2 class="tituloTarjeta">Estadísticas</h2>
+            <div class="lineaTarjeta"></div>
+            <section class="bienestarGlobal">
+                <h3>Bienestar global</h3>
+                <p id="porcentajeGlobal">Calculando…</p>
+            </section>
+            <div id="listaEstadisticas" aria-live="polite"></div>
+        </aside>
+    </main>
+
+    <div id="zoomTactil" role="group" aria-label="Zoom del mapa">
+        <button type="button" data-zoom="-120" aria-label="Acercar el mapa">+</button>
+        <button type="button" data-zoom="120" aria-label="Alejar el mapa">−</button>
+    </div>
+
+    <!-- La vista rellena el diálogo y pide la imagen al abrirlo. -->
+    <dialog id="informeRegion" aria-labelledby="nombreInforme">
+        <article>
+            <p class="etiquetaInforme">Resultado de la simulación</p>
+            <h2 id="nombreInforme" tabindex="-1" autofocus></h2>
+            <p id="resultadoInforme"></p>
+
+            <img id="fotoInforme" alt="" decoding="async" hidden>
+
+            <p id="bienestarInforme"></p>
+            <div class="pistaInforme" aria-hidden="true">
+                <div id="barraInforme"></div>
+            </div>
+
+            <p id="relatoInforme" hidden></p>
+            <ul id="efectosInforme" hidden></ul>
+
+            <form method="dialog">
+                <button type="submit" class="respuestaCaja">Volver al mapa</button>
+            </form>
+        </article>
+    </dialog>
+
+    <button id="verResultadoFinal" type="button" aria-haspopup="dialog" hidden>Ver resultado final</button>
+
+    <dialog id="resultadoFinal" aria-labelledby="tituloFinal">
+        <article class="resultado-final__interior">
+            <div class="resultado-final__arte" aria-hidden="true">
+                <img src="img/mapa.png" alt="">
+                <div id="particulasFinal"></div>
+            </div>
+
+            <div class="resultado-final__datos">
+                <p class="resultado-final__fin">Partida completada</p>
+                <h2 id="tituloFinal"></h2>
+                <p class="resultado-final__etiqueta" id="etiquetaBienestarFinal">Bienestar global</p>
+                <p class="resultado-final__puntuacion" aria-hidden="true"><span id="cifraFinal"></span><span>%</span></p>
+                <div id="medidorFinal" role="meter" aria-labelledby="etiquetaBienestarFinal"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+                <dl class="resultado-final__resumen">
+                    <div><dt>Regiones completadas</dt><dd id="regionesFinal"></dd></div>
+                    <div><dt>Decisiones tomadas</dt><dd id="decisionesFinal"></dd></div>
+                </dl>
+
+                <form method="dialog" class="resultado-final__acciones">
+                    <a href="index.php">Volver al menú</a>
+                    <button type="submit" autofocus>Volver al mapa</button>
+                </form>
+            </div>
+        </article>
+    </dialog>
+
+    <div id="avisosMapa">
+        <p id="mensajeMapa" role="status"></p>
+        <div id="avisoRegion" role="status" aria-atomic="true"></div>
+        <div id="avisoPuntos" role="status" aria-atomic="true"></div>
+    </div>
+
+    <!-- Modelo -->
+    <script src="js/modelos/mMapa.js"></script>
+    <!-- Vista -->
+    <script src="js/vistas/vMapa.js"></script>
+    <script src="js/vistas/vInformeRegion.js"></script>
+    <script src="js/vistas/vResultadoFinal.js"></script>
+    <script src="js/vistas/vLogro.js"></script>
+    
+    <!-- Controlador -->
+    <script src="js/audio/musica.js"></script>
+    <script src="js/audio/efectos.js"></script>
+    <script src="js/controladores/cMapa.js"></script>
+    <!-- Iniciar aplicación -->
+    <script src="js/appMapa.js"></script>
+    <script type="module" src="js/controladores/cLecturaPregunta.js"></script>
+
+    <script src="js/pantallaCompleta.js"></script>
+</body>
+</html>
