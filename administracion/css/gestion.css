@@ -1,4 +1,4 @@
-/* GESTION DE PREGUNTAS, TABLAS Y REGIONES */
+/* Gestión de preguntas, tablas y regiones */
 
 #ctn-preguntas {
     font-size: 1.25rem;
@@ -10,7 +10,7 @@
 }
 
 #ctn-preguntas a {
-    width: 40.0%;
+    width: 40%;
     font-size: 1.5625rem;
     background-color: goldenrod;
     padding: 0.3125rem;
@@ -29,7 +29,7 @@
 }
 
 #ctn-crear-pregunta {
-    width: 40.0%;
+    width: 40%;
     background-color: mediumaquamarine;
     padding: 0.3125rem;
     font-size: 1.25rem;
@@ -44,7 +44,7 @@
 }
 
 #ctn-crear-pregunta form {
-    width: 90.0%;
+    width: 90%;
     border: none;
     font-size: 1.25rem;
 }
@@ -75,7 +75,7 @@ input {
     flex-direction: row;
     align-items: center;
     gap: 0.625rem;
-    width: 100.0%;
+    width: 100%;
     margin: 0.625rem;
     flex-grow: 1;
     flex-shrink: 1;
@@ -85,7 +85,7 @@ input {
 #cancelar,
 #eliminar {
     box-sizing: border-box;
-    width: 100.0%;
+    width: 100%;
     text-align: center;
     padding: 0.625rem;
     font-family: "Jersey 15";
@@ -120,8 +120,9 @@ input {
     border-radius: 1.25rem;
 }
 
+/* Tablas y acciones del panel */
 table {
-    width: 90.0%;
+    width: 90%;
     background-image: linear-gradient(to right, #005230, #038166);
     border-collapse: collapse;
     color: white;
@@ -157,13 +158,14 @@ table a {
     flex-grow: 1;
 }
 
+/* Tarjetas de las regiones */
 #ctn-regiones {
     box-sizing: border-box;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     justify-content: space-between;
     justify-items: center;
-    width: 95.0%;
+    width: 95%;
     background-color: rgba(0, 0, 0, 0.096);
     padding: 1.25rem;
     margin: 0 auto;
@@ -190,11 +192,9 @@ table a {
 .tarjeta-region a {
     text-align: center;
     display: block;
-    width: 100.0%;
+    width: 100%;
     background-color: blue;
     color: aquamarine;
     text-decoration: none;
     border-radius: 1.25rem;
 }
-
-

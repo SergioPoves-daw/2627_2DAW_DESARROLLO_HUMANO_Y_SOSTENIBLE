@@ -1,4 +1,4 @@
-(() => {
+function iniciarCargaJuego() {
     const raiz = document.documentElement;
     raiz.classList.add("carga-juego-activa");
 
@@ -10,51 +10,74 @@
     // Si algún recurso falla o tarda demasiado, el juego sigue disponible.
     const limite = setTimeout(mostrarJuego, 4200);
 
+    // Esperamos a que la imagen esté lista, incluso en navegadores sin decode.
     function esperarImagen(imagen) {
-        if (typeof imagen.decode === "function") return imagen.decode();
-        if (imagen.complete) return Promise.resolve();
-
-        return new Promise(resolver => {
-            const finalizar = () => {
+        if (typeof imagen.decode === "function") {
+            return imagen.decode();
+        }
+        if (imagen.complete) {
+            return Promise.resolve();
+        }
+        return new Promise(function (resolver) {
+            function finalizar() {
                 imagen.removeEventListener("load", finalizar);
                 imagen.removeEventListener("error", finalizar);
                 resolver();
-            };
+            }
             imagen.addEventListener("load", finalizar);
             imagen.addEventListener("error", finalizar);
         });
     }
 
+    // Buscamos también las imágenes de fondo que se cargan desde el CSS.
     function fondosDelJuego() {
         const fondos = getComputedStyle(document.body).backgroundImage;
-        return Array.from(fondos.matchAll(/url\(["']?([^"')]+)["']?\)/g), ([, ruta]) => {
+        const cargas = [];
+        const rutas = fondos.matchAll(/url\(["']?([^"')]+)["']?\)/g);
+        for (const coincidencia of rutas) {
             const imagen = new Image();
-            imagen.src = ruta;
-            return esperarImagen(imagen);
-        });
+            imagen.src = coincidencia[1];
+            cargas.push(esperarImagen(imagen));
+        }
+        return cargas;
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-        if (!raiz.classList.contains("carga-juego-activa")) return;
+    document.addEventListener("DOMContentLoaded", function () {
+        if (!raiz.classList.contains("carga-juego-activa")) {
+            return;
+        }
+        const cargas = [];
+        for (const imagen of document.images) {
+            if (imagen.loading !== "lazy" && !imagen.closest("dialog")) {
+                cargas.push(esperarImagen(imagen));
+            }
+        }
 
-        const imagenes = Array.from(document.images)
-            .filter(imagen => imagen.loading !== "lazy" && !imagen.closest("dialog"))
-            .map(esperarImagen);
-        const partida = typeof controladorMapa === "undefined"
-            ? Promise.resolve()
-            : controladorMapa.cargaJuego;
-        const partidasGuardadas = typeof controladorPartidas === "undefined"
-            ? undefined
-            : controladorPartidas.cargaPartidas;
-        const musica = Promise.resolve(partida).then(() => window.musica?.esperarCarga(1500));
+        let partida = Promise.resolve();
+        if (typeof controladorMapa !== "undefined") {
+            partida = controladorMapa.cargaJuego;
+            cargas.push(partida);
+        }
+        if (typeof controladorPartidas !== "undefined") {
+            cargas.push(controladorPartidas.cargaPartidas);
+        }
+        if (document.fonts) {
+            cargas.push(document.fonts.ready);
+        }
 
-        Promise.allSettled([
-            document.fonts?.ready,
-            partida,
-            partidasGuardadas,
-            musica,
-            ...imagenes,
-            ...fondosDelJuego()
-        ]).then(mostrarJuego);
+        // La pista del mapa se elige al recibir el bienestar de la partida.
+        const musica = Promise.resolve(partida).then(function () {
+            if (window.musica) {
+                return window.musica.esperarCarga(1500);
+            }
+        });
+        cargas.push(musica);
+        for (const fondo of fondosDelJuego()) {
+            cargas.push(fondo);
+        }
+
+        Promise.allSettled(cargas).then(mostrarJuego);
     }, { once: true });
-})();
+}
+
+iniciarCargaJuego();

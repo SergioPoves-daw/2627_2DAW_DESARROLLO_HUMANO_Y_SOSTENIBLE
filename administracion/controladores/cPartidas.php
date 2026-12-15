@@ -12,8 +12,7 @@ class cPartidas
         $this->modelo = new mPartidas();
     }
 
-    
-
+    // Mostramos la última partida con sus datos asociados.
     public function jugar()
     {
         $this->vista = "vJugar.php";
@@ -25,16 +24,25 @@ class cPartidas
         return $this->modelo->buscarPorId($partidas[0]["idPartida"]);
     }
 
+    // Cargamos el formulario o guardamos las tablas que se han editado.
     public function modificar()
     {
         $this->vista = "vModificarPartida.php";
-        $idPartida = $_POST["idPartida"] ?? $_GET["idPartida"] ?? 0;
+        $idPartida = 0;
+        if (isset($_POST["idPartida"])) {
+            $idPartida = $_POST["idPartida"];
+        } elseif (isset($_GET["idPartida"])) {
+            $idPartida = $_GET["idPartida"];
+        }
 
         if (isset($_POST["guardar"])) {
             // Convertir cada cuadro JSON en las filas de su tabla.
             $estado = [];
             foreach (array_keys($this->modelo->obtenerTablas()) as $tabla) {
-                $filas = json_decode($_POST[$tabla] ?? "", true);
+                $filas = null;
+                if (isset($_POST[$tabla])) {
+                    $filas = json_decode($_POST[$tabla], true);
+                }
 
                 if (!is_array($filas)) {
                     $this->vista = "vAviso.php";
@@ -60,6 +68,7 @@ class cPartidas
         return $this->modelo->obtenerTablas();
     }
 
+    // Volvemos al listado solo si se ha podido borrar la partida.
     public function borrarPartida()
     {
         if (!$this->modelo->eliminarPartida($_POST["idPartida"])) {
@@ -72,10 +81,10 @@ class cPartidas
         exit;
     }
 
+    // Devolvemos al juego las partidas del usuario conectado.
     public function listarPartidas()
     {
-        if (!isset($_SESSION["idJugador"]))
-        {
+        if (!isset($_SESSION["idJugador"])) {
             http_response_code(401);
 
             return ["error" => "Debes iniciar sesión."];
@@ -86,17 +95,16 @@ class cPartidas
         return $this->modelo->listar($idUsuario);
     }
 
+    // Comprobamos el identificador y buscamos la partida de ese jugador.
     public function verPartida()
     {
-        if (!isset($_SESSION["idJugador"]))
-        {
+        if (!isset($_SESSION["idJugador"])) {
             http_response_code(401);
 
             return ["error" => "Debes iniciar sesión."];
         }
 
-        if (!isset($_GET["idPartida"]))
-        {
+        if (!isset($_GET["idPartida"])) {
             http_response_code(400);
 
             return ["error" => "No se ha seleccionado una partida."];
@@ -104,8 +112,7 @@ class cPartidas
 
         $idPartida = filter_var($_GET["idPartida"], FILTER_VALIDATE_INT);
 
-        if ($idPartida === false || $idPartida <= 0)
-        {
+        if ($idPartida === false || $idPartida <= 0) {
             http_response_code(400);
 
             return ["error" => "Identificador incorrecto."];
@@ -115,8 +122,7 @@ class cPartidas
 
         $partida = $this->modelo->buscarPorId($idPartida, $idUsuario);
 
-        if ($partida == null)
-        {
+        if ($partida == null) {
             http_response_code(404);
 
             return ["error" => "Partida no encontrada."];

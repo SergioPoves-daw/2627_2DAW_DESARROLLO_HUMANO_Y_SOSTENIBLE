@@ -1,4 +1,4 @@
-/* AJUSTES DEL MAPA */
+/* Ajustes del mapa */
 
 #cabeceraMapa {
     box-sizing: border-box;
@@ -12,103 +12,79 @@
 .tarjetaMapa .contenidoInfo,
 .tarjetaMapa .banderas,
 .tarjetaMapa .respuestas {
-    width: 100.0%;
+    width: 100%;
 }
 
-
-
-
-/* TABLETS */
+/* Tabletas */
 
 @media (max-width: 64rem) {
-
-    #ctn-regiones {
-        grid-template-columns: repeat(2, 1fr);
-        box-sizing: border-box;
-    }
-
     #titulo {
-        width: 80.0%;
+        width: 80%;
     }
 
     .tarjetaMapa {
-        width: 30.0%;
+        width: 30%;
     }
 
     #tarjetaEstadisticas {
-        width: 40.0%;
+        width: 40%;
     }
-
 }
 
-
-/* MOVILES */
+/* Móviles */
 
 @media (max-width: 37.5rem) {
-
     h1 {
         font-size: 2rem;
     }
 
     main:not(#contenedorMapa) div {
-        width: 90.0%;
+        width: 90%;
     }
 
     aside,
     form,
     ul,
-    #formCerrarSesion,
-    .mensajeConfirmacion {
-        width: 90.0%;
+    #formCerrarSesion {
+        width: 90%;
         box-sizing: border-box;
         float: none;
     }
 
     #titulo {
-        width: 95.0%;
+        width: 95%;
     }
 
     .botonPrincipal {
-        width: 85.0%;
+        width: 85%;
     }
 
     .botonSecundario {
-        width: 15.0%;
+        width: 15%;
     }
 
-    #ctn-regiones {
-        grid-template-columns: 1fr;
-    }
-
-    #ctn-lista-preguntas,
-    #ctn-crear-pregunta,
     #guiaBotones,
     #guiaBotones + section {
-        width: 90.0%;
+        width: 90%;
         box-sizing: border-box;
         float: none;
         margin: 1rem auto;
     }
 
-    #ctn-botones-preguntas,
-    .acciones {
-        flex-wrap: wrap;
-    }
-
     table {
         display: block;
-        max-width: 95.0%;
+        max-width: 95%;
         overflow-x: auto;
     }
 
     #barra,
     .barra {
-        width: 55.0%;
+        width: 55%;
     }
 
     .tarjetaMapa {
-        top: 20.0%;
-        width: 46.0%;
+        top: 20%;
+        width: 46%;
         min-width: 0;
         min-height: 0;
         max-height: 75vh;
@@ -116,11 +92,11 @@
     }
 
     .tarjetaIzquierda {
-        left: 2.0%;
+        left: 2%;
     }
 
     .tarjetaDerecha {
-        right: 2.0%;
+        right: 2%;
     }
 
     .tituloTarjeta,
@@ -141,7 +117,6 @@
     #tarjetaEstadisticas {
         padding: 0.6875rem;
     }
-
 }
 
 .paginaMapa .tarjetaMapa {
@@ -163,6 +138,7 @@
     touch-action: none;
 }
 
+/* Iconos según el estado y el bienestar de la región */
 [data-bienestar="blanco"] {
     --icono-estado: url("../img/botones/botonBlanco.png");
 }
@@ -210,11 +186,6 @@
     transform: none;
 }
 
-.respuestaCaja.respuestaSeleccionada {
-    background: #d3ecff;
-    border-color: #ffe083;
-}
-
 #progresoPreguntas {
     margin: 0 0 0.5rem;
     color: #d3ecff;
@@ -244,6 +215,7 @@
     margin: 0.375rem 0;
 }
 
+/* Mensajes de la partida y puntos de cada decisión */
 #avisosMapa {
     position: fixed;
     top: 50%;
@@ -295,9 +267,18 @@
 }
 
 @keyframes avisoPuntos {
-    0% { opacity: 0; transform: translateY(0.5rem); }
-    12%, 70% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(-0.5rem); }
+    0% {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+    12%, 70% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -305,36 +286,29 @@
         animation: none;
     }
 }
-/* IMAGEN DEL BIENESTAR GLOBAL */
+/* Imagen del bienestar global */
 
 .paginaMapa #textoBienestarGlobal,
 .paginaMapa #barraBienestarGlobal {
-
     display: none;
-
 }
 
 .paginaMapa #barra {
-
     background: transparent;
     border: none;
     padding: 0;
-
 }
 
 .paginaMapa #imagenBienestarGlobal {
-
     display: block;
-    width: 100.0%;
+    width: 100%;
     height: auto;
     margin: 0 auto;
     background: transparent;
     image-rendering: pixelated;
     pointer-events: none;
-
     position: relative;
     top: -1rem;
-
 }
 
 #mensajeMapa,
@@ -357,9 +331,15 @@
     animation: avisoPuntos 4.5s both;
 }
 
-.avisoRegionTexto[data-bienestar="verde"] { color: #a7f586; }
-.avisoRegionTexto[data-bienestar="naranja"] { color: #ffd18c; }
-.avisoRegionTexto[data-bienestar="rojo"] { color: #ffa3a8; }
+.avisoRegionTexto[data-bienestar="verde"] {
+    color: #a7f586;
+}
+.avisoRegionTexto[data-bienestar="naranja"] {
+    color: #ffd18c;
+}
+.avisoRegionTexto[data-bienestar="rojo"] {
+    color: #ffa3a8;
+}
 
 .botonRegion[aria-disabled="true"] {
     cursor: default;
@@ -372,6 +352,7 @@
     }
 }
 
+/* Lectura en voz alta */
 .botonLectura {
     display: block;
     max-width: 100%;
@@ -399,7 +380,7 @@
     display: none;
 }
 
-/* INFORME REGIONAL. Diálogo de resultado, fotografía y cambio de bienestar. */
+/* Diálogo de resultado, fotografía y cambio de bienestar. */
 
 #informeRegion {
     --color-informe: #86d885;
@@ -441,7 +422,7 @@
     color: var(--color-informe);
 }
 
-/* INFORME REGIONAL. Muestra el espacio de la foto cuando la vista aún la tiene oculta. */
+/* Muestra el espacio de la foto cuando la vista aún la tiene oculta. */
 #resultadoInforme:has(+ #fotoInforme[hidden])::after {
     content: "Imagen del relato pendiente";
     display: grid;
@@ -483,7 +464,7 @@
     transition: transform 650ms ease-out;
 }
 
-/* INFORME REGIONAL. El diálogo usa su propio estilo de lista y formulario. */
+/* El diálogo usa su propio estilo de lista y formulario. */
 #informeRegion :is(ul, form) {
     width: auto;
     margin: 0;
@@ -538,8 +519,12 @@
 }
 
 @keyframes aparecerInforme {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

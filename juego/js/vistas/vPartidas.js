@@ -1,15 +1,11 @@
-class vPartidas
-{
-    constructor()
-    {
+class vPartidas {
+    constructor() {
         this.mensaje = document.getElementById("mensajePartidas");
     }
 
-
-    mostrarPartidas(partidas)
-    {
-        for (let i = 1; i <= 4; i++)
-        {
+    // Vaciamos los cuatro huecos antes de colocar cada partida en su ranura.
+    mostrarPartidas(partidas) {
+        for (let i = 1; i <= 4; i++) {
             const recuadro = document.getElementById("partida" + i);
 
             const nombre = recuadro.querySelector(".nombrePartida");
@@ -23,13 +19,10 @@ class vPartidas
             delete recuadro.dataset.idPartida;
         }
 
-
-        for (let partida of partidas)
-        {
+        for (const partida of partidas) {
             const recuadro = document.getElementById("partida" + partida.ranura);
 
-            if (recuadro !== null)
-            {
+            if (recuadro !== null) {
                 const nombre = recuadro.querySelector(".nombrePartida");
 
                 const fecha = this.formatearFecha(partida.ultimo_guardado);
@@ -45,9 +38,8 @@ class vPartidas
         }
     }
 
-
-    formatearFecha(fecha)
-    {
+    // Mostramos la fecha de MySQL en formato día/mes/año y sin segundos.
+    formatearFecha(fecha) {
         const partes = fecha.split(" ");
 
         const dia = partes[0].split("-");
@@ -57,9 +49,7 @@ class vPartidas
         return dia[2] + "/" + dia[1] + "/" + dia[0] + " - " + hora;
     }
 
-
-    mostrarError(mensaje)
-    {
+    mostrarError(mensaje) {
         this.mensaje.textContent = mensaje;
     }
 }

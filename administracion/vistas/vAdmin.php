@@ -1,5 +1,6 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8">
     <link rel="icon" type="image/png" href="../juego/img/logo.png">
@@ -9,6 +10,7 @@
     <link rel="stylesheet" href="css/gestion.css">
     <link rel="stylesheet" href="css/soluciones.css">
 </head>
+
 <body>
 <h1>Opciones de administrador</h1>
     <ul>
@@ -28,7 +30,7 @@
 
     <form method="post" action="index.php?controlador=cAdmin&metodo=salir" id="formCerrarSesion">
         <?php require __DIR__ . '/tokenAdmin.php'; ?>
-        <input type="submit" value="Cerrar sesión"/>
+        <input type="submit" value="Cerrar sesión">
     </form>
     <a href="../juego/index.php" class="volver">Volver al juego</a>
 </body>

@@ -16,48 +16,33 @@
 </head>
 
 <body class="paginaRegiones">
-
     <header>
         <h1>GESTIÓN DE REGIONES</h1>
         <a href="index.php" class="volver">Volver</a>
     </header>
 
     <main id="ctn-regiones">
+        <?php foreach ($datos as $region) { ?>
+            <div class="tarjeta-region">
+                <h2><?php echo $region["nombre"]; ?></h2>
+                <p>Bienestar inicial: <?php echo $region["bienestar_inicial"]; ?>%</p>
+                <p><?php echo $region["contexto"]; ?></p>
 
-        <?php
+                <section class="banderasListado">
+                    <?php
+                    for ($i = 1; $i <= 3; $i++) {
+                        $campo = "bandera" . $i;
+                        if (!empty($region[$campo])) {
+                            echo '<img src="../juego/' . $region[$campo] . '" alt="Bandera">';
+                        }
+                    }
+                    ?>
+                </section>
 
-        foreach ($datos as $region)
-        {
-            echo '<div class="tarjeta-region">';
-
-            echo '<h2>' . $region["nombre"] . '</h2>';
-
-            echo '<p>Bienestar inicial: ' . $region["bienestar_inicial"] . '%</p>';
-
-            echo '<p>' . $region["contexto"] . '</p>';
-
-            echo '<section class="banderasListado">';
-
-            for ($i = 1; $i <= 3; $i++)
-            {
-                $campo = "bandera" . $i;
-
-                if (!empty($region[$campo]))
-                {
-                    echo '<img src="../juego/' . $region[$campo] . '" alt="Bandera">';
-                }
-            }
-
-            echo '</section>';
-
-            echo '<a class="botonEditarRegion" href="index.php?controlador=cRegiones&metodo=modificar&idRegion=' . $region["idRegion"] . '">Editar región</a>';
-
-            echo '</div>';
-        }
-
-        ?>
-
+                <a class="botonEditarRegion"
+                    href="index.php?controlador=cRegiones&metodo=modificar&idRegion=<?php echo $region["idRegion"]; ?>">Editar región</a>
+            </div>
+        <?php } ?>
     </main>
-
 </body>
 </html>

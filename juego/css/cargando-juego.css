@@ -1,3 +1,5 @@
+/* Pantalla de carga y animación de los bloques */
+
 .cargandoJuego {
     display: none;
 }
@@ -43,14 +45,26 @@
     animation: bloqueCargando 1s steps(2, end) infinite alternate;
 }
 
-.cargandoJuego__bloques i:nth-child(2) { animation-delay: 90ms; }
-.cargandoJuego__bloques i:nth-child(3) { animation-delay: 180ms; }
-.cargandoJuego__bloques i:nth-child(4) { animation-delay: 270ms; }
-.cargandoJuego__bloques i:nth-child(5) { animation-delay: 360ms; }
+.cargandoJuego__bloques i:nth-child(2) {
+    animation-delay: 90ms;
+}
+.cargandoJuego__bloques i:nth-child(3) {
+    animation-delay: 180ms;
+}
+.cargandoJuego__bloques i:nth-child(4) {
+    animation-delay: 270ms;
+}
+.cargandoJuego__bloques i:nth-child(5) {
+    animation-delay: 360ms;
+}
 
 @keyframes bloqueCargando {
-    from { opacity: .3; }
-    to { opacity: 1; }
+    from {
+        opacity: .3;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 @media (orientation: portrait) and (any-pointer: coarse) {
@@ -60,5 +74,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cargandoJuego__bloques i { animation: none; }
+    .cargandoJuego__bloques i {
+        animation: none;
+    }
 }

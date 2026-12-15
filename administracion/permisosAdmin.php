@@ -2,63 +2,43 @@
 
 require_once __DIR__ . "/config/conexionDB.php";
 
+// Comprobamos los permisos antes de ejecutar la acción solicitada.
 function comprobarAcceso($controlador, $metodo, $esPost, $esApi)
 {
-    if ($esApi)
-    {
-        if ($controlador == "cPartidas")
-        {
-            if (!isset($_SESSION["idJugador"]))
-            {
-                http_response_code(401);
-                header("Content-Type: application/json");
-                echo json_encode(["error" => "Debes iniciar sesión."]);
-
-                exit;
-            }
+    // La guía puede consultar regiones. Las partidas pertenecen al jugador conectado.
+    if ($esApi) {
+        if ($controlador == "cPartidas" && !isset($_SESSION["idJugador"])) {
+            http_response_code(401);
+            header("Content-Type: application/json");
+            echo json_encode(["error" => "Debes iniciar sesión."]);
+            exit;
         }
         return;
     }
 
-    // Registro de usuario
-    if ($controlador == "cUsuario" && $metodo == "registro") {
-        return;
-    }
-    // INICIO DE SESION DEL JUGADOR
-
-    if ($controlador == "cUsuario" && $metodo == "iniciarSesion")
-    {
+    // Para registrarse o entrar todavía no hace falta una sesión de jugador.
+    if ($controlador == "cUsuario" && ($metodo == "registro" || $metodo == "iniciarSesion")) {
         return;
     }
 
-
-    // CIERRE DE SESION DEL JUGADOR
-
-    if ($controlador == "cUsuario" && $metodo == "cerrarSesion")
-    {
-        if (!$esPost || !isset($_SESSION["idJugador"]))
-        {
+    if ($controlador == "cUsuario" && $metodo == "cerrarSesion") {
+        if (!$esPost || !isset($_SESSION["idJugador"])) {
             http_response_code(403);
 
             exit("Acceso no permitido.");
         }
 
-
-        if (!isset($_POST["tokenJugador"])|| !isset($_SESSION["tokenJugador"]))
-        {
+        if (!isset($_POST["tokenJugador"]) || !isset($_SESSION["tokenJugador"])) {
             http_response_code(403);
 
             exit("Formulario no válido.");
         }
 
-
-        if (!is_string($_POST["tokenJugador"])|| !hash_equals($_SESSION["tokenJugador"], $_POST["tokenJugador"]))
-        {
+        if (!is_string($_POST["tokenJugador"]) || !hash_equals($_SESSION["tokenJugador"], $_POST["tokenJugador"])) {
             http_response_code(403);
 
             exit("Token incorrecto.");
         }
-
 
         return;
     }
@@ -71,11 +51,13 @@ function comprobarAcceso($controlador, $metodo, $esPost, $esApi)
     // Una cuenta borrada o sin permisos deja de poder entrar en el panel.
     if (isset($_SESSION["idAdmin"])) {
         $id = $_SESSION["idAdmin"];
-        $conexion = (new Conexion())->conectar();
+        $objetoConexion = new Conexion();
+        $conexion = $objetoConexion->conectar();
         $consulta = $conexion->prepare("SELECT es_admin FROM USUARIOS WHERE idUsuario = ?");
         $consulta->bind_param("i", $id);
         $consulta->execute();
-        $usuario = $consulta->get_result()->fetch_assoc();
+        $resultado = $consulta->get_result();
+        $usuario = $resultado->fetch_assoc();
 
         if (!$usuario || !$usuario["es_admin"]) {
             unset($_SESSION["idAdmin"], $_SESSION["idUsuario"], $_SESSION["tokenAdmin"]);
@@ -88,7 +70,11 @@ function comprobarAcceso($controlador, $metodo, $esPost, $esApi)
     }
 
     if ($esPost) {
-        $token = $_POST["tokenAdmin"] ?? null;
+        $token = null;
+        if (isset($_POST["tokenAdmin"])) {
+            $token = $_POST["tokenAdmin"];
+        }
+
         if (!isset($_SESSION["tokenAdmin"]) || !is_string($token) || !hash_equals($_SESSION["tokenAdmin"], $token)) {
             http_response_code(403);
             exit("Formulario de administrador no válido.");

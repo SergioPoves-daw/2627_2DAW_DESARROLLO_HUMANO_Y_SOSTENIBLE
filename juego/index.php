@@ -1,7 +1,8 @@
 <?php
-
 require_once __DIR__ . "/../administracion/config/sesion.php";
 iniciarSesionImpactoGlobal();
+
+// El menú necesita una sesión de jugador.
 if (!isset($_SESSION["idJugador"])) {
     header("Location: ../administracion/index.php?controlador=cUsuario&metodo=iniciarSesion");
     exit;
@@ -83,7 +84,7 @@ if (!isset($_SESSION["idJugador"])) {
                 </button>
             </div>
         </div>
-        <!-- MINIRANKING -->
+        <!-- Puntuaciones de ejemplo del menú -->
         <section id="miniRanking">
             <div class="marcoRanking">
                 <h2 id="tituloRanking">RANKING GLOBAL</h2>
@@ -141,15 +142,11 @@ if (!isset($_SESSION["idJugador"])) {
                 <a href="guia.html"><img src="img/guia.png" alt="Botón como jugar"></a>
             </div>
 
-            <?php
-            if (isset($_SESSION["idAdmin"]) && $_SESSION["idAdmin"] == $_SESSION["idJugador"]) {
-                echo '
-                    <div class="botonSecundario">
-                        <a href="../administracion/index.php"><img src="img/opc_admin.png" alt="Administración"></a>
-                    </div>
-                ';
-            }
-            ?>
+            <?php if (isset($_SESSION["idAdmin"]) && $_SESSION["idAdmin"] == $_SESSION["idJugador"]) { ?>
+                <div class="botonSecundario">
+                    <a href="../administracion/index.php"><img src="img/opc_admin.png" alt="Administración"></a>
+                </div>
+            <?php } ?>
 
             <button type="button" class="botonSecundario botonPantallaMenu"
                     data-pantalla-completa aria-label="Pantalla completa" aria-pressed="false">

@@ -1,3 +1,5 @@
+/* Controles de sonido del menú */
+
 .paginaInicio .botonAbrirAudio {
     display: block;
     width: 100%;
@@ -176,8 +178,17 @@
 }
 
 @media (orientation: landscape) and (max-height: 25rem) {
-    #opcionesAudio { padding: .65rem .85rem; }
-    #opcionesAudio h2 { margin-bottom: .5rem; padding-bottom: .35rem; }
-    #opcionesAudio .ajusteAudio { margin-bottom: .4rem; }
-    #opcionesAudio form { margin-top: .5rem; }
+    #opcionesAudio {
+        padding: .65rem .85rem;
+    }
+    #opcionesAudio h2 {
+        margin-bottom: .5rem;
+        padding-bottom: .35rem;
+    }
+    #opcionesAudio .ajusteAudio {
+        margin-bottom: .4rem;
+    }
+    #opcionesAudio form {
+        margin-top: .5rem;
+    }
 }

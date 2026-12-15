@@ -1,13 +1,37 @@
 
 <?php
-    $opciones = ['A', 'B', 'C', 'D'];
-    $soluciones = $datos["soluciones"];
-    $problema = $datos["idProblema"];
-    $editable = $datos["editable"];
+$opciones = ['A', 'B', 'C', 'D'];
+$soluciones = $datos["soluciones"];
+$problema = $datos["idProblema"];
+
+// Usamos el mismo formulario para crear y modificar preguntas.
+$titulo = "Nueva pregunta";
+$accion = "altaProblema";
+$idProblema = "";
+$enunciado = "";
+$estiloEliminar = 'style="pointer-events:none; opacity:0.5;"';
+
+if ($problema !== null) {
+    $titulo = "Modificar pregunta";
+    $accion = "modificarProblema";
+    $estiloEliminar = "";
+    if (isset($problema["idProblema"])) {
+        $idProblema = $problema["idProblema"];
+    }
+    if (isset($problema["enunciado"])) {
+        $enunciado = $problema["enunciado"];
+    }
+}
+
+$deshabilitado = "";
+if (!$datos["editable"]) {
+    $deshabilitado = "disabled";
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8">
     <link rel="icon" type="image/png" href="../juego/img/logo.png">
@@ -17,6 +41,7 @@
     <link rel="stylesheet" href="css/gestion.css">
     <link rel="stylesheet" href="css/soluciones.css">
 </head>
+
 <body>
     <header>
         <h1>GESTIÓN DE PREGUNTAS</h1>
@@ -29,18 +54,14 @@
             <hr>
             <div id="ctn-lista-preguntas">
                 <?php
-                // Si contiene las regiones porque ha encontrado preguntas, las muestra, si no, muestra el mensaje de que no existe ninguna
                 if (isset($datos["regiones"])) {
                     foreach ($datos["problemas"] as $pregunta) {
                         echo '<p>' . $pregunta["enunciado"] . '</p>';
 
-                        // Si se hace click al botón, se manda al form el modificar con el ID
                         echo '<a href="?controlador=cProblemas&metodo=mostrarModificarProblema&id=' . $pregunta["idProblema"] . '">Modificar</a>';
-                        echo '</br>';
+                        echo '<br>';
                     }
-                }
-
-                else {
+                } else {
                     echo '<p>' . $datos["problemas"] . '</p>';
                 }
                 ?>
@@ -48,80 +69,61 @@
         </aside>
 
         <section id="ctn-crear-pregunta" class="contenedorPrincipal">
-            <h2>
-                <?php 
-                    // Si no hay problema, h2 = "Nueva pregunta", si hay problema, h2 = "Modificar pregunta"
-                    echo $problema == null ? "Nueva pregunta" : "Modificar pregunta"; 
-                ?>
-            </h2>
+            <h2><?php echo $titulo; ?></h2>
             <hr>
 
-            <?php
-                // Si no existe un problema, action = alta. Si hay problema, action = modificar
-                echo '<form action="index.php?controlador=cProblemas&metodo=' . ($problema == null ? "altaProblema" : "modificarProblema") . '" method="POST">';  
-            ?>
-            
-
+            <form action="index.php?controlador=cProblemas&metodo=<?php echo $accion; ?>" method="POST">
                 <?php require __DIR__ . '/tokenAdmin.php'; ?>
-                <input type="hidden" name="idProblema" value="<?php echo $problema["idProblema"] ?? ""; ?>">
+                <input type="hidden" name="idProblema" value="<?php echo $idProblema; ?>">
 
                 <label for="idRegion">Región</label>
-                <select name="idRegion" id="idRegion" 
-                    <?php 
-                        // Si es editable, se queda vacío (se puede editar), si no, disabled
-                        echo ($editable ? "" : "disabled") . '>'; 
-
+                <select name="idRegion" id="idRegion" <?php echo $deshabilitado; ?>>
+                    <?php
+                    if (isset($datos["regiones"])) {
                         foreach ($datos["regiones"] as $region) {
-                            // Si hay problema y el id de región del problema coincide con una región existente, $seleccionado = "selected" (región elegida por defecto)
-                            // Si no existe un problema, selected = "" (ninguna región elegida por defecto)
-                            $seleccionado = ($problema != null && $problema["idRegion"] == $region["idRegion"]) ? "selected" : "";
-
+                            $seleccionado = "";
+                            if (isset($problema["idRegion"]) && $problema["idRegion"] == $region["idRegion"]) {
+                                $seleccionado = "selected";
+                            }
                             echo '<option value="' . $region["idRegion"] . '" ' . $seleccionado . '>' . $region["nombre"] . '</option>';
                         }
+                    }
                     ?>
                 </select>
 
                 <br><br>
                 <label for="enunciado">Enunciado</label><br>
-                <input type="text" id="enunciado" name="enunciado" value="<?php echo $problema["enunciado"] ?? ""; ?>" <?php echo $editable ? "" : "disabled"; ?>>
+                <input type="text" id="enunciado" name="enunciado" value="<?php echo $enunciado; ?>" <?php echo $deshabilitado; ?>>
 
                 <h3>Respuestas</h3>
 
                 <?php
-                    foreach ($opciones as $opcion) {
-                        $texto = "";
-                        $tieneSolucion = false;
+                // Al editar, recuperamos el texto y el identificador de cada opción.
+                foreach ($opciones as $opcion) {
+                    $texto = "";
+                    $idSolucion = "";
 
-                        $texto = "";
-                        $idSolucion = "";
-
-                        // Por cada solución (opción), si el idProblema perteneciente a una SOLUCIÓN coincide con un PROBLEMA existente, guarda el ID de la solución
-                        foreach ($soluciones[$opcion] ?? [] as $solucion) {
-                            if ($solucion["idProblema"] == ($problema["idProblema"] ?? null)) {
-                                $texto = $solucion["texto"]; // Guarda el texto del problema existente
-                                $idSolucion = $solucion["idSolucion"]; // Guarda el id de la solución si encuentra un problema vinculado
+                    if (isset($soluciones[$opcion], $problema["idProblema"])) {
+                        foreach ($soluciones[$opcion] as $solucion) {
+                            if ($solucion["idProblema"] == $idProblema) {
+                                $texto = $solucion["texto"];
+                                $idSolucion = $solucion["idSolucion"];
                             }
                         }
-
-                        // Si no tiene solución y es un alta (no hay problema), lo habilita. Si es editable, lo invierte, y lo mismo si no es editable.
-                        $deshabilitado = (!$tieneSolucion && $problema != null) || !$editable;
-
-                        echo '<label for="opc' . $opcion . '" class="letra">' . $opcion . '</label>';
-
-                        // Saber el id de las soluciones mostradas
-                        echo '<input type="hidden" name="idSoluciones[' . $opcion . ']" value="' . ($idSolucion ?? '') . '">';
-                        
-                        // Asignar opción a la pregunta con sus respectivas soluciones
-                        echo '<input type="text" id="opc' . $opcion . '" name="opciones[' . $opcion . ']" value="' . $texto . '" ' . ($editable ? "" : "disabled") . '>';
-                        echo '<br>';
                     }
+
+                    echo '<label for="opc' . $opcion . '" class="letra">' . $opcion . '</label>';
+                    echo '<input type="hidden" name="idSoluciones[' . $opcion . ']" value="' . $idSolucion . '">';
+                    echo '<input type="text" id="opc' . $opcion . '" name="opciones[' . $opcion . ']" value="' . $texto . '" ' . $deshabilitado . '>';
+                    echo '<br>';
+                }
                 ?>
 
                 <div id="ctn-botones-preguntas">
-                    <input type="submit" value="Guardar cambios" <?php echo $editable ? "" : "disabled"; ?>>
+                    <input type="submit" value="Guardar cambios" <?php echo $deshabilitado; ?>>
                     <a href="index.php?controlador=cProblemas&metodo=listar" id="cancelar">Cancelar</a>
-                    <a href="?controlador=cProblemas&metodo=mostrarEliminarProblema&id=<?php echo $problema["idProblema"] ?? ""; ?>" id="eliminar" <?php echo $problema === null ? 'style="pointer-events:none; opacity:0.5;"' : ""; ?>>Eliminar</a>                </div>
-                </div>    
+                    <a href="?controlador=cProblemas&metodo=mostrarEliminarProblema&id=<?php echo $idProblema; ?>" id="eliminar" <?php echo $estiloEliminar; ?>>Eliminar</a>
+                </div>
             </form>
         </section>
     </main>

@@ -1,14 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&family=Pixelify+Sans:wght@400..700&display=swap');
 
-
-/* ESTILOS GENERALES */
+/* Estilos generales */
 
 html {
-    width: 100.0%;
+    width: 100%;
 }
 
 body {
-    width: 100.0%;
+    width: 100%;
     background-image: url("../img/fondo.gif");
     background-size: cover;
     background-repeat: no-repeat;
@@ -37,7 +36,7 @@ h1 {
 }
 
 main div {
-    width: 59.3031875463306152705707931801334321719792%;
+    width: 59.30318754633061%;
     margin: 0 auto;
 }
 
@@ -46,7 +45,7 @@ main {
 }
 
 aside {
-    width: 40.0%;
+    width: 40%;
     background-color: mediumaquamarine;
     padding: 1.25rem;
     margin: 0 auto;
@@ -71,5 +70,3 @@ aside {
 a {
     -webkit-user-drag: none;
 }
-
-

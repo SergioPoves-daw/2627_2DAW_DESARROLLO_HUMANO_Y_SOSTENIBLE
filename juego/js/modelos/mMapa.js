@@ -1,26 +1,23 @@
-class mMapa
-{
-    constructor()
-    {
-        // ZOOM
+class mMapa {
+    constructor() {
         this.zoom = 1;
         this.zoomObjetivo = 1;
         this.zoomMinimo = 1;
         this.zoomMaximo = 4;
         this.suavidad = 0.18;
         this.sensibilidad = 0.0015;
-        // POSICION ACTUAL
+
         this.x = 0;
         this.y = 0;
-        // POSICION OBJETIVO
+
         this.objetivoX = 0;
         this.objetivoY = 0;
-        // DIMENSIONES
+
         this.anchoContenedor = 0;
         this.altoContenedor = 0;
         this.anchoMapa = 0;
         this.altoMapa = 0;
-        // REGIONES
+        // Posiciones de los marcadores en porcentajes del mapa.
         this.regiones = [
             { id: 1, nombre: "América del Norte", x: 16, y: 29 },
             { id: 2, nombre: "América Central", x: 23, y: 51 },
@@ -47,16 +44,17 @@ class mMapa
             { id: 19, nombre: "Oceanía", x: 88, y: 80 }
         ];
     }
-    obtenerRegiones()
-    {
+
+    obtenerRegiones() {
         return this.regiones;
     }
-    configurarDimensiones(ancho, alto, anchoMapa, altoMapa)
-    {
+
+    // Ajustamos el mapa sin cambiar sus proporciones.
+    configurarDimensiones(ancho, alto, anchoMapa, altoMapa) {
         this.anchoContenedor = ancho;
         this.altoContenedor = alto;
-        // Mantener las proporciones originales del mapa
-        let escala = Math.min(ancho / anchoMapa,alto / altoMapa);
+
+        const escala = Math.min(ancho / anchoMapa, alto / altoMapa);
         this.anchoMapa = anchoMapa * escala;
         this.altoMapa = altoMapa * escala;
         this.zoom = 1;
@@ -66,58 +64,53 @@ class mMapa
         this.y = (alto - this.altoMapa) / 2;
         this.objetivoX = this.x;
         this.objetivoY = this.y;
-        return {ancho: this.anchoMapa,alto: this.altoMapa};
+        return {ancho: this.anchoMapa, alto: this.altoMapa};
     }
-    cambiarZoom(delta, ratonX, ratonY)
-    {
-        let zoomAnterior = this.zoomObjetivo;
+
+    // Limitamos el aumento y mantenemos fijo el punto elegido.
+    cambiarZoom(delta, ratonX, ratonY) {
+        const zoomAnterior = this.zoomObjetivo;
         this.zoomObjetivo *= Math.exp(-delta * this.sensibilidad);
-        this.zoomObjetivo = Math.max(this.zoomMinimo,Math.min(this.zoomMaximo, this.zoomObjetivo));
-        let proporcion =this.zoomObjetivo / zoomAnterior;
-        // Zoom centrado en el raton
-        this.objetivoX = ratonX -(ratonX - this.objetivoX) * proporcion;
-        this.objetivoY = ratonY -(ratonY - this.objetivoY) * proporcion;
+        this.zoomObjetivo = Math.max(this.zoomMinimo, Math.min(this.zoomMaximo, this.zoomObjetivo));
+        const proporcion = this.zoomObjetivo / zoomAnterior;
+
+        this.objetivoX = ratonX - (ratonX - this.objetivoX) * proporcion;
+        this.objetivoY = ratonY - (ratonY - this.objetivoY) * proporcion;
         this.limitarMovimiento();
     }
 
-
-    moverMapa(deltaX, deltaY)
-    {
+    moverMapa(deltaX, deltaY) {
         this.objetivoX += deltaX;
         this.objetivoY += deltaY;
         this.limitarMovimiento();
     }
-    limitarMovimiento()
-    {
-        let ancho = this.anchoMapa * this.zoomObjetivo;
-        let alto = this.altoMapa * this.zoomObjetivo;
-        // Limitar eje horizontal
-        if (ancho <= this.anchoContenedor)
-        {
-            this.objetivoX =(this.anchoContenedor - ancho) / 2;
-        }
-        else
-        {
-            let minimoX = this.anchoContenedor - ancho;
 
-            this.objetivoX = Math.max(minimoX,Math.min(0, this.objetivoX));
+    // Centramos el mapa si cabe o frenamos el desplazamiento al llegar al borde.
+    limitarMovimiento() {
+        const ancho = this.anchoMapa * this.zoomObjetivo;
+        const alto = this.altoMapa * this.zoomObjetivo;
+        // Limitar eje horizontal
+        if (ancho <= this.anchoContenedor) {
+            this.objetivoX = (this.anchoContenedor - ancho) / 2;
+        } else {
+            const minimoX = this.anchoContenedor - ancho;
+
+            this.objetivoX = Math.max(minimoX, Math.min(0, this.objetivoX));
         }
         // Limitar eje vertical
-        if (alto <= this.altoContenedor)
-        {
-            this.objetivoY =(this.altoContenedor - alto) / 2;
-        }
-        else
-        {
-            let minimoY = this.altoContenedor - alto;
-            this.objetivoY = Math.max(minimoY,Math.min(0, this.objetivoY));
+        if (alto <= this.altoContenedor) {
+            this.objetivoY = (this.altoContenedor - alto) / 2;
+        } else {
+            const minimoY = this.altoContenedor - alto;
+            this.objetivoY = Math.max(minimoY, Math.min(0, this.objetivoY));
         }
     }
-    actualizarMovimiento()
-    {
-        this.zoom +=(this.zoomObjetivo - this.zoom) * this.suavidad;
-        this.x +=(this.objetivoX - this.x) * this.suavidad;
-        this.y +=(this.objetivoY - this.y) * this.suavidad;
-        return {zoom: this.zoom,x: this.x,y: this.y};
+
+    // Recorremos una parte de la distancia pendiente para suavizar el movimiento.
+    actualizarMovimiento() {
+        this.zoom += (this.zoomObjetivo - this.zoom) * this.suavidad;
+        this.x += (this.objetivoX - this.x) * this.suavidad;
+        this.y += (this.objetivoY - this.y) * this.suavidad;
+        return {zoom: this.zoom, x: this.x, y: this.y};
     }
 }

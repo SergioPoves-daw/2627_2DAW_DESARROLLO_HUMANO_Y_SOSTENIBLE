@@ -39,9 +39,7 @@
         </div>
     </section>
 
-
     <header id="cabeceraMapa">
-
         <div id="casa" class="casa">
             <a href="index.php">
                 <img src="img/casa.png" alt="Casa">
@@ -70,38 +68,27 @@
     <p id="mensajePantallaCompleta" class="mensajePantalla" role="status" hidden></p>
 
     <main id="contenedorMapa">
-
-        <!-- MAPA INTERACTIVO -->
-
+        <!-- Mapa interactivo -->
         <div class="mapa" id="mapaZoom">
-
             <img src="img/mapa.png" id="imagenMapa" alt="Mapa" draggable="false">
 
             <div id="botonesRegiones"></div>
-
         </div>
 
-        <!-- TARJETA DE INFORMACIÓN -->
-
+        <!-- Tarjeta de información -->
         <div id="tarjetaInfo" class="tarjetaMapa tarjetaIzquierda">
-
             <h2 class="tituloTarjeta" id="tituloInfo"></h2>
 
             <div class="lineaTarjeta"></div>
-
             <div class="contenidoInfo" id="contenidoInfo"></div>
-
             <div class="banderas" id="banderasInfo" role="group" aria-label="Banderas de la región" hidden></div>
-
         </div>
-        <!-- TARJETA DE PREGUNTAS -->
+        <!-- Tarjeta de preguntas -->
         <div id="tarjetaPregunta" class="tarjetaMapa tarjetaDerecha">
-
             <button type="button" id="cerrarTarjetas">Cerrar</button>
             <h2 class="tituloTarjeta" id="tituloPregunta"></h2>
 
             <div class="lineaTarjeta"></div>
-
             <p id="resultadoRespuesta" role="status"></p>
             <p id="progresoPreguntas"></p>
             <p class="enunciadoPregunta" id="enunciadoPregunta"></p>
@@ -111,9 +98,8 @@
                 <summary>Respuestas anteriores</summary>
                 <ol id="listaRespuestasAnteriores"></ol>
             </details>
-
         </div>
-        <!-- TARJETA DE ESTADÍSTICAS -->
+        <!-- Tarjeta de estadísticas -->
         <aside id="tarjetaEstadisticas" aria-hidden="true">
             <h2 class="tituloTarjeta">Estadísticas</h2>
             <div class="lineaTarjeta"></div>
@@ -123,7 +109,6 @@
             </section>
             <div id="listaEstadisticas" aria-live="polite"></div>
         </aside>
-
     </main>
 
     <div id="zoomTactil" role="group" aria-label="Zoom del mapa">
@@ -131,7 +116,7 @@
         <button type="button" data-zoom="120" aria-label="Alejar el mapa">−</button>
     </div>
 
-    <!-- INFORME REGIONAL. La vista rellena el diálogo y pide la imagen al abrirlo. -->
+    <!-- La vista rellena el diálogo y pide la imagen al abrirlo. -->
     <dialog id="informeRegion" aria-labelledby="nombreInforme">
         <article>
             <p class="etiquetaInforme">Resultado de la simulación</p>
@@ -153,7 +138,6 @@
             </form>
         </article>
     </dialog>
-
 
     <button id="verResultadoFinal" type="button" aria-haspopup="dialog" hidden>Ver resultado final</button>
 
@@ -191,22 +175,20 @@
         <div id="avisoPuntos" role="status" aria-atomic="true"></div>
     </div>
 
-    <!-- MODELO -->
+    <!-- Modelo -->
     <script src="js/modelos/mMapa.js"></script>
-    <!-- VISTA -->
+    <!-- Vista -->
     <script src="js/vistas/vMapa.js"></script>
-    <!-- INFORME REGIONAL. Carga la vista antes de que el controlador del mapa la cree. -->
     <script src="js/vistas/vInformeRegion.js"></script>
     <script src="js/vistas/vResultadoFinal.js"></script>
-    <!-- CONTROLADOR -->
+    <!-- Controlador -->
     <script src="js/audio/musica.js"></script>
     <script src="js/audio/efectos.js"></script>
     <script src="js/controladores/cMapa.js"></script>
-    <!-- INICIAR APLICACIÓN -->
+    <!-- Iniciar aplicación -->
     <script src="js/appMapa.js"></script>
     <script type="module" src="js/controladores/cLecturaPregunta.js"></script>
 
     <script src="js/pantallaCompleta.js"></script>
-
 </body>
 </html>

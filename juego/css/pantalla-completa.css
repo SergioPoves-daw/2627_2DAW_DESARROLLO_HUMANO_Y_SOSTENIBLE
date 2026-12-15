@@ -1,3 +1,5 @@
+/* Botón y avisos de pantalla completa */
+
 [data-pantalla-completa],
 .mensajePantalla {
     display: none;

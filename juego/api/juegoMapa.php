@@ -3,7 +3,6 @@
 require_once __DIR__ . '/../../administracion/config/conexionDB.php';
 require_once __DIR__ . '/../../administracion/modelos/mPartidas.php';
 
-// INFORME REGIONAL. Carga el generador que combina el historial con el catálogo JSON.
 require_once __DIR__ . '/informeRegion.php';
 
 require_once __DIR__ . '/../../administracion/config/sesion.php';
@@ -12,31 +11,38 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 const PROBLEMAS_POR_REGION = 4;
-// INFORME REGIONAL. La sesión incluye el bienestar de entrada y el resultado guardado.
+// Las partidas guardadas deben tener la misma estructura que esta versión.
 const VERSION_JUEGO_MAPA = 4;
 
+// Devolvemos el código HTTP y terminamos la petición con una única respuesta JSON.
 function enviar($datos, $codigo = 200)
 {
     http_response_code($codigo);
     echo json_encode($datos, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     exit;
 }
-if (!isset($_SESSION["idJugador"])) 
-{
-    enviar(["error" => "Debes iniciar sesión."], 401);
-}
-function enviarJuego(array $juego)
+
+// Solo enviamos al navegador los datos que puede consultar el jugador.
+function enviarJuego($juego)
 {
     unset($juego['efectos'], $juego['fronteras'], $juego['version']);
 
-    $banderas = json_decode(file_get_contents(__DIR__ . '/banderas-regiones.json'), true, 512, JSON_THROW_ON_ERROR);
+    $archivo = __DIR__ . '/banderas-regiones.json';
+    $json = file_get_contents($archivo);
+    $banderas = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
     foreach ($juego['regiones'] as $id => $region) {
-        $juego['regiones'][$id]['banderas'] = $banderas[$id] ?? [];
+        $lista = [];
+        if (isset($banderas[$id])) {
+            $lista = $banderas[$id];
+        }
+        $juego['regiones'][$id]['banderas'] = $lista;
     }
 
     enviar($juego);
 }
-function guardarJuego(array $juego)
+
+// Actualizamos la sesión después de guardar la partida en la base de datos.
+function guardarJuego($juego)
 {
     if (!isset($juego["idPartida"])) {
         enviar(["error" => "No hay ninguna partida seleccionada."], 409);
@@ -55,16 +61,21 @@ function guardarJuego(array $juego)
 
     $_SESSION["juegoMapa"] = $juego;
 }
+
+// Sorteamos los problemas de cada región y guardamos sus posibles consecuencias.
 function crearJuego()
 {
-    $bd = (new Conexion())->conectar();
+    $conexion = new Conexion();
+    $bd = $conexion->conectar();
     $regiones = [];
     $preguntas = [];
     $catalogo = [];
     $efectos = [];
 
     $filas = $bd->query(
-        'SELECT idRegion, nombre, contexto, bienestar_inicial FROM REGIONES ORDER BY idRegion'
+        'SELECT idRegion, nombre, contexto, bienestar_inicial
+         FROM REGIONES
+         ORDER BY idRegion'
     );
     foreach ($filas as $fila) {
         $fila['bienestar_actual'] = (float) $fila['bienestar_inicial'];
@@ -74,10 +85,11 @@ function crearJuego()
     }
 
     $opciones = $bd->query(
-        'SELECT p.idRegion, p.idProblema, p.enunciado, s.idSolucion, s.opcion, s.texto
-         FROM PROBLEMAS p
-         JOIN SOLUCIONES s ON s.idProblema = p.idProblema
-         ORDER BY p.idProblema, s.opcion'
+        'SELECT PROBLEMAS.idRegion, PROBLEMAS.idProblema, PROBLEMAS.enunciado,
+                SOLUCIONES.idSolucion, SOLUCIONES.opcion, SOLUCIONES.texto
+         FROM PROBLEMAS
+         JOIN SOLUCIONES ON SOLUCIONES.idProblema = PROBLEMAS.idProblema
+         ORDER BY PROBLEMAS.idProblema, SOLUCIONES.opcion'
     );
     foreach ($opciones as $fila) {
         $region = $fila['idRegion'];
@@ -92,7 +104,10 @@ function crearJuego()
     }
 
     foreach ($regiones as $idRegion => $region) {
-        $problemas = array_values($catalogo[$idRegion] ?? []);
+        $problemas = [];
+        if (isset($catalogo[$idRegion])) {
+            $problemas = array_values($catalogo[$idRegion]);
+        }
         if (count($problemas) < PROBLEMAS_POR_REGION) {
             enviar(['error' => $region['nombre'] . ' necesita al menos cuatro problemas con respuestas.'], 422);
         }
@@ -108,7 +123,8 @@ function crearJuego()
 
     // Conservar los efectos del mismo catálogo del que salieron las preguntas.
     $consecuencias = $bd->query(
-        'SELECT idSolucion, idRegion, puntos_min, puntos_max FROM SOLUCIONES_CONSECUENCIAS'
+        'SELECT idSolucion, idRegion, puntos_min, puntos_max
+         FROM SOLUCIONES_CONSECUENCIAS'
     );
     foreach ($consecuencias as $fila) {
         if (isset($efectos[$fila['idSolucion']], $regiones[$fila['idRegion']])) {
@@ -116,12 +132,13 @@ function crearJuego()
         }
     }
 
+    // Podemos recorrer cada frontera en los dos sentidos.
     $fronteras = [];
     foreach ($bd->query('SELECT idRegion1, idRegion2 FROM FRONTERAS') as $fila) {
-        $a = (int) $fila['idRegion1'];
-        $b = (int) $fila['idRegion2'];
-        $fronteras[$a][] = $b;
-        $fronteras[$b][] = $a;
+        $primeraRegion = (int) $fila['idRegion1'];
+        $segundaRegion = (int) $fila['idRegion2'];
+        $fronteras[$primeraRegion][] = $segundaRegion;
+        $fronteras[$segundaRegion][] = $primeraRegion;
     }
 
     return [
@@ -137,10 +154,15 @@ function crearJuego()
     ];
 }
 
-function marcarVecinas(array &$juego, int $idRegion): bool
+// Marcamos como posibles destinos las vecinas que aún no se han completado.
+function marcarVecinas(&$juego, $idRegion)
 {
     $hayVecinas = false;
-    foreach ($juego['fronteras'][$idRegion] ?? [] as $vecina) {
+    if (!isset($juego['fronteras'][$idRegion])) {
+        return false;
+    }
+
+    foreach ($juego['fronteras'][$idRegion] as $vecina) {
         if ($juego['regiones'][$vecina]['estado'] !== 'completada') {
             $juego['regiones'][$vecina]['estado'] = 'desbloqueable';
             $hayVecinas = true;
@@ -149,7 +171,8 @@ function marcarVecinas(array &$juego, int $idRegion): bool
     return $hayVecinas;
 }
 
-function abrirSiguienteFrontera(array &$juego, int $idRegion): void
+// Primero probamos las fronteras de la última región que se ha completado.
+function abrirSiguienteFrontera(&$juego, $idRegion)
 {
     if (marcarVecinas($juego, $idRegion)) {
         return;
@@ -164,94 +187,51 @@ function abrirSiguienteFrontera(array &$juego, int $idRegion): void
     }
     if (!$hayOpciones) {
         // Si el catálogo contiene zonas desconectadas, permitir llegar a ellas.
-        foreach ($juego['regiones'] as &$region) {
+        foreach ($juego['regiones'] as $id => $region) {
             if ($region['estado'] === 'bloqueada') {
-                $region['estado'] = 'desbloqueable';
+                $juego['regiones'][$id]['estado'] = 'desbloqueable';
             }
         }
-        unset($region);
     }
 }
 
-try {
-    $metodo = $_SERVER['REQUEST_METHOD'];
-    $juego = $_SESSION['juegoMapa'] ?? null;
-
-    if ($metodo === 'GET') {
-        if (!isset($juego["idPartida"]) ||($juego["version"] ?? null) !== VERSION_JUEGO_MAPA) 
-        {
-            enviar(["error" => "No hay ninguna partida seleccionada."], 404);
-        }
-
+// Mantenemos las regiones terminadas y bloqueamos las demás mientras se juega.
+function elegirRegion($juego, $idRegion)
+{
+    if ($juego['regionActiva'] === $idRegion) {
         enviarJuego($juego);
     }
 
-    if ($metodo !== 'POST') {
-        header('Allow: GET, POST');
-        enviar(['error' => 'Método no permitido.'], 405);
+    $estado = $juego['regiones'][$idRegion]['estado'];
+    $elegible = $estado === 'desbloqueada' || $estado === 'desbloqueable';
+    if ($juego['regionActiva'] !== null || !$elegible) {
+        enviar(['error' => 'Esta región no se puede elegir ahora.'], 409);
     }
 
-    // La cabecera personalizada distingue el inicio del juego de un envío de formulario externo.
-    if (($_SERVER['HTTP_X_JUEGO_ACCION'] ?? '') === 'nueva') 
-    {
-        $idUsuario = $_SESSION["idJugador"];
-
-        $modelo = new mPartidas();
-
-        $juego = crearJuego();
-
-        $idPartida = $modelo->crearPartida($idUsuario, $juego);
-
-        if ($idPartida === false) {
-            enviar([
-                "error" => "Ya tienes cuatro partidas guardadas. Debes eliminar una para empezar otra."
-            ], 409);
+    foreach ($juego['regiones'] as $id => $region) {
+        if ($region['estado'] === 'completada') {
+            continue;
         }
 
-        $juego["idPartida"] = $idPartida;
-
-        $_SESSION["juegoMapa"] = $juego;
-
-        enviarJuego($juego);
-    }
-
-    if (($juego['version'] ?? null) !== VERSION_JUEGO_MAPA ||
-        !hash_equals($juego['token'], $_SERVER['HTTP_X_JUEGO_TOKEN'] ?? '')) {
-        enviar(['error' => 'La partida ha cambiado. Recarga el mapa.'], 403);
-    }
-
-    $idRegion = filter_input(INPUT_POST, 'idRegion', FILTER_VALIDATE_INT);
-    if (!isset($juego['regiones'][$idRegion])) {
-        enviar(['error' => 'Región no encontrada.'], 404);
-    }
-
-    if (($_SERVER['HTTP_X_JUEGO_ACCION'] ?? '') === 'elegir') {
-        if ($juego['regionActiva'] === $idRegion) {
-            enviarJuego($juego);
+        if ((int) $id === $idRegion) {
+            $juego['regiones'][$id]['estado'] = 'desbloqueada';
+        } else {
+            $juego['regiones'][$id]['estado'] = 'bloqueada';
         }
-
-        $estado = $juego['regiones'][$idRegion]['estado'];
-        $elegible = $estado === 'desbloqueada' || $estado === 'desbloqueable';
-        if ($juego['regionActiva'] !== null || !$elegible) {
-            enviar(['error' => 'Esta región no se puede elegir ahora.'], 409);
-        }
-
-        foreach ($juego['regiones'] as $id => &$region) {
-            if ($region['estado'] !== 'completada') {
-                $region['estado'] = (int) $id === $idRegion ? 'desbloqueada' : 'bloqueada';
-            }
-        }
-        unset($region);
-
-        $juego['regionActiva'] = $idRegion;
-
-        // INFORME REGIONAL. Captura el bienestar al elegir la región, incluidos los efectos previos de sus vecinas.
-        $juego['regiones'][$idRegion]['bienestar_al_empezar'] =
-            $juego['regiones'][$idRegion]['bienestar_actual'];
-        guardarJuego($juego);
-        enviarJuego($juego);
     }
 
+    $juego['regionActiva'] = $idRegion;
+
+    // Captura el bienestar al elegir la región, incluidos los efectos previos de sus vecinas.
+    $juego['regiones'][$idRegion]['bienestar_al_empezar'] =
+        $juego['regiones'][$idRegion]['bienestar_actual'];
+    return $juego;
+}
+
+// Validamos la respuesta, aplicamos sus efectos y actualizamos el progreso.
+function responderPregunta($juego, $idRegion)
+{
+    // Solo aceptamos una opción de la pregunta actual.
     $idProblema = filter_input(INPUT_POST, 'idProblema', FILTER_VALIDATE_INT);
     $idSolucion = filter_input(INPUT_POST, 'idSolucion', FILTER_VALIDATE_INT);
 
@@ -265,18 +245,32 @@ try {
     }
 
     $indice = $juego['regiones'][$idRegion]['respondidos'];
-    $pregunta = $juego['preguntas'][$idRegion][$indice] ?? null;
-    if (!$pregunta || $pregunta['idProblema'] !== $idProblema ||
-        !in_array($idSolucion, array_column($pregunta['opciones'], 'idSolucion'), true)) {
+    $opcionValida = false;
+    if (isset($juego['preguntas'][$idRegion][$indice])) {
+        $pregunta = $juego['preguntas'][$idRegion][$indice];
+        if ($pregunta['idProblema'] === $idProblema) {
+            $soluciones = array_column($pregunta['opciones'], 'idSolucion');
+            $opcionValida = in_array($idSolucion, $soluciones, true);
+        }
+    }
+
+    if (!$opcionValida) {
         enviar(['error' => 'La opción no pertenece al problema actual de la región.'], 422);
     }
 
+    // Los puntos que mostramos son los aplicados tras limitar el bienestar entre 0 y 100.
     $cambios = [];
     foreach ($juego['efectos'][$idSolucion] as $efecto) {
         $destino = $efecto['idRegion'];
         $antes = $juego['regiones'][$destino]['bienestar_actual'];
         $puntos = random_int((int) $efecto['puntos_min'], (int) $efecto['puntos_max']);
-        $despues = round(max(0, min(100, $antes + $puntos)), 2);
+        $despues = $antes + $puntos;
+        if ($despues > 100) {
+            $despues = 100;
+        } elseif ($despues < 0) {
+            $despues = 0;
+        }
+        $despues = round($despues, 2);
         $juego['regiones'][$destino]['bienestar_actual'] = $despues;
         $cambios[] = [
             'nombre' => $juego['regiones'][$destino]['nombre'],
@@ -292,11 +286,85 @@ try {
     if ($indice + 1 === PROBLEMAS_POR_REGION) {
         $juego['regiones'][$idRegion]['estado'] = 'completada';
 
-        // INFORME REGIONAL. Guarda el resultado de la cuarta respuesta antes de que otras decisiones cambien el bienestar.
+        // Guarda el resultado de la cuarta respuesta antes de que otras decisiones cambien el bienestar.
         $juego['regiones'][$idRegion]['informe'] = crearInformeRegion($juego, $idRegion);
         $juego['regionActiva'] = null;
         $juego['ultimaRegion'] = $idRegion;
         abrirSiguienteFrontera($juego, $idRegion);
+    }
+
+    return $juego;
+}
+
+// A partir de aquí atendemos la petición del navegador.
+if (!isset($_SESSION["idJugador"])) {
+    enviar(["error" => "Debes iniciar sesión."], 401);
+}
+
+try {
+    $metodo = $_SERVER['REQUEST_METHOD'];
+    $juego = null;
+    if (isset($_SESSION['juegoMapa'])) {
+        $juego = $_SESSION['juegoMapa'];
+    }
+
+    $versionValida = isset($juego['version']) && $juego['version'] === VERSION_JUEGO_MAPA;
+    if ($metodo === 'GET') {
+        if (!isset($juego["idPartida"]) || !$versionValida) {
+            enviar(["error" => "No hay ninguna partida seleccionada."], 404);
+        }
+
+        enviarJuego($juego);
+    }
+
+    if ($metodo !== 'POST') {
+        header('Allow: GET, POST');
+        enviar(['error' => 'Método no permitido.'], 405);
+    }
+
+    // La cabecera personalizada distingue el inicio del juego de un envío de formulario externo.
+    $accion = '';
+    if (isset($_SERVER['HTTP_X_JUEGO_ACCION'])) {
+        $accion = $_SERVER['HTTP_X_JUEGO_ACCION'];
+    }
+
+    if ($accion === 'nueva') {
+        $idUsuario = $_SESSION["idJugador"];
+        $modelo = new mPartidas();
+        $juego = crearJuego();
+        $idPartida = $modelo->crearPartida($idUsuario, $juego);
+
+        if ($idPartida === false) {
+            enviar([
+                "error" => "Ya tienes cuatro partidas guardadas. Debes eliminar una para empezar otra."
+            ], 409);
+        }
+
+        $juego["idPartida"] = $idPartida;
+
+        $_SESSION["juegoMapa"] = $juego;
+
+        enviarJuego($juego);
+    }
+
+    // Una pestaña antigua no debe poder modificar la partida nueva.
+    $token = '';
+    if (isset($_SERVER['HTTP_X_JUEGO_TOKEN'])) {
+        $token = $_SERVER['HTTP_X_JUEGO_TOKEN'];
+    }
+    if (!$versionValida || !hash_equals($juego['token'], $token)) {
+        enviar(['error' => 'La partida ha cambiado. Recarga el mapa.'], 403);
+    }
+
+    $idRegion = filter_input(INPUT_POST, 'idRegion', FILTER_VALIDATE_INT);
+    if (!isset($juego['regiones'][$idRegion])) {
+        enviar(['error' => 'Región no encontrada.'], 404);
+    }
+
+    if ($accion === 'elegir') {
+        $juego = elegirRegion($juego, $idRegion);
+    } else {
+        $juego = responderPregunta($juego, $idRegion);
     }
 
     guardarJuego($juego);

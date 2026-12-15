@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -25,23 +25,25 @@
                 <th>Rol</th>
                 <th>Acción</th>
             </tr>
-            <?php
-                foreach ($datos as $usuario) {
-                    if ($usuario["es_admin"] == 0) $rol = "Usuario";
-                    else if ($usuario["es_admin"] == 1) $rol = "Administrador";
-
-                    echo '<tr>';
-                        echo '<td>' . $usuario["nombre_usuario"] . '</td>';
-                        echo '<td>' .  $rol . '</td>';
-                        echo '<td>';
-                            echo '<div class="acciones">';
-                                echo '<a href="index.php?controlador=cUsuario&metodo=obtenerMod&id=' . $usuario["idUsuario"] . '">M</a>';
-                                echo '<a href="index.php?controlador=cUsuario&metodo=obtenerDel&id=' . $usuario["idUsuario"] . '">E</a>';
-                            echo '</div>';
-                        echo '</td>';
-                    echo '</tr>';
+            <?php foreach ($datos as $usuario) { ?>
+                <?php
+                $rol = "Usuario";
+                if ($usuario["es_admin"] == 1) {
+                    $rol = "Administrador";
                 }
-            ?>
+                ?>
+                <tr>
+                    <td><?php echo $usuario["nombre_usuario"]; ?></td>
+                    <td><?php echo $rol; ?></td>
+                    <td>
+                        <div class="acciones">
+                            <a href="index.php?controlador=cUsuario&metodo=obtenerMod&id=<?php echo $usuario["idUsuario"]; ?>">M</a>
+                            <a href="index.php?controlador=cUsuario&metodo=obtenerDel&id=<?php echo $usuario["idUsuario"]; ?>">E</a>
+                        </div>
+                    </td>
+                </tr>
+            <?php } ?>
+        </table>
     </main>
 </body>
 

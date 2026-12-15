@@ -12,12 +12,14 @@ class cRanking
         $this->modelo = new mRanking();
     }
 
+    // Mostramos las partidas en orden de clasificación.
     public function listar()
     {
         $this->vista = "vRanking.php";
         return $this->modelo->listar();
     }
 
+    // Quitamos la puntuación y volvemos al ranking.
     public function borrar()
     {
         $this->modelo->borrar($_POST['idPartida']);

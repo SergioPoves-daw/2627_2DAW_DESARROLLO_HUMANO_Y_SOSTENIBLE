@@ -1,5 +1,6 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8">
     <link rel="icon" type="image/png" href="../juego/img/logo.png">
@@ -9,6 +10,7 @@
     <link rel="stylesheet" href="css/gestion.css">
     <link rel="stylesheet" href="css/soluciones.css">
 </head>
+
 <body>
 <h1>Opciones de ranking</h1>
 <a href="index.php" class="volver">Volver</a>
