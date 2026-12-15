@@ -5,7 +5,10 @@ window.musica = (() => {
         menu: "Impacto Global - Horizonte común (menú).wav",
         verde: "Impacto Global - El mapa florece (mapa verde).wav",
         naranja: "Impacto Global - Equilibrio incierto (mapa naranja).wav",
-        rojo: "Impacto Global - Punto crítico (mapa rojo).wav"
+        rojo: "Impacto Global - Punto crítico (mapa rojo).wav",
+        cierreVerde: "Impacto Global - Cierre verde.opus",
+        cierreNaranja: "Impacto Global - Cierre naranja.opus",
+        cierreRojo: "Impacto Global - Cierre rojo.opus"
     };
 
     const claveVolumen = "impactoGlobal.volumenMusica";
@@ -17,6 +20,8 @@ window.musica = (() => {
     audio.preload = "auto";
 
     let pistaActual = null;
+    let esperaInicio = null;
+    let regresoAlMapa = null;
 
     function leerVolumen(clave, predeterminado) {
         try {
@@ -47,7 +52,7 @@ window.musica = (() => {
     }
 
     function intentarReproducir() {
-        if (pistaActual !== null && audio.paused && estaActivada()) {
+        if (pistaActual !== null && esperaInicio === null && audio.paused && estaActivada()) {
             audio.play().catch(() => {
                 // Si el navegador bloquea el inicio, se reintenta al pulsar.
             });
@@ -91,13 +96,24 @@ window.musica = (() => {
 
     document.addEventListener("click", intentarReproducir);
 
-    function reproducir(pista) {
+    function reproducir(pista, espera = 0, posicion = 0) {
         if (!Object.hasOwn(pistas, pista)) return;
 
         if (pistaActual !== pista) {
+            clearTimeout(esperaInicio);
+            esperaInicio = null;
+            audio.pause();
             pistaActual = pista;
             audio.src = new URL(pistas[pista], carpeta).href;
             if (pista === "menu") restaurarPosicionMenu();
+            else if (posicion > 0) audio.currentTime = posicion;
+
+            if (espera > 0) {
+                esperaInicio = setTimeout(() => {
+                    esperaInicio = null;
+                    intentarReproducir();
+                }, espera);
+            }
         }
 
         intentarReproducir();
@@ -132,6 +148,22 @@ window.musica = (() => {
             reproducir(
                 bienestar > 70 ? "verde" : bienestar >= 40 ? "naranja" : "rojo"
             );
+        },
+
+        reproducirFinal(color, espera) {
+            const finales = { verde: "cierreVerde", naranja: "cierreNaranja", rojo: "cierreRojo" };
+            if (!Object.hasOwn(finales, color)) return;
+
+            if (["verde", "naranja", "rojo"].includes(pistaActual)) {
+                regresoAlMapa = { pista: pistaActual, posicion: audio.currentTime };
+            }
+            reproducir(finales[color], espera);
+        },
+
+        volverAlMapa(color) {
+            const anterior = regresoAlMapa;
+            regresoAlMapa = null;
+            reproducir(anterior?.pista ?? color, 0, anterior?.posicion ?? 0);
         },
 
         obtenerVolumen: () => audio.volume,

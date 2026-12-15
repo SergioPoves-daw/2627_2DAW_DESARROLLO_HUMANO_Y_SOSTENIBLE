@@ -42,7 +42,11 @@
 
     .paginaMapa #cabeceraMapa {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        --ancho-controles: calc(2 * var(--tamano-boton) + .375rem);
+        grid-template-columns:
+            minmax(var(--ancho-controles), 1fr)
+            minmax(0, 20rem)
+            minmax(var(--ancho-controles), 1fr);
     }
 
     .paginaMapa #cabeceraMapa .casa {
