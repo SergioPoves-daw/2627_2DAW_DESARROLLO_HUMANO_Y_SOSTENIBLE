@@ -28,6 +28,8 @@ if (!isset($_SESSION["idJugador"])) {
     <link rel="stylesheet" href="css/audio.css">
     <link rel="stylesheet" href="css/guia-adaptable.css">
     <link rel="stylesheet" href="css/juego-tactil.css">
+    <link rel="stylesheet" href="css/pantalla-completa.css">
+    <link rel="preload" as="image" href="img/pantalla-completa-pulsado.png" media="(any-pointer: coarse)">
     <link rel="stylesheet" href="css/orientacion-juego.css">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Inicio</title>
@@ -54,11 +56,9 @@ if (!isset($_SESSION["idJugador"])) {
             </div>
 
             <div class="botonPrincipal">
-                <div class="botonPrincipal">
-                    <a href="continuar.html">
-                        <img src="img/continuar.png" alt="Continuar partida">
-                    </a>
-                </div>
+                <a href="continuar.html">
+                    <img src="img/continuar.png" alt="Continuar partida">
+                </a>
             </div>
 
             <div class="botonPrincipal">
@@ -130,6 +130,11 @@ if (!isset($_SESSION["idJugador"])) {
                 <a href="../administracion/index.php"><img src="img/opc_admin.png" alt="Administración"></a>
             </div>
 
+            <button type="button" class="botonSecundario botonPantallaMenu"
+                    data-pantalla-completa aria-label="Pantalla completa" aria-pressed="false">
+                <img src="img/pantalla-completa.png" alt="">
+            </button>
+
             <div class="botonSecundario">
                 <button type="button" id="interruptorMusica" class="botonAbrirAudio" role="switch" aria-label="Música"
                     aria-checked="false">
@@ -138,6 +143,8 @@ if (!isset($_SESSION["idJugador"])) {
             </div>
         </div>
     </footer>
+    <p id="mensajePantallaCompleta" class="mensajePantalla" role="status" hidden></p>
+
     <dialog id="opcionesAudio" aria-labelledby="tituloOpcionesAudio">
         <h2 id="tituloOpcionesAudio">Opciones de sonido</h2>
         <div class="ajusteAudio">
@@ -158,6 +165,8 @@ if (!isset($_SESSION["idJugador"])) {
     <script src="js/audio/musica.js"></script>
     <script src="js/audio/efectos.js"></script>
     <script src="js/audio/menu.js"></script>
+    <script src="js/pantallaCompleta.js"></script>
+
 </body>
 
 </html>

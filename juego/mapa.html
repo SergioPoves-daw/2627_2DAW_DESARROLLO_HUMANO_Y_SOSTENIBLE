@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="css/guia-adaptable.css">
     <link rel="stylesheet" href="css/juego-tactil.css">
     <link rel="stylesheet" href="css/resultado-final.css">
+    <link rel="stylesheet" href="css/pantalla-completa.css">
     <link rel="stylesheet" href="css/orientacion-juego.css">
 </head>
 
@@ -45,13 +46,20 @@
             <img id="imagenBienestarGlobal" src="img/bienestar_0.png" alt="Bienestar global">
         </div>
 
-        <div id="estadisticas" class="estadisticas">
-            <button id="btnEstadisticas" type="button" aria-label="Mostrar estadísticas">
-                <img src="img/estadisticas.png" alt="">
+        <div class="controlesMapaDerecha">
+            <div id="estadisticas" class="estadisticas">
+                <button id="btnEstadisticas" type="button" aria-label="Mostrar estadísticas">
+                    <img src="img/estadisticas.png" alt="">
+                </button>
+            </div>
+            <button type="button" id="pantallaCompletaMapa" data-pantalla-completa
+                    aria-label="Pantalla completa" aria-pressed="false">
+                <img src="img/icono-pantalla-completa.png" alt="">
             </button>
         </div>
-
     </header>
+
+    <p id="mensajePantallaCompleta" class="mensajePantalla" role="status" hidden></p>
 
     <main id="contenedorMapa">
 
@@ -189,6 +197,8 @@
     <!-- INICIAR APLICACIÓN -->
     <script src="js/appMapa.js"></script>
     <script type="module" src="js/controladores/cLecturaPregunta.js"></script>
+
+    <script src="js/pantallaCompleta.js"></script>
 
 </body>
 </html>
