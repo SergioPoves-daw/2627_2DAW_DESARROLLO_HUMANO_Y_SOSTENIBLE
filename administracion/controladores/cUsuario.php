@@ -140,7 +140,7 @@
 
                         $_SESSION["tokenJugador"] = bin2hex(random_bytes(32));
 
-                        header("Location: ../juego/index.html");
+                        header("Location: ../juego/index.php");
 
                         exit;
                     }
