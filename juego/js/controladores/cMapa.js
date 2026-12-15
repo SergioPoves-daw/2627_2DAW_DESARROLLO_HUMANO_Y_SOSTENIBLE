@@ -41,6 +41,21 @@ class cMapa {
     iniciarEventos() {
         // RUEDA DEL RATON
         this.vista.contenedor.addEventListener("wheel", this.gestionarZoom.bind(this), { passive: false });
+
+        document.getElementById("zoomTactil")?.addEventListener("click", evento => {
+            const boton = evento.target.closest("button[data-zoom]");
+            if (!boton) return;
+
+            evento.stopPropagation();
+            const { clientWidth, clientHeight } = this.vista.contenedor;
+            if (!clientWidth || !clientHeight) return;
+
+            this.modelo.cambiarZoom(
+                Number(boton.dataset.zoom),
+                clientWidth / 2,
+                clientHeight / 2
+            );
+        });
         // COMENZAR ARRASTRE
         this.vista.contenedor.addEventListener("pointerdown", this.iniciarArrastre.bind(this));
         // MOVER MAPA
@@ -61,6 +76,10 @@ class cMapa {
             this.regionAbierta = null;
             this.vista.ocultarTarjetas();
             this.vista.alternarEstadisticas();
+        });
+        document.getElementById("cerrarTarjetas").addEventListener("click", () => {
+            this.regionAbierta = null;
+            this.vista.ocultarTarjetas();
         });
         this.iniciarSonidoTarjetas();
     }

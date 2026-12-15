@@ -2,7 +2,7 @@
 <html lang="es">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <link rel="stylesheet" href="css/general.css">
         <link rel="stylesheet" href="css/formularios.css">
         <link rel="stylesheet" href="css/menu.css">
@@ -12,9 +12,19 @@
         <link rel="stylesheet" href="css/mapa-ajustes.css">
         <link rel="stylesheet" href="css/inicio.css">
         <link rel="stylesheet" href="css/guia-adaptable.css">
+        <link rel="stylesheet" href="css/juego-tactil.css">
+        <link rel="stylesheet" href="css/orientacion-juego.css">
         <title>Guía</title>
     </head>
     <body class="paginaGuia">
+        <section class="aviso-orientacion" aria-labelledby="titulo-orientacion">
+            <div class="aviso-orientacion__contenido">
+                <span class="aviso-orientacion__dispositivo" aria-hidden="true"></span>
+                <h1 id="titulo-orientacion">Gira el dispositivo para jugar</h1>
+                <p>Pon el móvil o la tableta en horizontal. Si la pantalla no gira, revisa el bloqueo de rotación.</p>
+            </div>
+        </section>
+
         <header>
             <h1>¿CÓMO JUGAR?</h1>
             <a href="index.html" class="volver">Volver</a>
@@ -61,5 +71,7 @@
                 </p>
             </section>
         </main>
+        <script src="js/audio/musica.js"></script>
+        <script>window.musica.reproducir("menu");</script>
     </body>
 </html>

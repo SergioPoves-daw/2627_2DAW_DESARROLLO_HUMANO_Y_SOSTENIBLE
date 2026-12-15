@@ -16,11 +16,21 @@
     <link rel="stylesheet" href="css/inicio.css">
     <link rel="stylesheet" href="css/audio.css">
     <link rel="stylesheet" href="css/guia-adaptable.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="css/juego-tactil.css">
+    <link rel="stylesheet" href="css/orientacion-juego.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Inicio</title>
 </head>
 
 <body class="paginaInicio">
+    <section class="aviso-orientacion" aria-labelledby="titulo-orientacion">
+        <div class="aviso-orientacion__contenido">
+            <span class="aviso-orientacion__dispositivo" aria-hidden="true"></span>
+            <h1 id="titulo-orientacion">Gira el dispositivo para jugar</h1>
+            <p>Pon el móvil o la tableta en horizontal. Si la pantalla no gira, revisa el bloqueo de rotación.</p>
+        </div>
+    </section>
+
     <header>
         <div id="titulo">
             <img src="img/titulo.png" alt="Título">

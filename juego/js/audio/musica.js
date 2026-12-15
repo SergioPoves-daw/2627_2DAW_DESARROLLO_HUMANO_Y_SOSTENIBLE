@@ -10,6 +10,7 @@ window.musica = (() => {
 
     const claveVolumen = "impactoGlobal.volumenMusica";
     const claveUltimoVolumen = "impactoGlobal.ultimoVolumenMusica";
+    const clavePosicionMenu = "impactoGlobal.posicionMusicaMenu";
     const audio = new Audio();
 
     audio.loop = true;
@@ -53,6 +54,41 @@ window.musica = (() => {
         }
     }
 
+    function restaurarPosicionMenu() {
+        try {
+            const valor = sessionStorage.getItem(clavePosicionMenu);
+            const posicion = Number(valor);
+            if (valor !== null && Number.isFinite(posicion) && posicion >= 0) {
+                audio.currentTime = Number.isFinite(audio.duration) && audio.duration > 0
+                    ? posicion % audio.duration
+                    : posicion;
+            }
+        } catch {
+            // Si no se puede recuperar la posición, la pista empieza desde el inicio.
+        }
+    }
+
+    window.addEventListener("pagehide", () => {
+        if (pistaActual !== "menu") return;
+        try {
+            sessionStorage.setItem(clavePosicionMenu, String(audio.currentTime));
+        } catch {
+            // La navegación sigue funcionando sin almacenamiento de sesión.
+        }
+    });
+
+    window.addEventListener("pageshow", evento => {
+        if (!evento.persisted || pistaActual !== "menu") return;
+        restaurarPosicionMenu();
+        audio.volume = leerVolumen(claveVolumen, audio.volume);
+        if (estaActivada()) {
+            ultimoVolumen = audio.volume;
+            intentarReproducir();
+        } else {
+            audio.pause();
+        }
+    });
+
     document.addEventListener("click", intentarReproducir);
 
     function reproducir(pista) {
@@ -61,6 +97,7 @@ window.musica = (() => {
         if (pistaActual !== pista) {
             pistaActual = pista;
             audio.src = new URL(pistas[pista], carpeta).href;
+            if (pista === "menu") restaurarPosicionMenu();
         }
 
         intentarReproducir();
