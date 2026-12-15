@@ -47,6 +47,14 @@ if (!isset($_SESSION["idJugador"])) {
         <div id="titulo">
             <img src="img/titulo.png" alt="Título">
         </div>
+        <form id="formCerrarSesion" method="post" action="../administracion/index.php?controlador=cUsuario&metodo=cerrarSesion">
+            <input type="hidden" name="tokenJugador" value="<?php echo $_SESSION["tokenJugador"]; ?>">
+
+            <button type="submit" id="botonCerrarSesion" aria-label="Cerrar sesión" title="Cerrar sesión">
+                <img class="cerrarNormal" src="img/cerrar_sesion.png" alt="Cerrar sesión">
+                <img class="cerrarPulsado" src="img/cerrar_sesion_pulsado.png" alt="">
+            </button>
+        </form>
     </header>
     <main id="inicioContenido">
         <div id="ctnBotonesPrincipales">
