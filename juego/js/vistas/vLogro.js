@@ -56,6 +56,7 @@ class vLogro {
     mostrar(logros) {
         this.colaLogros.push(...logros);
 
+        // Si no se está mostrando un logro y hay más, pasa al siguiente
         if (!this.mostrandoLogro) {
             this.mostrarSiguiente();
         }
@@ -85,15 +86,12 @@ class vLogro {
         // Mostrar la notificación.
         this.contenedor.classList.add("visible");
 
-        // Esperar antes de ocultarla.
+        // Esperar antes de ocultarla. Se muestra 3 segundos y se vuelve invisible
         this.temporizador = setTimeout(() => {
             this.contenedor.classList.remove("visible");
 
-            // Esperar a que termine la animación de salida.
-            setTimeout(() => {
-                this.mostrarSiguiente();
-            }, 500);
-
+            // Esperar a que termine la animación de salida y mostrar siguiente logro si hay.
+            setTimeout(() => {this.mostrarSiguiente();}, 500);
         }, 3000);
     }
 }

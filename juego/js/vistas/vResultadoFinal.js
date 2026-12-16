@@ -12,6 +12,7 @@ class vResultadoFinal {
 
         this.boton.addEventListener("click", this.mostrar.bind(this));
         this.dialogo.addEventListener("close", this.cerrar.bind(this));
+        this.logrosFinales = document.getElementById("logrosFinalesLista");
     }
 
     cerrar() {
@@ -23,7 +24,9 @@ class vResultadoFinal {
     }
 
     // Abrimos el resultado al completar todas las regiones y cerrar el informe pendiente.
-    actualizar(regiones, bienestar, token) {
+    actualizar(regiones, bienestar, token, logros = []) {
+        this.mostrarLogros(logros);
+        
         let terminada = regiones.length > 0;
         for (const region of regiones) {
             if (region.estado !== "completada") {
@@ -158,4 +161,40 @@ class vResultadoFinal {
         }
         this.particulas.replaceChildren(fragmento);
     }
+
+    // Mostrar todos los logros desbloqueados durante la partida
+    mostrarLogros(logros) {
+        this.logrosFinales.replaceChildren();
+
+        for (const logro of logros) {
+            const elemento = document.createElement("button");
+            elemento.type = "button";
+            elemento.className = "logroFinalIcono";
+
+            elemento.setAttribute(
+                "aria-label",
+                `${logro.nombre}: ${logro.descripcion}`
+            );
+
+            // Icono del logro.
+            const icono = document.createElement("span");
+            icono.textContent = logro.icono;
+
+            // Tooltip.
+            const tooltip = document.createElement("div");
+            tooltip.className = "logroFinalTooltip";
+
+            const titulo = document.createElement("strong");
+            titulo.textContent = logro.nombre;
+
+            const descripcion = document.createElement("p");
+            descripcion.textContent = logro.descripcion;
+
+            tooltip.append(titulo, descripcion);
+            elemento.append(icono, tooltip);
+
+            this.logrosFinales.append(elemento);
+        }
+    }
+
 }

@@ -2,7 +2,7 @@
   {
     "id": "primer_paso",
     "nombre": "Un pequeño comienzo",
-    "descripcion": "Completa tu primera región.",
+    "descripcion": "Comienza tu partida.",
     "icono": "🌍"
   },
   {
@@ -132,9 +132,21 @@
     "icono": "🎓"
   },
   {
+    "id": "apocalipsis",
+    "nombre": "Un mundo sin salvación",
+    "descripcion": "Termina una partida con menos de un 35% de bienestar global.",
+    "icono": "💀"
+  },
+  {
+    "id": "mundo_contaminado",
+    "nombre": "Un planeta cansado",
+    "descripcion": "Termina una partida con al menos un 35% de bienestar global.",
+    "icono": "🌡"
+  },
+  {
     "id": "mundo_equilibrado",
     "nombre": "Un mundo mejor",
-    "descripcion": "Termina una partida con al menos un 60% de bienestar global.",
+    "descripcion": "Termina una partida con al menos un 50% de bienestar global.",
     "icono": "🌱"
   },
   {

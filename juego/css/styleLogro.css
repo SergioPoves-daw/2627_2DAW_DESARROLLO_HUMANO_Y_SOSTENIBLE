@@ -21,22 +21,20 @@
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.45);
 
     color: white;
-    font-family: inherit;
-
     opacity: 0;
     visibility: hidden;
-    transform: translateX(-30px);
+    transform: translateX(-30px); /* Posición cuando se muestra el logro */
 
-    transition:
+    transition: /* Animación de aparición del logro y su duración y manera de mostrarse (ease es una animación suave al inicio y al final) */
         opacity 0.3s ease,
-        transform 0.3s ease,
+        transform 0.3s ease, /* Animación de de translateX(-30px) */
         visibility 0.3s ease;
 }
 
 #notificacionesLogros.visible {
     opacity: 1;
     visibility: visible;
-    transform: translateX(0);
+    transform: translateX(0); /* Posición inicial */
 }
 
 .notificacionLogroIcono {
@@ -62,7 +60,7 @@
 
 .notificacionLogroTitulo {
     margin: 0 0 5px;
-    font-size: 11px;
+    font-size: 16px;
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -71,14 +69,24 @@
 
 .notificacionLogroNombre {
     margin: 0 0 3px;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: bold;
     color: white;
 }
 
 .notificacionLogroDescripcion {
     margin: 0;
-    font-size: 11px;
-    line-height: 1.4;
+    font-size: 14px;
+    line-height: 1.4; /* Altura de la línea del texto */
     color: #b7c0cc;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    #notificacionesLogros {
+        top: 20px;
+        left: 20px;
+        width: 300px;
+        max-width: calc(100vw - 40px); /* 100% del viewport - 40px (20px a cada lado para dejar margen) */
+    }
 }

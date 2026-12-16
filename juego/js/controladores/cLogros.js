@@ -3,24 +3,29 @@ class cLogros {
         this.modelo = modelo;
         this.vista = vista;
     }
-
-    async logros(estadoPartida, datos) {
+    
+    logros(estadoPartida, datos, idPartida) {
         try {
-            let logrosObtenidos = [];
+            const clave = `logros_${idPartida}`;
 
-            // Inicio de una partida nueva.
+            let logrosObtenidos = [];
+            let logrosAnteriores = [];
+
+            // Cargar los logros de esta partida.
             if (estadoPartida === "inicio") {
-                sessionStorage.removeItem("logros");
-                logrosObtenidos = ["primer_paso"];
-            } 
-            
-            else {
-                // Traerse los logros que ya tiene la partida
-                logrosObtenidos = JSON.parse(sessionStorage.getItem("logros")) || [];
+                logrosObtenidos = [];
+            } else {
+                logrosObtenidos = JSON.parse(
+                    localStorage.getItem(clave)
+                ) || [];
+
+                logrosAnteriores = [...logrosObtenidos];
             }
 
-            // Guardar los logros anteriores para detectar los nuevos.
-            const logrosAnteriores = [...logrosObtenidos];
+            // Desbloquear el primer logro.
+            if (estadoPartida === "inicio") {
+                this.desbloquearLogro("primer_paso", logrosObtenidos);
+            }
 
             if (estadoPartida !== "inicio" && datos) {
                 let bienestarGlobal = Number(datos.bienestarGlobal);
@@ -29,68 +34,87 @@ class cLogros {
                 let problemasResueltos = Number(datos.problemasResueltos);
 
                 // LOGROS POR PROBLEMAS RESUELTOS.
-                if (problemasResueltos >= 4) {
+                if (problemasResueltos >= 4 && problemasResueltos < 25)
                     this.desbloquearLogro("primeras_decisiones", logrosObtenidos);
-                }
 
-                if (problemasResueltos >= 25) {
+                if (problemasResueltos >= 25 && problemasResueltos < 76)
                     this.desbloquearLogro("decisiones_estrategicas", logrosObtenidos);
-                }
 
-                if (problemasResueltos >= 76) {
+                if (problemasResueltos >= 76)
                     this.desbloquearLogro("experto_decisiones", logrosObtenidos);
-                }
 
-                // LOGROS POR CONTINENTES COMPLETADOS.
-                this.comprobarContinentes(regionesSolucionadas, bienestarRegiones, logrosObtenidos);
+                // LOGROS POR REGIONES COMPLETADAS.
+                if (regionesSolucionadas.length == 5)
+                    this.desbloquearLogro("viajero", logrosObtenidos);
 
-                // FINALES
-                if (estadoPartida == "fin") {
-                    if (bienestarGlobal >= 60) {
+                if (regionesSolucionadas.length == 10)
+                    this.desbloquearLogro("explorador", logrosObtenidos);
+
+                if (regionesSolucionadas.length == 19)
+                    this.desbloquearLogro("conquistador_pacífico", logrosObtenidos);
+
+                // LOGROS POR CONTINENTES.
+                this.comprobarContinentes(
+                    regionesSolucionadas,
+                    bienestarRegiones,
+                    logrosObtenidos
+                );
+
+                if (estadoPartida === "fin") {
+                    if (bienestarGlobal < 35)
+                        this.desbloquearLogro("apocalipsis", logrosObtenidos);
+
+                    if (bienestarGlobal >= 35 && bienestarGlobal < 50)
+                        this.desbloquearLogro("mundo_contaminado", logrosObtenidos);
+
+                    if (bienestarGlobal >= 50 && bienestarGlobal < 75)
                         this.desbloquearLogro("mundo_equilibrado", logrosObtenidos);
-                    }
 
-                    if (bienestarGlobal >= 75) {
+                    if (bienestarGlobal >= 75 && bienestarGlobal < 90)
                         this.desbloquearLogro("mundo_feliz", logrosObtenidos);
-                    }
 
-                    if (bienestarGlobal >= 90) {
+                    if (bienestarGlobal >= 90)
                         this.desbloquearLogro("utopia_global", logrosObtenidos);
-                    }
+
+                    if (bienestarRegiones.every(region => region.bienestar >= 50))
+                        this.desbloquearLogro("equilibrio_global", logrosObtenidos);
                 }
             }
 
-            // Obtener únicamente los logros recién desbloqueados.
+            // Obtener únicamente los logros nuevos.
             const nuevosIds = logrosObtenidos.filter(
                 id => !logrosAnteriores.includes(id)
             );
 
-            // Guardar los logros conseguidos.
-            sessionStorage.setItem("logros", JSON.stringify(logrosObtenidos));
+            // Guardar los logros de esta partida.
+            localStorage.setItem(clave, JSON.stringify(logrosObtenidos));
 
-            // Obtener los objetos completos de los nuevos logros.
-            const logrosMostrar = nuevosIds.map(id => this.modelo.find(
-                    elemento => elemento.id === id
-                )).filter(Boolean);
+            const logrosMostrar = nuevosIds.map(id =>
+                this.modelo.find(elemento => elemento.id == id)
+            ).filter(Boolean);
 
-            // Enviar todos los logros nuevos a la vista.
             if (logrosMostrar.length > 0) {
                 this.vista.mostrar(logrosMostrar);
             }
 
-        } 
-        
-        catch (error) {
+        } catch (error) {
             console.error("Error al comprobar logros:", error);
         }
     }
 
-    // Evitar duplicados.
     desbloquearLogro(id, logrosObtenidos) {
+        // Evitar duplicados.
         if (!logrosObtenidos.includes(id)) {
             logrosObtenidos.push(id);
         }
     }
+
+    obtenerLogrosObtenidos(idPartida) {
+        // Obtener los logros de la partida donde coincida el idPartida recibido
+        const ids = JSON.parse(localStorage.getItem(`logros_${idPartida}`)) || [];
+        return ids.map(id =>this.modelo.find(logro => logro.id === id)).filter(Boolean);
+    }
+
 
     // Comprobar los continentes.
     comprobarContinentes(regionesSolucionadas, bienestarRegiones, logrosObtenidos) {
@@ -152,6 +176,11 @@ class cLogros {
 
             if (!completado) {
                 continue;
+            }
+
+            // Si no existe el bienestar de las regiones, evitar mostrar error
+            if (!bienestarRegiones || !Array.isArray(bienestarRegiones)) {
+                return;
             }
 
             // Obtener el bienestar de las regiones del continente.

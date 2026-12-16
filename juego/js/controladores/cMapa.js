@@ -220,8 +220,11 @@ class cMapa {
     // Cargamos la partida seleccionada.
     async cargarJuego() {
         try {
+            // Conocer el id de la partida para localizarla
             const url = new URL(window.location.href);
             const idPartida = url.searchParams.get("idPartida");
+            this.idPartida = idPartida;
+            
             const nueva = url.searchParams.get("nueva") === "1";
 
             let opciones;
@@ -247,13 +250,15 @@ class cMapa {
 
             this.actualizarJuego(juego);
 
-            // Desbloqueamos el logro al comenzar una partida nueva.
+            // Desbloquear el logro al comenzar una partida nueva.
             if (nueva && idPartida !== null) {
+                this.controladorLogros.logros("inicio", [], idPartida);
+
+                // Actualizar la lista de logros con el primero que acabo de desbloquear
+                this.vistaFinal.mostrarLogros(this.controladorLogros.obtenerLogrosObtenidos(idPartida));
+
                 url.searchParams.delete("nueva");
                 window.history.replaceState(null, "", url);
-
-                // Si se inicia una nueva partida, se desbloquea un logro
-                this.controladorLogros.logros("inicio", []);
             }
 
         } catch (error) {
@@ -279,7 +284,12 @@ class cMapa {
         this.vista.actualizarRegiones(juego, this.idsRegionBD, media, regionesAnteriores);
         this.vista.mostrarEstadisticas(regiones, media);
         window.musica.reproducirMapa(media);
-        this.vistaFinal.actualizar(regiones, media, juego.token);
+
+        // LLevar además los logros a la vista final para la caja de logros desbloqueados
+        // Obtener la dirección actual de la página, extrae el ID de la partida de la URL y con obtenerLogrosObtenidos busca en
+        // localStorage los logros de esa partida (donde coincida el idPartida que devuelve new URL)
+        const logros = this.controladorLogros.obtenerLogrosObtenidos(new URL(window.location.href).searchParams.get("idPartida"));
+        this.vistaFinal.actualizar(regiones, media, juego.token, logros);
     }
 
     // Las regiones completadas se pueden consultar sin volver a elegirlas.
@@ -401,12 +411,13 @@ class cMapa {
 
             // Si se soluciona una región
             if (solucionada) {
-                // Se traen los datos de bienestar de la partida
                 const resultados = this.obtenerResultadosBienestar();
 
                 const datos = {
-                    problemasResueltos: Object.values(this.juego.decisiones).reduce((total, decisiones) =>
-                            total + Object.keys(decisiones).length, 0),
+                    problemasResueltos: Object.values(this.juego.decisiones).reduce(
+                        (total, decisiones) =>
+                            total + Object.keys(decisiones).length, 0
+                    ),
 
                     bienestarGlobal: resultados.bienestarGlobal,
                     bienestarRegiones: resultados.bienestarRegiones,
@@ -416,15 +427,15 @@ class cMapa {
                         .map(region => region.nombre)
                 };
 
-                // Si se ha terminado la partida
-                if (solucionada && this.vistaFinal.disponible) {
-                    this.controladorLogros.logros("fin", datos);
-                }
-                
-                else {
-                    // Mandar la información a los logros por si se cumple una condición
-                    this.controladorLogros.logros("", datos);
-                }
+                // Comprobar los logros de esta partida.
+                if (this.vistaFinal.disponible) this.controladorLogros.logros("fin", datos, this.idPartida);
+                else this.controladorLogros.logros("", datos, this.idPartida);
+
+                // Recuperar todos los logros de la partida.
+                const logros = this.controladorLogros.obtenerLogrosObtenidos(this.idPartida);
+
+                // Actualizar los iconos de la pantalla final.
+                this.vistaFinal.mostrarLogros(logros);
             }
         } catch (error) {
             mensajeError = error.message;
