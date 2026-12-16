@@ -118,9 +118,3 @@
     height: clamp(0.75rem, 2vw, 1.5rem);
     margin-top: 0.25rem;
 }
-
-#tarjetaPregunta.visible {
-    overflow-y: auto;
-    max-height: 75vh;
-    touch-action: pan-y;
-}

@@ -48,8 +48,8 @@
 
         <div id="barra" class="barra">
             <label for="barraBienestarGlobal" id="textoBienestarGlobal">Bienestar global</label>
+            <span id="cifraBienestarGlobal" aria-hidden="true"></span>
             <progress id="barraBienestarGlobal" class="barraRegion" max="100" value="0"></progress>
-            <img id="imagenBienestarGlobal" src="img/bienestar_0.png" alt="Bienestar global">
         </div>
 
         <div class="controlesMapaDerecha">
@@ -78,6 +78,7 @@
         <!-- Tarjeta de información -->
         <div id="tarjetaInfo" class="tarjetaMapa tarjetaIzquierda">
             <h2 class="tituloTarjeta" id="tituloInfo"></h2>
+            <p class="bienestarActual">Bienestar <strong id="cifraBienestarRegion"></strong></p>
 
             <div class="lineaTarjeta"></div>
             <div class="contenidoInfo" id="contenidoInfo"></div>
@@ -172,6 +173,7 @@
     <div id="avisosMapa">
         <p id="mensajeMapa" role="status"></p>
         <div id="avisoRegion" role="status" aria-atomic="true"></div>
+        <div id="avisoCritico" role="status" aria-atomic="true"></div>
         <div id="avisoPuntos" role="status" aria-atomic="true"></div>
     </div>
 
@@ -179,6 +181,7 @@
     <script src="js/modelos/mMapa.js"></script>
 
     <!-- Vista -->
+    <script src="js/vistas/formatoPregunta.js"></script>
     <script src="js/vistas/vMapa.js"></script>
     <script src="js/vistas/vInformeRegion.js"></script>
     <script src="js/vistas/vResultadoFinal.js"></script>

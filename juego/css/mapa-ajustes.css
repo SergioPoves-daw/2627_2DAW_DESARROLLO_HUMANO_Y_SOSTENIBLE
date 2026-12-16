@@ -38,14 +38,13 @@
         font-size: 2rem;
     }
 
-    main:not(#contenedorMapa) div {
+    .paginaGuia main div {
         width: 90%;
     }
 
     aside,
     form,
-    ul,
-    #formCerrarSesion {
+    ul {
         width: 90%;
         box-sizing: border-box;
         float: none;
@@ -120,7 +119,11 @@
 }
 
 .paginaMapa .tarjetaMapa {
-    --inicio-tarjeta: min(31dvh, 10rem);
+    --inicio-tarjeta: max(
+        min(31dvh, 10rem),
+        calc(var(--margen-cabecera) + var(--tamano-boton) + 0.5rem)
+    );
+    min-width: min(25rem, calc(50% - 1.25rem));
     top: var(--inicio-tarjeta);
     min-height: 0;
     max-height: calc(100dvh - var(--inicio-tarjeta) - 1rem);
@@ -286,29 +289,172 @@
         animation: none;
     }
 }
-/* Imagen del bienestar global */
-
-.paginaMapa #textoBienestarGlobal,
-.paginaMapa #barraBienestarGlobal {
-    display: none;
-}
-
+/* Bienestar en tiempo real */
 .paginaMapa #barra {
-    background: transparent;
-    border: none;
-    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    text-align: left;
+    align-content: center;
+    column-gap: 0.45em;
+    box-sizing: border-box;
+    width: min(48%, 28rem, 95dvh);
+    padding: 0.3rem 0.65rem 0.45rem;
+    background: #10182de8;
+    border: 3px solid #548fc8;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 2px #8ac7ff, 0 3px #08152c;
+    font: 700 clamp(0.9rem, 1.65vw, 1.4rem)/1.15 "Pixelify Sans", sans-serif;
+    color: #fff1bd;
 }
 
-.paginaMapa #imagenBienestarGlobal {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0 auto;
-    background: transparent;
-    image-rendering: pixelated;
+.paginaMapa #barraBienestarGlobal {
+    grid-column: 1 / -1;
+    height: clamp(0.65rem, 2.2dvh, 1rem);
+    border-color: #08152c;
+}
+
+.bienestarActual {
+    margin: 0.4rem 0 0;
+    color: #fff1bd;
+    font-size: 1rem;
+}
+
+#cifraBienestarGlobal, #cifraBienestarRegion {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.paginaMapa :is(.impactoRegion, #cifraBienestarGlobal, #cifraBienestarRegion)[data-signo="positivo"] {
+    color: #a7f586;
+}
+
+.paginaMapa :is(.impactoRegion, #cifraBienestarGlobal, #cifraBienestarRegion)[data-signo="negativo"] {
+    color: #ffa3a8;
+}
+
+/* La onda sigue al marcador. La cifra conserva su tamaño al ampliar el mapa. */
+.impactoRegion {
+    position: absolute;
+    inset: 0;
+    transform: scale(var(--escala-puntos, 1));
     pointer-events: none;
-    position: relative;
-    top: -1rem;
+}
+
+.botonRegion:has(.impactoRegion) {
+    z-index: 1;
+}
+
+.impactoRegion::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid currentColor;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #10182d99, 0 0 10px currentColor;
+    animation: ondaRegion 1000ms ease-out both;
+}
+
+.impactoRegion strong {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    padding: 0.15rem 0.4rem;
+    border: 2px solid currentColor;
+    background: #10182d;
+    font: 700 clamp(1rem, 2vw, 1.45rem)/1 "Pixelify Sans", sans-serif;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    animation: puntosFlotantes 1350ms ease-out both;
+}
+
+@keyframes ondaRegion {
+    from { transform: scale(0.8); }
+    45% { opacity: 1; }
+    to { transform: scale(3); opacity: 0; }
+}
+
+@keyframes puntosFlotantes {
+    from { transform: translate(-50%, 0); }
+    70% { opacity: 1; }
+    to { transform: translate(-50%, -1.75rem); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .impactoRegion::before {
+        content: none;
+    }
+
+    .impactoRegion strong {
+        animation: none;
+    }
+}
+
+#avisoCritico:not(:empty) {
+    margin-bottom: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border: 2px solid #ff939c;
+    background: #481e32;
+    color: #ffe1d2;
+    text-align: center;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+}
+
+#tarjetaEstadisticas .regionEstadistica.critica {
+    border-color: #ff939c;
+    background: #481e32;
+}
+
+/* Dejamos el centro del mapa libre para los efectos sobre las regiones. */
+#avisosMapa:has(#mensajeMapa:empty) {
+    top: auto;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    max-width: min(94vw, 36rem);
+    transform: translateX(-50%);
+}
+
+#avisoPuntos .avisoPuntosFila strong {
+    font-size: clamp(1.1rem, 1.65vw, 1.6rem);
+}
+
+@media (max-width: 72rem), (max-height: 38rem), (any-pointer: coarse) {
+    .paginaMapa:has(#tarjetaPregunta.visible) #avisosMapa:has(#mensajeMapa:empty) {
+        left: 1rem;
+        max-width: min(46vw, 25rem);
+        transform: none;
+    }
+
+    .avisoPuntosFila, .avisoRegionTexto, #avisoCritico:not(:empty) {
+        padding: 0.35rem 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    #avisoPuntos {
+        width: 100%;
+        gap: 0.2rem;
+    }
+
+    .avisoPuntosFila {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.4rem;
+        text-align: left;
+        background: #10182df5;
+    }
+
+    .avisoPuntosFila > span {
+        grid-row: 1;
+    }
+
+    .avisoPuntosFila strong span {
+        position: absolute;
+        clip-path: inset(50%);
+    }
+
+    #avisoPuntos .avisoPuntosFila strong {
+        font-size: 1rem;
+    }
 }
 
 #mensajeMapa,

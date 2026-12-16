@@ -48,21 +48,29 @@ class mSoluciones
         }
     }
 
-    // Agrupamos las opciones por letra para rellenar el formulario de preguntas.
+    // Obtenemos las soluciones con sus puntos y las agrupamos por letra.
     public function obtenerSolucionesLetras()
     {
         $soluciones = [];
-        foreach (["A", "B", "C", "D"] as $letra) {
-            try {
-                $consulta = $this->conexion->prepare("SELECT * FROM SOLUCIONES WHERE opcion = ?");
-                $consulta->bind_param("s", $letra);
-                $consulta->execute();
-                $resultado = $consulta->get_result();
-                $soluciones[$letra] = $resultado->fetch_all(MYSQLI_ASSOC);
-            } catch (Exception $error) {
-                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
-                $soluciones[$letra] = null;
-            }
+
+        $sql = "SELECT SOLUCIONES.idSolucion,
+                    SOLUCIONES.idProblema,
+                    SOLUCIONES.opcion,
+                    SOLUCIONES.texto,
+                    SOLUCIONES_CONSECUENCIAS.puntos_min,
+                    SOLUCIONES_CONSECUENCIAS.puntos_max
+                FROM SOLUCIONES
+                INNER JOIN PROBLEMAS
+                    ON SOLUCIONES.idProblema = PROBLEMAS.idProblema
+                LEFT JOIN SOLUCIONES_CONSECUENCIAS
+                    ON SOLUCIONES.idSolucion = SOLUCIONES_CONSECUENCIAS.idSolucion
+                    AND PROBLEMAS.idRegion = SOLUCIONES_CONSECUENCIAS.idRegion";
+
+        $resultado = $this->conexion->query($sql);
+
+        while ($fila = $resultado->fetch_assoc()) {
+            $letra = $fila["opcion"];
+            $soluciones[$letra][] = $fila;
         }
 
         return $soluciones;

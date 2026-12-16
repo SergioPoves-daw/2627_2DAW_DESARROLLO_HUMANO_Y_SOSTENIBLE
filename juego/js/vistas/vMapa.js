@@ -24,7 +24,14 @@ class vMapa {
         this.tarjetaEstadisticas = document.getElementById("tarjetaEstadisticas");
         this.porcentajeGlobal = document.getElementById("porcentajeGlobal");
         this.listaEstadisticas = document.getElementById("listaEstadisticas");
-        this.imagenBienestarGlobal = document.getElementById("imagenBienestarGlobal");
+        this.barraGlobal = document.getElementById("barraBienestarGlobal");
+        this.cifraGlobal = document.getElementById("cifraBienestarGlobal");
+        this.cifraRegion = document.getElementById("cifraBienestarRegion");
+        this.avisoCritico = document.getElementById("avisoCritico");
+        this.formato = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2 });
+        this.movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
+        this.contadores = new Map();
+        this.umbralCritico = 40;
     }
 
     // Situamos cada marcador según sus coordenadas en porcentaje.
@@ -44,7 +51,7 @@ class vMapa {
     }
 
     // Relacionamos el orden de los marcadores con los identificadores de la base de datos.
-    actualizarRegiones(juego, idsRegionBD, media) {
+    actualizarRegiones(juego, idsRegionBD, media, regionesAnteriores) {
         const mensaje = document.getElementById("mensajeMapa");
         if (juego.regionActiva === null && juego.ultimaRegion === null) {
             mensaje.textContent = "Elige dónde empezar a mejorar el mundo";
@@ -52,6 +59,7 @@ class vMapa {
             mensaje.textContent = "";
         }
 
+        const nuevasCriticas = [];
         for (const boton of this.botones.querySelectorAll(".botonRegion")) {
             const idRegion = idsRegionBD[Number(boton.dataset.id) - 1];
             const region = juego.regiones[idRegion];
@@ -63,15 +71,33 @@ class vMapa {
             boton.dataset.bienestar = estado.color;
             boton.setAttribute("aria-disabled", String(estado.color === "negro"));
             boton.setAttribute("aria-label", region.nombre + " · " + estado.texto);
+
+            // Comparamos por ID para incluir regiones vecinas y aplicar los límites reales de 0 a 100.
+            const anterior = regionesAnteriores?.[idRegion];
+            if (anterior) {
+                const antes = Number(anterior.bienestar_actual);
+                const ahora = Number(region.bienestar_actual);
+                const puntos = Math.round((ahora - antes) * 100) / 100;
+                if (puntos !== 0) {
+                    this.mostrarImpacto(boton, puntos);
+                }
+                if (antes >= this.umbralCritico && ahora < this.umbralCritico) {
+                    nuevasCriticas.push(region.nombre + " (" + this.formato.format(ahora) + " %)");
+                }
+            }
         }
-        document.getElementById("textoBienestarGlobal").textContent =
-            "Bienestar global · " + Math.round(media) + "%";
-        document.getElementById("barraBienestarGlobal").value = media;
-        this.actualizarBarraBienestar(media);
+        this.actualizarContador(this.cifraGlobal, media, this.barraGlobal);
+        if (regionesAnteriores) {
+            this.mostrarAlertaCritica(nuevasCriticas);
+        }
     }
 
     actualizarMapa(datos) {
         this.mapa.style.transform = "translate(" + datos.x + "px, " + datos.y + "px) scale(" + datos.zoom + ")";
+        if (datos.zoom !== this.zoom) {
+            this.zoom = datos.zoom;
+            this.botones.style.setProperty("--escala-puntos", 1 / datos.zoom);
+        }
     }
 
     cambiarDimensiones(ancho, alto) {
@@ -127,6 +153,11 @@ class vMapa {
         const pregunta = preguntas[region.respondidos];
 
         this.tituloInfo.textContent = region.nombre;
+        if (this.idRegionMostrada !== region.idRegion) {
+            this.detenerContador(this.cifraRegion);
+            this.idRegionMostrada = region.idRegion;
+        }
+        this.actualizarContador(this.cifraRegion, Number(region.bienestar_actual));
         this.contenidoInfo.textContent = region.contexto;
         this.mostrarBanderas(region.banderas || []);
         this.tituloPregunta.textContent = region.nombre;
@@ -140,7 +171,7 @@ class vMapa {
         }
 
         this.progreso.textContent = "Problema " + (region.respondidos + 1) + " de " + preguntas.length;
-        this.enunciadoPregunta.textContent = pregunta.enunciado;
+        FormatoPregunta.mostrar(this.enunciadoPregunta, pregunta.enunciado);
     }
 
     // Cada botón comunica al controlador el identificador de su respuesta.
@@ -151,7 +182,7 @@ class vMapa {
             boton.className = "respuestaCaja";
             // Distingue las opciones que puede leer el narrador del botón que abre el informe.
             boton.dataset.opcion = opcion.opcion;
-            boton.textContent = opcion.opcion + ". " + opcion.texto;
+            FormatoPregunta.mostrar(boton, opcion.opcion + ". " + opcion.texto, 1);
             boton.disabled = enviandoRespuesta;
             boton.addEventListener("click", function (evento) {
                 evento.stopPropagation();
@@ -189,7 +220,7 @@ class vMapa {
             if (bienestar > 70) {
                 return {color: "verde", texto: "Completado bien", resultado: "bien"};
             }
-            if (bienestar >= 40) {
+            if (bienestar >= this.umbralCritico) {
                 return {color: "naranja", texto: "Completado regular", resultado: "regular"};
             }
             return {color: "rojo", texto: "Completado mal", resultado: "mal"};
@@ -206,12 +237,8 @@ class vMapa {
         return {color: "blanco", texto: "Desbloqueado"};
     }
 
-    formatearPuntos(puntos) {
-        let signo = "";
-        if (puntos > 0) {
-            signo = "+";
-        }
-        return signo + puntos.toLocaleString("es-ES") + " puntos";
+    formatearVariacion(puntos) {
+        return (puntos > 0 ? "+" : "") + this.formato.format(puntos);
     }
 
     // Separamos el balance de la región de los cambios de cada respuesta.
@@ -246,7 +273,10 @@ class vMapa {
                 fila.dataset.signo = "neutro";
             }
             const cifra = document.createElement("strong");
-            cifra.textContent = this.formatearPuntos(puntos);
+            cifra.textContent = this.formatearVariacion(puntos);
+            const unidad = document.createElement("span");
+            unidad.textContent = " puntos";
+            cifra.append(unidad);
             const region = document.createElement("span");
             region.textContent = cambio.nombre;
             fila.append(cifra, region);
@@ -291,7 +321,7 @@ class vMapa {
             const efectos = document.createElement("p");
             const textos = [];
             for (const cambio of decision.cambios) {
-                textos.push(cambio.nombre + " · " + this.formatearPuntos(cambio.puntos));
+                textos.push(cambio.nombre + " · " + this.formatearVariacion(cambio.puntos) + " puntos");
             }
             if (textos.length > 0) {
                 efectos.textContent = textos.join(" / ");
@@ -308,10 +338,7 @@ class vMapa {
         }
     }
 
-    // Calculamos la media con los valores disponibles y creamos una tarjeta por región.
-    mostrarEstadisticas(regiones) {
-        let suma = 0;
-        let cantidad = 0;
+    mostrarEstadisticas(regiones, media) {
         this.listaEstadisticas.replaceChildren();
 
         for (const region of regiones) {
@@ -336,10 +363,9 @@ class vMapa {
                 bienestar = Number(region.bienestar_inicial);
             }
 
-            // Las regiones bloqueadas también cuentan para la media.
-            if (Number.isFinite(bienestar)) {
-                suma += bienestar;
-                cantidad++;
+            if (bienestar < this.umbralCritico) {
+                tarjeta.classList.add("critica");
+                indicador.textContent += " · Bienestar crítico";
             }
             const disponible = !bloqueada && Number.isFinite(bienestar);
             const progreso = document.createElement("section");
@@ -360,7 +386,7 @@ class vMapa {
             porcentaje.className = "porcentaje";
             porcentaje.setAttribute("aria-hidden", "true");
             if (disponible) {
-                porcentaje.textContent = barra.value + "%";
+                porcentaje.textContent = this.formato.format(barra.value) + "%";
             } else {
                 porcentaje.textContent = "—";
             }
@@ -370,22 +396,75 @@ class vMapa {
             this.listaEstadisticas.appendChild(tarjeta);
         }
 
-        let media = 0;
-        if (cantidad > 0) {
-            media = suma / cantidad;
-        }
-        this.porcentajeGlobal.textContent = Math.round(media) + "%";
+        this.porcentajeGlobal.textContent = this.formato.format(media) + "%";
     }
 
-    // Las imágenes del indicador van de diez en diez.
-    actualizarBarraBienestar(media) {
-        if (!this.imagenBienestarGlobal || !Number.isFinite(media)) {
+    detenerContador(elemento) {
+        const contador = this.contadores.get(elemento);
+        if (contador) {
+            cancelAnimationFrame(contador.fotograma);
+            this.contadores.delete(elemento);
+        }
+        delete elemento.dataset.signo;
+    }
+
+    // Si llega otra respuesta durante la animación, partimos de la cifra visible.
+    actualizarContador(elemento, valor, barra) {
+        const anterior = this.contadores.get(elemento);
+        if (anterior?.destino === valor) {
             return;
         }
-        let bienestar = Math.max(0, Math.min(100, media));
-        let intervalo = Math.floor(bienestar / 10) * 10;
-        this.imagenBienestarGlobal.src = "img/bienestar_" + intervalo + ".png";
-        this.imagenBienestarGlobal.alt = "Bienestar global: " + bienestar.toFixed(2) + "%";
+        this.detenerContador(elemento);
+        const contador = { destino: valor, actual: valor };
+        this.contadores.set(elemento, contador);
+        const pintar = (actual) => {
+            contador.actual = actual;
+            elemento.textContent = this.formato.format(actual) + "%";
+            if (barra) {
+                barra.value = actual;
+            }
+        };
+        if (!anterior || this.movimientoReducido.matches) {
+            pintar(valor);
+            return;
+        }
+        let inicio;
+        elemento.dataset.signo = valor > anterior.destino ? "positivo" : "negativo";
+        const avanzar = (tiempo) => {
+            inicio ??= tiempo;
+            const progreso = (tiempo - inicio) / 400;
+            if (progreso >= 1 || this.movimientoReducido.matches) {
+                pintar(valor);
+                delete elemento.dataset.signo;
+                return;
+            }
+            pintar(anterior.actual + (valor - anterior.actual) * progreso);
+            contador.fotograma = requestAnimationFrame(avanzar);
+        };
+        contador.fotograma = requestAnimationFrame(avanzar);
+    }
+
+    mostrarImpacto(boton, puntos) {
+        const impacto = document.createElement("span");
+        impacto.className = "impactoRegion";
+        impacto.setAttribute("aria-hidden", "true");
+        impacto.dataset.signo = puntos > 0 ? "positivo" : "negativo";
+        const cifra = document.createElement("strong");
+        cifra.textContent = this.formatearVariacion(puntos);
+        impacto.append(cifra);
+        boton.replaceChildren(impacto);
+        setTimeout(() => impacto.remove(), 1400);
+    }
+
+    mostrarAlertaCritica(regiones) {
+        clearTimeout(this.temporizadorCritico);
+        this.avisoCritico.textContent = "";
+        if (regiones.length > 0) {
+            this.avisoCritico.textContent = "Bienestar crítico · " + regiones.join(" · ");
+            this.temporizadorCritico = setTimeout(() => {
+                this.avisoCritico.textContent = "";
+            }, 4000);
+        }
     }
 
     ocultarEstadisticas() {

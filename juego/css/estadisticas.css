@@ -194,3 +194,16 @@
     font-weight: bold;
     line-height: 1;
 }
+
+/* Si la cabecera ocupa casi todo el panel, se desplaza el panel entero. */
+@media (max-height: 28rem) {
+    #tarjetaEstadisticas {
+        overflow-y: auto;
+    }
+
+    #tarjetaEstadisticas #listaEstadisticas {
+        flex: none;
+        max-height: none;
+        overflow: visible;
+    }
+}

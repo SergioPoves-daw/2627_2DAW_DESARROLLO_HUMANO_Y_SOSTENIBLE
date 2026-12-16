@@ -2,7 +2,18 @@ class vPartidas {
     constructor() {
         this.mensaje = document.getElementById("mensajePartidas");
     }
+    // Cambiamos el título dependiendo del modo seleccionado.
+    mostrarTitulo(nueva) {
+        const titulo = document.querySelector(".cabeceraContinuar h1");
 
+        if (nueva) {
+            titulo.textContent = "Nueva partida";
+            document.title = "Nueva partida | Impacto Global";
+        } else {
+            titulo.textContent = "Continuar partida";
+            document.title = "Continuar partida | Impacto Global";
+        }
+    }
     // Vaciamos los cuatro huecos antes de colocar cada partida en su ranura.
     mostrarPartidas(partidas) {
         for (let i = 1; i <= 4; i++) {

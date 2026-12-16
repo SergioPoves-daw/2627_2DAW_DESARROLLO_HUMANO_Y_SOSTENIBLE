@@ -1,0 +1,114 @@
+/* Acceso del jugador */
+body.paginaLoginJugador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 100dvh;
+    padding:
+        max(0.5rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(0.75rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    background-color: #111d36;
+    background-position: center;
+}
+
+.paginaLoginJugador header {
+    width: min(100%, 46rem, 85dvh);
+    margin-top: auto;
+    margin-bottom: clamp(0.75rem, 4dvh, 2.5rem);
+}
+
+.paginaLoginJugador #titulo img {
+    display: block;
+    width: 100%;
+}
+
+#ctnLoginJugador {
+    box-sizing: border-box;
+    width: min(100%, 29rem);
+    margin-bottom: auto;
+    padding: clamp(0.85rem, 3vmin, 1.75rem);
+}
+
+#ctnLoginJugador h1 {
+    margin: 0 0 1rem;
+    background: none;
+    color: var(--crema);
+    font: 700 clamp(1.35rem, 5vw, 2rem)/1.1 var(--tipografia-panel);
+}
+
+#ctnLoginJugador .mensajeError {
+    margin: 0 0 0.75rem;
+    color: #ffb9b9;
+    text-align: center;
+    font: 1rem/1.3 system-ui, sans-serif;
+}
+
+#formLoginJugador {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+    font-size: 1.5rem;
+}
+
+#formLoginJugador label {
+    color: var(--crema);
+}
+
+#formLoginJugador .accionesAdmin {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    align-items: stretch;
+    margin-top: 0.35rem;
+}
+
+/* En horizontal bajo, cada etiqueta comparte fila con su campo. */
+@media (max-height: 32rem) {
+    .paginaLoginJugador header {
+        width: min(100%, 25rem, 78dvh);
+        margin-bottom: 0.5rem;
+    }
+
+    #ctnLoginJugador {
+        width: min(100%, 33rem);
+        padding: 0.6rem 0.85rem 0.85rem;
+        border-width: 4px;
+    }
+
+    #ctnLoginJugador h1 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    #formLoginJugador {
+        font-size: 1.2rem;
+    }
+
+    #formLoginJugador .accionesAdmin {
+        margin-top: 0;
+        padding-top: 0;
+    }
+}
+
+@media (max-height: 32rem) and (min-width: 30rem) {
+    #formLoginJugador {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 0.75rem;
+    }
+}
+
+@media (max-height: 19rem) {
+    .paginaLoginJugador header {
+        width: min(100%, 56dvh);
+        margin-bottom: 0.25rem;
+    }
+
+    #ctnLoginJugador h1,
+    #ctnLoginJugador .mensajeError {
+        margin-bottom: 0.25rem;
+    }
+}

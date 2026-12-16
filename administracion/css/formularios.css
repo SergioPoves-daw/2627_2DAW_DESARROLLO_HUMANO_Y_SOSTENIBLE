@@ -1,88 +1,114 @@
-/* Formularios y confirmaciones */
-
-form,
-ul {
-    width: 40%;
-    background-color: mediumaquamarine;
-    padding: 1.25rem;
-    margin: 0 auto;
-    font-size: 1.875rem;
-    border: solid 0.625rem darkcyan;
-    border-radius: 1.25rem;
+.formularioAdmin {
+    display: grid;
+    gap: 0.95rem;
+    min-width: 0;
 }
 
-ul li {
-    list-style: none;
-}
-
-hr {
-    padding: 0.125rem;
-    background-color: white;
-    border: none;
-    border-radius: 0.625rem;
+.campoAdmin {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
     margin: 0;
 }
 
-input,
-select {
-    width: 70%;
+.campoAdmin label,
+.campoAdmin > span,
+.respuestasAdmin legend {
+    color: var(--crema);
+    font: 600 1.12rem/1.25 var(--tipografia-panel);
 }
 
-input[type="submit"],
-#formCerrarSesion button {
+.formularioAdmin :is(input:not([type="hidden"], [type="submit"]), textarea, select) {
     width: 100%;
-    background-color: paleturquoise;
-    padding: 0.3125rem;
-    font-family: "Jersey 15";
-    font-size: 1.875rem;
-    border: solid 0.1875rem darkcyan;
-    border-radius: 0.625rem;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    border: 2px solid var(--linea);
+    border-radius: 0;
+    background: var(--fondo-control);
+    color: var(--texto);
+    box-shadow: inset 0 2px #0e182b;
+    font: 1rem/1.35 system-ui, sans-serif;
 }
 
-#formCerrarSesion {
-    width: 40%;
-    background-color: transparent;
-    margin: 0 auto;
-    font-size: 1.875rem;
-    border: none;
-    border-radius: 1.25rem;
+.formularioAdmin select {
+    text-overflow: ellipsis;
 }
 
-.mensajeConfirmacion {
-    text-align: center;
-    width: 40%;
-    background-color: darkred;
-    padding: 0.625rem;
-    border: solid 0.1875rem red;
-    border-radius: 1.25rem;
-    color: white;
-    font-size: 1.5625rem;
-    margin: 0 auto;
+.formularioAdmin textarea {
+    resize: vertical;
 }
 
-.mensajeConfirmacion a {
-    display: inline-block;
-    color: lightpink;
-    background-color: brown;
-    border-radius: 1.875rem;
-    width: 40%;
-    text-decoration: none;
+.formularioAdmin :disabled:not(.botonAdmin) {
+    opacity: 0.7;
 }
 
-#registro {
+.formularioAdmin > .accionesAdmin {
+    padding-top: 0.3rem;
+}
+
+.formularioAdmin p {
+    margin-bottom: 0;
+}
+
+.ayudaAdmin {
+    color: var(--texto-suave);
+    font-size: 0.88rem;
+}
+
+.respuestasAdmin {
+    display: grid;
+    gap: 0.55rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0.6rem;
+    border: 2px solid var(--linea);
+}
+
+.respuestasAdmin .campoAdmin {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: center;
+}
+/* Soluciones de las preguntas */
+
+.bloqueRespuesta {
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    background-color: #14233a;
+    border: 0.15rem solid #355482;
+}
+
+.puntosRespuesta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.8rem;
+}
+
+.campoPuntos {
+    width: 48%;
+}
+
+.campoPuntos label {
     display: block;
-    width: 40%;
-    background-color: paleturquoise;
-    padding: 0.3125rem;
-    font-family: "Jersey 15";
-    font-size: 1.875rem;
-    border: solid 0.1875rem darkcyan;
-    border-radius: 0.625rem;
-    text-align: center;
-    margin: 1rem auto;
+    margin-bottom: 0.4rem;
+    color: #fff1bd;
+    font-size: 1rem;
 }
 
-#jugar {
-    background-color: transparent;
-    border: none;
+.campoPuntos input {
+    width: 100%;
+    text-align: center;
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 35rem) {
+    .puntosRespuesta {
+        flex-direction: column;
+    }
+
+    .campoPuntos {
+        width: 100%;
+    }
 }

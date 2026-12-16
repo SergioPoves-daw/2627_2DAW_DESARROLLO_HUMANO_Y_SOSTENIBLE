@@ -47,3 +47,31 @@
         margin: 1rem auto;
     }
 }
+
+/* El botón comparte cabecera con el título para dejar libre la leyenda. */
+@media (max-height: 45rem), (max-width: 64rem) {
+    .paginaGuia header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding:
+            max(0.5rem, env(safe-area-inset-top))
+            max(1rem, env(safe-area-inset-right))
+            0.5rem
+            max(1rem, env(safe-area-inset-left));
+        background: #111d36;
+    }
+
+    .paginaGuia h1 {
+        margin: 0;
+        font-size: clamp(1.25rem, 5.5vw, 2.75rem);
+    }
+
+    .paginaGuia a.volver {
+        position: static;
+    }
+}

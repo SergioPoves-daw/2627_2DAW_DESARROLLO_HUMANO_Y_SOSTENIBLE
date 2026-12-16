@@ -57,7 +57,7 @@ class mProblemas
     }
 
     // Guardamos la pregunta, sus opciones y sus consecuencias iniciales.
-    public function altaProblema($idRegion, $enunciado, $opciones)
+    public function altaProblema($idRegion, $enunciado, $opciones, $puntosMin, $puntosMax)
     {
         $this->conexion->begin_transaction();
 
@@ -82,8 +82,8 @@ class mProblemas
                 $sql = "INSERT INTO SOLUCIONES_CONSECUENCIAS (idRegion, idSolucion, puntos_min, puntos_max)
                         VALUES (?, ?, ?, ?);";
                 $consulta = $this->conexion->prepare($sql);
-                $pMin = 0;
-                $pMax = 0;
+                $pMin = $puntosMin[$letra];
+                $pMax = $puntosMax[$letra];
                 $consulta->bind_param('iiii', $idRegion, $idSolucion, $pMin, $pMax);
                 $consulta->execute();
             }
@@ -97,52 +97,135 @@ class mProblemas
         }
     }
 
-    // Si cambia la región, trasladamos sus consecuencias sin cambiar los puntos.
-    public function modificarProblema($idProblema, $idRegion, $enunciado, $opciones, $idSoluciones)
+    // Modificamos la pregunta, sus soluciones y sus puntos.
+    public function modificarProblema($idProblema, $idRegion, $enunciado, $opciones, $puntosMin, $puntosMax)
     {
         $this->conexion->begin_transaction();
 
         try {
-            $sql = "SELECT idRegion FROM PROBLEMAS WHERE idProblema = ?";
+            // Obtenemos la región anterior de la pregunta.
+            $sql = "SELECT idRegion FROM PROBLEMAS
+                    WHERE idProblema = ? FOR UPDATE";
+
             $consulta = $this->conexion->prepare($sql);
-            $consulta->bind_param('i', $idProblema);
+            $consulta->bind_param("i", $idProblema);
             $consulta->execute();
 
             $resultado = $consulta->get_result();
             $problemaAnterior = $resultado->fetch_assoc();
+
+            if ($problemaAnterior === null) {
+                $this->conexion->rollback();
+                return false;
+            }
+
             $idRegionAnterior = $problemaAnterior["idRegion"];
 
+            // Actualizamos la pregunta.
             $sql = "UPDATE PROBLEMAS
                     SET idRegion = ?, enunciado = ?
-                    WHERE idProblema = ?;";
+                    WHERE idProblema = ?";
+
             $consulta = $this->conexion->prepare($sql);
-            $consulta->bind_param('isi', $idRegion, $enunciado, $idProblema);
+            $consulta->bind_param("isi", $idRegion, $enunciado, $idProblema);
             $consulta->execute();
 
-            foreach ($opciones as $letra => $solucion) {
-                $idSolucion = $idSoluciones[$letra];
+            // Obtenemos los identificadores de las soluciones.
+            $sql = "SELECT idSolucion, opcion
+                    FROM SOLUCIONES
+                    WHERE idProblema = ? FOR UPDATE";
 
+            $consulta = $this->conexion->prepare($sql);
+            $consulta->bind_param("i", $idProblema);
+            $consulta->execute();
+
+            $resultado = $consulta->get_result();
+
+            $idSoluciones = [];
+
+            while ($fila = $resultado->fetch_assoc()) {
+                $letra = $fila["opcion"];
+                $idSoluciones[$letra] = $fila["idSolucion"];
+            }
+
+            // Recorremos las cuatro soluciones.
+            foreach ($opciones as $letra => $solucion) {
+
+                if (!isset($idSoluciones[$letra])) {
+                    $this->conexion->rollback();
+                    return false;
+                }
+
+                $idSolucion = $idSoluciones[$letra];
+                $pMin = $puntosMin[$letra];
+                $pMax = $puntosMax[$letra];
+
+                // Actualizamos el texto de la solución.
                 $sql = "UPDATE SOLUCIONES
                         SET texto = ?
-                        WHERE idSolucion = ? AND idProblema = ?;";
+                        WHERE idSolucion = ? AND idProblema = ?";
+
                 $consulta = $this->conexion->prepare($sql);
-                $consulta->bind_param('sii', $solucion, $idSolucion, $idProblema);
+                $consulta->bind_param("sii", $solucion, $idSolucion, $idProblema);
                 $consulta->execute();
 
-                if ($idRegionAnterior != $idRegion) {
+                // Comprobamos si existe la consecuencia de la región original.
+                $sql = "SELECT idSolucion
+                        FROM SOLUCIONES_CONSECUENCIAS
+                        WHERE idSolucion = ? AND idRegion = ?
+                        FOR UPDATE";
+
+                $consulta = $this->conexion->prepare($sql);
+                $consulta->bind_param("ii", $idSolucion, $idRegionAnterior);
+                $consulta->execute();
+
+                $resultado = $consulta->get_result();
+
+                if ($resultado->num_rows > 0) {
+
+                    // Actualizamos la región y los puntos.
                     $sql = "UPDATE SOLUCIONES_CONSECUENCIAS
-                            SET idRegion = ?
-                            WHERE idRegion = ? AND idSolucion = ?";
+                            SET idRegion = ?, puntos_min = ?, puntos_max = ?
+                            WHERE idSolucion = ? AND idRegion = ?";
 
                     $consulta = $this->conexion->prepare($sql);
-                    $consulta->bind_param('iii', $idRegion, $idRegionAnterior, $idSolucion);
+
+                    $consulta->bind_param(
+                        "iiiii",
+                        $idRegion,
+                        $pMin,
+                        $pMax,
+                        $idSolucion,
+                        $idRegionAnterior
+                    );
+
+                    $consulta->execute();
+
+                } else {
+
+                    // Creamos la consecuencia si todavía no existe.
+                    $sql = "INSERT INTO SOLUCIONES_CONSECUENCIAS
+                            (idRegion, idSolucion, puntos_min, puntos_max)
+                            VALUES (?, ?, ?, ?)";
+
+                    $consulta = $this->conexion->prepare($sql);
+
+                    $consulta->bind_param(
+                        "iiii",
+                        $idRegion,
+                        $idSolucion,
+                        $pMin,
+                        $pMax
+                    );
+
                     $consulta->execute();
                 }
             }
+
             $this->conexion->commit();
             return true;
-        } catch (Exception $e) {
-            echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+
+        } catch (Throwable $error) {
             $this->conexion->rollback();
             return false;
         }

@@ -1,83 +1,197 @@
-@import url('https://fonts.googleapis.com/css2?family=Jersey+15&family=Limelight&family=Story+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
 
-/* Estilos generales */
-
-html {
-    width: 100%;
+:root {
+    color-scheme: dark;
+    --fondo-panel: #10182d;
+    --fondo-control: #14233a;
+    --azul: #294770;
+    --borde: #548fc8;
+    --linea: #355482;
+    --crema: #fff1bd;
+    --texto: #f0f5ff;
+    --texto-suave: #cad7f6;
+    --tono-boton: #6a6293;
+    --luz-boton: #a29dc8;
+    --sombra-boton: #484165;
+    --tipografia-panel: "Pixelify Sans", system-ui, sans-serif;
 }
 
-body {
-    width: 100%;
-    background-image: url("../img/fondo.gif");
-    background-size: cover;
-    background-repeat: no-repeat;
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body:not(.paginaLoginJugador) {
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
-    font-family: "Jersey 15", sans-serif;
-    min-height: 90vh;
+    padding:
+        max(1rem, env(safe-area-inset-top))
+        max(0.75rem, env(safe-area-inset-right))
+        max(1.25rem, env(safe-area-inset-bottom))
+        max(0.75rem, env(safe-area-inset-left));
+    background: linear-gradient(160deg, rgb(8 21 44 / 64%), rgb(8 21 44 / 86%)),
+        #10182d url("../img/fondo.gif") center / cover no-repeat fixed;
+    color: var(--texto);
+    font: 1rem/1.5 system-ui, sans-serif;
+    overflow-wrap: anywhere;
 }
 
-header {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
+h1, h2, h3 {
+    margin: 0;
+    color: var(--crema);
+    font-family: var(--tipografia-panel);
+    line-height: 1.15;
 }
 
 h1 {
-    font-size: 3.75rem;
-    text-align: center;
-    background-image: linear-gradient(to right, rgb(233, 217, 1), rgb(215, 2, 215));
-    background-clip: text;
-    color: transparent;
-    -webkit-background-clip: text;
+    font-size: clamp(1.65rem, 5vw, 2.5rem);
+    text-shadow: 2px 3px #050a17;
 }
 
-main div {
-    width: 59.30318754633061%;
-    margin: 0 auto;
+h2 {
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
 }
 
-main {
-    display: flow-root;
+h3 {
+    font-size: 1.2rem;
 }
 
-aside {
-    width: 40%;
-    background-color: mediumaquamarine;
-    padding: 1.25rem;
-    margin: 0 auto;
-    font-size: 1.875rem;
-    border: solid 0.625rem darkcyan;
-    border-radius: 1.25rem;
-    float: left;
-}
-
-a.volver {
-    position: fixed;
-    left: max(0.75rem, env(safe-area-inset-left));
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
-    display: inline-flex;
-    align-items: center;
-    box-sizing: border-box;
-    min-height: 44px;
-    padding: 0.4rem 1rem;
-    border: 0.25rem solid purple;
-    border-radius: 0.625rem;
-    background-color: plum;
-    color: #28182a;
-    font: inherit;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-a.volver:hover {
-    background-color: #edb8e4;
-}
-
-a.volver:focus-visible {
-    outline: 2px solid purple;
-    outline-offset: 3px;
+p {
+    margin-block: 0 0.75rem;
 }
 
 a {
-    -webkit-user-drag: none;
+    color: #a8d7ff;
+    text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--crema);
+    outline-offset: 3px;
+}
+
+.contenedorAdmin {
+    width: min(100%, 74rem);
+    margin-inline: auto;
+}
+
+.contenedorAdmin--estrecho {
+    max-width: 39rem;
+}
+
+.contenedorAdmin--portada {
+    max-width: 53rem;
+}
+
+.panelAdmin {
+    min-width: 0;
+    padding: clamp(0.8rem, 3vw, 1.6rem);
+    border: 0.375rem solid var(--borde);
+    background-color: var(--fondo-panel);
+    box-shadow: inset 0 3px #8ac7ff, inset 0 -4px #203557, inset 3px 0 #203557, inset -3px 0 #203557;
+    clip-path: polygon(
+        12px 0, calc(100% - 12px) 0,
+        calc(100% - 12px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 12px,
+        100% 12px, 100% calc(100% - 12px),
+        calc(100% - 4px) calc(100% - 12px), calc(100% - 4px) calc(100% - 4px),
+        calc(100% - 12px) calc(100% - 4px), calc(100% - 12px) 100%,
+        12px 100%, 12px calc(100% - 4px), 4px calc(100% - 4px),
+        4px calc(100% - 12px), 0 calc(100% - 12px), 0 12px, 4px 12px, 4px 4px, 12px 4px
+    );
+}
+
+.cabeceraAdmin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--linea);
+}
+
+.cabeceraAdmin--centrada {
+    justify-content: center;
+    text-align: center;
+}
+
+.accionesAdmin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.accionesAdmin > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.botonAdmin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    border: 3px solid #211d3c;
+    background: var(--tono-boton);
+    color: var(--crema);
+    box-shadow: inset 0 3px var(--luz-boton), inset 0 -4px var(--sombra-boton), 0 3px #070d1d;
+    font: 700 1.05rem/1.15 var(--tipografia-panel);
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 1px 2px #282640;
+    white-space: normal;
+    cursor: pointer;
+}
+
+.botonAdmin--secundario {
+    --tono-boton: #294770;
+    --luz-boton: #5274a0;
+    --sombra-boton: #1c3351;
+}
+
+.botonAdmin--peligro {
+    --tono-boton: #773745;
+    --luz-boton: #ba6977;
+    --sombra-boton: #4a2330;
+}
+
+.botonAdmin:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+.botonAdmin:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+.botonAdmin:disabled {
+    opacity: 0.58;
+    cursor: not-allowed;
+}
+
+.avisoAdmin {
+    margin-block: 0 0.85rem;
+    padding: 0.75rem;
+    border-left: 4px solid var(--borde);
+    background: var(--azul);
+}
+
+.avisoAdmin--error {
+    border-color: #df8b96;
+    background: #472837;
+    color: #ffd9df;
+}
+
+pre {
+    max-width: 100%;
+    margin: 0.6rem 0 0;
+    padding: 0.75rem;
+    border: 1px solid var(--linea);
+    background: var(--fondo-control);
+    color: var(--texto);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }

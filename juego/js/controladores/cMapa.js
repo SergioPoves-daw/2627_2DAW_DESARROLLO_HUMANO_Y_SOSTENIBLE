@@ -217,16 +217,23 @@ class cMapa {
         return datos;
     }
 
-    // Quitamos la marca de partida nueva para que recargar no cree otra.
+    // Cargamos la partida seleccionada.
     async cargarJuego() {
         try {
             const url = new URL(window.location.href);
+            const idPartida = url.searchParams.get("idPartida");
             const nueva = url.searchParams.get("nueva") === "1";
+
             let opciones;
 
-            if (nueva) opciones = { method: "POST", headers: { "X-Juego-Accion": "nueva" } };
+            if (idPartida !== null) {
+                opciones = {
+                    method: "POST",
+                    headers: { "X-Juego-Accion": "cargar" },
+                    body: new URLSearchParams({ idPartida })
+                };
+            }
 
-            // Confirmar que el juego se ha cargado
             const juego = await this.pedirJuego(opciones);
 
             // Guardar el bienestar inicial solo una vez
@@ -240,10 +247,10 @@ class cMapa {
 
             this.actualizarJuego(juego);
 
-            // Si es nueva partida
-            if (nueva) {
-                url.searchParams.delete("nueva"); // Borrar parámetro "nueva" de la URL
-                window.history.replaceState(null, "", url); // Actualizar dirección sin recargar la página para no crear otra partida nueva
+            // Desbloqueamos el logro al comenzar una partida nueva.
+            if (nueva && idPartida !== null) {
+                url.searchParams.delete("nueva");
+                window.history.replaceState(null, "", url);
 
                 // Si se inicia una nueva partida, se desbloquea un logro
                 this.controladorLogros.logros("inicio", []);
@@ -257,7 +264,7 @@ class cMapa {
     }
 
     // La media del mapa determina el indicador, la música y el resultado final.
-    actualizarJuego(juego) {
+    actualizarJuego(juego, regionesAnteriores) {
         this.juego = juego;
         const regiones = Object.values(juego.regiones);
         let suma = 0;
@@ -269,8 +276,8 @@ class cMapa {
             media = suma / regiones.length;
         }
 
-        this.vista.actualizarRegiones(juego, this.idsRegionBD, media);
-        this.vista.mostrarEstadisticas(regiones);
+        this.vista.actualizarRegiones(juego, this.idsRegionBD, media, regionesAnteriores);
+        this.vista.mostrarEstadisticas(regiones, media);
         window.musica.reproducirMapa(media);
         this.vistaFinal.actualizar(regiones, media, juego.token);
     }
@@ -369,7 +376,7 @@ class cMapa {
                 body: new URLSearchParams({ idRegion, idProblema, idSolucion })
             });
 
-            this.actualizarJuego(juego);
+            this.actualizarJuego(juego, this.juego.regiones);
 
             const decision = juego.decisiones[idRegion][idProblema];
             const region = juego.regiones[idRegion];
