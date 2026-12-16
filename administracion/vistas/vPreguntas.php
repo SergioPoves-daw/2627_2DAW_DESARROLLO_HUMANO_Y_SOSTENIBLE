@@ -1,3 +1,4 @@
+
 <?php
 $opciones = ['A', 'B', 'C', 'D'];
 $soluciones = $datos["soluciones"];
@@ -8,10 +9,12 @@ $titulo = "Nueva pregunta";
 $accion = "altaProblema";
 $idProblema = "";
 $enunciado = "";
+$estiloEliminar = 'style="pointer-events:none; opacity:0.5;"';
 
 if ($problema !== null) {
     $titulo = "Modificar pregunta";
     $accion = "modificarProblema";
+    $estiloEliminar = "";
     if (isset($problema["idProblema"])) {
         $idProblema = $problema["idProblema"];
     }
@@ -20,6 +23,10 @@ if ($problema !== null) {
     }
 }
 
+$deshabilitado = "";
+if (!$datos["editable"]) {
+    $deshabilitado = "disabled";
+}
 ?>
 
 <!DOCTYPE html>
@@ -27,110 +34,98 @@ if ($problema !== null) {
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="icon" type="image/png" href="../juego/img/logo.png">
-    <title>Gestión de preguntas</title>
+    <title>Opciones de preguntas</title>
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/formularios.css">
     <link rel="stylesheet" href="css/gestion.css">
+    <link rel="stylesheet" href="css/soluciones.css">
 </head>
 
 <body>
-    <main class="contenedorAdmin panelAdmin">
-        <header class="cabeceraAdmin">
-            <h1>Gestión de preguntas</h1>
-            <a class="botonAdmin botonAdmin--secundario" href="index.php">Volver</a>
-        </header>
+    <header>
+        <h1>GESTIÓN DE PREGUNTAS</h1>
+    </header>
+    <main>
+        <a href="index.php" class="volver">Volver</a>
 
-        <div class="columnasPreguntas">
-            <section class="bloqueAdmin" aria-labelledby="tituloPreguntas">
-                <header class="cabeceraAdmin">
-                    <h2 id="tituloPreguntas">Preguntas</h2>
-                    <a class="botonAdmin" href="?controlador=cProblemas&amp;metodo=mostrarAltaProblema#tituloFormularioPregunta">Nueva pregunta</a>
-                </header>
+        <aside id="ctn-preguntas" class="contenedorPrincipal">
+            <h2>Preguntas <a href="?controlador=cProblemas&metodo=mostrarAltaProblema">+ Nueva</a></h2>
+            <hr>
+            <div id="ctn-lista-preguntas">
+                <?php
+                if (isset($datos["regiones"])) {
+                    foreach ($datos["problemas"] as $pregunta) {
+                        echo '<p>' . $pregunta["enunciado"] . '</p>';
 
-                <?php if (isset($datos["regiones"])) { ?>
-                    <ul class="listaPreguntas">
-                        <?php foreach ($datos["problemas"] as $pregunta) { ?>
-                            <li>
-                                <a href="?controlador=cProblemas&amp;metodo=mostrarModificarProblema&amp;id=<?php echo $pregunta["idProblema"]; ?>#tituloFormularioPregunta">
-                                    <?php echo htmlspecialchars($pregunta["enunciado"], ENT_QUOTES, 'UTF-8'); ?>
-                                </a>
-                            </li>
-                        <?php } ?>
-                    </ul>
-                <?php } else { ?>
-                    <p>No hay preguntas disponibles.</p>
-                <?php } ?>
-            </section>
+                        echo '<a href="?controlador=cProblemas&metodo=mostrarModificarProblema&id=' . $pregunta["idProblema"] . '">Modificar</a>';
+                        echo '<br>';
+                    }
+                } else {
+                    echo '<p>' . $datos["problemas"] . '</p>';
+                }
+                ?>
+            </div>
+        </aside>
 
-            <section class="bloqueAdmin" aria-labelledby="tituloFormularioPregunta">
-                <header class="cabeceraAdmin">
-                    <h2 id="tituloFormularioPregunta"><?php echo $titulo; ?></h2>
-                </header>
+        <section id="ctn-crear-pregunta" class="contenedorPrincipal">
+            <h2><?php echo $titulo; ?></h2>
+            <hr>
 
-                <?php if (!$datos["editable"]) { ?>
-                    <p class="avisoAdmin">Selecciona una pregunta del listado para editarla o pulsa «Nueva pregunta».</p>
-                <?php } else { ?>
-                    <form class="formularioAdmin" action="index.php?controlador=cProblemas&amp;metodo=<?php echo $accion; ?>" method="post">
-                        <?php require __DIR__ . '/tokenAdmin.php'; ?>
-                        <input type="hidden" name="idProblema" value="<?php echo $idProblema; ?>">
+            <form action="index.php?controlador=cProblemas&metodo=<?php echo $accion; ?>" method="POST">
+                <?php require __DIR__ . '/tokenAdmin.php'; ?>
+                <input type="hidden" name="idProblema" value="<?php echo $idProblema; ?>">
 
-                        <div class="campoAdmin">
-                            <label for="idRegion">Región</label>
-                            <select name="idRegion" id="idRegion" required>
-                                <?php foreach ($datos["regiones"] ?? [] as $region) { ?>
-                                    <option value="<?php echo $region["idRegion"]; ?>"
-                                        <?php if (isset($problema["idRegion"]) && $problema["idRegion"] == $region["idRegion"]) echo 'selected'; ?>>
-                                        <?php echo htmlspecialchars($region["nombre"], ENT_QUOTES, 'UTF-8'); ?>
-                                    </option>
-                                <?php } ?>
-                            </select>
-                        </div>
+                <label for="idRegion">Región</label>
+                <select name="idRegion" id="idRegion" <?php echo $deshabilitado; ?>>
+                    <?php
+                    if (isset($datos["regiones"])) {
+                        foreach ($datos["regiones"] as $region) {
+                            $seleccionado = "";
+                            if (isset($problema["idRegion"]) && $problema["idRegion"] == $region["idRegion"]) {
+                                $seleccionado = "selected";
+                            }
+                            echo '<option value="' . $region["idRegion"] . '" ' . $seleccionado . '>' . $region["nombre"] . '</option>';
+                        }
+                    }
+                    ?>
+                </select>
 
-                        <div class="campoAdmin">
-                            <label for="enunciado">Enunciado</label>
-                            <input type="text" id="enunciado" name="enunciado"
-                                value="<?php echo htmlspecialchars($enunciado, ENT_QUOTES, 'UTF-8'); ?>" required>
-                        </div>
+                <br><br>
+                <label for="enunciado">Enunciado</label><br>
+                <input type="text" id="enunciado" name="enunciado" value="<?php echo $enunciado; ?>" <?php echo $deshabilitado; ?>>
 
-                        <fieldset class="respuestasAdmin">
-                            <legend>Respuestas</legend>
-                            <?php foreach ($opciones as $opcion) {
-                                $texto = "";
-                                $idSolucion = "";
+                <h3>Respuestas</h3>
 
-                                if (isset($soluciones[$opcion], $problema["idProblema"])) {
-                                    foreach ($soluciones[$opcion] as $solucion) {
-                                        if ($solucion["idProblema"] == $idProblema) {
-                                            $texto = $solucion["texto"];
-                                            $idSolucion = $solucion["idSolucion"];
-                                        }
-                                    }
-                                }
-                            ?>
-                                <div class="campoAdmin">
-                                    <label for="opc<?php echo $opcion; ?>"><?php echo $opcion; ?></label>
-                                    <input type="hidden" name="idSoluciones[<?php echo $opcion; ?>]" value="<?php echo $idSolucion; ?>">
-                                    <input type="text" id="opc<?php echo $opcion; ?>" name="opciones[<?php echo $opcion; ?>]"
-                                        value="<?php echo htmlspecialchars($texto, ENT_QUOTES, 'UTF-8'); ?>" required>
-                                </div>
-                            <?php } ?>
-                        </fieldset>
+                <?php
+                // Al editar, recuperamos el texto y el identificador de cada opción.
+                foreach ($opciones as $opcion) {
+                    $texto = "";
+                    $idSolucion = "";
 
-                        <div class="accionesAdmin">
-                            <button class="botonAdmin" type="submit">Guardar cambios</button>
-                            <a class="botonAdmin botonAdmin--secundario" href="?controlador=cProblemas&amp;metodo=listar">Cancelar</a>
-                            <?php if ($idProblema !== '') { ?>
-                                <a class="botonAdmin botonAdmin--peligro"
-                                    href="?controlador=cProblemas&amp;metodo=mostrarEliminarProblema&amp;id=<?php echo $idProblema; ?>">Eliminar</a>
-                            <?php } ?>
-                        </div>
-                    </form>
-                <?php } ?>
-            </section>
-        </div>
+                    if (isset($soluciones[$opcion], $problema["idProblema"])) {
+                        foreach ($soluciones[$opcion] as $solucion) {
+                            if ($solucion["idProblema"] == $idProblema) {
+                                $texto = $solucion["texto"];
+                                $idSolucion = $solucion["idSolucion"];
+                            }
+                        }
+                    }
+
+                    echo '<label for="opc' . $opcion . '" class="letra">' . $opcion . '</label>';
+                    echo '<input type="hidden" name="idSoluciones[' . $opcion . ']" value="' . $idSolucion . '">';
+                    echo '<input type="text" id="opc' . $opcion . '" name="opciones[' . $opcion . ']" value="' . $texto . '" ' . $deshabilitado . '>';
+                    echo '<br>';
+                }
+                ?>
+
+                <div id="ctn-botones-preguntas">
+                    <input type="submit" value="Guardar cambios" <?php echo $deshabilitado; ?>>
+                    <a href="index.php?controlador=cProblemas&metodo=listar" id="cancelar">Cancelar</a>
+                    <a href="?controlador=cProblemas&metodo=mostrarEliminarProblema&id=<?php echo $idProblema; ?>" id="eliminar" <?php echo $estiloEliminar; ?>>Eliminar</a>
+                </div>
+            </form>
+        </section>
     </main>
 </body>
-
 </html>

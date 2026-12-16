@@ -2,60 +2,59 @@
 <html lang="es">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../juego/img/logo.png">
     <title>Editar solución</title>
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/formularios.css">
+    <link rel="stylesheet" href="css/gestion.css">
     <link rel="stylesheet" href="css/soluciones.css">
 </head>
 
-<body>
-    <main class="contenedorAdmin contenedorAdmin--estrecho panelAdmin">
-        <header class="cabeceraAdmin">
-            <h1>Editar solución</h1>
-            <a class="botonAdmin botonAdmin--secundario" href="index.php?controlador=cSoluciones&amp;metodo=listar">Volver a soluciones</a>
-        </header>
+<body class="paginaAltaSolucion">
+    <header>
+        <h1>EDITAR SOLUCIÓN</h1>
+    </header>
+    <main id="contenidoAltaSolucion">
+        <section id="panelAltaSolucion">
+            <form id="formAltaSolucion" action="index.php?controlador=cSoluciones&metodo=modificarSolucion" method="post">
+                <?php require __DIR__ . '/tokenAdmin.php'; ?>
+                <input type="hidden" name="idSolucion" value="<?php echo $datos["solucion"]["idSolucion"]; ?>">
 
-        <form class="formularioAdmin" id="formAltaSolucion"
-            action="index.php?controlador=cSoluciones&amp;metodo=modificarSolucion" method="post">
-            <?php require __DIR__ . '/tokenAdmin.php'; ?>
-            <input type="hidden" name="idSolucion" value="<?php echo $datos["solucion"]["idSolucion"]; ?>">
-
-            <div class="campoAdmin">
-                <label for="solucion">Solución</label>
+                <label for="solucion">SOLUCIÓN</label>
                 <input type="text" id="solucion" name="solucion"
-                    value="<?php echo htmlspecialchars($datos["solucion"]["enunciadoSolucion"], ENT_QUOTES, 'UTF-8'); ?>" required>
-            </div>
-            <div class="campoAdmin">
-                <label for="region">Región</label>
+                    value="<?php echo $datos["solucion"]["enunciadoSolucion"]; ?>" required>
+                <label for="region">REGIÓN</label>
                 <select id="region" name="region" required>
-                    <?php foreach ($datos["regiones"] as $region) { ?>
-                        <option value="<?php echo $region["idRegion"]; ?>"
-                            <?php if ($datos["solucion"]["idRegion"] == $region["idRegion"]) echo 'selected'; ?>>
-                            <?php echo htmlspecialchars($region["nombre"], ENT_QUOTES, 'UTF-8'); ?>
-                        </option>
-                    <?php } ?>
+                    <?php
+                        foreach ($datos["regiones"] as $region) {
+                            $seleccionado = "";
+                            if ($datos["solucion"]["idRegion"] == $region["idRegion"]) {
+                                $seleccionado = "selected";
+                            }
+                            echo '<option value=' . $region["idRegion"] . ' ' . $seleccionado . '>' . $region["nombre"] . '</option>';
+                        }
+                    ?>
                 </select>
-            </div>
-            <div id="filaPuntos">
-                <div class="campoAdmin">
-                    <label for="puntosPositivos">Puntos positivos</label>
-                    <input type="number" id="puntosPositivos" name="puntosPositivos"
-                        value="<?php echo $datos["solucion"]["puntos_max"]; ?>" required>
+                <div id="filaPuntos">
+                    <div class="bloquePuntos">
+                        <label for="puntosPositivos" class="textoVerde">P+</label>
+                        <input type="number" id="puntosPositivos"
+                            name="puntosPositivos" value="<?php echo $datos["solucion"]["puntos_max"]; ?>" required>
+                    </div>
+                    <div class="bloquePuntos">
+                        <label for="puntosNegativos" class="textoRojo">P-</label>
+                        <input type="number" id="puntosNegativos"
+                            name="puntosNegativos" value="<?php echo $datos["solucion"]["puntos_min"]; ?>" required>
+                    </div>
                 </div>
-                <div class="campoAdmin">
-                    <label for="puntosNegativos">Puntos negativos</label>
-                    <input type="number" id="puntosNegativos" name="puntosNegativos"
-                        value="<?php echo $datos["solucion"]["puntos_min"]; ?>" required>
+                <div id="botonesEditarSolucion">
+                    <a href="index.php?controlador=cSoluciones&metodo=listar" id="btnCancelarSolucion">CANCELAR</a>
+                    <input type="submit" id="btnGuardarSolucion" value="GUARDAR">
                 </div>
-            </div>
-            <div class="accionesAdmin">
-                <button class="botonAdmin" type="submit">Guardar</button>
-            </div>
-        </form>
+            </form>
+        </section>
     </main>
 </body>
-
 </html>

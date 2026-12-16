@@ -2,28 +2,22 @@
 <html lang="es">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <link rel="icon" type="image/png" href="../juego/img/logo.png">
-    <title>Eliminar pregunta</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/formularios.css">
+    <link rel="stylesheet" href="css/gestion.css">
+    <link rel="stylesheet" href="css/soluciones.css">
+    <link rel="icon" type="image/png" href="../juego/img/logo.png">
+    <title>Eliminar Pregunta</title>
 </head>
 
 <body>
-    <main class="contenedorAdmin contenedorAdmin--estrecho panelAdmin">
-        <header class="cabeceraAdmin">
-            <h1>Eliminar pregunta</h1>
-        </header>
-
-        <p class="avisoAdmin avisoAdmin--error">
-            ¿Quieres eliminar la pregunta «<?php echo htmlspecialchars($datos["enunciado"], ENT_QUOTES, 'UTF-8'); ?>»?
-        </p>
-        <div class="accionesAdmin">
-            <a class="botonAdmin botonAdmin--secundario" href="index.php?controlador=cProblemas&amp;metodo=listar">Cancelar</a>
-            <a class="botonAdmin botonAdmin--peligro"
-                href="index.php?controlador=cProblemas&amp;metodo=eliminarProblema&amp;id=<?php echo $datos["idProblema"]; ?>">Eliminar pregunta</a>
-        </div>
-    </main>
+    <h1>ELIMINAR PREGUNTA</h1>
+    <div class="mensajeConfirmacion">
+        <p>Estás seguro de que quieres eliminar la pregunta <br>"<?php echo $datos["enunciado"]; ?>"</p>
+        <a href="index.php?controlador=cProblemas&metodo=eliminarProblema&id=<?php echo $datos["idProblema"]; ?>">Si</a>
+        <a href="index.php?controlador=cProblemas&metodo=listar">No</a>
+    </div>
 </body>
-
 </html>

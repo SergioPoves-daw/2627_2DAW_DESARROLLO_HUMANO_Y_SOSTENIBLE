@@ -6,43 +6,41 @@ iniciarSesionImpactoGlobal();
 <html lang="es">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <link rel="icon" type="image/png" href="../../juego/img/logo.png">
-    <title>Añadir usuario</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/general.css">
     <link rel="stylesheet" href="../css/formularios.css">
+    <link rel="stylesheet" href="../css/gestion.css">
+    <link rel="stylesheet" href="../css/soluciones.css">
+    <link rel="icon" type="image/png" href="../../juego/img/logo.png">
+    <title>Alta Usuario</title>
 </head>
 
 <body>
-    <main class="contenedorAdmin contenedorAdmin--estrecho panelAdmin">
-        <header class="cabeceraAdmin">
-            <h1>Añadir usuario</h1>
-            <a class="botonAdmin botonAdmin--secundario" href="../index.php?controlador=cUsuario&amp;metodo=listar">Volver a usuarios</a>
-        </header>
+    <header>
+        <h1>AÑADIR USUARIO</h1>
+        <a href="../index.php?controlador=cUsuario&metodo=listar" class="volver">Volver</a>
+    </header>
 
-        <form class="formularioAdmin" action="../index.php?controlador=cUsuario&amp;metodo=alta" method="post">
+    <main>
+        <form action="../index.php?controlador=cUsuario&metodo=alta" method="POST">
             <?php require __DIR__ . '/tokenAdmin.php'; ?>
-            <div class="campoAdmin">
-                <label for="nombre">Nombre</label>
-                <input type="text" id="nombre" name="nombre" maxlength="50" required>
-            </div>
-            <div class="campoAdmin">
-                <label for="pw">Contraseña</label>
-                <input type="password" id="pw" name="contrasena" autocomplete="new-password" required>
-            </div>
-            <div class="campoAdmin">
-                <label for="rol">Rol</label>
-                <select name="rol" id="rol">
-                    <option value="1">Administrador</option>
-                    <option value="0">Usuario</option>
-                </select>
-            </div>
-            <div class="accionesAdmin">
-                <input class="botonAdmin" type="submit" value="Añadir">
-            </div>
+
+            <label for="nombre">Nombre: </label>
+            <input type="text" id="nombre" name="nombre" maxlength="50" required><br><br>
+
+            <label for="pw">Contraseña: </label>
+            <input type="password" id="pw" name="contrasena" required><br><br>
+
+            <label for="rol">Rol: </label>
+            <select name="rol" id="rol">
+                <option value="1">Administrador</option>
+                <option value="0">Usuario</option>
+            </select>
+            <br><br>
+
+            <input type="submit" value="Añadir">
         </form>
     </main>
 </body>
-
 </html>

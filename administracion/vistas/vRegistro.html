@@ -2,35 +2,35 @@
 <html lang="es">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../../juego/img/logo.png">
-    <title>Registro de usuario</title>
+    <title>Registro Usuario</title>
     <link rel="stylesheet" href="../css/general.css">
     <link rel="stylesheet" href="../css/formularios.css">
+    <link rel="stylesheet" href="../css/gestion.css">
+    <link rel="stylesheet" href="../css/soluciones.css">
 </head>
 
 <body>
-    <main class="contenedorAdmin contenedorAdmin--estrecho panelAdmin">
-        <header class="cabeceraAdmin">
-            <h1>Registro de usuario</h1>
-            <a class="botonAdmin botonAdmin--secundario" href="../index.php">Volver</a>
-        </header>
+    <header>
+            <h1>REGISTRO USUARIO</h1>
+    </header>
+    <main>
+        <form action="../index.php?controlador=cUsuario&metodo=registro" method="POST">
+            <p>
+                <label for="nombre">Nombre</label><br>
+                <input type="text" name="nombre" size="30" required>
+            </p>
 
-        <form class="formularioAdmin" action="../index.php?controlador=cUsuario&amp;metodo=registro" method="post">
-            <div class="campoAdmin">
-                <label for="nombre">Nombre</label>
-                <input id="nombre" type="text" name="nombre" autocomplete="username" required>
-            </div>
-            <div class="campoAdmin">
-                <label for="pw">Contraseña</label>
-                <input id="pw" type="password" name="pw" autocomplete="new-password" required>
-            </div>
-            <div class="accionesAdmin">
-                <button type="submit" class="botonAdmin">Registrarse</button>
-            </div>
+            <p>
+                <label for="pw">Contraseña</label><br>
+                <input type="password" name="pw" size="30" required>
+            </p>
+
+            <input type="submit" value="Registrarse">
         </form>
+        <a href="../index.php" class="volver">Volver</a>
     </main>
 </body>
-
 </html>
