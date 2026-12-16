@@ -141,7 +141,7 @@
     "id": "mundo_contaminado",
     "nombre": "Un planeta cansado",
     "descripcion": "Termina una partida con al menos un 35% de bienestar global.",
-    "icono": "🌡"
+    "icono": "⚠️"
   },
   {
     "id": "mundo_equilibrado",
