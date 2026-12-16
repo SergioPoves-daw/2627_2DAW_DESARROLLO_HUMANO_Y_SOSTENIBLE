@@ -148,11 +148,13 @@ class mPartidas
     }
 
     // Bloqueamos al usuario mientras buscamos la primera de sus cuatro ranuras libres.
-    public function crearPartida($idUsuario, $juego)
+    // Creamos una partida en la ranura elegida por el jugador.
+    public function crearPartida($idUsuario, $juego, $ranura, $idPartidaAnterior)
     {
         $this->conexion->begin_transaction();
 
         try {
+            // Bloqueamos al usuario mientras se crea la partida.
             $consulta = $this->conexion->prepare(
                 "SELECT idUsuario FROM USUARIOS
                 WHERE idUsuario = ? FOR UPDATE"
@@ -161,44 +163,53 @@ class mPartidas
             $consulta->execute();
 
             $resultado = $consulta->get_result();
+
             if ($resultado->num_rows == 0) {
                 throw new Exception("El usuario no existe.");
             }
 
+            // Comprobamos si la ranura está ocupada.
             $consulta = $this->conexion->prepare(
-                "SELECT ranura FROM PARTIDAS
-                WHERE idUsuario = ? ORDER BY ranura"
+                "SELECT idPartida FROM PARTIDAS
+                WHERE idUsuario = ? AND ranura = ? FOR UPDATE"
             );
-            $consulta->bind_param("i", $idUsuario);
+            $consulta->bind_param("ii", $idUsuario, $ranura);
             $consulta->execute();
 
             $resultado = $consulta->get_result();
+            $partida = $resultado->fetch_assoc();
 
-            $ocupadas = [];
-            while ($fila = $resultado->fetch_assoc()) {
-                $ocupadas[] = (int) $fila["ranura"];
-            }
-
-            $ranura = 0;
-
-            for ($i = 1; $i <= 4; $i++) {
-                if (!in_array($i, $ocupadas)) {
-                    $ranura = $i;
-                    break;
+            // Si está ocupada, comprobamos que sea la partida seleccionada.
+            if ($partida != null) {
+                if ($idPartidaAnterior === null ||
+                    (int) $partida["idPartida"] !== $idPartidaAnterior) {
+                    $this->conexion->rollback();
+                    return false;
                 }
-            }
 
-            if ($ranura == 0) {
+                // Eliminamos los datos asociados a la partida anterior.
+                $this->borrarEstado($idPartidaAnterior);
+
+                $consulta = $this->conexion->prepare(
+                    "DELETE FROM PARTIDAS
+                    WHERE idPartida = ? AND idUsuario = ? AND ranura = ?"
+                );
+                $consulta->bind_param("iii", $idPartidaAnterior, $idUsuario, $ranura);
+                $consulta->execute();
+
+            } elseif ($idPartidaAnterior !== null) {
                 $this->conexion->rollback();
                 return false;
             }
 
+            // Convertimos el estado inicial del juego a JSON.
             $estadoJuego = json_encode($juego, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 
+            // Insertamos la nueva partida en la ranura seleccionada.
             $consulta = $this->conexion->prepare(
                 "INSERT INTO PARTIDAS
                 (idUsuario, ranura, fecha, ultimo_guardado, modo_inicio, estado, estado_juego)
-                        VALUES (?, ?, NOW(), NOW(), 'defecto', 'en_curso', ?)"
+                VALUES (?, ?, NOW(), NOW(), 'defecto', 'en_curso', ?)"
             );
             $consulta->bind_param("iis", $idUsuario, $ranura, $estadoJuego);
             $consulta->execute();
@@ -208,6 +219,7 @@ class mPartidas
             $this->conexion->commit();
 
             return $idPartida;
+
         } catch (Throwable $error) {
             $this->conexion->rollback();
             throw $error;

@@ -371,16 +371,39 @@ try {
 
         enviarJuego($juego);
     }
+    // Creamos una partida en la ranura seleccionada.
     if ($accion === 'nueva') {
         $idUsuario = $_SESSION["idJugador"];
+
+        $ranura = filter_input(INPUT_POST, "ranura", FILTER_VALIDATE_INT);
+
+        if (!$ranura || $ranura < 1 || $ranura > 4) {
+            enviar(["error" => "Ranura no válida."], 400);
+        }
+
+        // Comprobamos si se ha solicitado sobrescribir una partida.
+        $idPartidaAnterior = null;
+
+        if (isset($_POST["idPartida"])) {
+            $idPartidaAnterior = filter_input(INPUT_POST, "idPartida", FILTER_VALIDATE_INT);
+
+            if (!$idPartidaAnterior || $idPartidaAnterior < 1) {
+                enviar(["error" => "Identificador de partida no válido."], 400);
+            }
+        }
+
         $modelo = new mPartidas();
         $juego = crearJuego();
-        $idPartida = $modelo->crearPartida($idUsuario, $juego);
+
+        $idPartida = $modelo->crearPartida(
+            $idUsuario,
+            $juego,
+            $ranura,
+            $idPartidaAnterior
+        );
 
         if ($idPartida === false) {
-            enviar([
-                "error" => "Ya tienes cuatro partidas guardadas. Debes eliminar una para empezar otra."
-            ], 409);
+            enviar(["error" => "La ranura ha cambiado. Vuelve a seleccionar una partida."], 409);
         }
 
         $juego["idPartida"] = $idPartida;

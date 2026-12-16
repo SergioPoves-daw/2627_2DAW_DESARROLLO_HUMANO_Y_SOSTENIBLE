@@ -68,7 +68,7 @@ if (!isset($_SESSION["idJugador"])) {
     <main id="inicioContenido">
         <div id="ctnBotonesPrincipales">
             <div class="botonPrincipal">
-                <a href="mapa.html?nueva=1"><img src="img/nuevo_juego.png" alt="Botón nuevo juego"></a>
+                <a href="continuar.html?nueva=1"><img src="img/nuevo_juego.png" alt="Botón nuevo juego"></a>
             </div>
 
             <div class="botonPrincipal">
