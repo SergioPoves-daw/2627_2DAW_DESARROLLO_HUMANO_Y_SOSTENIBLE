@@ -38,14 +38,13 @@
         font-size: 2rem;
     }
 
-    main:not(#contenedorMapa) div {
+    .paginaGuia main div {
         width: 90%;
     }
 
     aside,
     form,
-    ul,
-    #formCerrarSesion {
+    ul {
         width: 90%;
         box-sizing: border-box;
         float: none;
@@ -120,7 +119,11 @@
 }
 
 .paginaMapa .tarjetaMapa {
-    --inicio-tarjeta: min(31dvh, 10rem);
+    --inicio-tarjeta: max(
+        min(31dvh, 10rem),
+        calc(var(--margen-cabecera) + var(--tamano-boton) + 0.5rem)
+    );
+    min-width: min(25rem, calc(50% - 1.25rem));
     top: var(--inicio-tarjeta);
     min-height: 0;
     max-height: calc(100dvh - var(--inicio-tarjeta) - 1rem);
@@ -294,6 +297,7 @@
 }
 
 .paginaMapa #barra {
+    max-width: min(36rem, 90dvh);
     background: transparent;
     border: none;
     padding: 0;
