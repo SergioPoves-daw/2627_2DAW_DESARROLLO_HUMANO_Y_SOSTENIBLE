@@ -9,6 +9,8 @@
 
     <title>Iniciar sesión - Impacto Global</title>
     <link rel="stylesheet" href="../juego/css/general.css">
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/formularios.css">
     <link rel="stylesheet" href="css/login-jugador.css">
     <link rel="stylesheet" href="../juego/css/orientacion-juego.css">
 </head>
@@ -28,14 +30,14 @@
         </div>
     </header>
 
-    <main id="ctnLoginJugador">
+    <main id="ctnLoginJugador" class="panelAdmin">
         <h1>INICIAR SESIÓN</h1>
 
         <?php if (!empty($datos)) { ?>
             <p class="mensajeError" role="alert">Usuario o contraseña incorrectos.</p>
         <?php } ?>
 
-        <form id="formLoginJugador" method="post" action="index.php?controlador=cUsuario&metodo=iniciarSesion">
+        <form id="formLoginJugador" class="formularioAdmin" method="post" action="index.php?controlador=cUsuario&metodo=iniciarSesion">
 
             <label for="nombre">Nombre de usuario:</label>
 
@@ -45,8 +47,12 @@
 
             <input type="password" name="contrasena" id="contrasena" autocomplete="current-password" required>
 
+<<<<<<< HEAD
             <input type="submit" name="entrar" value="Iniciar sesión">
               <input type="submit" name="entrar" value="Iniciar sesión">
+=======
+            <input class="botonAdmin" type="submit" name="entrar" value="Iniciar sesión">
+>>>>>>> origin/devAbraham
         </form>
 
         <p>¿No tienes cuenta?</p>
