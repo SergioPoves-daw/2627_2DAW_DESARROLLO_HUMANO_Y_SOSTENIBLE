@@ -207,3 +207,33 @@
         padding-block: 0.45rem;
     }
 }
+/* Progreso de las partidas */
+
+.progresoPartida {
+    margin-top: 1rem;
+}
+
+.progresoPartida p {
+    color: #fff1bd;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.barraProgresoPartida {
+    width: 100%;
+    height: 1.6rem;
+    border: 0.2rem solid #355482;
+    background-color: #0e182b;
+}
+
+.barraProgresoPartida::-webkit-progress-bar {
+    background-color: #0e182b;
+}
+
+.barraProgresoPartida::-webkit-progress-value {
+    background-color: #47bc72;
+}
+
+.barraProgresoPartida::-moz-progress-bar {
+    background-color: #47bc72;
+}

@@ -85,9 +85,12 @@ class mPartidas
 
         try {
             $consulta = $this->conexion->prepare(
-                'SELECT idUsuario FROM PARTIDAS WHERE idPartida = ?
+                'SELECT idUsuario, ranura, estado, estado_juego
+                FROM PARTIDAS
+                WHERE idPartida = ?
                 FOR UPDATE'
             );
+            
             $consulta->bind_param("i", $idPartida);
             $consulta->execute();
             $resultado = $consulta->get_result();
@@ -96,19 +99,111 @@ class mPartidas
             if ($partida === null) {
                 throw new RuntimeException('Partida no encontrada');
             }
+            // Recuperamos el progreso actual de la partida.
+            if (empty($partida["estado_juego"])) {
+                throw new RuntimeException("La partida no tiene progreso guardado.");
+            }
 
-            // Actualizar los campos de la partida y reemplazar su estado guardado.
+            $juego = json_decode($partida["estado_juego"], true);
+
+            // Comprobamos que el progreso sea válido.
+            if (!is_array($juego) || !isset($juego["regiones"]) ||
+                !is_array($juego["regiones"])) {
+                throw new RuntimeException("El estado de la partida no es válido.");
+            }
+            // Comprobamos que la ranura sea válida.
+            $ranura = filter_var($datos["ranura"], FILTER_VALIDATE_INT);
+
+            if (!$ranura || $ranura < 1 || $ranura > 4) {
+                throw new RuntimeException("Ranura no válida.");
+            }
+
+            // Comprobamos que la nueva ranura esté libre.
             $consulta = $this->conexion->prepare(
-                'UPDATE PARTIDAS
-                        SET fecha = ?, modo_inicio = ?
-                        WHERE idPartida = ?'
+                "SELECT idPartida FROM PARTIDAS
+                WHERE idUsuario = ? AND ranura = ? AND idPartida != ?
+                FOR UPDATE"
             );
-            $consulta->bind_param("ssi", $datos['fecha'], $datos['modo_inicio'], $idPartida);
+            $consulta->bind_param("iii", $partida["idUsuario"], $ranura, $idPartida);
             $consulta->execute();
 
-            $this->borrarEstado($idPartida);
+            $resultado = $consulta->get_result();
 
-            $this->guardarEstado($idPartida, $partida['idUsuario'], $estado);
+            if ($resultado->num_rows > 0) {
+                throw new RuntimeException("La ranura seleccionada está ocupada.");
+            }
+
+            // Comprobamos que nadie haya modificado la partida mientras la editamos.
+            $revision = 0;
+
+            if (isset($juego["revision"])) {
+                $revision = $juego["revision"];
+            }
+
+            if (!isset($datos["revision"]) ||
+                filter_var($datos["revision"], FILTER_VALIDATE_INT) !== $revision) {
+                throw new RuntimeException("La partida ha cambiado. Vuelve a abrirla.");
+            }
+
+            // Preparamos la actualización de las regiones.
+            $consulta = $this->conexion->prepare(
+                "INSERT INTO REGIONES_PARTIDA
+                (idPartida, idRegion, bienestar_inicial, bienestar_actual, estado)
+                VALUES (?, ?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                bienestar_inicial = ?, bienestar_actual = ?"
+            );
+
+            // Modificamos el bienestar de las regiones.
+            foreach ($estado as $idRegion => $region) {
+                if (!isset($juego["regiones"][$idRegion])) {
+                    throw new RuntimeException("Región no válida.");
+                }
+
+                $inicial = filter_var($region["bienestar_inicial"], FILTER_VALIDATE_FLOAT);
+                $actual = filter_var($region["bienestar_actual"], FILTER_VALIDATE_FLOAT);
+
+                if ($inicial === false || $actual === false ||
+                    $inicial < 0 || $inicial > 100 ||
+                    $actual < 0 || $actual > 100) {
+                    throw new RuntimeException("El bienestar debe estar entre 0 y 100.");
+                }
+
+                $estadoRegion = $juego["regiones"][$idRegion]["estado"];
+
+                // Actualizamos el JSON.
+                $juego["regiones"][$idRegion]["bienestar_inicial"] = $inicial;
+                $juego["regiones"][$idRegion]["bienestar_actual"] = $actual;
+
+                // Actualizamos la tabla REGIONES_PARTIDA.
+                $consulta->bind_param(
+                    "iiddsdd",
+                    $idPartida,
+                    $idRegion,
+                    $inicial,
+                    $actual,
+                    $estadoRegion,
+                    $inicial,
+                    $actual
+                );
+                $consulta->execute();
+            }
+
+            // Actualizamos la revisión del progreso.
+            $juego["revision"] = $revision + 1;
+
+            // Convertimos el juego actualizado a JSON.
+            $estadoJuego = json_encode($juego, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+
+            // Guardamos los cambios de la partida.
+            $consulta = $this->conexion->prepare(
+                "UPDATE PARTIDAS
+                SET fecha = ?, ranura = ?, estado_juego = ?, ultimo_guardado = NOW()
+                WHERE idPartida = ?"
+            );
+            $consulta->bind_param("sisi", $datos["fecha"], $ranura, $estadoJuego, $idPartida);
+            $consulta->execute();
+
             $this->conexion->commit();
         } catch (Throwable $error) {
             // Si falla una tabla, recuperar la partida entera tal como estaba.
@@ -216,6 +311,37 @@ class mPartidas
 
             $idPartida = $this->conexion->insert_id;
 
+            // Preparamos las tablas relacionadas con la partida.
+            $estado = [
+                "REGIONES_PARTIDA" => [],
+                "PROBLEMAS_SORTEADOS" => [],
+                "DECISIONES" => [],
+                "RESULTADO" => [],
+                "RANKING" => []
+            ];
+
+            // Guardamos el estado inicial de cada región.
+            foreach ($juego["regiones"] as $region) {
+                $estado["REGIONES_PARTIDA"][] = [
+                    "idRegion" => $region["idRegion"],
+                    "bienestar_inicial" => $region["bienestar_inicial"],
+                    "bienestar_actual" => $region["bienestar_actual"],
+                    "estado" => $region["estado"]
+                ];
+            }
+
+            // Guardamos los problemas sorteados de cada región.
+            foreach ($juego["preguntas"] as $preguntas) {
+                foreach ($preguntas as $pregunta) {
+                    $estado["PROBLEMAS_SORTEADOS"][] = [
+                        "idProblema" => $pregunta["idProblema"]
+                    ];
+                }
+            }
+
+            // Insertamos los datos en sus correspondientes tablas.
+            $this->guardarEstado($idPartida, $idUsuario, $estado);
+
             $this->conexion->commit();
 
             return $idPartida;
@@ -227,29 +353,182 @@ class mPartidas
     }
 
     // Guardamos el mapa completo y comprobamos si quedan regiones por terminar.
-    public function guardarPartida($idPartida, $idUsuario, $juego)
+    // Guardamos el progreso de la partida y sus tablas relacionadas.
+    public function guardarPartida($idPartida, $idUsuario, &$juego)
     {
-        $estadoJuego = json_encode($juego, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        $this->conexion->begin_transaction();
 
-        $estado = "finalizada";
+        try {
+            // Comprobamos que la partida pertenece al jugador.
+            $consulta = $this->conexion->prepare(
+                "SELECT estado_juego FROM PARTIDAS
+                WHERE idPartida = ? AND idUsuario = ? FOR UPDATE"
+            );
+            $consulta->bind_param("ii", $idPartida, $idUsuario);
+            $consulta->execute();
 
-        foreach ($juego["regiones"] as $region) {
-            if ($region["estado"] != "completada") {
-                $estado = "en_curso";
-                break;
+            $resultado = $consulta->get_result();
+            $partida = $resultado->fetch_assoc();
+
+            if ($partida === null) {
+                $this->conexion->rollback();
+                return false;
             }
-        }
 
-        $consulta = $this->conexion->prepare(
-            "UPDATE PARTIDAS SET
+            // Evitamos sobrescribir el progreso de otra sesión.
+            $anterior = json_decode($partida["estado_juego"], true, 512, JSON_THROW_ON_ERROR);
+
+            if (!is_array($anterior)) {
+                $this->conexion->rollback();
+                return false;
+            }
+
+            $revisionAnterior = 0;
+            $revisionActual = 0;
+
+            if (isset($anterior["revision"])) {
+                $revisionAnterior = $anterior["revision"];
+            }
+
+            if (isset($juego["revision"])) {
+                $revisionActual = $juego["revision"];
+            }
+
+            if ($revisionAnterior != $revisionActual) {
+                $this->conexion->rollback();
+                return false;
+            }
+
+            $juego["revision"] = $revisionActual + 1;
+
+            // Comprobamos si se ha terminado la partida.
+            $estado = "finalizada";
+
+            foreach ($juego["regiones"] as $region) {
+                if ($region["estado"] != "completada") {
+                    $estado = "en_curso";
+                    break;
+                }
+            }
+
+            // Actualizamos el JSON de la partida.
+            $estadoJuego = json_encode($juego, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+
+            $consulta = $this->conexion->prepare(
+                "UPDATE PARTIDAS SET
                     estado_juego = ?,
                     ultimo_guardado = NOW(),
                     estado = ?
-            WHERE idPartida = ? AND idUsuario = ?"
-        );
-        $consulta->bind_param("ssii", $estadoJuego, $estado, $idPartida, $idUsuario);
+                WHERE idPartida = ? AND idUsuario = ?"
+            );
+            $consulta->bind_param("ssii", $estadoJuego, $estado, $idPartida, $idUsuario);
+            $consulta->execute();
 
-        return $consulta->execute();
+            // Actualizamos el bienestar y el estado de cada región.
+            $consulta = $this->conexion->prepare(
+                "INSERT INTO REGIONES_PARTIDA
+                (idPartida, idRegion, bienestar_inicial, bienestar_actual, estado)
+                VALUES (?, ?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                bienestar_actual = ?, estado = ?"
+            );
+
+            foreach ($juego["regiones"] as $region) {
+                $consulta->bind_param(
+                    "iiddsds",
+                    $idPartida,
+                    $region["idRegion"],
+                    $region["bienestar_inicial"],
+                    $region["bienestar_actual"],
+                    $region["estado"],
+                    $region["bienestar_actual"],
+                    $region["estado"]
+                );
+                $consulta->execute();
+            }
+            // Recuperamos los problemas sorteados de partidas antiguas.
+            $consulta = $this->conexion->prepare(
+                "SELECT idProblema FROM PROBLEMAS_SORTEADOS
+                WHERE idPartida = ?"
+            );
+            $consulta->bind_param("i", $idPartida);
+            $consulta->execute();
+
+            $resultado = $consulta->get_result();
+
+            $problemasGuardados = [];
+
+            while ($fila = $resultado->fetch_assoc()) {
+                $problemasGuardados[] = (int) $fila["idProblema"];
+            }
+
+            // Insertamos únicamente los problemas que faltan.
+            $consulta = $this->conexion->prepare(
+                "INSERT INTO PROBLEMAS_SORTEADOS (idPartida, idProblema)
+                VALUES (?, ?)"
+            );
+
+            foreach ($juego["preguntas"] as $preguntas) {
+                foreach ($preguntas as $pregunta) {
+                    $idProblema = (int) $pregunta["idProblema"];
+
+                    if (!in_array($idProblema, $problemasGuardados, true)) {
+                        $consulta->bind_param("ii", $idPartida, $idProblema);
+                        $consulta->execute();
+                        $problemasGuardados[] = $idProblema;
+                    }
+                }
+            }
+            // Preparamos las consultas de decisiones y resultados.
+            $consultaDecision = $this->conexion->prepare(
+                "INSERT INTO DECISIONES (idPartida, idProblema, idSolucion)
+                VALUES (?, ?, ?)
+                ON DUPLICATE KEY UPDATE idSolucion = ?"
+            );
+
+            $consultaResultado = $this->conexion->prepare(
+                "INSERT INTO RESULTADO (idPartida, idRegion, idSolucion)
+                VALUES (?, ?, ?)
+                ON DUPLICATE KEY UPDATE idSolucion = ?"
+            );
+
+            // Recorremos las decisiones tomadas en cada región.
+            foreach ($juego["decisiones"] as $decisiones) {
+                foreach ($decisiones as $idProblema => $decision) {
+                    $idSolucion = $decision["idSolucion"];
+
+                    $consultaDecision->bind_param(
+                        "iiii",
+                        $idPartida,
+                        $idProblema,
+                        $idSolucion,
+                        $idSolucion
+                    );
+                    $consultaDecision->execute();
+
+                    // Guardamos las regiones afectadas por la solución.
+                    foreach ($juego["efectos"][$idSolucion] as $efecto) {
+                        $idRegion = $efecto["idRegion"];
+
+                        $consultaResultado->bind_param(
+                            "iiii",
+                            $idPartida,
+                            $idRegion,
+                            $idSolucion,
+                            $idSolucion
+                        );
+                        $consultaResultado->execute();
+                    }
+                }
+            }
+
+            $this->conexion->commit();
+            return true;
+
+        } catch (Throwable $error) {
+            $this->conexion->rollback();
+            throw $error;
+        }
     }
 
     // Los nombres de las tablas proceden de la lista fija del modelo.

@@ -14,7 +14,9 @@
     <main class="contenedorAdmin panelAdmin">
         <header class="cabeceraAdmin">
             <h1>Partidas</h1>
-            <a class="botonAdmin botonAdmin--secundario" href="index.php">Volver</a>
+            <a class="botonAdmin botonAdmin--secundario" href="index.php">
+                Volver
+            </a>
         </header>
 
         <?php if (empty($datos)) { ?>
@@ -22,38 +24,154 @@
         <?php } ?>
 
         <div class="listaPartidasAdmin">
+
             <?php foreach ($datos as $partida) { ?>
+
                 <article class="bloqueAdmin">
+
+                    <!-- Información general de la partida -->
+
                     <header class="cabeceraAdmin">
                         <div>
-                            <h2>Partida <?php echo $partida['idPartida']; ?></h2>
-                            <p><?php echo htmlentities($partida['fecha']); ?> · <?php echo htmlentities($partida['modo_inicio']); ?> ·
-                                <?php echo htmlentities($partida['nombre_usuario']); ?> (ID <?php echo $partida['idUsuario']; ?>)</p>
+                            <h2>Partida <?php echo (int) $partida["idPartida"]; ?></h2>
+
+                            <p>
+                                Usuario:
+                                <?php echo htmlentities($partida["nombre_usuario"]); ?>
+                            </p>
+
+                            <p>
+                                Ranura:
+                                <?php echo (int) $partida["ranura"]; ?>
+                            </p>
+
+                            <p>
+                                Estado:
+                                <?php
+                                if ($partida["estado"] == "finalizada") {
+                                    echo "Finalizada";
+                                } else {
+                                    echo "En curso";
+                                }
+                                ?>
+                            </p>
+
+                            <p>
+                                Fecha de creación:
+                                <?php echo date("d/m/Y H:i", strtotime($partida["fecha"])); ?>
+                            </p>
+
+                            <p>
+                                Último guardado:
+                                <?php echo date("d/m/Y H:i", strtotime($partida["ultimo_guardado"])); ?>
+                            </p>
                         </div>
+
+                        <!-- Botones de administración -->
+
                         <div class="accionesAdmin">
                             <a class="botonAdmin botonAdmin--secundario"
-                                href="?controlador=cPartidas&amp;metodo=modificar&amp;idPartida=<?php echo $partida['idPartida']; ?>">Editar</a>
-                            <form method="post" action="?controlador=cPartidas&amp;metodo=borrarPartida">
+                                href="?controlador=cPartidas&metodo=modificar&idPartida=<?php echo (int) $partida["idPartida"]; ?>">
+                                Editar
+                            </a>
+
+                            <form method="post"
+                                action="?controlador=cPartidas&metodo=borrarPartida"
+                                onsubmit="return confirm('Se eliminará esta partida y todo su progreso. Confirma para continuar.');">
+
                                 <?php require __DIR__ . '/tokenAdmin.php'; ?>
-                                <input type="hidden" name="idPartida" value="<?php echo $partida['idPartida']; ?>">
-                                <button class="botonAdmin botonAdmin--peligro" type="submit">Eliminar partida</button>
+
+                                <input type="hidden" name="idPartida"
+                                    value="<?php echo (int) $partida["idPartida"]; ?>">
+
+                                <button class="botonAdmin botonAdmin--peligro" type="submit">
+                                    Eliminar partida
+                                </button>
                             </form>
                         </div>
                     </header>
 
+                    <!-- Estadísticas de la partida -->
+
                     <details class="datosPartida">
-                        <summary>Ver datos guardados</summary>
-                        <?php foreach (array_keys($objeto->obtenerTablas()) as $tabla) {
-                            $json = json_encode($partida[$tabla], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-                        ?>
-                            <section class="datosPartida">
-                                <h3><?php echo $tabla; ?></h3>
-                                <pre><?php echo htmlentities($json); ?></pre>
-                            </section>
+                        <summary>Ver progreso de la partida</summary>
+
+                        <?php if ($partida["tieneProgreso"]) { ?>
+
+                            <div class="tablaAdmin">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Estadística</th>
+                                            <th>Valor</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr>
+                                            <td>Bienestar global</td>
+                                            <td>
+                                                <?php echo number_format($partida["bienestarGlobal"], 2, ",", "."); ?>%
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Regiones completadas</td>
+                                            <td>
+                                                <?php echo $partida["completadas"]; ?>
+                                                /
+                                                <?php echo $partida["totalRegiones"]; ?>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Preguntas respondidas</td>
+                                            <td>
+                                                <?php echo $partida["respondidas"]; ?>
+                                                /
+                                                <?php echo $partida["totalPreguntas"]; ?>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Región activa</td>
+                                            <td>
+                                                <?php echo htmlentities($partida["regionActiva"]); ?>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Barra de progreso -->
+
+                            <div class="progresoPartida">
+                                <p>
+                                    Progreso de la partida:
+                                    <?php echo number_format($partida["progreso"], 2, ",", "."); ?>%
+                                </p>
+
+                                <progress class="barraProgresoPartida"
+                                    value="<?php echo (float) $partida["progreso"]; ?>"
+                                    max="100"
+                                    aria-label="Progreso de la partida">
+                                </progress>
+                            </div>
+
+                        <?php } else { ?>
+
+                            <p class="avisoAdmin">
+                                Esta partida no tiene progreso disponible.
+                            </p>
+
                         <?php } ?>
+
                     </details>
+
                 </article>
+
             <?php } ?>
+
         </div>
     </main>
 </body>

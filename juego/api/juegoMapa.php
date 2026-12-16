@@ -56,7 +56,7 @@ function guardarJuego($juego)
     $resultado = $modelo->guardarPartida($idPartida, $idUsuario, $juego);
 
     if ($resultado == false) {
-        enviar(["error" => "No se pudo guardar la partida."], 500);
+        enviar(["error" => "La partida ha cambiado. Vuelve a cargarla desde Continuar."], 409);
     }
 
     $_SESSION["juegoMapa"] = $juego;

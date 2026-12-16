@@ -11,11 +11,83 @@ class cPartidas
     {
         $this->modelo = new mPartidas();
     }
-    // Mostramos todas las partidas en el panel de administración.
+    
+    // Obtenemos las partidas y calculamos su progreso.
     public function listar()
     {
         $this->vista = "vPartidas.php";
-        return $this->modelo->listarCompletas();
+
+        $partidas = $this->modelo->listar();
+
+        foreach ($partidas as $indice => $partida) {
+            $juego = null;
+
+            if (isset($partida["estado_juego"])) {
+                $juego = json_decode($partida["estado_juego"], true);
+            }
+
+            $partidas[$indice]["tieneProgreso"] = false;
+
+            if (empty($juego["regiones"]) || !is_array($juego["regiones"])) {
+                continue;
+            }
+
+            $sumaBienestar = 0;
+            $completadas = 0;
+            $respondidas = 0;
+            $totalPreguntas = 0;
+            $totalRegiones = count($juego["regiones"]);
+
+            // Calculamos las estadísticas de la partida.
+            foreach ($juego["regiones"] as $region) {
+                $sumaBienestar += $region["bienestar_actual"];
+                $respondidas += $region["respondidos"];
+
+                if ($region["estado"] == "completada") {
+                    $completadas++;
+                }
+            }
+
+            // Contamos las preguntas sorteadas.
+            if (isset($juego["preguntas"]) && is_array($juego["preguntas"])) {
+                foreach ($juego["preguntas"] as $preguntas) {
+                    if (is_array($preguntas)) {
+                        $totalPreguntas += count($preguntas);
+                    }
+                }
+            }
+
+            $bienestarGlobal = round($sumaBienestar / $totalRegiones, 2);
+
+            $progreso = 0;
+
+            if ($totalPreguntas > 0) {
+                $progreso = round(($respondidas / $totalPreguntas) * 100, 2);
+            }
+
+            // Obtenemos el nombre de la región activa.
+            $regionActiva = "Ninguna";
+
+            if (isset($juego["regionActiva"])) {
+                $idRegion = $juego["regionActiva"];
+
+                if (isset($juego["regiones"][$idRegion])) {
+                    $regionActiva = $juego["regiones"][$idRegion]["nombre"];
+                }
+            }
+
+            // Añadimos los datos que necesitamos en la vista.
+            $partidas[$indice]["tieneProgreso"] = true;
+            $partidas[$indice]["bienestarGlobal"] = $bienestarGlobal;
+            $partidas[$indice]["completadas"] = $completadas;
+            $partidas[$indice]["totalRegiones"] = $totalRegiones;
+            $partidas[$indice]["respondidas"] = $respondidas;
+            $partidas[$indice]["totalPreguntas"] = $totalPreguntas;
+            $partidas[$indice]["regionActiva"] = $regionActiva;
+            $partidas[$indice]["progreso"] = $progreso;
+        }
+
+        return $partidas;
     }
 
     // Mostramos la última partida con sus datos asociados.
@@ -30,43 +102,96 @@ class cPartidas
         return $this->modelo->buscarPorId($partidas[0]["idPartida"]);
     }
 
-    // Cargamos el formulario o guardamos las tablas que se han editado.
+    // Mostramos los datos de la partida o guardamos los cambios.
     public function modificar()
     {
         $this->vista = "vModificarPartida.php";
+
         $idPartida = 0;
+
         if (isset($_POST["idPartida"])) {
             $idPartida = $_POST["idPartida"];
         } elseif (isset($_GET["idPartida"])) {
             $idPartida = $_GET["idPartida"];
         }
 
+        $idPartida = filter_var($idPartida, FILTER_VALIDATE_INT);
+
+        if (!$idPartida || $idPartida < 1) {
+            return null;
+        }
+
+        // Comprobamos los datos enviados desde el formulario.
         if (isset($_POST["guardar"])) {
-            // Convertir cada cuadro JSON en las filas de su tabla.
-            $estado = [];
-            foreach (array_keys($this->modelo->obtenerTablas()) as $tabla) {
-                $filas = null;
-                if (isset($_POST[$tabla])) {
-                    $filas = json_decode($_POST[$tabla], true);
-                }
+            if (!isset($_POST["fecha"], $_POST["ranura"],
+                $_POST["regiones"], $_POST["revision"])) {
 
-                if (!is_array($filas)) {
-                    $this->vista = "vAviso.php";
-                    http_response_code(400);
-
-                    return "Revisa las filas de " . $tabla . ": deben estar en formato JSON.";
-                }
-
-                $estado[$tabla] = $filas;
+                $this->vista = "vAviso.php";
+                return "Faltan datos de la partida.";
             }
 
-            $this->modelo->modificar($idPartida, $_POST, $estado);
+            // Validamos la fecha.
+            $fecha = $_POST["fecha"];
+
+            if (!is_string($fecha)) {
+                $this->vista = "vAviso.php";
+                return "La fecha no es válida.";
+            }
+
+            $fechaValida = DateTime::createFromFormat("Y-m-d H:i:s", $fecha);
+
+            if (!$fechaValida || $fechaValida->format("Y-m-d H:i:s") !== $fecha) {
+                $this->vista = "vAviso.php";
+                return "La fecha no es válida.";
+            }
+
+            // Recogemos los datos de las regiones.
+            $regiones = $_POST["regiones"];
+
+            if (!is_array($regiones) || empty($regiones)) {
+                $this->vista = "vAviso.php";
+                return "Los datos de las regiones no son válidos.";
+            }
+
+            foreach ($regiones as $region) {
+                if (!is_array($region) ||
+                    !isset($region["bienestar_inicial"], $region["bienestar_actual"])) {
+                    $this->vista = "vAviso.php";
+                    return "Faltan datos de bienestar.";
+                }
+            }
+
+            // Guardamos los cambios mediante el modelo.
+            try {
+                $this->modelo->modificar($idPartida, $_POST, $regiones);
+            } catch (mysqli_sql_exception $error) {
+                $this->vista = "vAviso.php";
+                return "No se pudo actualizar la partida.";
+            } catch (RuntimeException $error) {
+                $this->vista = "vAviso.php";
+                return $error->getMessage();
+            }
 
             header("Location: index.php?controlador=cPartidas");
             exit;
         }
 
-        return $this->modelo->buscarPorId($idPartida);
+        // Obtenemos la partida para mostrarla en el formulario.
+        $partida = $this->modelo->buscarPorId($idPartida);
+
+        if ($partida === null) {
+            return null;
+        }
+
+        // Convertimos el JSON para consultar el progreso del jugador.
+        $partida["juego"] = json_decode($partida["estado_juego"] ?? "", true);
+
+        if (!is_array($partida["juego"])) {
+            $this->vista = "vAviso.php";
+            return "Esta partida no tiene progreso recuperable.";
+        }
+
+        return $partida;
     }
 
     public function obtenerTablas()
