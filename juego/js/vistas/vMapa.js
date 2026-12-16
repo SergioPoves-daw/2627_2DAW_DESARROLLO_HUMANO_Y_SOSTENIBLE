@@ -171,7 +171,7 @@ class vMapa {
         }
 
         this.progreso.textContent = "Problema " + (region.respondidos + 1) + " de " + preguntas.length;
-        this.enunciadoPregunta.textContent = pregunta.enunciado;
+        FormatoPregunta.mostrar(this.enunciadoPregunta, pregunta.enunciado);
     }
 
     // Cada botón comunica al controlador el identificador de su respuesta.
@@ -182,7 +182,7 @@ class vMapa {
             boton.className = "respuestaCaja";
             // Distingue las opciones que puede leer el narrador del botón que abre el informe.
             boton.dataset.opcion = opcion.opcion;
-            boton.textContent = opcion.opcion + ". " + opcion.texto;
+            FormatoPregunta.mostrar(boton, opcion.opcion + ". " + opcion.texto, 1);
             boton.disabled = enviandoRespuesta;
             boton.addEventListener("click", function (evento) {
                 evento.stopPropagation();

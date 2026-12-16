@@ -273,3 +273,36 @@ body.paginaMapa {
 .respuestaCaja:active {
     transform: scale(0.97);
 }
+
+/* El enunciado usa fondo oscuro y las opciones, azul claro. */
+.tema-agua { --claro: #82efff; --oscuro: #003857; }
+.tema-energia { --claro: #ffe66c; --oscuro: #492d00; }
+.tema-medioambiente { --claro: #99ffad; --oscuro: #003a24; }
+.tema-economia { --claro: #ffce80; --oscuro: #502400; }
+.tema-salud { --claro: #ffb6d2; --oscuro: #59002c; }
+.tema-educacion { --claro: #e5c4ff; --oscuro: #360f62; }
+.tema-sociedad { --claro: #b4dcff; --oscuro: #122868; }
+.tema-alimentacion { --claro: #fff49a; --oscuro: #423100; }
+.tema-infraestructuras { --claro: #e1eaff; --oscuro: #20283e; }
+.tema-emergencias { --claro: #ffb8a8; --oscuro: #5a1010; }
+
+.clavePregunta {
+    color: var(--claro);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.respuestaCaja .clavePregunta {
+    color: var(--oscuro);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.clavePregunta img {
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.22em;
+    margin-right: 0.16em;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
