@@ -328,6 +328,49 @@ try {
         $accion = $_SERVER['HTTP_X_JUEGO_ACCION'];
     }
 
+    // Recuperamos una partida guardada del jugador.
+    if ($accion === 'cargar') {
+        $idPartida = filter_input(INPUT_POST, 'idPartida', FILTER_VALIDATE_INT);
+        $idUsuario = $_SESSION["idJugador"];
+
+        if (!$idPartida || $idPartida < 1) {
+            enviar(["error" => "Identificador de partida no válido."], 400);
+        }
+
+        $modelo = new mPartidas();
+        $partida = $modelo->buscarPorId($idPartida, $idUsuario);
+
+        if ($partida === null) {
+            enviar(["error" => "Partida no encontrada."], 404);
+        }
+
+        if (empty($partida["estado_juego"])) {
+            enviar(["error" => "Esta partida no tiene progreso guardado."], 409);
+        }
+
+        // Convertimos el JSON guardado en un array de PHP.
+        $juego = json_decode($partida["estado_juego"], true);
+
+        if (!is_array($juego) || !isset($juego["version"]) ||
+            $juego["version"] !== VERSION_JUEGO_MAPA) {
+            enviar(["error" => "La partida no es compatible."], 409);
+        }
+
+        foreach (["regiones", "preguntas", "decisiones", "efectos", "fronteras"] as $campo) {
+            if (!isset($juego[$campo]) || !is_array($juego[$campo])) {
+                enviar(["error" => "La partida está incompleta."], 409);
+            }
+        }
+
+        // Asignamos el identificador real y generamos un nuevo token.
+        $juego["idPartida"] = $idPartida;
+        $juego["token"] = bin2hex(random_bytes(32));
+
+        // Guardamos la partida recuperada en la sesión actual.
+        $_SESSION["juegoMapa"] = $juego;
+
+        enviarJuego($juego);
+    }
     if ($accion === 'nueva') {
         $idUsuario = $_SESSION["idJugador"];
         $modelo = new mPartidas();

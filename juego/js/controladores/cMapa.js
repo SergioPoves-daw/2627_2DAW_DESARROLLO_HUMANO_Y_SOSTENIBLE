@@ -221,9 +221,20 @@ class cMapa {
         try {
             const url = new URL(window.location.href);
             const nueva = url.searchParams.get("nueva") === "1";
+            const idPartida = url.searchParams.get("idPartida");
             let opciones;
+
             if (nueva) {
-                opciones = { method: "POST", headers: { "X-Juego-Accion": "nueva" } };
+                opciones = {
+                    method: "POST",
+                    headers: { "X-Juego-Accion": "nueva" }
+                };
+            } else if (idPartida !== null) {
+                opciones = {
+                    method: "POST",
+                    headers: { "X-Juego-Accion": "cargar" },
+                    body: new URLSearchParams({ idPartida })
+                };
             }
 
             const juego = await this.pedirJuego(opciones);
