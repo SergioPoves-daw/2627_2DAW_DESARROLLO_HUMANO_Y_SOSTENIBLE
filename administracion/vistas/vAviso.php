@@ -13,6 +13,14 @@
 
 <body>
     <p><?php echo $objeto->mensaje; ?></p>
-    <p><a href="index.php">Volver a administración</a></p>
+    <?php if ($controlador == "cUsuario" && $metodo == "registro") { ?>
+        <p>
+            <a href="index.php?controlador=cUsuario&metodo=iniciarSesion">
+                Volver a iniciar sesión
+            </a>
+        </p>
+    <?php } else { ?>
+        <p><a href="index.php">Volver a administración</a></p>
+    <?php } ?>
 </body>
 </html>

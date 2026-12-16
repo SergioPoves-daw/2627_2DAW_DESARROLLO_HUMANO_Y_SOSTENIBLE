@@ -40,7 +40,11 @@
             <input type="password" name="contrasena" id="contrasena" autocomplete="current-password" required>
 
             <input type="submit" name="entrar" value="Iniciar sesión">
+              <input type="submit" name="entrar" value="Iniciar sesión">
         </form>
+
+        <p>¿No tienes cuenta?</p>
+        <a href="vistas/vRegistro.html" id="registro">Regístrate</a>
     </main>
 </body>
 

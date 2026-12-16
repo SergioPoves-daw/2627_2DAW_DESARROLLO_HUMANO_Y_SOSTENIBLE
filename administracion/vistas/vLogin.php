@@ -28,6 +28,6 @@
 
         <input type="submit" value="Entrar">
     </form>
-    <a href="vistas/vRegistro.html" id="registro">Regístrate</a>
+    <a href="../index.php?controlador=cUsuario&metodo=iniciarSesion" class="volver">Volver</a>
 </body>
 </html>
