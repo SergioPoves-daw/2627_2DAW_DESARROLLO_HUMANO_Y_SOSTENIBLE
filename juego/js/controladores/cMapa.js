@@ -253,7 +253,7 @@ class cMapa {
     }
 
     // La media del mapa determina el indicador, la música y el resultado final.
-    actualizarJuego(juego) {
+    actualizarJuego(juego, regionesAnteriores) {
         this.juego = juego;
         const regiones = Object.values(juego.regiones);
         let suma = 0;
@@ -265,8 +265,8 @@ class cMapa {
             media = suma / regiones.length;
         }
 
-        this.vista.actualizarRegiones(juego, this.idsRegionBD, media);
-        this.vista.mostrarEstadisticas(regiones);
+        this.vista.actualizarRegiones(juego, this.idsRegionBD, media, regionesAnteriores);
+        this.vista.mostrarEstadisticas(regiones, media);
         window.musica.reproducirMapa(media);
         this.vistaFinal.actualizar(regiones, media, juego.token);
     }
@@ -365,7 +365,7 @@ class cMapa {
                 body: new URLSearchParams({ idRegion, idProblema, idSolucion })
             });
 
-            this.actualizarJuego(juego);
+            this.actualizarJuego(juego, this.juego.regiones);
 
             const decision = juego.decisiones[idRegion][idProblema];
             const region = juego.regiones[idRegion];

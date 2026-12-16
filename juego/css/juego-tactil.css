@@ -39,21 +39,21 @@
     }
 
     .paginaMapa #barra {
-        position: relative;
         width: 100%;
-        height: var(--tamano-boton);
-        overflow: hidden;
-        border-radius: 0;
+        min-height: var(--tamano-boton);
+        padding: 0.2rem 0.35rem;
+        font-size: clamp(0.75rem, 2.1vw, 1rem);
     }
 
-    .paginaMapa #imagenBienestarGlobal {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        transform: translate(-50%, -50%);
+    .paginaMapa #barraBienestarGlobal {
+        height: 0.65rem;
+        margin-top: 0.15rem;
+    }
+
+    .paginaMapa:has(#tarjetaPregunta.visible) #avisosMapa:has(#mensajeMapa:empty) {
+        left: max(8px, env(safe-area-inset-left));
+        max-width: calc(36% - 12px - env(safe-area-inset-left));
+        transform: none;
     }
 
     .paginaMapa #contenedorMapa {
@@ -198,5 +198,17 @@
     #zoomTactil button:focus-visible {
         outline: 2px solid #fff;
         outline-offset: 2px;
+    }
+}
+
+@media (orientation: landscape) and (any-pointer: coarse) and (max-width: 26rem) {
+    .paginaMapa #textoBienestarGlobal {
+        position: absolute;
+        clip-path: inset(50%);
+    }
+
+    .paginaMapa #cifraBienestarGlobal {
+        grid-column: 1 / -1;
+        text-align: center;
     }
 }
