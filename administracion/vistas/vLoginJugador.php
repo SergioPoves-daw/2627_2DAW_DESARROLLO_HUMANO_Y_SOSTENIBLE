@@ -3,19 +3,25 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <link rel="icon" type="image/png" href="../juego/img/logo.png">
 
     <title>Iniciar sesión - Impacto Global</title>
-    <link rel="stylesheet" href="css/general.css">
-    <link rel="stylesheet" href="css/formularios.css">
-    <link rel="stylesheet" href="css/gestion.css">
-    <link rel="stylesheet" href="css/soluciones.css">
-
+    <link rel="stylesheet" href="../juego/css/general.css">
+    <link rel="stylesheet" href="css/login-jugador.css">
+    <link rel="stylesheet" href="../juego/css/orientacion-juego.css">
 </head>
 
 <body class="paginaLoginJugador">
+    <section class="aviso-orientacion" aria-labelledby="titulo-orientacion">
+        <div class="aviso-orientacion__contenido">
+            <span class="aviso-orientacion__dispositivo" aria-hidden="true"></span>
+            <h1 id="titulo-orientacion">Gira el dispositivo para jugar</h1>
+            <p>Pon el móvil o la tableta en horizontal. Si la pantalla no gira, revisa el bloqueo de rotación.</p>
+        </div>
+    </section>
+
     <header>
         <div id="titulo">
             <img src="../juego/img/titulo.png" alt="Impacto Global">
@@ -26,7 +32,7 @@
         <h1>INICIAR SESIÓN</h1>
 
         <?php if (!empty($datos)) { ?>
-            <p class="mensajeError">Usuario o contraseña incorrectos.</p>
+            <p class="mensajeError" role="alert">Usuario o contraseña incorrectos.</p>
         <?php } ?>
 
         <form id="formLoginJugador" method="post" action="index.php?controlador=cUsuario&metodo=iniciarSesion">

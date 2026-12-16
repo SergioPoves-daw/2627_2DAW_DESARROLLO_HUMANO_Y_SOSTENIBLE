@@ -5,21 +5,9 @@
     display: none;
 }
 
-@media (hover: hover) and (pointer: fine) and (min-height: 42rem) {
-    .paginaInicio header {
-        padding-top: clamp(1.75rem, 4.5vh, 3.25rem);
-    }
-}
-
 @media (orientation: landscape) and (any-pointer: coarse) {
-    .paginaInicio header {
-        padding-top: 0;
-    }
-
     .paginaInicio #ctnBotonesSecundarios .botonPantallaMenu {
         display: block;
-        width: clamp(44px, 14dvh, 76px);
-        padding: 0;
     }
 
     .botonPantallaMenu {
