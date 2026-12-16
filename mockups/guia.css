@@ -1,0 +1,90 @@
+/* GUIA */
+
+body.paginaGuia {
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.paginaGuia header {
+
+    padding: 1rem 0;
+
+}
+
+.paginaGuia h1 {
+
+    font-size: 3.75rem;
+    margin: 0.5rem 0;
+
+}
+
+.paginaGuia main {
+
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0 1rem 3rem;
+    box-sizing: border-box;
+
+}
+
+#guiaBotones {
+
+    display: grid;
+    grid-template-columns: 20.0% 80.0%;
+    align-items: center;
+    color: white;
+    width: 45.0%;
+    margin: 0;
+    font-size: 1.8rem;
+    border-right: solid 0.3125rem white;
+    box-sizing: border-box;
+    padding-right: 1.25rem;
+    row-gap: 1rem;
+
+}
+
+#guiaBotones p {
+
+    margin: 0;
+    line-height: 1.2;
+
+}
+
+#guiaBotones + section {
+
+    color: white;
+    width: 45.0%;
+    font-size: 1.75rem;
+    text-align: center;
+    margin: 0;
+    line-height: 1.2;
+
+}
+
+#guiaBotones + section p {
+
+    margin: 0;
+
+}
+
+.paginaGuia #guiaBotones div {
+
+    width: 50.0%;
+    max-width: 3rem;
+    margin: 0 auto;
+
+}
+
+#guiaBotones div img {
+
+    width: 100.0%;
+    display: block;
+
+}
+
+

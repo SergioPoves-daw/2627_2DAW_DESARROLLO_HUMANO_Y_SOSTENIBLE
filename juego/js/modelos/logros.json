@@ -24,6 +24,96 @@
     "icono": "🏆"
   },
   {
+    "id": "europa_esperanza",
+    "nombre": "El corazón de Europa",
+    "descripcion": "Completa todas las regiones de Europa y termina la partida con un final general bueno.",
+    "icono": "🏰"
+  },
+  {
+    "id": "europa_equilibrio",
+    "nombre": "Entre luces y sombras",
+    "descripcion": "Completa todas las regiones de Europa y termina la partida con un final general mediocre.",
+    "icono": "🏛️"
+  },
+  {
+    "id": "europa_crisis",
+    "nombre": "Un continente en dificultades",
+    "descripcion": "Completa todas las regiones de Europa y termina la partida con un final general malo.",
+    "icono": "🌧️"
+  },
+  {
+    "id": "asia_esperanza",
+    "nombre": "El despertar de Oriente",
+    "descripcion": "Completa todas las regiones de Asia y termina la partida con un final general bueno.",
+    "icono": "🏯"
+  },
+  {
+    "id": "asia_equilibrio",
+    "nombre": "Gigante entre contrastes",
+    "descripcion": "Completa todas las regiones de Asia y termina la partida con un final general mediocre.",
+    "icono": "🐉"
+  },
+  {
+    "id": "asia_crisis",
+    "nombre": "El gigante herido",
+    "descripcion": "Completa todas las regiones de Asia y termina la partida con un final general malo.",
+    "icono": "🌪️"
+  },
+   {
+    "id": "africa_esperanza",
+    "nombre": "El renacer africano",
+    "descripcion": "Completa todas las regiones de África y termina la partida con un final general bueno.",
+    "icono": "🦁"
+  },
+  {
+    "id": "africa_equilibrio",
+    "nombre": "Un futuro incierto",
+    "descripcion": "Completa todas las regiones de África y termina la partida con un final general mediocre.",
+    "icono": "🌅"
+  },
+  {
+    "id": "africa_crisis",
+    "nombre": "Horizontes difíciles",
+    "descripcion": "Completa todas las regiones de África y termina la partida con un final general malo.",
+    "icono": "🏜️"
+  },
+  {
+    "id": "america_esperanza",
+    "nombre": "Un nuevo continente",
+    "descripcion": "Completa todas las regiones de América y termina la partida con un final general bueno.",
+    "icono": "🗽"
+  },
+  {
+    "id": "america_equilibrio",
+    "nombre": "Dos mundos, un destino",
+    "descripcion": "Completa todas las regiones de América y termina la partida con un final general mediocre.",
+    "icono": "🌎"
+  },
+  {
+    "id": "america_crisis",
+    "nombre": "El sueño interrumpido",
+    "descripcion": "Completa todas las regiones de América y termina la partida con un final general malo.",
+    "icono": "⛈️"
+  },
+  {
+    "id": "oceania_esperanza",
+    "nombre": "El paraíso recuperado",
+    "descripcion": "Completa todas las regiones de Oceanía y termina la partida con un final general bueno.",
+    "icono": "🏝️"
+  },
+  {
+    "id": "oceania_equilibrio",
+    "nombre": "Entre islas y desafíos",
+    "descripcion": "Completa todas las regiones de Oceanía y termina la partida con un final general mediocre.",
+    "icono": "🐚"
+  },
+  {
+    "id": "oceania_crisis",
+    "nombre": "El último refugio",
+    "descripcion": "Completa todas las regiones de Oceanía y termina la partida con un final general malo.",
+    "icono": "🌊"
+  },
+  {
     "id": "primeras_decisiones",
     "nombre": "Todo empieza con una decisión",
     "descripcion": "Resuelve tus primeros 4 problemas.",
@@ -58,30 +148,6 @@
     "nombre": "Un planeta extraordinario",
     "descripcion": "Termina una partida con al menos un 90% de bienestar global.",
     "icono": "🌟"
-  },
-  {
-    "id": "rescate_mundial",
-    "nombre": "Nunca rendirse",
-    "descripcion": "Consigue terminar con al menos un 60% de bienestar global después de haber bajado del 40%.",
-    "icono": "❤️"
-  },
-  {
-    "id": "primer_aliado",
-    "nombre": "Una mano amiga",
-    "descripcion": "Ayuda por primera vez a una región diferente de aquella en la que estás jugando.",
-    "icono": "🤝"
-  },
-  {
-    "id": "solidaridad",
-    "nombre": "Solidaridad sin fronteras",
-    "descripcion": "Beneficia a otras regiones en 10 decisiones diferentes.",
-    "icono": "🫂"
-  },
-  {
-    "id": "beneficio_mutuo",
-    "nombre": "Todos ganamos",
-    "descripcion": "Realiza 5 decisiones que beneficien a dos o más regiones sin perjudicar a ninguna.",
-    "icono": "🌐"
   },
   {
     "id": "equilibrio_global",

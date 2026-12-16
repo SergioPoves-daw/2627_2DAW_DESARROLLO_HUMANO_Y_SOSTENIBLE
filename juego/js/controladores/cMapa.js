@@ -22,6 +22,7 @@ class cMapa {
         // IDs de MySQL en el orden de los marcadores del mapa.
         this.idsRegionBD = [3, 9, 19, 4, 7, 1, 8, 2, 10, 11, 5, 13, 17, 16, 12, 14, 18, 6, 15];
         this.cargaJuego = this.cargarJuego();
+        this.bienestarInicial = null;
 
         // Esperar a que la imagen esté cargada
         if (this.vista.imagen.complete &&
@@ -227,6 +228,16 @@ class cMapa {
 
             // Confirmar que el juego se ha cargado
             const juego = await this.pedirJuego(opciones);
+
+            // Guardar el bienestar inicial solo una vez
+            if (this.bienestarInicial === null) {
+                // Guardar el bienestar inicial de cada región
+                this.bienestarInicial = Object.values(juego.regiones).map(region => ({
+                    nombre: region.nombre,
+                    bienestar: Number(region.bienestar_actual)
+                }));
+            }
+
             this.actualizarJuego(juego);
 
             // Si es nueva partida
@@ -235,7 +246,7 @@ class cMapa {
                 window.history.replaceState(null, "", url); // Actualizar dirección sin recargar la página para no crear otra partida nueva
 
                 // Si se inicia una nueva partida, se desbloquea un logro
-                this.controladorLogros.logros("inicio");
+                this.controladorLogros.logros("inicio", []);
             }
 
         } catch (error) {
@@ -373,7 +384,8 @@ class cMapa {
                 let color;
                 if (solucionada.informe && solucionada.informe.color != null) {
                     color = solucionada.informe.color;
-                } else {
+                } 
+                else {
                     color = this.vista.obtenerEstadoRegion(solucionada).color;
                 }
 
@@ -386,16 +398,26 @@ class cMapa {
                 const resultados = this.obtenerResultadosBienestar();
 
                 const datos = {
-                    // Obtener total de problemas respuestos
-                    problemasResueltos: Object.values(this.juego.decisiones).reduce((total, decisiones) => total + Object.keys(decisiones).length, 0),
+                    problemasResueltos: Object.values(this.juego.decisiones).reduce((total, decisiones) =>
+                            total + Object.keys(decisiones).length, 0),
 
-                    // Obtener bienestar global y de las regiones
                     bienestarGlobal: resultados.bienestarGlobal,
                     bienestarRegiones: resultados.bienestarRegiones,
+                    bienestarInicialRegiones: this.bienestarInicial,
+
+                    regionesSolucionadas: Object.values(this.juego.regiones).filter(region => region.estado === "completada")
+                        .map(region => region.nombre)
                 };
 
-                // Mandar la información a los logros por si se cumple una condición
-                this.controladorLogros.logros(datos);
+                // Si se ha terminado la partida
+                if (solucionada && this.vistaFinal.disponible) {
+                    this.controladorLogros.logros("fin", datos);
+                }
+                
+                else {
+                    // Mandar la información a los logros por si se cumple una condición
+                    this.controladorLogros.logros("", datos);
+                }
             }
         } catch (error) {
             mensajeError = error.message;

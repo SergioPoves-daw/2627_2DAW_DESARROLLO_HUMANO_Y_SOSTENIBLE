@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no">
+        <link rel="stylesheet" href="general.css">
+        <link rel="stylesheet" href="formularios.css">
+        <link rel="stylesheet" href="menu.css">
+        <link rel="stylesheet" href="gestion.css">
+        <link rel="stylesheet" href="guia.css">
+        <link rel="stylesheet" href="mapa.css">
+        <link rel="stylesheet" href="botones-antiguos.css">
+        <link rel="stylesheet" href="estadisticas.css">
+        <link rel="stylesheet" href="mapa-ajustes.css">
+        <link rel="stylesheet" href="inicio.css">
+        <link rel="stylesheet" href="guia-adaptable.css">
+        <link rel="stylesheet" href="soluciones.css">
+        <title>Gestión Preguntas</title>
+    </head>
+    <body>
+        <header>
+            <h1>GESTIÓN DE PREGUNTAS</h1>
+            <a href="panelAdmin.html" class="volver">Volver</a>
+        </header>
+
+        <main>
+            <aside id="ctn-preguntas" class="contenedorPrincipal">
+                <h2>Preguntas <a href="">+ Nueva</a></h2>
+                <hr>
+
+                <div id="ctn-lista-preguntas">
+                    <p>Sequía en los embalses</p>
+                    <p>Incendios forestales</p>
+                    <p>Movilidad urbana</p>
+                </div>
+            </aside>
+
+            <section id="ctn-crear-pregunta" class="contenedorPrincipal">
+                <h2>Editar pregunta</h2>
+                <hr>
+
+                <!-- form action= index.php?...-->
+                <form action="" action="POST">
+                    <label for="region">Región</label>
+                    <input id="region" name="region"/>
+
+                    <br/><br/>
+                    <label for="enunciado">Enunciado</label><br/>
+                    <input id="enunciado" name="enunciado"/>
+                    
+                    <h3>Respuestas</h3>
+                    <label for="respuestaA" class="letra">A</label>
+                    <input type="text" id="respuestaA" name="opcA"><br/>
+
+                    <label for="respuestaB" class="letra">B</label>
+                    <input type="text" id="respuestaB" name="opcB"><br/>
+
+                    <label for="respuestaC" class="letra">C</label>
+                    <input type="text" id="respuestaC" name="opcC"><br/>
+
+                    <label for="respuestaD" class="letra">D</label>
+                    <input type="text" id="respuestaD" name="opcD"><br/>
+                    
+                    <div id="ctn-botones-preguntas">
+                        <input type="submit" value="Guardar cambios"> <!-- Envía los datos -->
+                        <button id="cancelar" type="button">Cancelar</button> <!-- Vacía los campos -->
+                        <a href="delPregunta.html" id="eliminar">Eliminar</a> <!-- Elimina la pregunta -->
+                    </div>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>

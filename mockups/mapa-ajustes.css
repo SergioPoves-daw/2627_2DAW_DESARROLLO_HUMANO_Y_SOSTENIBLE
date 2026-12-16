@@ -1,0 +1,553 @@
+/* AJUSTES DEL MAPA */
+
+#cabeceraMapa {
+    box-sizing: border-box;
+}
+
+.tarjetaMapa div,
+#tarjetaEstadisticas div {
+    box-sizing: border-box;
+}
+
+.tarjetaMapa .contenidoInfo,
+.tarjetaMapa .banderas,
+.tarjetaMapa .respuestas {
+    width: 100.0%;
+}
+
+
+
+
+/* TABLETS */
+
+@media (max-width: 64rem) {
+
+    #ctn-regiones {
+        grid-template-columns: repeat(2, 1fr);
+        box-sizing: border-box;
+    }
+
+    #titulo {
+        width: 80.0%;
+    }
+
+    .tarjetaMapa {
+        width: 30.0%;
+    }
+
+    #tarjetaEstadisticas {
+        width: 40.0%;
+    }
+
+}
+
+
+/* MOVILES */
+
+@media (max-width: 37.5rem) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    main:not(#contenedorMapa) div {
+        width: 90.0%;
+    }
+
+    aside,
+    form,
+    ul,
+    #formCerrarSesion,
+    .mensajeConfirmacion {
+        width: 90.0%;
+        box-sizing: border-box;
+        float: none;
+    }
+
+    #titulo {
+        width: 95.0%;
+    }
+
+    .botonPrincipal {
+        width: 85.0%;
+    }
+
+    .botonSecundario {
+        width: 15.0%;
+    }
+
+    #ctn-regiones {
+        grid-template-columns: 1fr;
+    }
+
+    #ctn-lista-preguntas,
+    #ctn-crear-pregunta,
+    #guiaBotones,
+    #guiaBotones + section {
+        width: 90.0%;
+        box-sizing: border-box;
+        float: none;
+        margin: 1rem auto;
+    }
+
+    #ctn-botones-preguntas,
+    .acciones {
+        flex-wrap: wrap;
+    }
+
+    table {
+        display: block;
+        max-width: 95.0%;
+        overflow-x: auto;
+    }
+
+    #barra,
+    .barra {
+        width: 55.0%;
+    }
+
+    .tarjetaMapa {
+        top: 20.0%;
+        width: 46.0%;
+        min-width: 0;
+        min-height: 0;
+        max-height: 75vh;
+        padding: 0.5rem;
+    }
+
+    .tarjetaIzquierda {
+        left: 2.0%;
+    }
+
+    .tarjetaDerecha {
+        right: 2.0%;
+    }
+
+    .tituloTarjeta,
+    .enunciadoPregunta {
+        font-size: 1rem;
+    }
+
+    .contenidoInfo {
+        min-height: 0;
+        font-size: 0.875rem;
+    }
+
+    .respuestaCaja {
+        font-size: 0.875rem;
+        padding: 0.375rem;
+    }
+
+    #tarjetaEstadisticas {
+        padding: 0.6875rem;
+    }
+
+}
+
+.paginaMapa .tarjetaMapa {
+    --inicio-tarjeta: min(31dvh, 10rem);
+    top: var(--inicio-tarjeta);
+    min-height: 0;
+    max-height: calc(100dvh - var(--inicio-tarjeta) - 1rem);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+    cursor: auto;
+}
+
+.paginaMapa #contenedorMapa {
+    touch-action: auto;
+}
+
+.paginaMapa #mapaZoom {
+    touch-action: none;
+}
+
+[data-bienestar="blanco"] {
+    --icono-estado: url("img/botones/botonBlanco.png");
+}
+
+[data-bienestar="gris"] {
+    --icono-estado: url("img/botones/botonGris.png");
+}
+
+[data-bienestar="negro"] {
+    --icono-estado: url("img/botones/botonNegro.png");
+}
+
+[data-bienestar="verde"] {
+    --icono-estado: url("img/botones/botonVerde.png");
+}
+
+[data-bienestar="naranja"] {
+    --icono-estado: url("img/botones/botonNaranja.png");
+}
+
+[data-bienestar="rojo"] {
+    --icono-estado: url("img/botones/botonRojo.png");
+}
+
+.botonRegion[data-bienestar] {
+    background-image: var(--icono-estado);
+    background-size: contain;
+    background-position: center;
+}
+
+#resultadoRespuesta {
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5rem;
+    background: #161b56;
+    white-space: pre-line;
+}
+
+#resultadoRespuesta:empty {
+    display: none;
+}
+
+.respuestaCaja:disabled {
+    cursor: default;
+    filter: none;
+    transform: none;
+}
+
+.respuestaCaja.respuestaSeleccionada {
+    background: #d3ecff;
+    border-color: #ffe083;
+}
+
+#progresoPreguntas {
+    margin: 0 0 0.5rem;
+    color: #d3ecff;
+}
+
+#progresoPreguntas:empty {
+    display: none;
+}
+
+#historialRespuestas {
+    margin-top: 0.875rem;
+}
+
+#historialRespuestas summary {
+    cursor: pointer;
+}
+
+#listaRespuestasAnteriores {
+    padding-inline-start: 1.5rem;
+}
+
+#listaRespuestasAnteriores li + li {
+    margin-top: 0.75rem;
+}
+
+#listaRespuestasAnteriores p {
+    margin: 0.375rem 0;
+}
+
+#avisosMapa {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 100;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    max-height: 90dvh;
+    display: grid;
+    justify-items: center;
+    transform: translate(-50%, -50%);
+    font-family: "Pixelify Sans", sans-serif;
+    pointer-events: none;
+}
+
+#avisoPuntos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.avisoPuntosFila {
+    display: grid;
+    gap: 0.125rem;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    background: #101638;
+    color: #fff;
+    text-align: center;
+    overflow-wrap: anywhere;
+    animation: avisoPuntos 2s both;
+}
+
+.avisoPuntosFila strong {
+    color: #fff3ae;
+    font-size: clamp(1.375rem, 5vw, 2.75rem);
+    line-height: 1;
+}
+
+.avisoPuntosFila[data-signo="positivo"] strong {
+    color: #a7f586;
+}
+
+.avisoPuntosFila[data-signo="negativo"] strong {
+    color: #ffa3a8;
+}
+
+@keyframes avisoPuntos {
+    0% { opacity: 0; transform: translateY(0.5rem); }
+    12%, 70% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-0.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .avisoPuntosFila {
+        animation: none;
+    }
+}
+/* IMAGEN DEL BIENESTAR GLOBAL */
+
+.paginaMapa #textoBienestarGlobal,
+.paginaMapa #barraBienestarGlobal {
+
+    display: none;
+
+}
+
+.paginaMapa #barra {
+
+    background: transparent;
+    border: none;
+    padding: 0;
+
+}
+
+.paginaMapa #imagenBienestarGlobal {
+
+    display: block;
+    width: 100.0%;
+    height: auto;
+    margin: 0 auto;
+    background: transparent;
+    image-rendering: pixelated;
+    pointer-events: none;
+
+    position: relative;
+    top: -1rem;
+
+}
+
+#mensajeMapa,
+.avisoRegionTexto {
+    display: block;
+    margin: 0 0 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.75rem;
+    color: #fff;
+    background: #101638;
+    text-align: center;
+    font-size: clamp(1.125rem, 3vw, 1.75rem);
+}
+
+#mensajeMapa:empty {
+    display: none;
+}
+
+.avisoRegionTexto {
+    animation: avisoPuntos 4.5s both;
+}
+
+.avisoRegionTexto[data-bienestar="verde"] { color: #a7f586; }
+.avisoRegionTexto[data-bienestar="naranja"] { color: #ffd18c; }
+.avisoRegionTexto[data-bienestar="rojo"] { color: #ffa3a8; }
+
+.botonRegion[aria-disabled="true"] {
+    cursor: default;
+    filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .avisoRegionTexto {
+        animation: none;
+    }
+}
+
+.botonLectura {
+    display: block;
+    max-width: 100%;
+    min-height: 2.75rem;
+    margin: 0 0 1rem;
+    padding: 0.35rem 0.95rem;
+    border: 0.1875rem solid #704600;
+    border-radius: 999px;
+    background: #ffb000;
+    color: #281a05;
+    font: 700 1rem "Pixelify Sans", sans-serif;
+    cursor: pointer;
+}
+
+.botonLectura:hover {
+    background: #ffd05a;
+}
+
+.botonLectura:focus-visible {
+    outline: 0.1875rem solid #fff;
+    outline-offset: 0.1875rem;
+}
+
+.botonLectura[hidden] {
+    display: none;
+}
+
+/* INFORME REGIONAL. Diálogo de resultado, fotografía y cambio de bienestar. */
+
+#informeRegion {
+    --color-informe: #86d885;
+    box-sizing: border-box;
+    width: min(42rem, calc(100vw - 2rem));
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: clamp(0.875rem, 3vw, 1.5rem);
+    border: 0.25rem solid var(--color-informe);
+    border-radius: 1rem;
+    background: #161b56;
+    color: #fff;
+    font: 1.0625rem/1.45 "Pixelify Sans", sans-serif;
+}
+
+#informeRegion[data-resultado="naranja"] {
+    --color-informe: #ffc073;
+}
+
+#informeRegion[data-resultado="rojo"] {
+    --color-informe: #ffa3a8;
+}
+
+#informeRegion::backdrop {
+    background: rgb(5 10 34 / 75%);
+}
+
+.etiquetaInforme {
+    margin: 0 0 0.375rem;
+    color: #d3ecff;
+}
+
+#nombreInforme {
+    margin: 0;
+}
+
+#resultadoInforme {
+    margin: 0.375rem 0 0.875rem;
+    color: var(--color-informe);
+}
+
+/* INFORME REGIONAL. Muestra el espacio de la foto cuando la vista aún la tiene oculta. */
+#resultadoInforme:has(+ #fotoInforme[hidden])::after {
+    content: "Imagen del relato pendiente";
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-height: 8rem;
+    margin-top: 0.875rem;
+    padding: 1rem;
+    border: 0.125rem dashed #536393;
+    border-radius: 0.75rem;
+    background: #101638;
+    color: #b6c4ee;
+    text-align: center;
+}
+
+#fotoInforme:not([hidden]) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    max-height: 15rem;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    animation: aparecerInforme 500ms ease-out both;
+}
+
+.pistaInforme {
+    height: 0.875rem;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: #47516d;
+}
+
+/* La vista cambia --nivel del bienestar de entrada al bienestar final. */
+#barraInforme {
+    height: 100%;
+    background: var(--color-informe);
+    transform: scaleX(var(--nivel, 0));
+    transform-origin: left center;
+    transition: transform 650ms ease-out;
+}
+
+/* INFORME REGIONAL. El diálogo usa su propio estilo de lista y formulario. */
+#informeRegion :is(ul, form) {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: inherit;
+}
+
+#efectosInforme:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
+}
+
+#efectosInforme li {
+    min-width: 0;
+    padding: 0.75rem 0.875rem;
+    border: 0.125rem solid #384478;
+    border-radius: 0.625rem;
+    background: #101638;
+    overflow-wrap: anywhere;
+}
+
+#efectosInforme [data-signo="positivo"] {
+    color: #a7f586;
+}
+
+#efectosInforme [data-signo="negativo"] {
+    color: #ffa3a8;
+}
+
+#efectosInforme p {
+    margin: 0.375rem 0 0;
+    line-height: 1.4;
+}
+
+#informeRegion form {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+#informeRegion form button {
+    width: auto;
+}
+
+#informeRegion form button:focus-visible {
+    outline: 0.125rem solid var(--color-informe);
+    outline-offset: 0.1875rem;
+}
+
+@keyframes aparecerInforme {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #fotoInforme:not([hidden]) {
+        animation: none;
+    }
+
+    #barraInforme {
+        transition: none;
+    }
+}

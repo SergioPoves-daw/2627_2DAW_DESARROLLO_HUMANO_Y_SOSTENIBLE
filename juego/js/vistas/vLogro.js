@@ -1,5 +1,99 @@
+
 class vLogro {
+    constructor() {
+        // Cargar CSS.
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "css/styleLogro.css";
+        document.head.appendChild(css);
+
+        this.colaLogros = [];
+        this.mostrandoLogro = false;
+        this.temporizador = null;
+
+        // Contenedor principal.
+        this.contenedor = document.createElement("div");
+        this.contenedor.id = "notificacionesLogros";
+
+        // Icono.
+        this.icono = document.createElement("div");
+        this.icono.className = "notificacionLogroIcono";
+
+        // Información.
+        this.informacion = document.createElement("div");
+        this.informacion.className = "notificacionLogroInformacion";
+
+        // Título.
+        this.titulo = document.createElement("h3");
+        this.titulo.className = "notificacionLogroTitulo";
+        this.titulo.textContent = "¡Logro desbloqueado!";
+
+        // Nombre.
+        this.nombre = document.createElement("p");
+        this.nombre.className = "notificacionLogroNombre";
+
+        // Descripción.
+        this.descripcion = document.createElement("p");
+        this.descripcion.className = "notificacionLogroDescripcion";
+
+        // Construir estructura.
+        this.informacion.append(
+            this.titulo,
+            this.nombre,
+            this.descripcion
+        );
+
+        this.contenedor.append(
+            this.icono,
+            this.informacion
+        );
+
+        // Añadir al documento.
+        document.body.appendChild(this.contenedor);
+    }
+
+    // Añadir logros a la cola.
     mostrar(logros) {
-        console.log(logros);
+        this.colaLogros.push(...logros);
+
+        if (!this.mostrandoLogro) {
+            this.mostrarSiguiente();
+        }
+    }
+
+    // Mostrar el siguiente logro.
+    mostrarSiguiente() {
+        if (this.colaLogros.length === 0) {
+            this.mostrandoLogro = false;
+            return;
+        }
+
+        this.mostrandoLogro = true;
+
+        const logro = this.colaLogros.shift();
+
+        this.mostrarLogro(logro);
+    }
+
+    // Mostrar una notificación.
+    mostrarLogro(logro) {
+        // Introducir los datos del logro.
+        this.icono.textContent = logro.icono;
+        this.nombre.textContent = logro.nombre;
+        this.descripcion.textContent = logro.descripcion;
+
+        // Mostrar la notificación.
+        this.contenedor.classList.add("visible");
+
+        // Esperar antes de ocultarla.
+        this.temporizador = setTimeout(() => {
+            this.contenedor.classList.remove("visible");
+
+            // Esperar a que termine la animación de salida.
+            setTimeout(() => {
+                this.mostrarSiguiente();
+            }, 500);
+
+        }, 3000);
     }
 }
