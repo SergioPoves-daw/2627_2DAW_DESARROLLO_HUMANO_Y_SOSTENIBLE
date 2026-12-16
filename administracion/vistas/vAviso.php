@@ -18,7 +18,12 @@
         <p class="avisoAdmin" role="status"><?php
             echo htmlspecialchars($objeto->mensaje ?? $datos ?? '', ENT_QUOTES, 'UTF-8');
         ?></p>
-        <a class="botonAdmin botonAdmin--secundario" href="index.php">Volver a administración</a>
+        <?php if ($controlador === "cUsuario" && $metodo === "registro") { ?>
+            <a class="botonAdmin botonAdmin--secundario"
+                href="index.php?controlador=cUsuario&amp;metodo=iniciarSesion">Volver a iniciar sesión</a>
+        <?php } else { ?>
+            <a class="botonAdmin botonAdmin--secundario" href="index.php">Volver a administración</a>
+        <?php } ?>
     </main>
 </body>
 

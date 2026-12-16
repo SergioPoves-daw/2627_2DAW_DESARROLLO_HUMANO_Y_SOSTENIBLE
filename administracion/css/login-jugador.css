@@ -57,9 +57,12 @@ body.paginaLoginJugador {
     color: var(--crema);
 }
 
-#formLoginJugador input[type="submit"] {
-    width: 100%;
-    margin-top: 0.65rem;
+#formLoginJugador .accionesAdmin {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    align-items: stretch;
+    margin-top: 0.35rem;
 }
 
 /* En horizontal bajo, cada etiqueta comparte fila con su campo. */
@@ -84,9 +87,9 @@ body.paginaLoginJugador {
         font-size: 1.2rem;
     }
 
-    #formLoginJugador input[type="submit"] {
-        grid-column: 1 / -1;
+    #formLoginJugador .accionesAdmin {
         margin-top: 0;
+        padding-top: 0;
     }
 }
 

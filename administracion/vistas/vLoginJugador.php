@@ -47,7 +47,10 @@
 
             <input type="password" name="contrasena" id="contrasena" autocomplete="current-password" required>
 
-            <input class="botonAdmin" type="submit" name="entrar" value="Iniciar sesión">
+            <div class="accionesAdmin">
+                <input class="botonAdmin" type="submit" name="entrar" value="Iniciar sesión">
+                <a class="botonAdmin botonAdmin--secundario" href="vistas/vRegistro.html">Registrarse</a>
+            </div>
         </form>
     </main>
 </body>

@@ -31,7 +31,8 @@
             </div>
             <div class="accionesAdmin">
                 <button type="submit" class="botonAdmin">Entrar</button>
-                <a href="vistas/vRegistro.html" class="botonAdmin botonAdmin--secundario">Registrarse</a>
+                <a href="index.php?controlador=cUsuario&amp;metodo=iniciarSesion"
+                class="botonAdmin botonAdmin--secundario">Volver al acceso del jugador</a>
             </div>
         </form>
     </main>
