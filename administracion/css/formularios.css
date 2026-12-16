@@ -69,3 +69,46 @@
     grid-template-columns: 2rem minmax(0, 1fr);
     align-items: center;
 }
+/* Soluciones de las preguntas */
+
+.bloqueRespuesta {
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    background-color: #14233a;
+    border: 0.15rem solid #355482;
+}
+
+.puntosRespuesta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.8rem;
+}
+
+.campoPuntos {
+    width: 48%;
+}
+
+.campoPuntos label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #fff1bd;
+    font-size: 1rem;
+}
+
+.campoPuntos input {
+    width: 100%;
+    text-align: center;
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 35rem) {
+    .puntosRespuesta {
+        flex-direction: column;
+    }
+
+    .campoPuntos {
+        width: 100%;
+    }
+}

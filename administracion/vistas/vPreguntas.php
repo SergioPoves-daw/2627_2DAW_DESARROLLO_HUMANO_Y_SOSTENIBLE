@@ -96,26 +96,87 @@ if ($problema !== null) {
 
                         <fieldset class="respuestasAdmin">
                             <legend>Respuestas</legend>
+
                             <?php foreach ($opciones as $opcion) {
                                 $texto = "";
                                 $idSolucion = "";
+                                $pMin = 0;
+                                $pMax = 0;
 
+                                // Recuperamos los datos de cada solución al modificar.
                                 if (isset($soluciones[$opcion], $problema["idProblema"])) {
                                     foreach ($soluciones[$opcion] as $solucion) {
                                         if ($solucion["idProblema"] == $idProblema) {
                                             $texto = $solucion["texto"];
                                             $idSolucion = $solucion["idSolucion"];
+
+                                            if (isset($solucion["puntos_min"])) {
+                                                $pMin = $solucion["puntos_min"];
+                                            }
+
+                                            if (isset($solucion["puntos_max"])) {
+                                                $pMax = $solucion["puntos_max"];
+                                            }
+
+                                            break;
                                         }
                                     }
                                 }
                             ?>
-                                <div class="campoAdmin">
-                                    <label for="opc<?php echo $opcion; ?>"><?php echo $opcion; ?></label>
-                                    <input type="hidden" name="idSoluciones[<?php echo $opcion; ?>]" value="<?php echo $idSolucion; ?>">
-                                    <input type="text" id="opc<?php echo $opcion; ?>" name="opciones[<?php echo $opcion; ?>]"
-                                        value="<?php echo htmlspecialchars($texto, ENT_QUOTES, 'UTF-8'); ?>" required>
+
+                                <div class="bloqueRespuesta">
+
+                                    <!-- Texto de la solución -->
+
+                                    <div class="campoAdmin">
+                                        <label for="opc<?php echo $opcion; ?>">
+                                            <?php echo $opcion; ?>
+                                        </label>
+
+                                        <input type="hidden"
+                                            name="idSoluciones[<?php echo $opcion; ?>]"
+                                            value="<?php echo $idSolucion; ?>">
+
+                                        <input type="text"
+                                            id="opc<?php echo $opcion; ?>"
+                                            name="opciones[<?php echo $opcion; ?>]"
+                                            value="<?php echo htmlspecialchars($texto, ENT_QUOTES, 'UTF-8'); ?>"
+                                            required>
+                                    </div>
+
+                                    <!-- Puntos de la solución -->
+
+                                    <div class="puntosRespuesta">
+
+                                        <div class="campoPuntos">
+                                            <label for="min<?php echo $opcion; ?>">
+                                                Puntos mínimos
+                                            </label>
+
+                                            <input type="number"
+                                                id="min<?php echo $opcion; ?>"
+                                                name="puntosMin[<?php echo $opcion; ?>]"
+                                                value="<?php echo (int) $pMin; ?>"
+                                                min="-99" max="99" required>
+                                        </div>
+
+                                        <div class="campoPuntos">
+                                            <label for="max<?php echo $opcion; ?>">
+                                                Puntos máximos
+                                            </label>
+
+                                            <input type="number"
+                                                id="max<?php echo $opcion; ?>"
+                                                name="puntosMax[<?php echo $opcion; ?>]"
+                                                value="<?php echo (int) $pMax; ?>"
+                                                min="-99" max="99" required>
+                                        </div>
+
+                                    </div>
                                 </div>
+
                             <?php } ?>
+
                         </fieldset>
 
                         <div class="accionesAdmin">

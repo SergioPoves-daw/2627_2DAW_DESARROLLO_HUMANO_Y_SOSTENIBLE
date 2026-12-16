@@ -80,50 +80,123 @@ class cProblemas
         $this->guardarPregunta(true);
     }
 
-    // Los dos formularios envían los mismos campos. En edición también necesitamos los identificadores.
+    // Recogemos los datos de la pregunta, sus soluciones y sus puntos.
     private function guardarPregunta($modificar)
     {
         $this->vista = "vAviso.php";
+
         $idRegion = 0;
         $enunciado = "";
         $opciones = [];
+        $puntosMin = [];
+        $puntosMax = [];
 
         if (isset($_POST["idRegion"])) {
-            $idRegion = $_POST["idRegion"];
+            $idRegion = filter_var($_POST["idRegion"], FILTER_VALIDATE_INT);
         }
-        if (isset($_POST["enunciado"])) {
+
+        if (isset($_POST["enunciado"]) && is_string($_POST["enunciado"])) {
             $enunciado = trim($_POST["enunciado"]);
         }
-        if (isset($_POST["opciones"])) {
-            foreach ($_POST["opciones"] as $letra => $solucion) {
-                $opciones[$letra] = trim($solucion);
+
+        // Recogemos las cuatro soluciones y sus puntos.
+        foreach (["A", "B", "C", "D"] as $letra) {
+
+            if (!isset($_POST["opciones"][$letra],
+                    $_POST["puntosMin"][$letra],
+                    $_POST["puntosMax"][$letra]) ||
+                !is_string($_POST["opciones"][$letra])) {
+
+                $this->mensaje = "Debes rellenar todas las soluciones y sus puntos.";
+                return;
+            }
+
+            $opciones[$letra] = trim($_POST["opciones"][$letra]);
+
+            $puntosMin[$letra] = filter_var(
+                $_POST["puntosMin"][$letra],
+                FILTER_VALIDATE_INT
+            );
+
+            $puntosMax[$letra] = filter_var(
+                $_POST["puntosMax"][$letra],
+                FILTER_VALIDATE_INT
+            );
+
+            // Comprobamos que los puntos sean números enteros.
+            if ($puntosMin[$letra] === false || $puntosMax[$letra] === false) {
+                $this->mensaje = "Los puntos de la solución " . $letra . " deben ser números enteros.";
+                return;
+            }
+
+            // Comprobamos los límites permitidos.
+            if ($puntosMin[$letra] < -99 || $puntosMin[$letra] > 99 ||
+                $puntosMax[$letra] < -99 || $puntosMax[$letra] > 99) {
+
+                $this->mensaje = "Los puntos deben estar entre -99 y 99.";
+                return;
+            }
+
+            // El mínimo nunca puede superar al máximo.
+            if ($puntosMin[$letra] > $puntosMax[$letra]) {
+                $this->mensaje = "Los puntos mínimos de la solución " . $letra .
+                    " no pueden superar a los máximos.";
+                return;
             }
         }
 
-        if (!$this->validar($idRegion, $enunciado, $opciones) || ($modificar && empty($_POST["idProblema"]))) {
-            $this->mensaje = "Error al validar los datos. Asegurate de rellenar todos los campos.";
+        // Validamos los datos generales de la pregunta.
+        if (!$this->validar($idRegion, $enunciado, $opciones)) {
+            $this->mensaje = "Debes rellenar todos los campos.";
             return;
         }
 
         $modelo = new mProblemas();
+
+        // Modificamos una pregunta existente.
         if ($modificar) {
-            $idProblema = $_POST["idProblema"];
-            $idSoluciones = [];
-            if (isset($_POST["idSoluciones"])) {
-                $idSoluciones = $_POST["idSoluciones"];
+            if (empty($_POST["idProblema"])) {
+                $this->mensaje = "Identificador de pregunta no válido.";
+                return;
             }
-            $guardado = $modelo->modificarProblema($idProblema, $idRegion, $enunciado, $opciones, $idSoluciones);
+
+            $idProblema = filter_var($_POST["idProblema"], FILTER_VALIDATE_INT);
+
+            if (!$idProblema || $idProblema < 1) {
+                $this->mensaje = "Identificador de pregunta no válido.";
+                return;
+            }
+
+            $guardado = $modelo->modificarProblema(
+                $idProblema,
+                $idRegion,
+                $enunciado,
+                $opciones,
+                $puntosMin,
+                $puntosMax
+            );
+
             if ($guardado) {
-                $this->mensaje = "Modificado correctamente";
+                $this->mensaje = "Pregunta modificada correctamente.";
             } else {
-                $this->mensaje = "Error al modificar los datos";
+                $this->mensaje = "Error al modificar la pregunta.";
             }
+
         } else {
-            $guardado = $modelo->altaProblema($idRegion, $enunciado, $opciones);
+
+            // Creamos una pregunta nueva.
+            $guardado = $modelo->altaProblema(
+                $idRegion,
+                $enunciado,
+                $opciones,
+                $puntosMin,
+                $puntosMax
+            );
+
             if ($guardado) {
-                $this->mensaje = "Guardado correctamente";
+                $this->mensaje = "Pregunta registrada correctamente.";
             } else {
-                $this->mensaje = "Error al introducir los datos";
+                $this->mensaje = "Error al registrar la pregunta.";
             }
         }
     }
