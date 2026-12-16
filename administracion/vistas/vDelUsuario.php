@@ -2,22 +2,28 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/general.css">
-    <link rel="stylesheet" href="css/formularios.css">
-    <link rel="stylesheet" href="css/gestion.css">
-    <link rel="stylesheet" href="css/soluciones.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="icon" type="image/png" href="../juego/img/logo.png">
-    <title>Eliminar Usuario</title>
+    <title>Eliminar usuario</title>
+    <link rel="stylesheet" href="css/general.css">
 </head>
 
 <body>
-    <h1>ELIMINAR USUARIO</h1>
-    <div class="mensajeConfirmacion">
-        <p>Estás seguro de que quieres eliminar al usuario <?php echo $datos["nombre_usuario"]; ?>?</p>
-        <a href="index.php?controlador=cUsuario&metodo=eliminar&id=<?php echo $datos["idUsuario"]; ?>">Si</a>
-        <a href="index.php?controlador=cUsuario&metodo=listar">No</a>
-    </div>
+    <main class="contenedorAdmin contenedorAdmin--estrecho panelAdmin">
+        <header class="cabeceraAdmin">
+            <h1>Eliminar usuario</h1>
+        </header>
+
+        <p class="avisoAdmin avisoAdmin--error">
+            ¿Quieres eliminar a <?php echo htmlspecialchars($datos["nombre_usuario"], ENT_QUOTES, 'UTF-8'); ?>?
+        </p>
+        <div class="accionesAdmin">
+            <a class="botonAdmin botonAdmin--secundario" href="index.php?controlador=cUsuario&amp;metodo=listar">Cancelar</a>
+            <a class="botonAdmin botonAdmin--peligro"
+                href="index.php?controlador=cUsuario&amp;metodo=eliminar&amp;id=<?php echo $datos["idUsuario"]; ?>">Eliminar usuario</a>
+        </div>
+    </main>
 </body>
+
 </html>

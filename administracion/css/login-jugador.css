@@ -30,18 +30,13 @@ body.paginaLoginJugador {
     width: min(100%, 29rem);
     margin-bottom: auto;
     padding: clamp(0.85rem, 3vmin, 1.75rem);
-    border: 0.375rem ridge #548fc8;
-    border-radius: 1.25rem;
-    background: #111d36;
-    box-shadow: 0 0.375rem #08152c;
-    color: #fff;
 }
 
 #ctnLoginJugador h1 {
     margin: 0 0 1rem;
     background: none;
-    color: #fff1bd;
-    font: 700 clamp(1.35rem, 5vw, 2rem)/1.1 "Pixelify Sans", sans-serif;
+    color: var(--crema);
+    font: 700 clamp(1.35rem, 5vw, 2rem)/1.1 var(--tipografia-panel);
 }
 
 #ctnLoginJugador .mensajeError {
@@ -58,35 +53,13 @@ body.paginaLoginJugador {
     font-size: 1.5rem;
 }
 
-#formLoginJugador input {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 44px;
-    padding: 0.5rem 0.75rem;
-    border: 2px solid #548fc8;
-    border-radius: 0.5rem;
-    font: 1rem system-ui, sans-serif;
-}
-
-#formLoginJugador input:focus-visible {
-    outline: 3px solid #80e7ff;
-    outline-offset: 2px;
+#formLoginJugador label {
+    color: var(--crema);
 }
 
 #formLoginJugador input[type="submit"] {
+    width: 100%;
     margin-top: 0.65rem;
-    padding: 0.25rem;
-    background: linear-gradient(#bfe79c, #78bb69);
-    border-color: #37576c;
-    box-shadow: 0 0.2rem #37576c;
-    color: #111d36;
-    font: 700 1.25rem "Pixelify Sans", sans-serif;
-    cursor: pointer;
-}
-
-#formLoginJugador input[type="submit"]:active {
-    transform: translateY(2px);
-    box-shadow: none;
 }
 
 /* En horizontal bajo, cada etiqueta comparte fila con su campo. */

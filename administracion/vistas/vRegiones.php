@@ -2,47 +2,44 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="css/general.css">
-    <link rel="stylesheet" href="css/formularios.css">
-    <link rel="stylesheet" href="css/gestion.css">
-    <link rel="stylesheet" href="css/soluciones.css">
-    <link rel="stylesheet" href="css/regiones.css">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="icon" type="image/png" href="../juego/img/logo.png">
     <title>Gestión de regiones</title>
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/gestion.css">
+    <link rel="stylesheet" href="css/regiones.css">
 </head>
 
-<body class="paginaRegiones">
-    <header>
-        <h1>GESTIÓN DE REGIONES</h1>
-        <a href="index.php" class="volver">Volver</a>
-    </header>
+<body>
+    <main class="contenedorAdmin panelAdmin">
+        <header class="cabeceraAdmin">
+            <h1>Gestión de regiones</h1>
+            <a class="botonAdmin botonAdmin--secundario" href="index.php">Volver</a>
+        </header>
 
-    <main id="ctn-regiones">
-        <?php foreach ($datos as $region) { ?>
-            <div class="tarjeta-region">
-                <h2><?php echo $region["nombre"]; ?></h2>
-                <p>Bienestar inicial: <?php echo $region["bienestar_inicial"]; ?>%</p>
-                <p><?php echo $region["contexto"]; ?></p>
+        <div id="ctn-regiones">
+            <?php foreach ($datos as $region) { ?>
+                <article class="bloqueAdmin tarjeta-region">
+                    <h2><?php echo htmlspecialchars($region["nombre"], ENT_QUOTES, 'UTF-8'); ?></h2>
+                    <p>Bienestar inicial: <?php echo $region["bienestar_inicial"]; ?>%</p>
+                    <p><?php echo htmlspecialchars($region["contexto"], ENT_QUOTES, 'UTF-8'); ?></p>
 
-                <section class="banderasListado">
-                    <?php
-                    for ($i = 1; $i <= 3; $i++) {
-                        $campo = "bandera" . $i;
-                        if (!empty($region[$campo])) {
-                            echo '<img src="../juego/' . $region[$campo] . '" alt="Bandera">';
-                        }
-                    }
-                    ?>
-                </section>
+                    <div class="banderasListado">
+                        <?php for ($i = 1; $i <= 3; $i++) {
+                            $campo = "bandera" . $i;
+                            if (!empty($region[$campo])) { ?>
+                                <img src="../juego/<?php echo htmlspecialchars($region[$campo], ENT_QUOTES, 'UTF-8'); ?>" alt="Bandera <?php echo $i; ?>">
+                            <?php }
+                        } ?>
+                    </div>
 
-                <a class="botonEditarRegion"
-                    href="index.php?controlador=cRegiones&metodo=modificar&idRegion=<?php echo $region["idRegion"]; ?>">Editar región</a>
-            </div>
-        <?php } ?>
+                    <a class="botonAdmin botonAdmin--secundario"
+                        href="index.php?controlador=cRegiones&amp;metodo=modificar&amp;idRegion=<?php echo $region["idRegion"]; ?>">Editar región</a>
+                </article>
+            <?php } ?>
+        </div>
     </main>
 </body>
+
 </html>

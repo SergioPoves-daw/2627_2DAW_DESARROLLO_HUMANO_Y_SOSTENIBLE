@@ -12,6 +12,12 @@ class cPartidas
         $this->modelo = new mPartidas();
     }
 
+    public function listar()
+    {
+        $this->vista = "vPartidas.php";
+        return $this->modelo->listarCompletas();
+    }
+
     // Mostramos la última partida con sus datos asociados.
     public function jugar()
     {
