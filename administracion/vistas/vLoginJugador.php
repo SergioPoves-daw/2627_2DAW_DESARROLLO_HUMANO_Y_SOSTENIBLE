@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+    <link rel="manifest" href="../juego/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../juego/img/app-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" href="../juego/img/logo.png">
 
     <title>Iniciar sesión - Impacto Global</title>

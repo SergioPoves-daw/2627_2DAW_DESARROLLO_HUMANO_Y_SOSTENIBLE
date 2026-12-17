@@ -41,7 +41,7 @@ function enviarJuego($juego)
     enviar($juego);
 }
 
-// Actualizamos la sesión después de guardar la partida en la base de datos.
+// Guardamos el progreso y el tiempo acumulado de la partida.
 function guardarJuego($juego)
 {
     if (!isset($juego["idPartida"])) {
@@ -51,14 +51,36 @@ function guardarJuego($juego)
     $idPartida = $juego["idPartida"];
     $idUsuario = $_SESSION["idJugador"];
 
+    $tiempoActual = time();
+
+    // Comprobamos si la partida tiene duración registrada.
+    if (!isset($juego["duracion_seg"])) 
+    {
+        $juego["duracion_seg"] = 0;
+    }
+
+    // Calculamos los segundos transcurridos desde el último guardado.
+    if (isset($_SESSION["inicioTiempoPartida"])) 
+    {
+        $tiempoTranscurrido = $tiempoActual - $_SESSION["inicioTiempoPartida"];
+
+        if ($tiempoTranscurrido > 0) 
+        {
+            $juego["duracion_seg"] += $tiempoTranscurrido;
+        }
+    }
+
     $modelo = new mPartidas();
 
     $resultado = $modelo->guardarPartida($idPartida, $idUsuario, $juego);
 
-    if ($resultado == false) {
+    if ($resultado == false) 
+    {
         enviar(["error" => "La partida ha cambiado. Vuelve a cargarla desde Continuar."], 409);
     }
 
+    // Reiniciamos el contador después de guardar correctamente.
+    $_SESSION["inicioTiempoPartida"] = $tiempoActual;
     $_SESSION["juegoMapa"] = $juego;
 }
 
@@ -144,6 +166,7 @@ function crearJuego()
     return [
         'regionActiva' => null,
         'ultimaRegion' => null,
+        'duracion_seg' => 0,
         'fronteras' => $fronteras,
         'version' => VERSION_JUEGO_MAPA,
         'token' => bin2hex(random_bytes(32)),
@@ -365,6 +388,13 @@ try {
         // Asignamos el identificador real y generamos un nuevo token.
         $juego["idPartida"] = $idPartida;
         $juego["token"] = bin2hex(random_bytes(32));
+        // Las partidas antiguas todavía no tienen duración registrada.
+        if (!isset($juego["duracion_seg"])) 
+        {
+            $juego["duracion_seg"] = 0;
+        }
+        // Registramos el momento en el que se entra en la partida.
+        $_SESSION["inicioTiempoPartida"] = time();
 
         // Guardamos la partida recuperada en la sesión actual.
         $_SESSION["juegoMapa"] = $juego;
@@ -407,6 +437,9 @@ try {
         }
 
         $juego["idPartida"] = $idPartida;
+
+        // Iniciamos el contador de la partida.
+        $_SESSION["inicioTiempoPartida"] = time();
 
         $_SESSION["juegoMapa"] = $juego;
 
