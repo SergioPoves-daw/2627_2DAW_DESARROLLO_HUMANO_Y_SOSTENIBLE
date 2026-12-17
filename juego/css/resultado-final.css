@@ -15,7 +15,7 @@
     border-radius: .6rem;
     background: plum;
     color: #28182a;
-    font: 700 1rem "Pixelify Sans", sans-serif;
+    font: 700 1rem "Pixelify Sans", "Jersey 15", sans-serif;
     cursor: pointer;
 }
 
@@ -32,7 +32,7 @@
     background: #0a1023;
     color: #f2f6ff;
     box-shadow: 0 0 3rem color-mix(in srgb, var(--acento-final) 26%, transparent);
-    font: 1rem/1.35 "Pixelify Sans", monospace;
+    font: 1rem/1.35 "Jersey 15", "Pixelify Sans", monospace;
     overflow: auto;
     overscroll-behavior: contain;
 }
@@ -233,7 +233,7 @@
     border-radius: .4rem;
     background: transparent;
     color: var(--acento-final);
-    font: 700 1rem "Pixelify Sans", monospace;
+    font: 700 1rem "Jersey 15", "Pixelify Sans", monospace;
     text-decoration: none;
     cursor: pointer;
 }

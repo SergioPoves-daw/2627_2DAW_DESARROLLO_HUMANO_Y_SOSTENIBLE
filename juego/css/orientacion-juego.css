@@ -69,7 +69,7 @@
         margin: 0 0 0.75rem;
         background: none;
         color: #fff;
-        font: 700 clamp(1.6rem, 7vw, 2.3rem)/1.1 "Pixelify Sans", sans-serif;
+        font: 700 clamp(1.6rem, 7vw, 2.3rem)/1.1 "Pixelify Sans", "Jersey 15", sans-serif;
     }
 
     .aviso-orientacion p {

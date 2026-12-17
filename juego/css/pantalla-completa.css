@@ -107,7 +107,7 @@
         border: 2px solid #548fc8;
         background: #111d36;
         color: #fff1bd;
-        font: 1rem/1.35 "Pixelify Sans", sans-serif;
+        font: 1rem/1.35 "Pixelify Sans", "Jersey 15", sans-serif;
         text-align: center;
         pointer-events: none;
     }

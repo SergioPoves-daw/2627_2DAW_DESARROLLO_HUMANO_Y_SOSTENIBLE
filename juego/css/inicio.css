@@ -79,7 +79,7 @@ body.paginaInicio {
     scrollbar-width: thin;
     padding-bottom: 0.375rem;
     box-sizing: border-box;
-    font-family: "Pixelify Sans", sans-serif;
+    font-family: "Pixelify Sans", "Jersey 15", sans-serif;
     text-align: center;
 }
 
