@@ -181,6 +181,12 @@ body.paginaMapa {
     transition: transform 0.45s ease, opacity 0.45s ease;
 }
 
+@media not (any-pointer: coarse) {
+    #tarjetaPregunta {
+        background-color: rgb(26 33 105 / 80%);
+    }
+}
+
 .tarjetaIzquierda {
     left: 0.875rem;
     transform: translateX(-115%);
