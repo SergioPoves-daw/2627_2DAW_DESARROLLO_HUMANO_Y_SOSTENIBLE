@@ -230,7 +230,7 @@
     display: grid;
     justify-items: center;
     transform: translate(-50%, -50%);
-    font-family: "Pixelify Sans", sans-serif;
+    font-family: "Jersey 15", "Pixelify Sans", sans-serif;
     pointer-events: none;
 }
 
@@ -303,7 +303,7 @@
     border: 3px solid #548fc8;
     border-radius: 0.5rem;
     box-shadow: inset 0 2px #8ac7ff, 0 3px #08152c;
-    font: 700 clamp(0.9rem, 1.65vw, 1.4rem)/1.15 "Pixelify Sans", sans-serif;
+    font: 700 clamp(0.9rem, 1.65vw, 1.4rem)/1.15 "Pixelify Sans", "Jersey 15", sans-serif;
     color: #fff1bd;
 }
 
@@ -361,7 +361,7 @@
     padding: 0.15rem 0.4rem;
     border: 2px solid currentColor;
     background: #10182d;
-    font: 700 clamp(1rem, 2vw, 1.45rem)/1 "Pixelify Sans", sans-serif;
+    font: 700 clamp(1rem, 2vw, 1.45rem)/1 "Jersey 15", "Pixelify Sans", sans-serif;
     white-space: nowrap;
     transform: translateX(-50%);
     animation: puntosFlotantes 1350ms ease-out both;
@@ -509,7 +509,7 @@
     border-radius: 999px;
     background: #ffb000;
     color: #281a05;
-    font: 700 1rem "Pixelify Sans", sans-serif;
+    font: 700 1rem "Jersey 15", "Pixelify Sans", sans-serif;
     cursor: pointer;
 }
 
@@ -539,7 +539,7 @@
     border-radius: 1rem;
     background: #161b56;
     color: #fff;
-    font: 1.0625rem/1.45 "Pixelify Sans", sans-serif;
+    font: 1.0625rem/1.45 "Jersey 15", "Pixelify Sans", sans-serif;
 }
 
 #informeRegion[data-resultado="naranja"] {

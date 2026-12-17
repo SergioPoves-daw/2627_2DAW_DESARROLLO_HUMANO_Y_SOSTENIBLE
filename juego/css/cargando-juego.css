@@ -20,7 +20,7 @@
     padding: 1.25rem;
     background: #101b32;
     color: #fff1bd;
-    font: 700 clamp(1.35rem, 5vw, 2.4rem)/1.2 "Pixelify Sans", "Jersey 15", monospace;
+    font: 700 clamp(1.35rem, 5vw, 2.4rem)/1.2, "Pixelify Sans", "Jersey 15", monospace;
     text-align: center;
 }
 

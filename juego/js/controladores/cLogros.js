@@ -34,24 +34,14 @@ class cLogros {
                 let problemasResueltos = Number(datos.problemasResueltos);
 
                 // LOGROS POR PROBLEMAS RESUELTOS.
-                if (problemasResueltos >= 4 && problemasResueltos < 25)
-                    this.desbloquearLogro("primeras_decisiones", logrosObtenidos);
-
-                if (problemasResueltos >= 25 && problemasResueltos < 76)
-                    this.desbloquearLogro("decisiones_estrategicas", logrosObtenidos);
-
-                if (problemasResueltos >= 76)
-                    this.desbloquearLogro("experto_decisiones", logrosObtenidos);
+                if (problemasResueltos >= 4 && problemasResueltos < 25) this.desbloquearLogro("primeras_decisiones", logrosObtenidos);
+                if (problemasResueltos >= 25 && problemasResueltos < 76) this.desbloquearLogro("decisiones_estrategicas", logrosObtenidos);
+                if (problemasResueltos >= 76) this.desbloquearLogro("experto_decisiones", logrosObtenidos);
 
                 // LOGROS POR REGIONES COMPLETADAS.
-                if (regionesSolucionadas.length == 5)
-                    this.desbloquearLogro("viajero", logrosObtenidos);
-
-                if (regionesSolucionadas.length == 10)
-                    this.desbloquearLogro("explorador", logrosObtenidos);
-
-                if (regionesSolucionadas.length == 19)
-                    this.desbloquearLogro("conquistador_pacífico", logrosObtenidos);
+                if (regionesSolucionadas.length >= 5) this.desbloquearLogro("viajero", logrosObtenidos);
+                if (regionesSolucionadas.length >= 10) this.desbloquearLogro("explorador", logrosObtenidos);
+                if (regionesSolucionadas.length >= 19) this.desbloquearLogro("conquistador_pacífico", logrosObtenidos);
 
                 // LOGROS POR CONTINENTES.
                 this.comprobarContinentes(
@@ -61,23 +51,19 @@ class cLogros {
                 );
 
                 if (estadoPartida === "fin") {
-                    if (bienestarGlobal < 35)
-                        this.desbloquearLogro("apocalipsis", logrosObtenidos);
+                    // FINALES
+                    if (bienestarGlobal <= 35) this.desbloquearLogro("apocalipsis", logrosObtenidos);
+                    if (bienestarGlobal > 35 && bienestarGlobal < 50) this.desbloquearLogro("mundo_contaminado", logrosObtenidos);
+                    if (bienestarGlobal >= 50 && bienestarGlobal < 75) this.desbloquearLogro("mundo_equilibrado", logrosObtenidos);
+                    if (bienestarGlobal >= 75 && bienestarGlobal < 90) this.desbloquearLogro("mundo_feliz", logrosObtenidos);
+                    if (bienestarGlobal >= 90) this.desbloquearLogro("utopia_global", logrosObtenidos);
 
-                    if (bienestarGlobal >= 35 && bienestarGlobal < 50)
-                        this.desbloquearLogro("mundo_contaminado", logrosObtenidos);
-
-                    if (bienestarGlobal >= 50 && bienestarGlobal < 75)
-                        this.desbloquearLogro("mundo_equilibrado", logrosObtenidos);
-
-                    if (bienestarGlobal >= 75 && bienestarGlobal < 90)
-                        this.desbloquearLogro("mundo_feliz", logrosObtenidos);
-
-                    if (bienestarGlobal >= 90)
-                        this.desbloquearLogro("utopia_global", logrosObtenidos);
-
-                    if (bienestarRegiones.every(region => region.bienestar >= 50))
-                        this.desbloquearLogro("equilibrio_global", logrosObtenidos);
+                    // LOGROS ADICIONALES SEGÚN CONJUNTO DE BIENESTAR DE REGIONES
+                    if (bienestarRegiones.every(region => region.bienestar >= 50)) this.desbloquearLogro("equilibrio_global", logrosObtenidos); // Todas con bienestar regional >= 50
+                    if (bienestarRegiones.every(region => region.bienestar > 30)) this.desbloquearLogro("ninguna_region_atras", logrosObtenidos); // Todas con bienestar regional > 30
+                    let cuentaBienestarAlto = bienestarRegiones.filter(region => region.bienestar >= 80).length;
+                    console.log(cuentaBienestarAlto);
+                    if (cuentaBienestarAlto >= 5) this.desbloquearLogro("verde_es_el_camino", logrosObtenidos); // 5 regiones al menos 80 de bienestar
                 }
             }
 
