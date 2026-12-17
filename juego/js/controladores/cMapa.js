@@ -19,6 +19,7 @@ class cMapa {
 
         this.regionAbierta = null;
         this.enviandoRespuesta = false;
+        this.rachaBienestar = 0;
         this.eligiendoRegion = false;
         // IDs de MySQL en el orden de los marcadores del mapa.
         this.idsRegionBD = [3, 9, 19, 4, 7, 1, 8, 2, 10, 11, 5, 13, 17, 16, 12, 14, 18, 6, 15];
@@ -427,7 +428,16 @@ class cMapa {
                 solucionada = region;
             }
 
-            this.vista.mostrarAvisoPuntos(decision.cambios, solucionada);
+            // Los puntos aplicados ya respetan los límites de bienestar de cada región.
+            const sumaPuntos = decision.cambios.reduce((total, cambio) => total + Number(cambio.puntos), 0);
+            const balance = Math.round(sumaPuntos * 100);
+            this.rachaBienestar = balance > 0 ? this.rachaBienestar + 1 : 0;
+            this.vista.mostrarAvisoPuntos(decision.cambios, solucionada, this.rachaBienestar);
+
+            if (!solucionada) {
+                const tono = balance > 0 ? "verde" : balance < 0 ? "rojo" : "naranja";
+                window.efectos.reproducir(tono, 0.3);
+            }
 
             if (solucionada && !this.vistaFinal.disponible) {
                 let color;
