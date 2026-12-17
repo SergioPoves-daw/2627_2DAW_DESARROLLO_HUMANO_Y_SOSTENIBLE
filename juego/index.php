@@ -46,6 +46,7 @@
     <link rel="stylesheet" href="css/estadisticas.css">
     <link rel="stylesheet" href="css/mapa-ajustes.css">
     <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="css/ranking.css">
     <link rel="stylesheet" href="css/audio.css">
     <link rel="stylesheet" href="css/guia-adaptable.css">
     <link rel="stylesheet" href="css/juego-tactil.css">
@@ -182,8 +183,8 @@
                 </table>
 
                 <div class="contenedorVerMas">
-                    <a href="ranking.php" class="botonVerMas">
-                        Ver más
+                    <a href="ranking.php" class="botonRanking">
+                        Ver ranking completo
                     </a>
                 </div>
 

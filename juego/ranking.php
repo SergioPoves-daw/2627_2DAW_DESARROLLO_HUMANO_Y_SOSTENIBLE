@@ -56,7 +56,7 @@ foreach ($ranking as $indice => $jugador) {
 
     <main id="contenidoRanking">
 
-        <section class="contenedorRanking">
+        <section class="contenedorRanking marcoRanking" tabindex="0" aria-label="Clasificación global">
 
             <?php if ($errorRanking) { ?>
 
@@ -218,7 +218,7 @@ foreach ($ranking as $indice => $jugador) {
     </main>
 
     <footer class="pieRanking">
-        <a href="index.php" class="volverRanking">
+        <a href="index.php" class="botonRanking">
             Volver al menú
         </a>
     </footer>

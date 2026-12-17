@@ -1,0 +1,361 @@
+:root {
+    --fuente-ranking: "Pixelify Sans", "Jersey 15", sans-serif;
+    --relleno-ranking: linear-gradient(#a8e46e, #54a338);
+}
+
+/* Estilos compartidos por el menú y el ranking completo. */
+
+#miniRanking {
+    width: min(100%, 43rem);
+    justify-self: center;
+    max-height: 100%;
+    margin: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    padding-bottom: 0.375rem;
+    box-sizing: border-box;
+    font-family: var(--fuente-ranking);
+    text-align: center;
+}
+
+.marcoRanking {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem;
+    background-color: #111d36;
+    border: 0.5rem ridge #548fc8;
+    border-radius: 1.25rem;
+    box-shadow: 0 0.375rem 0 #08152c;
+}
+
+#tituloRanking {
+    color: #fff1bd;
+    font-size: 2rem;
+    margin: 0 0 0.625rem;
+}
+
+:is(#tablaMiniRanking, #tablaRanking) {
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-collapse: separate;
+    border-spacing: 0.1875rem 0.25rem;
+    font-size: 1.25rem;
+    color: white;
+    table-layout: fixed;
+    text-shadow: 0.0625rem 0.125rem #111827;
+}
+
+:is(#tablaMiniRanking, #tablaRanking) :is(th, td) {
+    padding: 0.625rem 0.25rem;
+    border: 0.0625rem solid #a8c6e7;
+    border-radius: 0.375rem;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+}
+
+:is(#tablaMiniRanking, #tablaRanking) th {
+    background: linear-gradient(#467eb9, #254a7b);
+    font-size: 1rem;
+}
+
+#tablaMiniRanking th:first-child {
+    width: 12%;
+}
+
+#tablaMiniRanking th:nth-child(2) {
+    width: 24%;
+}
+
+#tablaMiniRanking th:nth-child(3) {
+    width: 38%;
+}
+
+#tablaMiniRanking th:last-child {
+    width: 26%;
+}
+
+:is(#tablaMiniRanking, #tablaRanking) .oro {
+    background: linear-gradient(#c9953e, #8b581b);
+}
+
+:is(#tablaMiniRanking, #tablaRanking) .plata {
+    background: linear-gradient(#879bb9, #465b7c);
+}
+
+:is(#tablaMiniRanking, #tablaRanking) .bronce {
+    background: linear-gradient(#b77b49, #784322);
+}
+
+.puestoRanking {
+    display: inline-block;
+    padding: 0.1875rem;
+    border: 0.125rem solid #f5dfb1;
+    border-radius: 50%;
+    background-color: #263248;
+}
+
+:is(#miniRanking, #tablaRanking) .barraRanking {
+    position: relative;
+    width: 95%;
+    height: 1.75rem;
+    margin: 0 auto;
+    background-color: #15243f;
+    border: 0.125rem solid #344d6a;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+:is(#miniRanking, #tablaRanking) .rellenoRanking {
+    height: 100%;
+    margin: 0;
+    background: var(--relleno-ranking);
+    border-radius: 1rem;
+}
+
+.barraRanking span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    line-height: 1.5rem;
+    font-weight: bold;
+}
+
+/* Tabla compacta en ventanas bajas y móviles en horizontal. */
+@media (max-height: 40rem), (max-width: 64rem) {
+    #miniRanking .marcoRanking {
+        padding: clamp(3px, 1dvh, 10px);
+        border-width: 4px;
+    }
+
+    #tituloRanking {
+        font-size: clamp(1rem, min(3.6vw, 5dvh), 2rem);
+        margin-bottom: 0.5dvh;
+    }
+
+    #tablaMiniRanking :is(th, td) {
+        font-size: clamp(0.75rem, min(1.9vw, 3.6dvh), 1.125rem);
+        padding: min(0.8dvh, 0.5rem) 2px;
+    }
+
+    .puestoRanking {
+        padding: 1px;
+    }
+
+    #miniRanking .barraRanking {
+        height: 1.55em;
+    }
+
+    .barraRanking span {
+        line-height: calc(1.55em - 4px);
+    }
+}
+
+@media (max-width: 36rem) {
+    #tablaMiniRanking th:nth-child(2) {
+        width: 28%;
+    }
+
+    #tablaMiniRanking th:last-child {
+        width: 22%;
+    }
+
+    #tablaMiniRanking {
+        border-spacing: 2px;
+    }
+
+    #tablaMiniRanking :is(th, td) {
+        padding: 2px 0;
+    }
+}
+
+/* El enlace conserva la navegación y tiene aspecto de botón de juego. */
+.botonRanking {
+    display: inline-block;
+    margin: 0.375rem 0 0.25rem;
+    padding: 0.35em 0.8em;
+    border: 2px solid #78a8d8;
+    border-radius: 0.5rem;
+    background: #254a7b;
+    color: #fff1bd;
+    box-shadow: 0 0.25rem #08152c;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 140ms, transform 140ms, box-shadow 140ms;
+}
+
+@media (hover: hover) {
+    .botonRanking:hover {
+        background-color: #326397;
+        transform: translateY(-1px);
+        box-shadow: 0 5px #08152c;
+    }
+}
+
+.botonRanking:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px #08152c;
+}
+
+.botonRanking:focus-visible,
+.contenedorRanking:focus-visible {
+    outline: 2px solid #fff1bd;
+    outline-offset: 3px;
+}
+
+/* Página del ranking completo. */
+.paginaRanking {
+    background-color: #111d36;
+    background-position: center;
+    font-family: var(--fuente-ranking);
+    color: white;
+    text-align: center;
+}
+
+.cabeceraRanking h1 {
+    margin: 0;
+    padding: 0.75rem;
+    background: none;
+    color: #fff1bd;
+    text-shadow: 2px 3px #08152c;
+    font-size: clamp(1.75rem, 5vw, 3rem);
+}
+
+#contenidoRanking,
+.pieRanking {
+    width: min(96%, 60rem);
+    margin-inline: auto;
+}
+
+.contenedorRanking {
+    max-height: 65dvh;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #78a8d8 #111d36;
+}
+
+#tablaRanking {
+    min-width: 27rem;
+}
+
+#tablaRanking th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+#tablaRanking th:nth-child(1) { width: 13%; }
+#tablaRanking th:nth-child(2) { width: 25%; }
+#tablaRanking th:nth-child(3) { width: 30%; }
+#tablaRanking th:nth-child(4),
+#tablaRanking th:nth-child(5) { width: 16%; }
+
+#tablaRanking .puestoNormal {
+    background-color: #264970;
+}
+
+#tablaRanking .puestoNormal:nth-child(even) {
+    background-color: #315985;
+}
+
+#tablaRanking .jugadorActual td {
+    border-color: #fff1bd;
+}
+
+#tablaRanking .jugadorActual .nombreJugador {
+    font-weight: bold;
+    color: #fff1bd;
+}
+
+#tablaRanking .barraRanking progress {
+    display: block;
+    appearance: none;
+    width: 100%;
+    border: 0;
+    background: transparent;
+}
+
+#tablaRanking progress::-webkit-progress-bar {
+    background: transparent;
+}
+
+#tablaRanking progress::-webkit-progress-value {
+    background: var(--relleno-ranking);
+    border-radius: 1rem;
+    transform-origin: left center;
+}
+
+#tablaRanking progress::-moz-progress-bar {
+    background: var(--relleno-ranking);
+    border-radius: 1rem;
+    transform-origin: left center;
+}
+
+.pieRanking {
+    padding-bottom: 0.75rem;
+}
+
+.miPosicion {
+    color: #fff1bd;
+    text-shadow: 1px 2px #08152c;
+}
+
+@media (max-width: 48rem) {
+    .contenedorRanking.marcoRanking {
+        padding: 0.35rem;
+        border-width: 4px;
+    }
+
+    #tablaRanking :is(th, td) {
+        font-size: 0.95rem;
+        padding: 0.4rem 0.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #tablaRanking tbody tr:nth-child(-n+8) td {
+        animation: aparecerFila 320ms ease-out both;
+    }
+
+    #tablaRanking tbody tr:nth-child(n+2) td { animation-delay: 50ms; }
+    #tablaRanking tbody tr:nth-child(n+4) td { animation-delay: 100ms; }
+    #tablaRanking tbody tr:nth-child(n+6) td { animation-delay: 150ms; }
+
+    #tablaRanking .oro .puestoRanking {
+        animation: brilloOro 3s ease-in-out 2;
+    }
+
+    #tablaRanking progress::-webkit-progress-value {
+        animation: llenarBarra 650ms ease-out both;
+    }
+
+    #tablaRanking progress::-moz-progress-bar {
+        animation: llenarBarra 650ms ease-out both;
+    }
+
+    @keyframes aparecerFila {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes brilloOro {
+        50% { box-shadow: 0 0 0.4rem rgb(255 227 144 / 50%); }
+    }
+
+    @keyframes llenarBarra {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .paginaRanking { background-image: none; }
+    .botonRanking { transition: none; }
+    .botonRanking:is(:hover, :active) { transform: none; }
+}
