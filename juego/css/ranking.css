@@ -233,7 +233,8 @@
     margin-inline: auto;
 }
 
-.contenedorRanking {
+.contenedorRanking.marcoRanking {
+    padding-top: 0;
     max-height: 65dvh;
     overflow: auto;
     scrollbar-width: thin;
@@ -244,10 +245,11 @@
     min-width: 27rem;
 }
 
-#tablaRanking th {
+#tablaRanking thead {
     position: sticky;
     top: 0;
     z-index: 1;
+    background-color: #111d36;
 }
 
 #tablaRanking th:nth-child(1) { width: 13%; }
@@ -308,7 +310,7 @@
 
 @media (max-width: 48rem) {
     .contenedorRanking.marcoRanking {
-        padding: 0.35rem;
+        padding: 0 0.35rem 0.35rem;
         border-width: 4px;
     }
 
