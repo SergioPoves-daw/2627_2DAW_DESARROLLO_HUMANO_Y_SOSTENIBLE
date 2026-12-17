@@ -7,18 +7,19 @@ class cLogros {
     logros(estadoPartida, datos, idPartida) {
         try {
             const clave = `logros_${idPartida}`;
+            const claveBienestarAnterior = `bienestar_anterior_${idPartida}`;
 
             let logrosObtenidos = [];
             let logrosAnteriores = [];
 
-            // Cargar los logros de esta partida.
+            // Si la partida es nueva, no hay logros
             if (estadoPartida === "inicio") {
                 logrosObtenidos = [];
-            } else {
-                logrosObtenidos = JSON.parse(
-                    localStorage.getItem(clave)
-                ) || [];
-
+            } 
+            
+            // Si la partida no es nueva, cargar los logros anteriores.
+            else {
+                logrosObtenidos = JSON.parse(localStorage.getItem(clave)) || [];
                 logrosAnteriores = [...logrosObtenidos];
             }
 
@@ -31,6 +32,7 @@ class cLogros {
                 let bienestarGlobal = Number(datos.bienestarGlobal);
                 let regionesSolucionadas = datos.regionesSolucionadas || [];
                 let bienestarRegiones = datos.bienestarRegiones;
+
                 let problemasResueltos = Number(datos.problemasResueltos);
 
                 // LOGROS POR PROBLEMAS RESUELTOS.
@@ -43,12 +45,40 @@ class cLogros {
                 if (regionesSolucionadas.length >= 10) this.desbloquearLogro("explorador", logrosObtenidos);
                 if (regionesSolucionadas.length >= 19) this.desbloquearLogro("conquistador_pacífico", logrosObtenidos);
 
+                // LOGROS SEGÚN BIENESTAR DURANTE LA PARTIDA
+                // Cuenta de regiones con >= 80 de bienestar
+                let cuentaBienestarAlto = bienestarRegiones.filter(region => region.bienestar >= 80).length;
+                if (cuentaBienestarAlto >= 5) this.desbloquearLogro("verde_es_el_camino_5", logrosObtenidos); // 5 regiones al menos 80 de bienestar
+                if (cuentaBienestarAlto >= 10) this.desbloquearLogro("verde_es_el_camino_10", logrosObtenidos); // 10 regiones al menos 80 de bienestar
+                if (cuentaBienestarAlto >= 15) this.desbloquearLogro("verde_es_el_camino_15", logrosObtenidos); // 15 regiones al menos 80 de bienestar
+
+                // Cuenta de regiones con 100 de bienestar
+                let cuentaBienestarPerfecto = bienestarRegiones.filter(region => region.bienestar >= 100).length;
+                if (cuentaBienestarPerfecto >= 5) this.desbloquearLogro("regiones_perfectas_5", logrosObtenidos); // 5 regiones con 100 de bienestar
+                if (cuentaBienestarPerfecto >= 10) this.desbloquearLogro("regiones_perfectas_10", logrosObtenidos); // 10 regiones con 100 de bienestar
+                if (cuentaBienestarPerfecto >= 15) this.desbloquearLogro("regiones_perfectas_15", logrosObtenidos); // 15 regiones con 100 de bienestar
+                
+                // Obtener bienestar inicial
+                const bienestarAnterior = JSON.parse(localStorage.getItem(claveBienestarAnterior) || "{}");
+
+                // Conseguir el bienestar enterior y actual de todas las regiones para detectar el logro
+                for (const region of bienestarRegiones || []) {
+                    const anterior = Number(bienestarAnterior[region.nombre]); // Guarda el bienestar inicial
+                    const actual = Number(region.bienestar); // Guarda el bienestar actual
+
+                    // Si el número anterior no es NaN (es decir, que existe valor anterior)
+                    if (Number.isFinite(anterior) && anterior <= 55 && actual >= 80) this.desbloquearLogro("renacimiento", logrosObtenidos);
+                    if (Number.isFinite(anterior) && anterior >= 60 && actual <= 50) this.desbloquearLogro("decadencia", logrosObtenidos);
+
+                    // Guardar el valor actual para compararlo en la próxima llamada.
+                    bienestarAnterior[region.nombre] = actual;
+                }
+
+                // Guardar bienestar para conservarlo entre llamadas
+                localStorage.setItem(claveBienestarAnterior, JSON.stringify(bienestarAnterior));
+
                 // LOGROS POR CONTINENTES.
-                this.comprobarContinentes(
-                    regionesSolucionadas,
-                    bienestarRegiones,
-                    logrosObtenidos
-                );
+                this.comprobarContinentes(regionesSolucionadas, bienestarRegiones, logrosObtenidos);
 
                 if (estadoPartida === "fin") {
                     // FINALES
@@ -56,14 +86,12 @@ class cLogros {
                     if (bienestarGlobal > 35 && bienestarGlobal < 50) this.desbloquearLogro("mundo_contaminado", logrosObtenidos);
                     if (bienestarGlobal >= 50 && bienestarGlobal < 75) this.desbloquearLogro("mundo_equilibrado", logrosObtenidos);
                     if (bienestarGlobal >= 75 && bienestarGlobal < 90) this.desbloquearLogro("mundo_feliz", logrosObtenidos);
-                    if (bienestarGlobal >= 90) this.desbloquearLogro("utopia_global", logrosObtenidos);
+                    if (bienestarGlobal >= 90 && bienestarGlobal < 100) this.desbloquearLogro("utopia_global", logrosObtenidos);
+                    if (bienestarGlobal >= 100) this.desbloquearLogro("planeta_perfecto", logrosObtenidos);
 
                     // LOGROS ADICIONALES SEGÚN CONJUNTO DE BIENESTAR DE REGIONES
                     if (bienestarRegiones.every(region => region.bienestar >= 50)) this.desbloquearLogro("equilibrio_global", logrosObtenidos); // Todas con bienestar regional >= 50
                     if (bienestarRegiones.every(region => region.bienestar > 30)) this.desbloquearLogro("ninguna_region_atras", logrosObtenidos); // Todas con bienestar regional > 30
-                    let cuentaBienestarAlto = bienestarRegiones.filter(region => region.bienestar >= 80).length;
-                    console.log(cuentaBienestarAlto);
-                    if (cuentaBienestarAlto >= 5) this.desbloquearLogro("verde_es_el_camino", logrosObtenidos); // 5 regiones al menos 80 de bienestar
                 }
             }
 
