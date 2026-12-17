@@ -180,6 +180,13 @@
                         <?php } ?>
                     </tbody>
                 </table>
+
+                <div class="contenedorVerMas">
+                    <a href="ranking.php" class="botonVerMas">
+                        Ver más
+                    </a>
+                </div>
+
             </div>
         </section>
     </main>
