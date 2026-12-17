@@ -64,7 +64,7 @@
         touch-action: none;
     }
 
-    .paginaMapa :is(#tarjetaInfo, #tarjetaPregunta, #tarjetaEstadisticas) {
+    .paginaMapa :is(#tarjetaInfo, #tarjetaPregunta, #tarjetaEstadisticas, #tarjetaLogros) {
         top: var(--inicio-panel-tactil);
         min-width: 0;
         min-height: 0;
@@ -90,7 +90,7 @@
         overflow-y: auto;
     }
 
-    .paginaMapa #tarjetaPregunta {
+    .paginaMapa :is(#tarjetaPregunta, #tarjetaLogros) {
         right: max(8px, env(safe-area-inset-right));
         width: calc(64% - 12px - env(safe-area-inset-right));
         overflow-y: auto;

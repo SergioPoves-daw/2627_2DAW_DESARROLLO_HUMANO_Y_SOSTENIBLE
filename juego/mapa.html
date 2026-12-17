@@ -53,6 +53,8 @@
         </div>
 
         <div class="controlesMapaDerecha">
+            <button type="button" id="btnLogros" aria-label="Mostrar logros"
+                    aria-controls="tarjetaLogros" aria-expanded="false">🏆</button>
             <div id="estadisticas" class="estadisticas">
                 <button id="btnEstadisticas" type="button" aria-label="Mostrar estadísticas">
                     <img src="img/estadisticas.png" alt="">
@@ -100,6 +102,13 @@
                 <ol id="listaRespuestasAnteriores"></ol>
             </details>
         </div>
+        <aside id="tarjetaLogros" class="tarjetaMapa tarjetaDerecha" aria-labelledby="tituloLogros" inert>
+            <button type="button" id="cerrarLogros">Cerrar</button>
+            <h2 class="tituloTarjeta" id="tituloLogros">Logros</h2>
+            <div class="lineaTarjeta"></div>
+            <p id="contadorLogros" role="status"></p>
+            <ul id="listaLogros"></ul>
+        </aside>
         <!-- Tarjeta de estadísticas -->
         <aside id="tarjetaEstadisticas" aria-hidden="true">
             <h2 class="tituloTarjeta">Estadísticas</h2>

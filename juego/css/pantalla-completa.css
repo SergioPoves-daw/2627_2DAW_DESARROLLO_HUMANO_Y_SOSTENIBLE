@@ -1,3 +1,15 @@
+/* Controles de la derecha del mapa */
+.controlesMapaDerecha {
+    display: flex;
+    align-items: flex-start;
+    gap: .375rem;
+}
+
+.controlesMapaDerecha .estadisticas,
+#btnLogros {
+    width: var(--tamano-boton);
+}
+
 /* Botón y avisos de pantalla completa */
 
 #marcoPantallaCompleta {
@@ -42,9 +54,9 @@
 
     .paginaMapa #cabeceraMapa {
         display: grid;
-        --ancho-controles: calc(2 * var(--tamano-boton) + .375rem);
+        --ancho-controles: calc(3 * var(--tamano-boton) + .75rem);
         grid-template-columns:
-            minmax(var(--ancho-controles), 1fr)
+            minmax(var(--tamano-boton), 1fr)
             minmax(0, 20rem)
             minmax(var(--ancho-controles), 1fr);
     }
@@ -60,14 +72,7 @@
     }
 
     .controlesMapaDerecha {
-        display: flex;
         justify-self: end;
-        align-items: flex-start;
-        gap: .375rem;
-    }
-
-    .controlesMapaDerecha .estadisticas {
-        width: var(--tamano-boton);
     }
 
     #pantallaCompletaMapa {
@@ -120,11 +125,5 @@
         font: 1rem/1.35 "Pixelify Sans", "Jersey 15", sans-serif;
         text-align: center;
         pointer-events: none;
-    }
-}
-
-@media (orientation: portrait), (not (any-pointer: coarse)) {
-    .controlesMapaDerecha {
-        display: contents;
     }
 }

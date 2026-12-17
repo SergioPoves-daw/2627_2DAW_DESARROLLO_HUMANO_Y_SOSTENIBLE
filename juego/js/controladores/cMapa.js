@@ -1,9 +1,10 @@
 class cMapa {
-    constructor(modelo, vista, controladorLogros) {
+    constructor(modelo, vista, controladorLogros, vistaLogros) {
         this.modelo = modelo;
         this.vista = vista;
         this.controladorLogros = controladorLogros; // Conexión con los logros para mandarle únicamente los datos necesarios
 
+        this.vistaLogros = vistaLogros;
         this.vistaInforme = new vInformeRegion();
         this.vistaFinal = new vResultadoFinal();
 
@@ -58,7 +59,27 @@ class cMapa {
         this.vista.botonEstadisticas.addEventListener("click", this.abrirEstadisticas.bind(this));
         const cerrar = document.getElementById("cerrarTarjetas");
         cerrar.addEventListener("click", this.cerrarTarjetas.bind(this));
+        this.vistaLogros.boton.addEventListener("click", this.alternarLogros.bind(this));
+        const cerrarLogros = () => {
+            this.vistaLogros.mostrarCatalogo(false);
+            this.vistaLogros.boton.focus();
+        };
+        this.vistaLogros.cerrar.addEventListener("click", cerrarLogros);
+        this.vistaLogros.tarjeta.addEventListener("keydown", evento => {
+            if (evento.key === "Escape") cerrarLogros();
+        });
         this.iniciarSonidoTarjetas();
+    }
+
+    alternarLogros() {
+        const abrir = !this.vistaLogros.tarjeta.classList.contains("visible");
+        window.efectos.reproducir("boton");
+        this.cerrarTarjetas();
+        this.vista.ocultarEstadisticas();
+        if (abrir) {
+            this.vistaLogros.mostrarCatalogo(true);
+            this.vistaLogros.cerrar.focus();
+        }
     }
 
     abrirEstadisticas() {
@@ -70,21 +91,27 @@ class cMapa {
     cerrarTarjetas() {
         this.regionAbierta = null;
         this.vista.ocultarTarjetas();
+        this.vistaLogros.mostrarCatalogo(false);
     }
 
     // Reproducimos un solo sonido aunque cambien las dos tarjetas a la vez.
     iniciarSonidoTarjetas() {
         const pregunta = this.vista.tarjetaPregunta;
         const estadisticas = this.vista.tarjetaEstadisticas;
+        const logros = this.vistaLogros.tarjeta;
+        let logrosVisibles = logros.classList.contains("visible");
         let preguntaVisible = pregunta.classList.contains("visible");
         let estadisticasVisibles = estadisticas.classList.contains("visible");
 
         const observador = new MutationObserver(function () {
             const nuevaPregunta = pregunta.classList.contains("visible");
             const nuevasEstadisticas = estadisticas.classList.contains("visible");
-            if (nuevaPregunta !== preguntaVisible || nuevasEstadisticas !== estadisticasVisibles) {
+            const nuevosLogros = logros.classList.contains("visible");
+            if (nuevaPregunta !== preguntaVisible || nuevasEstadisticas !== estadisticasVisibles ||
+                nuevosLogros !== logrosVisibles) {
                 window.efectos.reproducir("tarjeta");
             }
+            logrosVisibles = nuevosLogros;
             preguntaVisible = nuevaPregunta;
             estadisticasVisibles = nuevasEstadisticas;
         });
@@ -92,11 +119,12 @@ class cMapa {
         const opciones = { attributes: true, attributeFilter: ["class"] };
         observador.observe(pregunta, opciones);
         observador.observe(estadisticas, opciones);
+        observador.observe(logros, opciones);
     }
 
     // El informe también forma parte de la región abierta.
     comprobarClickFuera(evento) {
-        const interior = ".botonRegion, .tarjetaMapa, #tarjetaEstadisticas, #btnEstadisticas, #informeRegion";
+        const interior = ".botonRegion, .tarjetaMapa, #tarjetaEstadisticas, #btnEstadisticas, #btnLogros, #informeRegion";
         if (!evento.target.closest(interior)) {
             this.cerrarTarjetas();
             this.vista.ocultarEstadisticas();
@@ -255,7 +283,9 @@ class cMapa {
                 this.controladorLogros.logros("inicio", [], idPartida);
 
                 // Actualizar la lista de logros con el primero que acabo de desbloquear
-                this.vistaFinal.mostrarLogros(this.controladorLogros.obtenerLogrosObtenidos(idPartida));
+                const logros = this.controladorLogros.obtenerLogrosObtenidos(idPartida);
+                this.vistaFinal.mostrarLogros(logros);
+                this.vistaLogros.actualizarCatalogo(logros);
 
                 url.searchParams.delete("nueva");
                 window.history.replaceState(null, "", url);
@@ -290,6 +320,7 @@ class cMapa {
         // localStorage los logros de esa partida (donde coincida el idPartida que devuelve new URL)
         const logros = this.controladorLogros.obtenerLogrosObtenidos(new URL(window.location.href).searchParams.get("idPartida"));
         this.vistaFinal.actualizar(regiones, media, juego.token, logros);
+        this.vistaLogros.actualizarCatalogo(logros);
     }
 
     // Las regiones completadas se pueden consultar sin volver a elegirlas.
@@ -328,6 +359,7 @@ class cMapa {
             }
 
             this.regionAbierta = idRegion;
+            this.vistaLogros.mostrarCatalogo(false);
             this.vista.ocultarEstadisticas();
             this.vista.mostrarTarjetas(region.nombre);
             document.getElementById("historialRespuestas").open = false;
@@ -436,6 +468,7 @@ class cMapa {
 
                 // Actualizar los iconos de la pantalla final.
                 this.vistaFinal.mostrarLogros(logros);
+                this.vistaLogros.actualizarCatalogo(logros);
             }
         } catch (error) {
             mensajeError = error.message;

@@ -11,7 +11,8 @@ body.paginaMapa {
 }
 
 #casa a,
-#btnEstadisticas {
+#btnEstadisticas,
+#btnLogros {
     display: grid;
     place-items: center;
     box-sizing: border-box;
@@ -183,7 +184,8 @@ body.paginaMapa {
 
 @media not (any-pointer: coarse) {
     #tarjetaInfo,
-    #tarjetaPregunta {
+    #tarjetaPregunta,
+    #tarjetaLogros {
         background-color: rgb(26 33 105 / 80%);
     }
 }
