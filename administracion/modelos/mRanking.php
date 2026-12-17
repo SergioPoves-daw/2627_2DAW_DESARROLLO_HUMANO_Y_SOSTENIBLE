@@ -18,7 +18,10 @@ class mRanking
         $sql = 'SELECT RANKING.*, USUARIOS.nombre_usuario
                 FROM RANKING
                 JOIN USUARIOS ON USUARIOS.idUsuario = RANKING.idUsuario
-                ORDER BY RANKING.bienestar_global DESC, RANKING.duracion_seg, RANKING.idUsuario';
+                ORDER BY RANKING.bienestar_global DESC,
+                RANKING.duracion_seg IS NULL ASC,
+                RANKING.duracion_seg ASC,
+                RANKING.idUsuario ASC';
 
         $resultado = $this->conexion->query($sql);
         return $resultado->fetch_all(MYSQLI_ASSOC);
@@ -37,8 +40,9 @@ class mRanking
                     AND RANKING.idUsuario = PARTIDAS.idUsuario
                 WHERE PARTIDAS.estado = 'finalizada'
                 ORDER BY RANKING.bienestar_global DESC,
-                        RANKING.duracion_seg ASC,
-                        RANKING.idUsuario ASC
+                RANKING.duracion_seg IS NULL ASC,
+                RANKING.duracion_seg ASC,
+                RANKING.idUsuario ASC
                 LIMIT 3";
 
         $resultado = $this->conexion->query($sql);
@@ -61,8 +65,9 @@ class mRanking
                     AND RANKING.idUsuario = PARTIDAS.idUsuario
                 WHERE PARTIDAS.estado = 'finalizada'
                 ORDER BY RANKING.bienestar_global DESC,
-                        RANKING.duracion_seg ASC,
-                        RANKING.idUsuario ASC";
+                RANKING.duracion_seg IS NULL ASC,
+                RANKING.duracion_seg ASC,
+                RANKING.idUsuario ASC";
 
         $resultado = $this->conexion->query($sql);
 

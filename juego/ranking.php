@@ -90,19 +90,25 @@ foreach ($ranking as $indice => $jugador) {
 
                             $puesto = $indice + 1;
                             $bienestar = (float) $jugador["bienestar_global"];
-                            $duracion = (int) $jugador["duracion_seg"];
 
-                            // Convertimos los segundos en horas, minutos y segundos.
-                            $horas = intdiv($duracion, 3600);
-                            $minutos = intdiv($duracion % 3600, 60);
-                            $segundos = $duracion % 60;
+                            // Comprobamos si la partida tiene duración registrada.
+                            if ($jugador["duracion_seg"] === null) {
+                                $tiempo = "Sin registrar";
+                            } else {
+                                $duracion = (int) $jugador["duracion_seg"];
 
-                            $tiempo = sprintf(
-                                "%02d:%02d:%02d",
-                                $horas,
-                                $minutos,
-                                $segundos
-                            );
+                                // Convertimos los segundos en horas, minutos y segundos.
+                                $horas = intdiv($duracion, 3600);
+                                $minutos = intdiv($duracion % 3600, 60);
+                                $segundos = $duracion % 60;
+
+                                $tiempo = sprintf(
+                                    "%02d:%02d:%02d",
+                                    $horas,
+                                    $minutos,
+                                    $segundos
+                                );
+                            }
 
                             // Formateamos la fecha.
                             $fecha = date(
@@ -137,7 +143,7 @@ foreach ($ranking as $indice => $jugador) {
 
                                 <td class="nombreJugador">
                                     <?php
-                                    echo $jugador["nombre_usuario"];
+                                    echo htmlspecialchars($jugador["nombre_usuario"], ENT_QUOTES, "UTF-8");
 
                                     if ($jugador["idUsuario"] == $idJugador) {
                                         echo " (Tú)";
