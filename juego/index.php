@@ -1,12 +1,27 @@
 <?php
-require_once __DIR__ . "/../administracion/config/sesion.php";
-iniciarSesionImpactoGlobal();
+    require_once __DIR__ . "/../administracion/config/sesion.php";
+    iniciarSesionImpactoGlobal();
 
-// El menú necesita una sesión de jugador.
-if (!isset($_SESSION["idJugador"])) {
-    header("Location: ../administracion/index.php?controlador=cUsuario&metodo=iniciarSesion");
-    exit;
-}
+    // El menú necesita una sesión de jugador.
+    if (!isset($_SESSION["idJugador"])) {
+        header("Location: ../administracion/index.php?controlador=cUsuario&metodo=iniciarSesion");
+        exit;
+    }
+    // Obtenemos los tres primeros jugadores del ranking.
+    require_once __DIR__ . "/../administracion/controladores/cRanking.php";
+
+    $ranking = [];
+    $errorRanking = false;
+
+    try {
+        $controladorRanking = new cRanking();
+        $ranking = $controladorRanking->obtenerTopTres();
+    } catch (Throwable $error) {
+        $errorRanking = true;
+    }
+
+    // Colores correspondientes a cada posición.
+    $colores = ["oro", "plata", "bronce"];
 ?>
 
 <!DOCTYPE html>
@@ -101,41 +116,77 @@ if (!isset($_SESSION["idJugador"])) {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="oro">
-                            <td><span class="puestoRanking">1º</span></td>
-                            <td>Pepe</td>
-                            <td>
-                                <div class="barraRanking">
-                                    <div class="rellenoRanking" style="width: 87.0%;"></div>
-                                    <span>87</span>
-                                </div>
-                            </td>
-                            <td>24/12</td>
-                        </tr>
-                        <tr class="plata">
-                            <td><span class="puestoRanking">2º</span></td>
-                            <td>Santi</td>
-                            <td>
-                                <div class="barraRanking">
-                                    <div class="rellenoRanking" style="width: 73.0%;"></div>
-                                    <span>73</span>
-                                </div>
-                            </td>
-                            <td>11/07</td>
-                        </tr>
-                        <tr class="bronce">
-                            <td><span class="puestoRanking">3º</span></td>
-                            <td>Luis</td>
-                            <td>
-                                <div class="barraRanking">
-                                    <div class="rellenoRanking" style="width: 67.0%;"></div>
-                                    <span>67</span>
-                                </div>
-                            </td>
-                            <td>23/04</td>
-                        </tr>
+                        <?php if ($errorRanking) { ?>
+
+                            <tr>
+                                <td colspan="4">
+                                    No se pudo cargar el ranking.
+                                </td>
+                            </tr>
+
+                        <?php } elseif (empty($ranking)) { ?>
+
+                            <tr>
+                                <td colspan="4">
+                                    Todavía no hay jugadores clasificados.
+                                </td>
+                            </tr>
+
+                        <?php } else { ?>
+
+                            <?php foreach ($ranking as $indice => $jugador) {
+
+                                $puesto = $indice + 1;
+                                $color = $colores[$indice];
+                                $bienestar = (float) $jugador["bienestar_global"];
+                                $fecha = date("d/m", strtotime($jugador["fecha_actualizacion"]));
+
+                            ?>
+
+                                <tr class="<?php echo $color; ?>">
+
+                                    <td>
+                                        <span class="puestoRanking">
+                                            <?php echo $puesto; ?>º
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <?php echo $jugador["nombre_usuario"]; ?>
+                                    </td>
+
+                                    <td>
+                                        <div class="barraRanking">
+
+                                            <div class="rellenoRanking"
+                                                style="width: <?php echo $bienestar; ?>%;">
+                                            </div>
+
+                                            <span>
+                                                <?php echo number_format($bienestar, 2, ",", "."); ?>%
+                                            </span>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <?php echo $fecha; ?>
+                                    </td>
+
+                                </tr>
+
+                            <?php } ?>
+
+                        <?php } ?>
                     </tbody>
                 </table>
+
+                <div class="contenedorVerMas">
+                    <a href="ranking.php" class="botonVerMas">
+                        Ver más
+                    </a>
+                </div>
+
             </div>
         </section>
     </main>

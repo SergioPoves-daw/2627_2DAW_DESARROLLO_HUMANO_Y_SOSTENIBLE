@@ -175,7 +175,7 @@ body.paginaMapa {
     box-sizing: border-box;
     padding: 0.875rem;
     color: white;
-    font-family: "Pixelify Sans", sans-serif;
+    font-family: "Pixelify Sans", "Jersey 15", sans-serif;
     opacity: 0;
     pointer-events: none;
     transition: transform 0.45s ease, opacity 0.45s ease;
@@ -263,7 +263,7 @@ body.paginaMapa {
     border: 0.25rem solid #0f144d;
     background-color: #74a9e8;
     color: #0f144d;
-    font-family: "Pixelify Sans", sans-serif;
+    font-family: "Pixelify Sans", "Jersey 15", sans-serif;
     font-size: 1.0625rem;
     font-weight: 700;
     text-align: left;

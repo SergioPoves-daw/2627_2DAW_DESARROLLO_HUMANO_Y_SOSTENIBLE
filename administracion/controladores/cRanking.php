@@ -18,6 +18,16 @@ class cRanking
         $this->vista = "vRanking.php";
         return $this->modelo->listar();
     }
+    // Obtenemos los tres primeros puestos del ranking.
+    public function obtenerTopTres()
+    {
+        return $this->modelo->obtenerTopTres();
+    }
+    // Devolvemos todos los jugadores clasificados.
+    public function obtenerRankingCompleto()
+    {
+        return $this->modelo->obtenerRankingCompleto();
+    }
 
     // Quitamos la puntuación y volvemos al ranking.
     public function borrar()
