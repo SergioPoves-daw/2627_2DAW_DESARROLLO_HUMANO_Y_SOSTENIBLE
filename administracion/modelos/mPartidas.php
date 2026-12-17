@@ -153,7 +153,7 @@ class mPartidas
                 ON DUPLICATE KEY UPDATE
                 bienestar_inicial = ?, bienestar_actual = ?"
             );
-
+            $cambioBienestar = false;
             // Modificamos el bienestar de las regiones.
             foreach ($estado as $idRegion => $region) {
                 if (!isset($juego["regiones"][$idRegion])) {
@@ -170,7 +170,11 @@ class mPartidas
                 }
 
                 $estadoRegion = $juego["regiones"][$idRegion]["estado"];
-
+                // Comprobamos si ha cambiado el bienestar actual.
+                if ((float) $juego["regiones"][$idRegion]["bienestar_actual"] !== $actual) 
+                {
+                    $cambioBienestar = true;
+                }
                 // Actualizamos el JSON.
                 $juego["regiones"][$idRegion]["bienestar_inicial"] = $inicial;
                 $juego["regiones"][$idRegion]["bienestar_actual"] = $actual;
@@ -203,7 +207,23 @@ class mPartidas
             );
             $consulta->bind_param("sisi", $datos["fecha"], $ranura, $estadoJuego, $idPartida);
             $consulta->execute();
+            // Recalculamos el ranking si cambia el bienestar de una partida finalizada.
+            if ($partida["estado"] === "finalizada" && $cambioBienestar) {
 
+                $idUsuario = $partida["idUsuario"];
+
+                // Retiramos la puntuación anterior si era su récord.
+                $consulta = $this->conexion->prepare(
+                    "DELETE FROM RANKING
+                    WHERE idUsuario = ? AND idPartida = ?"
+                );
+
+                $consulta->bind_param("ii", $idUsuario, $idPartida);
+                $consulta->execute();
+
+                // Comparamos nuevamente todas sus partidas finalizadas.
+                $this->recuperarRanking($idUsuario, 0);
+            }
             $this->conexion->commit();
         } catch (Throwable $error) {
             // Si falla una tabla, recuperar la partida entera tal como estaba.
@@ -634,13 +654,82 @@ class mPartidas
             }
         }
     }
-    // Los nombres de las tablas proceden de la lista fija del modelo.
+    // Recuperamos el mejor resultado de las partidas restantes.
+    private function recuperarRanking($idUsuario, $idPartidaEliminada)
+    {
+        // Buscamos las demás partidas finalizadas del jugador.
+        $consulta = $this->conexion->prepare(
+            "SELECT idPartida, estado_juego
+            FROM PARTIDAS
+            WHERE idUsuario = ?
+            AND idPartida != ?
+            AND estado = 'finalizada'
+            ORDER BY idPartida
+            FOR UPDATE"
+        );
+
+        $consulta->bind_param("ii", $idUsuario, $idPartidaEliminada);
+        $consulta->execute();
+
+        $resultado = $consulta->get_result();
+
+        // Comprobamos la puntuación de cada partida.
+        while ($partida = $resultado->fetch_assoc()) {
+
+            if (empty($partida["estado_juego"])) {
+                continue;
+            }
+
+            $juego = json_decode($partida["estado_juego"], true);
+
+            if (!is_array($juego) || empty($juego["regiones"]) ||
+                !is_array($juego["regiones"])) {
+                continue;
+            }
+
+            // Evitamos clasificar partidas antiguas sin duración registrada.
+            if (!isset($juego["duracion_seg"])) {
+                continue;
+            }
+
+            // Aprovechamos el método que compara los récords.
+            $this->actualizarRanking(
+                $partida["idPartida"],
+                $idUsuario,
+                $juego
+            );
+        }
+    }
+    // Eliminamos los datos asociados a una partida.
     private function borrarEstado($idPartida)
     {
+        // Comprobamos si la partida aparece en el ranking.
+        $consulta = $this->conexion->prepare(
+            "SELECT idUsuario FROM RANKING
+            WHERE idPartida = ? FOR UPDATE"
+        );
+
+        $consulta->bind_param("i", $idPartida);
+        $consulta->execute();
+
+        $resultado = $consulta->get_result();
+        $clasificacion = $resultado->fetch_assoc();
+
+        // Eliminamos los registros de las tablas relacionadas.
         foreach (array_keys($this->tablas) as $tabla) {
-            $consulta = $this->conexion->prepare("DELETE FROM $tabla WHERE idPartida = ?");
+            $consulta = $this->conexion->prepare(
+                "DELETE FROM $tabla WHERE idPartida = ?"
+            );
+
             $consulta->bind_param("i", $idPartida);
             $consulta->execute();
+        }
+
+        // Si era su mejor partida, recuperamos el siguiente récord.
+        if ($clasificacion !== null) {
+            $idUsuario = $clasificacion["idUsuario"];
+
+            $this->recuperarRanking($idUsuario, $idPartida);
         }
     }
 
