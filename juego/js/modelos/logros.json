@@ -26,91 +26,91 @@
   {
     "id": "europa_esperanza",
     "nombre": "El corazón de Europa",
-    "descripcion": "Completa todas las regiones de Europa y termina la partida con un final general bueno.",
+    "descripcion": "Completa todas las regiones de Europa y consigue un continente general bueno.",
     "icono": "🏰"
   },
   {
     "id": "europa_equilibrio",
     "nombre": "Entre luces y sombras",
-    "descripcion": "Completa todas las regiones de Europa y termina la partida con un final general mediocre.",
+    "descripcion": "Completa todas las regiones de Europa y consigue un continente general mediocre.",
     "icono": "🏛️"
   },
   {
     "id": "europa_crisis",
     "nombre": "Un continente en dificultades",
-    "descripcion": "Completa todas las regiones de Europa y termina la partida con un final general malo.",
+    "descripcion": "Completa todas las regiones de Europa y consigue un continente general malo.",
     "icono": "🌧️"
   },
   {
     "id": "asia_esperanza",
     "nombre": "El despertar de Oriente",
-    "descripcion": "Completa todas las regiones de Asia y termina la partida con un final general bueno.",
+    "descripcion": "Completa todas las regiones de Asia y consigue un continente general bueno.",
     "icono": "🏯"
   },
   {
     "id": "asia_equilibrio",
     "nombre": "Gigante entre contrastes",
-    "descripcion": "Completa todas las regiones de Asia y termina la partida con un final general mediocre.",
+    "descripcion": "Completa todas las regiones de Asia y consigue un continente general mediocre.",
     "icono": "🐉"
   },
   {
     "id": "asia_crisis",
     "nombre": "El gigante herido",
-    "descripcion": "Completa todas las regiones de Asia y termina la partida con un final general malo.",
+    "descripcion": "Completa todas las regiones de Asia y consigue un continente general malo.",
     "icono": "🌪️"
   },
    {
     "id": "africa_esperanza",
     "nombre": "El renacer africano",
-    "descripcion": "Completa todas las regiones de África y termina la partida con un final general bueno.",
+    "descripcion": "Completa todas las regiones de África y consigue un continente general bueno.",
     "icono": "🦁"
   },
   {
     "id": "africa_equilibrio",
     "nombre": "Un futuro incierto",
-    "descripcion": "Completa todas las regiones de África y termina la partida con un final general mediocre.",
+    "descripcion": "Completa todas las regiones de África y consigue un continente general mediocre.",
     "icono": "🌅"
   },
   {
     "id": "africa_crisis",
     "nombre": "Horizontes difíciles",
-    "descripcion": "Completa todas las regiones de África y termina la partida con un final general malo.",
+    "descripcion": "Completa todas las regiones de África y consigue un continente general malo.",
     "icono": "🏜️"
   },
   {
     "id": "america_esperanza",
     "nombre": "Un nuevo continente",
-    "descripcion": "Completa todas las regiones de América y termina la partida con un final general bueno.",
+    "descripcion": "Completa todas las regiones de América y consigue un continente general bueno.",
     "icono": "🗽"
   },
   {
     "id": "america_equilibrio",
     "nombre": "Dos mundos, un destino",
-    "descripcion": "Completa todas las regiones de América y termina la partida con un final general mediocre.",
+    "descripcion": "Completa todas las regiones de América y consigue un continente general mediocre.",
     "icono": "🌎"
   },
   {
     "id": "america_crisis",
     "nombre": "El sueño interrumpido",
-    "descripcion": "Completa todas las regiones de América y termina la partida con un final general malo.",
+    "descripcion": "Completa todas las regiones de América y consigue un continente general malo.",
     "icono": "⛈️"
   },
   {
     "id": "oceania_esperanza",
     "nombre": "El paraíso recuperado",
-    "descripcion": "Completa todas las regiones de Oceanía y termina la partida con un final general bueno.",
+    "descripcion": "Completa todas las regiones de Oceanía y consigue un continente general bueno.",
     "icono": "🏝️"
   },
   {
     "id": "oceania_equilibrio",
     "nombre": "Entre islas y desafíos",
-    "descripcion": "Completa todas las regiones de Oceanía y termina la partida con un final general mediocre.",
+    "descripcion": "Completa todas las regiones de Oceanía y consigue un continente general mediocre.",
     "icono": "🐚"
   },
   {
     "id": "oceania_crisis",
     "nombre": "El último refugio",
-    "descripcion": "Completa todas las regiones de Oceanía y termina la partida con un final general malo.",
+    "descripcion": "Completa todas las regiones de Oceanía y consigue un continente general malo.",
     "icono": "🌊"
   },
   {
@@ -162,22 +162,64 @@
     "icono": "🌟"
   },
   {
+    "id": "planeta_perfecto",
+    "nombre": "Un planeta perfecto",
+    "descripcion": "Termina una partida con un 100% de bienestar global.",
+    "icono": "🌈"
+  },
+  {
     "id": "equilibrio_global",
     "nombre": "El mundo es un equipo",
     "descripcion": "Consigue que las 19 regiones terminen con al menos un 50% de bienestar.",
     "icono": "⚖️"
   },
   {
-    "id": "verde_es_el_camino",
-    "nombre": "Un planeta más verde",
+    "id": "verde_es_el_camino_5",
+    "nombre": "Un planeta más verde (5)",
     "descripcion": "Consigue que 5 regiones alcancen al menos un 80% de bienestar.",
     "icono": "🌿"
   },
   {
+  "id": "verde_es_el_camino_10",
+  "nombre": "Un planeta más verde (10)",
+  "descripcion": "Consigue que 10 regiones alcancen al menos un 80% de bienestar.",
+  "icono": "☘️"
+  },
+  {
+    "id": "verde_es_el_camino_15",
+    "nombre": "Un planeta más verde (15)",
+    "descripcion": "Consigue que 15 regiones alcancen al menos un 80% de bienestar.",
+    "icono": "🍀"
+  },
+  {
+    "id": "regiones_perfectas_5",
+    "nombre": "Regiones ideales (5)",
+    "descripcion": "Consigue que 5 regiones alcancen un 100% de bienestar.",
+    "icono": "✨"
+  },
+  {
+    "id": "regiones_perfectas_10",
+    "nombre": "Regiones ideales (10)",
+    "descripcion": "Consigue que 10 regiones alcancen un 100% de bienestar.",
+    "icono": "⭐️"
+  },
+  {
+    "id": "regiones_perfectas_15",
+    "nombre": "Regiones ideales (15)",
+    "descripcion": "Consigue que 15 regiones alcancen un 100% de bienestar.",
+    "icono": "🌟"
+  },
+  {
     "id": "renacimiento",
     "nombre": "Renacimiento regional",
-    "descripcion": "Consigue que una región pase de menos del 40% a más del 80% de bienestar.",
+    "descripcion": "Consigue que una región pase de menos del 55% a más del 80% de bienestar.",
     "icono": "🌻"
+  },
+  {
+    "id": "decadencia",
+    "nombre": "Decadencia regional",
+    "descripcion": "Consigue que una región pase de más del 60% a menos del 50% de bienestar.",
+    "icono": "💥"
   },
   {
     "id": "ninguna_region_atras",
