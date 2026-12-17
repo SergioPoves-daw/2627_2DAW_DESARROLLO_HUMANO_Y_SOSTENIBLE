@@ -182,6 +182,7 @@ body.paginaMapa {
 }
 
 @media not (any-pointer: coarse) {
+    #tarjetaInfo,
     #tarjetaPregunta {
         background-color: rgb(26 33 105 / 80%);
     }
