@@ -23,6 +23,28 @@ class mRanking
         $resultado = $this->conexion->query($sql);
         return $resultado->fetch_all(MYSQLI_ASSOC);
     }
+    // Obtenemos los tres mejores jugadores para el menú principal.
+    public function obtenerTopTres()
+    {
+        $sql = "SELECT USUARIOS.nombre_usuario,
+                    RANKING.bienestar_global,
+                    RANKING.fecha_actualizacion
+                FROM RANKING
+                INNER JOIN USUARIOS
+                    ON RANKING.idUsuario = USUARIOS.idUsuario
+                INNER JOIN PARTIDAS
+                    ON RANKING.idPartida = PARTIDAS.idPartida
+                    AND RANKING.idUsuario = PARTIDAS.idUsuario
+                WHERE PARTIDAS.estado = 'finalizada'
+                ORDER BY RANKING.bienestar_global DESC,
+                        RANKING.duracion_seg ASC,
+                        RANKING.idUsuario ASC
+                LIMIT 3";
+
+        $resultado = $this->conexion->query($sql);
+
+        return $resultado->fetch_all(MYSQLI_ASSOC);
+    }
 
     public function borrar($idPartida)
     {
