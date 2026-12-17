@@ -522,6 +522,11 @@ class mPartidas
                 }
             }
 
+           // Actualizamos el ranking cuando se completan todas las regiones.
+            if ($estado == "finalizada") {
+                $this->actualizarRanking($idPartida, $idUsuario, $juego);
+            }
+
             $this->conexion->commit();
             return true;
 
@@ -531,6 +536,104 @@ class mPartidas
         }
     }
 
+    // Registramos la mejor partida de cada jugador.
+    private function actualizarRanking($idPartida, $idUsuario, $juego)
+    {
+        // Calculamos el bienestar global.
+        $sumaBienestar = 0;
+        $totalRegiones = count($juego["regiones"]);
+
+        if ($totalRegiones == 0) {
+            return;
+        }
+
+        foreach ($juego["regiones"] as $region) {
+            $sumaBienestar += $region["bienestar_actual"];
+        }
+
+        $bienestarGlobal = round($sumaBienestar / $totalRegiones, 2);
+
+        // Recuperamos la duración de la partida.
+        $duracion = $juego["duracion_seg"];
+
+        // Bloqueamos al usuario mientras comprobamos su récord.
+        $consulta = $this->conexion->prepare(
+            "SELECT idUsuario FROM USUARIOS
+            WHERE idUsuario = ? FOR UPDATE"
+        );
+        $consulta->bind_param("i", $idUsuario);
+        $consulta->execute();
+        $consulta->get_result()->free();
+
+        // Comprobamos si el jugador ya aparece en el ranking.
+        $consulta = $this->conexion->prepare(
+            "SELECT bienestar_global, duracion_seg
+            FROM RANKING
+            WHERE idUsuario = ? FOR UPDATE"
+        );
+        $consulta->bind_param("i", $idUsuario);
+        $consulta->execute();
+
+        $resultado = $consulta->get_result();
+        $record = $resultado->fetch_assoc();
+
+        // Si todavía no tiene puntuación, la registramos.
+        if ($record === null) {
+            $consulta = $this->conexion->prepare(
+                "INSERT INTO RANKING
+                (idUsuario, idPartida, bienestar_global, duracion_seg)
+                VALUES (?, ?, ?, ?)"
+            );
+
+            $consulta->bind_param(
+                "iidi",
+                $idUsuario,
+                $idPartida,
+                $bienestarGlobal,
+                $duracion
+            );
+
+            $consulta->execute();
+
+        } else {
+
+            // Comprobamos si ha superado su récord anterior.
+            $mejorPartida = false;
+
+            if ($bienestarGlobal > $record["bienestar_global"]) {
+                $mejorPartida = true;
+            }
+
+            // En caso de empate, gana la partida de menor duración.
+            if ($bienestarGlobal == $record["bienestar_global"] &&
+                $duracion < $record["duracion_seg"]) {
+
+                $mejorPartida = true;
+            }
+
+            // Actualizamos la clasificación únicamente si ha mejorado.
+            if ($mejorPartida) {
+                $consulta = $this->conexion->prepare(
+                    "UPDATE RANKING
+                    SET idPartida = ?,
+                        bienestar_global = ?,
+                        duracion_seg = ?,
+                        fecha_actualizacion = NOW()
+                    WHERE idUsuario = ?"
+                );
+
+                $consulta->bind_param(
+                    "idii",
+                    $idPartida,
+                    $bienestarGlobal,
+                    $duracion,
+                    $idUsuario
+                );
+
+                $consulta->execute();
+            }
+        }
+    }
     // Los nombres de las tablas proceden de la lista fija del modelo.
     private function borrarEstado($idPartida)
     {
