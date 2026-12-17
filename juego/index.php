@@ -16,6 +16,9 @@ if (!isset($_SESSION["idJugador"])) {
     <meta charset="UTF-8">
     <link rel="stylesheet" href="css/cargando-juego.css">
     <script src="js/cargandoJuego.js"></script>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="img/app-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" href="img/logo.png">
     <title>Impacto Global</title>
     <link rel="stylesheet" href="css/general.css">
