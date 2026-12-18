@@ -45,6 +45,59 @@ class mMapa {
         ];
     }
 
+    // Realizamos las peticiones al servidor del juego.
+    async pedirJuego(opciones) {
+        const respuesta = await fetch("api/juegoMapa.php", opciones);
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(datos.error || "No se pudo cargar el juego.");
+        }
+
+        return datos;
+    }
+
+    // Cargamos la partida seleccionada.
+    async cargarJuego(idPartida) {
+        let opciones;
+
+        if (idPartida !== null) {
+            opciones = {
+                method: "POST",
+                headers: { "X-Juego-Accion": "cargar" },
+                body: new URLSearchParams({ idPartida })
+            };
+        }
+
+        return await this.pedirJuego(opciones);
+    }
+
+    // Seleccionamos una región.
+    async elegirRegion(idRegion, token) {
+        return await this.pedirJuego({
+            method: "POST",
+            headers: {
+                "X-Juego-Accion": "elegir",
+                "X-Juego-Token": token
+            },
+            body: new URLSearchParams({ idRegion })
+        });
+    }
+
+    // Enviamos una respuesta a un problema.
+    async enviarRespuesta(idRegion, idProblema, idSolucion, token) {
+        return await this.pedirJuego({
+            method: "POST",
+            headers: { "X-Juego-Token": token },
+            body: new URLSearchParams({
+                idRegion,
+                idProblema,
+                idSolucion
+            })
+        });
+    }
+
+
     obtenerRegiones() {
         return this.regiones;
     }

@@ -235,38 +235,15 @@ class cMapa {
         this.vista.cambiarDimensiones(tamaño.ancho, tamaño.alto);
     }
 
-    // Leemos también el mensaje JSON cuando el servidor devuelve un error.
-    async pedirJuego(opciones) {
-        const respuesta = await fetch("api/juegoMapa.php", opciones);
-        const datos = await respuesta.json();
-
-        if (!respuesta.ok) {
-            throw new Error(datos.error || "No se pudo cargar el juego.");
-        }
-        return datos;
-    }
-
     // Cargamos la partida seleccionada.
     async cargarJuego() {
         try {
-            // Conocer el id de la partida para localizarla
             const url = new URL(window.location.href);
             const idPartida = url.searchParams.get("idPartida");
             this.idPartida = idPartida;
-            
+
             const nueva = url.searchParams.get("nueva") === "1";
-
-            let opciones;
-
-            if (idPartida !== null) {
-                opciones = {
-                    method: "POST",
-                    headers: { "X-Juego-Accion": "cargar" },
-                    body: new URLSearchParams({ idPartida })
-                };
-            }
-
-            const juego = await this.pedirJuego(opciones);
+            const juego = await this.modelo.cargarJuego(idPartida);
 
             // Guardar el bienestar inicial solo una vez
             if (this.bienestarInicial === null) {
@@ -349,14 +326,7 @@ class cMapa {
             }
 
             if (region.estado !== "completada" && this.juego.regionActiva !== idRegion) {
-                const juego = await this.pedirJuego({
-                    method: "POST",
-                    headers: {
-                        "X-Juego-Accion": "elegir",
-                        "X-Juego-Token": this.juego.token
-                    },
-                    body: new URLSearchParams({ idRegion })
-                });
+                const juego = await this.modelo.elegirRegion(idRegion, this.juego.token);
                 this.actualizarJuego(juego);
             }
 
@@ -414,11 +384,7 @@ class cMapa {
         let mensajeError = "";
 
         try {
-            const juego = await this.pedirJuego({
-                method: "POST",
-                headers: { "X-Juego-Token": this.juego.token },
-                body: new URLSearchParams({ idRegion, idProblema, idSolucion })
-            });
+            const juego = await this.modelo.enviarRespuesta(idRegion, idProblema, idSolucion, this.juego.token);
 
             this.actualizarJuego(juego, this.juego.regiones);
 
