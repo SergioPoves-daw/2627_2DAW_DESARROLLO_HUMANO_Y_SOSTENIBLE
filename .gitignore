@@ -3,3 +3,4 @@ configDB.php
 conexionDB.php
 conexion.php
 !/administracion/config/conexionDB.php
+/instalacion/instalado.lock
