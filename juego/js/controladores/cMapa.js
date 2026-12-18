@@ -273,10 +273,11 @@ class cMapa {
                 // Guardar el bienestar inicial de cada región
                 this.bienestarInicial = Object.values(juego.regiones).map(region => ({
                     nombre: region.nombre,
-                    bienestar: Number(region.bienestar_actual)
+                    bienestar: Number(region.bienestar_inicial)
                 }));
             }
 
+            this.rachaBienestar = nueva ? 0 : this.controladorLogros.obtenerRacha(idPartida);
             this.actualizarJuego(juego);
 
             // Desbloquear el logro al comenzar una partida nueva.
@@ -451,35 +452,42 @@ class cMapa {
                 window.efectos.reproducir(color);
             }
 
-            // Si se soluciona una región
+            // Cada respuesta cuenta para las rachas, pero solo una región completada suma un color.
+            let colorRegion = null;
             if (solucionada) {
-                const resultados = this.obtenerResultadosBienestar();
-                let colorRegion = this.vista.obtenerEstadoRegion(solucionada).color;
-
-                const datos = {
-                    problemasResueltos: Object.values(this.juego.decisiones).reduce((total, decisiones) => total + Object.keys(decisiones).length, 0),
-
-                    bienestarGlobal: resultados.bienestarGlobal,
-                    bienestarRegiones: resultados.bienestarRegiones,
-                    bienestarInicialRegiones: this.bienestarInicial,
-
-                    regionesSolucionadas: Object.values(this.juego.regiones).filter(region => region.estado === "completada")
-                        .map(region => region.nombre),
-                    colorRegion: colorRegion
-                    
-                };
-
-                // Comprobar los logros de esta partida.
-                if (this.vistaFinal.disponible) this.controladorLogros.logros("fin", datos, colorRegion, this.idPartida);
-                else this.controladorLogros.logros("", datos, colorRegion, this.idPartida);
-
-                // Recuperar todos los logros de la partida.
-                const logros = this.controladorLogros.obtenerLogrosObtenidos(this.idPartida);
-
-                // Actualizar los iconos de la pantalla final.
-                this.vistaFinal.mostrarLogros(logros);
-                this.vistaLogros.actualizarCatalogo(logros);
+                colorRegion = this.vista.obtenerEstadoRegion(solucionada).color;
             }
+
+            const resultados = this.obtenerResultadosBienestar();
+            const datos = {
+                problemasResueltos: Object.values(this.juego.decisiones).reduce(
+                    (total, decisiones) => total + Object.keys(decisiones).length, 0
+                ),
+                bienestarGlobal: resultados.bienestarGlobal,
+                bienestarRegiones: resultados.bienestarRegiones,
+                bienestarInicialRegiones: this.bienestarInicial,
+                cambios: decision.cambios,
+                balance,
+                regionCompletada: Boolean(solucionada),
+                mapaAbierto: Object.values(juego.regiones).every(region => region.estado !== "bloqueada"),
+                regionesSolucionadas: Object.values(this.juego.regiones)
+                    .filter(region => region.estado === "completada")
+                    .map(region => region.nombre),
+                colorRegion
+            };
+
+            let estadoPartida = "";
+            if (this.vistaFinal.disponible) {
+                estadoPartida = "fin";
+            }
+            this.controladorLogros.logros(estadoPartida, datos, colorRegion, this.idPartida);
+
+            // Recuperar todos los logros de la partida.
+            const logros = this.controladorLogros.obtenerLogrosObtenidos(this.idPartida);
+
+            // Actualizar los iconos de la pantalla final.
+            this.vistaFinal.mostrarLogros(logros);
+            this.vistaLogros.actualizarCatalogo(logros);
         } catch (error) {
             mensajeError = error.message;
         } finally {

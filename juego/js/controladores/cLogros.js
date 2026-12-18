@@ -33,6 +33,8 @@ class cLogros {
 
             // Desbloquear el primer logro.
             if (estadoPartida === "inicio") {
+                localStorage.removeItem("progresoLogros_" + idPartida);
+                localStorage.removeItem(claveBienestarAnterior);
                 this.desbloquearLogro("primer_paso", logrosObtenidos);
             }
 
@@ -50,6 +52,9 @@ class cLogros {
                 localStorage.setItem(claveColores, JSON.stringify(coloresPartida));
 
                 let problemasResueltos = Number(datos.problemasResueltos);
+
+                this.comprobarDecision(datos, idPartida, logrosObtenidos, estadoPartida === "fin");
+                this.comprobarContinentes(regionesSolucionadas, bienestarRegiones, logrosObtenidos, datos.regionCompletada);
 
                 // LOGROS POR PROBLEMAS RESUELTOS.
                 if (problemasResueltos >= 4 && problemasResueltos < 25) this.desbloquearLogro("primeras_decisiones", logrosObtenidos);
@@ -85,27 +90,27 @@ class cLogros {
                 if (cuentaBienestarPerfecto >= 10) this.desbloquearLogro("regiones_perfectas_10", logrosObtenidos); // 10 regiones con 100 de bienestar
                 if (cuentaBienestarPerfecto >= 15) this.desbloquearLogro("regiones_perfectas_15", logrosObtenidos); // 15 regiones con 100 de bienestar
                 
-                // Obtener bienestar inicial
-                const bienestarAnterior = JSON.parse(localStorage.getItem(claveBienestarAnterior) || "{}");
+                // Conservar la comparación entre cierres de región.
+                if (datos.regionCompletada) {
+                    // Obtener bienestar inicial
+                    const bienestarAnterior = JSON.parse(localStorage.getItem(claveBienestarAnterior) || "{}");
 
-                // Conseguir el bienestar enterior y actual de todas las regiones para detectar el logro
-                for (const region of bienestarRegiones || []) {
-                    const anterior = Number(bienestarAnterior[region.nombre]); // Guarda el bienestar inicial
-                    const actual = Number(region.bienestar); // Guarda el bienestar actual
+                    // Conseguir el bienestar enterior y actual de todas las regiones para detectar el logro
+                    for (const region of bienestarRegiones || []) {
+                        const anterior = Number(bienestarAnterior[region.nombre]); // Guarda el bienestar inicial
+                        const actual = Number(region.bienestar); // Guarda el bienestar actual
 
-                    // Si el número anterior no es NaN (es decir, que existe valor anterior)
-                    if (Number.isFinite(anterior) && anterior <= 55 && actual >= 80) this.desbloquearLogro("renacimiento", logrosObtenidos);
-                    if (Number.isFinite(anterior) && anterior >= 60 && actual <= 50) this.desbloquearLogro("decadencia", logrosObtenidos);
+                        // Si el número anterior no es NaN (es decir, que existe valor anterior)
+                        if (Number.isFinite(anterior) && anterior <= 55 && actual >= 80) this.desbloquearLogro("renacimiento", logrosObtenidos);
+                        if (Number.isFinite(anterior) && anterior >= 60 && actual <= 50) this.desbloquearLogro("decadencia", logrosObtenidos);
 
-                    // Guardar el valor actual para compararlo en la próxima llamada.
-                    bienestarAnterior[region.nombre] = actual;
+                        // Guardar el valor actual para compararlo en la próxima llamada.
+                        bienestarAnterior[region.nombre] = actual;
+                    }
+
+                    // Guardar bienestar para conservarlo entre llamadas
+                    localStorage.setItem(claveBienestarAnterior, JSON.stringify(bienestarAnterior));
                 }
-
-                // Guardar bienestar para conservarlo entre llamadas
-                localStorage.setItem(claveBienestarAnterior, JSON.stringify(bienestarAnterior));
-
-                // LOGROS POR CONTINENTES.
-                this.comprobarContinentes(regionesSolucionadas, bienestarRegiones, logrosObtenidos);
 
                 if (estadoPartida === "fin") {
                     // FINALES
@@ -145,6 +150,66 @@ class cLogros {
         }
     }
 
+    obtenerRacha(idPartida) {
+        const progreso = JSON.parse(localStorage.getItem("progresoLogros_" + idPartida) || "{}");
+        return Math.max(0, progreso.racha || 0);
+    }
+
+    comprobarDecision(datos, idPartida, logros, final) {
+        const clave = "progresoLogros_" + idPartida;
+        const progreso = JSON.parse(localStorage.getItem(clave) || "{}");
+        const otorgar = id => this.desbloquearLogro(id, logros);
+        const { balance, cambios, bienestarRegiones, bienestarInicialRegiones } = datos;
+
+        // El signo distingue las dos rachas. Un empate interrumpe ambas.
+        const anterior = progreso.racha || 0;
+        progreso.racha = balance > 0 ? Math.max(0, anterior) + 1
+            : balance < 0 ? Math.min(0, anterior) - 1 : 0;
+        if (progreso.racha >= 5) otorgar("en_racha");
+        if (progreso.racha >= 10) otorgar("imparable");
+        if (progreso.racha >= 20) otorgar("camino_correcto");
+        if (progreso.racha <= -5) otorgar("quien_te_ha_elegido");
+
+        // Contar una sola vez cada destino, usando los puntos realmente aplicados.
+        const impacto = new Map();
+        for (const { nombre, puntos } of cambios) {
+            impacto.set(nombre, (impacto.get(nombre) || 0) + Math.round(puntos * 100));
+        }
+        const efectos = [...impacto.values()].filter(puntos => puntos !== 0);
+        if (efectos.length >= 5) otorgar("efecto_mariposa");
+        if (efectos.length >= 3 && efectos.every(puntos => puntos > 0)) otorgar("todos_ganamos");
+
+        const valores = bienestarRegiones.map(region => Number(region.bienestar));
+        const minimo = Math.min(...valores);
+        const maximo = Math.max(...valores);
+        if (maximo === 100) otorgar("joya_planeta");
+        if (minimo === 0) otorgar("tocando_fondo");
+        if (minimo === 0 && maximo === 100) otorgar("mundo_contrastes");
+        if (valores.filter(valor => valor < 20).length >= 5) otorgar("esto_esta_bien");
+        if (datos.mapaAbierto) otorgar("sin_fronteras");
+
+        const inicial = new Map(bienestarInicialRegiones.map(r => [r.nombre, r.bienestar]));
+        const enCero = new Set(progreso.enCero || []);
+        let diferencia = 0;
+        for (const { nombre, bienestar } of bienestarRegiones) {
+            if (bienestar === 0 || inicial.get(nombre) === 0) enCero.add(nombre);
+            if (bienestar >= 50 && enCero.has(nombre)) otorgar("mision_rescate");
+            diferencia += Math.round((bienestar - inicial.get(nombre)) * 100);
+        }
+        progreso.enCero = [...enCero];
+        if (diferencia >= 2000 * valores.length) otorgar("mundo_progresa");
+        if (diferencia <= -2000 * valores.length) otorgar("gran_decepcion");
+        if (datos.bienestarGlobal < 35) progreso.bajo35 = true;
+        localStorage.setItem(clave, JSON.stringify(progreso));
+
+        if (final) {
+            if (maximo - minimo <= 15) otorgar("justicia_social");
+            if (minimo > 80) otorgar("mundo_sin_desigualdad");
+            if (progreso.bajo35 && datos.bienestarGlobal > 75) otorgar("contra_todo_pronostico");
+            if (bienestarRegiones.every(r => r.bienestar > inicial.get(r.nombre))) otorgar("prosperidad_compartida");
+        }
+    }
+
     desbloquearLogro(id, logrosObtenidos) {
         // Evitar duplicados.
         if (!logrosObtenidos.includes(id)) {
@@ -160,7 +225,7 @@ class cLogros {
 
 
     // Comprobar los continentes.
-    comprobarContinentes(regionesSolucionadas, bienestarRegiones, logrosObtenidos) {
+    comprobarContinentes(regionesSolucionadas, bienestarRegiones, logrosObtenidos, regionCompletada) {
         // INFORMACIÓN DE LOS CONTINENTES PARA DESBLOQUEAR LOS LOGROS DE LOS CONTINENTES
         const continentes = {
             america: {
@@ -207,6 +272,17 @@ class cLogros {
                 ]
             }
         };
+
+        const grupos = Object.values(continentes);
+        if (grupos.every(c => c.regiones.some(nombre => regionesSolucionadas.includes(nombre)))) {
+            this.desbloquearLogro("ciudadano_mundo", logrosObtenidos);
+        }
+        const bienestar = new Map(bienestarRegiones.map(r => [r.nombre, Number(r.bienestar)]));
+        if (grupos.every(c => c.regiones.reduce((suma, nombre) => suma + bienestar.get(nombre), 0) >= 70 * c.regiones.length)) {
+            this.desbloquearLogro("paz_mundial", logrosObtenidos);
+        }
+
+        if (!regionCompletada) return;
 
         // Por cada continente y sus regiones
         for (const [nombre, continente] of Object.entries(continentes)) {
