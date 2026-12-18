@@ -1,10 +1,5 @@
 <?php
 
-    // Permitimos la instalación únicamente desde el equipo local.
-    if (!isset($_SERVER["REMOTE_ADDR"]) ||!in_array($_SERVER["REMOTE_ADDR"], ["127.0.0.1", "::1"], true))
-    {
-        exit("Instalación disponible únicamente en local.");
-    }
 
     if (file_exists(__DIR__ . "/instalado.lock"))
     {
@@ -48,6 +43,9 @@
 
                 <label for="puerto">Puerto</label>
                 <input type="number" name="puerto" id="puerto" value="3306" required>
+
+                <label for="bbdd">Nombre de la base de datos</label>
+                <input type="text" name="bbdd" id="bbdd" required>
 
                 <label for="usuario">Usuario</label>
                 <input type="text" name="usuario" id="usuario" required>

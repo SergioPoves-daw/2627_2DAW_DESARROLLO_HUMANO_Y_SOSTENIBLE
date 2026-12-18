@@ -4,11 +4,6 @@
 
     // Comprobar el acceso al instalador
 
-    // Permitimos la instalación únicamente desde el equipo local.
-    if (!isset($_SERVER["REMOTE_ADDR"]) ||!in_array($_SERVER["REMOTE_ADDR"], ["127.0.0.1", "::1"], true))
-    {
-        exit("Instalación disponible únicamente en local.");
-    }
 
     if ($_SERVER["REQUEST_METHOD"] != "POST")
     {
@@ -49,7 +44,7 @@
 
     $servidor = trim($_POST["servidor"]);
     $puerto = (int) $_POST["puerto"];
-    $bbdd = "impacto_global";
+    $bbdd = trim($_POST["bbdd"]);
     $usuario = trim($_POST["usuario"]);
     $contrasena = $_POST["contrasena"];
 
@@ -91,39 +86,27 @@
         exit("No hay permisos de escritura.");
     }
 
-    // Conectar al servidor MySQL
+    // Conectar a la base de datos
 
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
     try
     {
-        $conexion = new mysqli($servidor, $usuario, $contrasena, "", $puerto);
+        $conexion = new mysqli(
+            $servidor,
+            $usuario,
+            $contrasena,
+            $bbdd,
+            $puerto
+        );
+
         $conexion->set_charset("utf8mb4");
     }
     catch (mysqli_sql_exception $error)
     {
-        exit("Error al conectar con el servidor.");
+        exit("Error al conectar con la base de datos.");
     }
-
-    // Crear la base de datos
-
-    try
-    {
-        $sql = "CREATE DATABASE IF NOT EXISTS impacto_global
-                CHARACTER SET utf8mb4
-                COLLATE utf8mb4_unicode_ci";
-
-        $conexion->query($sql);
-
-        $conexion->select_db($bbdd);
-    }
-    catch (mysqli_sql_exception $error)
-    {
-        exit("Error al crear o seleccionar la base de datos.");
-    }
-
     // Comprobar que la base de datos esté vacía
-
     $sql = "SHOW TABLES";
     $resultado = $conexion->query($sql);
 
@@ -248,6 +231,29 @@
     unset($_SESSION["tokenInstalacion"]);
 
     $conexion->close();
+
+    // Eliminar los archivos de instalación
+
+    $archivos = [
+        "index.php",
+        "instalacion.css",
+        "estructura.sql",
+        "datos.sql",
+        "instalar.php"
+    ];
+
+    foreach ($archivos as $archivo)
+    {
+        $ruta = __DIR__ . "/" . $archivo;
+
+        if (file_exists($ruta))
+        {
+            if (!unlink($ruta))
+            {
+                error_log("No se pudo eliminar: " . $archivo);
+            }
+        }
+    }
 
     // Redirigir al inicio de sesión
 
