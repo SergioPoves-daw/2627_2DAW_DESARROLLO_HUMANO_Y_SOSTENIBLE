@@ -1,95 +1,304 @@
-/* Guía */
+/* El menú y el mapa también enlazan esta hoja. Los estilos se limitan a la guía. */
+@font-face {
+    font-family: "Jersey Guia";
+    src: url("../fuentes/Jersey15-Regular.ttf") format("truetype");
+    font-display: swap;
+}
 
-body.paginaGuia {
+.paginaGuia {
+    --cian: #00ffff;
+    --rosa: #ff006e;
+    --pixel: "Jersey Guia", "Jersey 15", monospace;
+    --linea: #304c78;
+    --ancho: 72rem;
+    margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(1.25rem, env(safe-area-inset-top)) max(5vw, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom)) max(5vw, env(safe-area-inset-left));
     display: flex;
     flex-direction: column;
+    background:
+        radial-gradient(ellipse at 82% 32%, #12376690, transparent 56%),
+        radial-gradient(ellipse at 0% 100%, #41134d60, transparent 45%),
+        #09142b;
+    color: #f3f8ff;
+    font: 1rem/1.5 Consolas, "Courier New", monospace;
 }
 
-.paginaGuia header {
-    padding: 1rem 0;
-}
-
-.paginaGuia h1 {
-    font-size: 3.75rem;
-    margin: 0.5rem 0;
-}
-
-.paginaGuia main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    padding: 0 1rem 3rem;
+.paginaGuia, .paginaGuia * {
     box-sizing: border-box;
 }
 
-#guiaBotones {
-    display: grid;
-    grid-template-columns: 20% 80%;
-    align-items: center;
-    color: white;
-    width: 45%;
+.paginaGuia :is(h1, h2, h3, ol, ul, p) {
     margin: 0;
-    font-size: 1.8rem;
-    border-right: solid 0.3125rem white;
-    box-sizing: border-box;
-    padding-right: 1.25rem;
-    row-gap: 1rem;
+    padding: 0;
 }
 
-#guiaBotones p {
-    margin: 0;
-    line-height: 1.2;
+.paginaGuia :is(h1, h2, h3, a) {
+    font: 400 1.65rem/1 var(--pixel);
 }
 
-#guiaBotones+section {
-    color: white;
-    width: 45%;
-    font-size: 1.75rem;
-    text-align: center;
-    margin: 0;
-    line-height: 1.2;
-}
-
-#guiaBotones+section p {
-    margin: 0;
-}
-
-.paginaGuia #guiaBotones div {
-    width: 50%;
-    max-width: 3rem;
-    margin: 0 auto;
-}
-
-#guiaBotones div img {
-    width: 100%;
-    display: block;
-}
-
-a.volver {
-    position: fixed;
-    left: max(0.75rem, env(safe-area-inset-left));
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
+.paginaGuia a {
     display: inline-flex;
     align-items: center;
-    box-sizing: border-box;
-    min-height: 44px;
-    padding: 0.4rem 1rem;
-    border: 0.25rem solid purple;
-    border-radius: 0.625rem;
-    background-color: plum;
-    color: #28182a;
-    font: inherit;
-    font-weight: 700;
+    justify-content: center;
+    gap: .65rem;
+    min-height: 2.75rem;
+    color: inherit;
     text-decoration: none;
 }
 
-a.volver:hover {
-    background-color: #edb8e4;
+.paginaGuia a:focus-visible {
+    outline: 3px solid var(--cian);
+    outline-offset: 6px;
 }
 
-a.volver:focus-visible {
-    outline: 2px solid purple;
-    outline-offset: 3px;
+.paginaGuia a svg {
+    width: .8em;
+}
+
+.cabeceraGuia,
+.contenidoGuia {
+    width: min(100%, var(--ancho));
+    margin-inline: auto;
+}
+
+.cabeceraGuia {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block-end: 1.1rem;
+    border-bottom: 2px solid var(--linea);
+}
+
+.cabeceraGuia img {
+    width: clamp(11rem, 19vw, 15rem);
+    height: auto;
+}
+
+.cabeceraGuia .volverGuia {
+    color: #d7e8ff;
+    font-size: 1.4rem;
+}
+
+.volverGuia svg,
+.cabeceraGuia .volverGuia:hover,
+.objetivoGuia strong {
+    color: var(--cian);
+}
+
+.contenidoGuia {
+    display: grid;
+    grid-template-columns: 1fr 1.07fr;
+    column-gap: clamp(2rem, 6vw, 5.5rem);
+    row-gap: 2.1rem;
+    margin-block: auto;
+    padding-block: clamp(1.75rem, 5vh, 4rem) 1rem;
+}
+
+.instruccionesGuia h1 {
+    font-size: clamp(4.5rem, 7.7vw, 6.8rem);
+    line-height: .85;
+    text-shadow: 0 5px #2559a1, 0 7px #040e23, 0 0 30px #00ffff24;
+}
+
+.instruccionesGuia .objetivoGuia {
+    margin-top: 1.35rem;
+    color: #d5e7ff;
+    text-wrap: pretty;
+    font-size: clamp(1.04rem, 1.35vw, 1.2rem);
+}
+
+.instruccionesGuia .pasosGuia {
+    --numero: 2.65rem;
+    --espacio: 1.6rem;
+    margin-top: clamp(1.75rem, 4.5vh, 3rem);
+    list-style: none;
+    counter-reset: paso;
+}
+
+.pasosGuia li {
+    position: relative;
+    padding-left: calc(var(--numero) + 1.1rem);
+    counter-increment: paso;
+}
+
+.pasosGuia li + li {
+    margin-top: var(--espacio);
+}
+
+/* Cada número es una parada del recorrido. */
+.pasosGuia li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0;
+    top: .1rem;
+    display: grid;
+    place-items: center;
+    width: var(--numero);
+    height: var(--numero);
+    background: var(--cian);
+    color: #061635;
+    box-shadow: inset 0 -4px #1486ad;
+    clip-path: polygon(5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px,
+        100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%,
+        5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px), 0 5px, 5px 5px);
+    font: 2rem/1 var(--pixel);
+}
+
+.pasosGuia li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--numero) + .55rem) auto calc(.4rem - var(--espacio)) calc(var(--numero) / 2 - 1px);
+    border-left: 3px dotted #267593;
+}
+
+.pasosGuia h2 {
+    font-size: clamp(1.7rem, 2.5vw, 2.15rem);
+}
+
+.pasosGuia p {
+    margin-top: .35rem;
+    color: #c1d3eb;
+    text-wrap: pretty;
+}
+
+/* Vista de ejemplo con los mismos marcadores que el juego. */
+.panelGuia {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    overflow: hidden;
+    border: 2px solid #42669b;
+    border-radius: 1rem;
+    background: #101f3c;
+    box-shadow: 0 6px #050e22, 0 0 42px #009dff12;
+}
+
+.ejemploGuia {
+    background:
+        repeating-linear-gradient(#0b193325 0 1px, transparent 1px 4px),
+        linear-gradient(#6ddaff15 1px, transparent 1px),
+        linear-gradient(90deg, #6ddaff15 1px, transparent 1px),
+        radial-gradient(ellipse, #174f84, #091c3c);
+    background-size: auto, 1.8rem 1.8rem, 1.8rem 1.8rem, auto;
+    padding: 4% 5%;
+    border-bottom: 2px solid var(--linea);
+}
+
+.mapaGuia {
+    position: relative;
+}
+
+.mundoGuia {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 0 #081127);
+}
+
+.puntoGuia {
+    position: absolute;
+    width: 5.3%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 2px 1px #010619);
+}
+
+.mapaGuia .norte { left: 16%; top: 29%; }
+.mapaGuia .sur { left: 27%; top: 70%; }
+.mapaGuia .africa { left: 50%; top: 64%; }
+.mapaGuia .europa { left: 44%; top: 30%; }
+.mapaGuia .oceania { left: 88%; top: 80%; }
+.mapaGuia .asia { left: 78%; top: 19%; }
+
+.cursorGuia {
+    position: absolute;
+    width: 7%;
+    left: 79%;
+    top: 22%;
+    filter: drop-shadow(0 2px 0 #06132a);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cursorGuia {
+        animation: senalarRegion 1.6s steps(4) infinite alternate;
+    }
+}
+
+@keyframes senalarRegion {
+    to { transform: translate(12%, 12%); }
+}
+
+.panelGuia h2 {
+    margin: 1.25rem 4% 1rem;
+    font-size: 2.15rem;
+}
+
+.leyendaGuia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 4% 1.65rem;
+}
+
+.leyendaGuia section + section {
+    border-left: 1px solid var(--linea);
+    padding-left: 10%;
+}
+
+.leyendaGuia h3 {
+    color: var(--cian);
+    font-size: clamp(1.2rem, 1.75vw, 1.48rem);
+    margin-bottom: .95rem;
+}
+
+.leyendaGuia li {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-size: clamp(.875rem, 1.15vw, 1rem);
+    line-height: 1.2;
+    color: #d5e7ff;
+}
+
+.leyendaGuia li + li {
+    margin-top: .8rem;
+}
+
+.leyendaGuia img {
+    width: 1.8rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px #060e1e);
+}
+
+.accionesGuia {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+}
+
+.accionesGuia .jugarGuia {
+    flex-shrink: 0;
+    background: var(--rosa);
+    border: 2px solid #ff69a8;
+    border-radius: .5rem;
+    padding: .7rem 1.55rem;
+    font-size: 1.85rem;
+    text-shadow: 0 2px #a00049;
+    box-shadow: 0 5px #980143, 0 7px #030c22, 0 0 24px #ff006e35;
+}
+
+.jugarGuia:hover {
+    background: #ff2584;
+}
+
+.jugarGuia:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px #980143;
+}
+
+.accionesGuia p {
+    max-width: 24ch;
+    color: #a7bddc;
+    font-size: .92rem;
 }
