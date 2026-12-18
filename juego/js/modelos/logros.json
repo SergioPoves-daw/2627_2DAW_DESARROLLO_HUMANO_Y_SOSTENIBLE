@@ -225,126 +225,42 @@
     "id": "ninguna_region_atras",
     "nombre": "Nadie se queda atrás",
     "descripcion": "Termina una partida sin ninguna región por debajo del 30% de bienestar.",
-    "icono": "🌎"
+    "icono": "☀️"
   },
   {
-    "id": "en_racha",
-    "nombre": "En racha",
-    "descripcion": "Toma 5 decisiones consecutivas con balance positivo.",
-    "icono": "🔥"
+    "id": "cinco_regiones_verdes",
+    "nombre": "Un futuro prometedor",
+    "descripcion": "Completa 5 regiones con resultado verde.",
+    "icono": "🟢"
   },
   {
-    "id": "imparable",
-    "nombre": "Imparable",
-    "descripcion": "Toma 10 decisiones consecutivas con balance positivo.",
-    "icono": "⚡"
+    "id": "cinco_regiones_amarillas",
+    "nombre": "Entre luces y sombras",
+    "descripcion": "Completa 5 regiones con resultado amarillo.",
+    "icono": "🟡"
   },
   {
-    "id": "camino_correcto",
-    "nombre": "En el camino correcto",
-    "descripcion": "Toma 20 decisiones consecutivas con balance positivo.",
-    "icono": "🚀"
+    "id": "cinco_regiones_rojas",
+    "nombre": "Una situación preocupante",
+    "descripcion": "Completa 5 regiones con resultado rojo.",
+    "icono": "🔴"
   },
   {
-    "id": "efecto_mariposa",
-    "nombre": "Efecto mariposa",
-    "descripcion": "Modifica el bienestar de 5 regiones con una sola decisión.",
-    "icono": "🦋"
+    "id": "diez_regiones_verdes",
+    "nombre": "Un planeta brillante",
+    "descripcion": "Completa 10 regiones con resultado verde.",
+    "icono": "🌳"
   },
   {
-    "id": "todos_ganamos",
-    "nombre": "Todos ganamos",
-    "descripcion": "Beneficia a 3 regiones con una decisión sin perjudicar a ninguna.",
-    "icono": "🤝"
+    "id": "diez_regiones_amarillas",
+    "nombre": "Un mundo inestable",
+    "descripcion": "Completa 10 regiones con resultado amarillo.",
+    "icono": "⚖️"
   },
   {
-    "id": "joya_planeta",
-    "nombre": "La joya del planeta",
-    "descripcion": "Consigue que una región alcance el 100% de bienestar.",
-    "icono": "💎"
-  },
-  {
-    "id": "tocando_fondo",
-    "nombre": "Tocando fondo",
-    "descripcion": "Consigue que una región alcance el 0% de bienestar.",
-    "icono": "🕳️"
-  },
-  {
-    "id": "mision_rescate",
-    "nombre": "Misión de rescate",
-    "descripcion": "Recupera una región desde el 0% hasta el 50% de bienestar.",
-    "icono": "🚑"
-  },
-  {
-    "id": "mundo_contrastes",
-    "nombre": "Mundo de contrastes",
-    "descripcion": "Ten simultáneamente una región al 100% y otra al 0% de bienestar.",
-    "icono": "🎲"
-  },
-  {
-    "id": "justicia_social",
-    "nombre": "Justicia social",
-    "descripcion": "Termina la partida con una diferencia máxima de 15 puntos de bienestar entre la mejor y la peor región.",
-    "icono": "🫂"
-  },
-  {
-    "id": "mundo_progresa",
-    "nombre": "El mundo progresa",
-    "descripcion": "Aumenta el bienestar global en 20 puntos respecto al inicio de la partida.",
-    "icono": "📈"
-  },
-  {
-    "id": "gran_decepcion",
-    "nombre": "La gran decepción",
-    "descripcion": "Reduce el bienestar global en 20 puntos respecto al inicio de la partida.",
-    "icono": "📉"
-  },
-  {
-    "id": "sin_fronteras",
-    "nombre": "Sin fronteras",
-    "descripcion": "Desbloquea todas las regiones del mapa.",
-    "icono": "🛂"
-  },
-  {
-    "id": "ciudadano_mundo",
-    "nombre": "Ciudadano del mundo",
-    "descripcion": "Completa al menos una región de cada continente.",
-    "icono": "🌐"
-  },
-  {
-    "id": "paz_mundial",
-    "nombre": "Paz mundial",
-    "descripcion": "Consigue que los cinco continentes tengan al menos un 70% de bienestar medio simultáneamente.",
-    "icono": "🕊️"
-  },
-  {
-    "id": "quien_te_ha_elegido",
-    "nombre": "¿Quién te ha elegido?",
-    "descripcion": "Toma 5 decisiones consecutivas con balance negativo.",
-    "icono": "🤡"
-  },
-  {
-    "id": "esto_esta_bien",
-    "nombre": "Esto está bien",
-    "descripcion": "Ten 5 regiones simultáneamente por debajo del 20% de bienestar.",
-    "icono": "🔥"
-  },
-  {
-    "id": "prosperidad_compartida",
-    "nombre": "Prosperidad compartida",
-    "descripcion": "Termina la partida con todas las regiones en mejores condiciones que al comienzo.",
-    "icono": "🌷"
-  },
-  {
-    "id": "contra_todo_pronostico",
-    "nombre": "Contra todo pronóstico",
-    "descripcion": "Termina la partida con más del 75% de bienestar global tras haber bajado del 35%.",
-    "icono": "🏅"
-  },
-  {
-    "id": "mundo_sin_desigualdad",
-    "nombre": "Un mundo sin desigualdad",
-    "descripcion": "Termina la partida con todas las regiones por encima del 80% de bienestar.",
-    "icono": "👑"
+    "id": "diez_regiones_rojas",
+    "nombre": "Un planeta en crisis",
+    "descripcion": "Completa 10 regiones con resultado rojo.",
+    "icono": "🌋"
   }
 ]

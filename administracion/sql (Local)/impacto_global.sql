@@ -26,6 +26,10 @@ CREATE TABLE IF NOT EXISTS PARTIDAS (
     fecha TIMESTAMP NOT NULL,
     modo_inicio VARCHAR(30) NOT NULL,
     idUsuario SMALLINT UNSIGNED NOT NULL,
+    ranura tinyint(3) unsigned NOT NULL,
+    ultimo_guardado DATETIME DEFAULT current_timestamp(),
+    estado enum('en_curso','finalizada') NOT NULL DEFAULT 'en_curso',
+    estado_juego LONGTEXT DEFAULT NULL,
     UNIQUE (idUsuario, idPartida),
     FOREIGN KEY (idUsuario) REFERENCES USUARIOS (idUsuario)
 ) ENGINE=InnoDB;
@@ -110,8 +114,8 @@ CREATE TABLE IF NOT EXISTS RESULTADO (
 CREATE TABLE IF NOT EXISTS RANKING (
     idUsuario SMALLINT UNSIGNED PRIMARY KEY,
     idPartida SMALLINT UNSIGNED NOT NULL UNIQUE,
-    bienestar_global TINYINT UNSIGNED NOT NULL,
-    duracion_seg SMALLINT UNSIGNED NOT NULL,
+    bienestar_global DECIMAL(5,2) NOT NULL,
+    duracion_seg INT UNSIGNED NOT NULL,
     fecha_actualizacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (idUsuario) REFERENCES USUARIOS (idUsuario),
