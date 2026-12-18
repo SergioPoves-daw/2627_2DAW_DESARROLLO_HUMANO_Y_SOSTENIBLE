@@ -1,6 +1,7 @@
 <?php
 
-    if (PHP_SAPI != "cli-server" || !in_array($_SERVER["REMOTE_ADDR"], ["127.0.0.1", "::1"]))
+    // Permitimos la instalación únicamente desde el equipo local.
+    if (!isset($_SERVER["REMOTE_ADDR"]) ||!in_array($_SERVER["REMOTE_ADDR"], ["127.0.0.1", "::1"], true))
     {
         exit("Instalación disponible únicamente en local.");
     }

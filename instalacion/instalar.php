@@ -4,7 +4,8 @@
 
     // Comprobar el acceso al instalador
 
-    if (PHP_SAPI != "cli-server" || !in_array($_SERVER["REMOTE_ADDR"], ["127.0.0.1", "::1"]))
+    // Permitimos la instalación únicamente desde el equipo local.
+    if (!isset($_SERVER["REMOTE_ADDR"]) ||!in_array($_SERVER["REMOTE_ADDR"], ["127.0.0.1", "::1"], true))
     {
         exit("Instalación disponible únicamente en local.");
     }
@@ -121,15 +122,6 @@
         exit("Error al crear o seleccionar la base de datos.");
     }
 
-    // Comprobar si existen tablas
-
-    $sql = "SHOW TABLES";
-    $resultado = $conexion->query($sql);
-
-    if ($resultado->num_rows > 0)
-    {
-        exit("La base de datos ya contiene tablas.");
-    }
     // Comprobar que la base de datos esté vacía
 
     $sql = "SHOW TABLES";
