@@ -223,7 +223,7 @@ class cPartidas
 
         $idUsuario = $_SESSION["idJugador"];
 
-        return $this->modelo->listar($idUsuario);
+        return $this->modelo->listarPartidasJugador($idUsuario);
     }
 
     // Comprobamos el identificador y buscamos la partida de ese jugador.
@@ -259,8 +259,13 @@ class cPartidas
             return ["error" => "Partida no encontrada."];
         }
 
-        $partida["regiones"] = $partida["REGIONES_PARTIDA"];
-
-        return $partida;
+        // El JSON completo queda en el servidor para reanudar la partida.
+        return [
+            "idPartida" => $partida["idPartida"],
+            "ranura" => $partida["ranura"],
+            "ultimo_guardado" => $partida["ultimo_guardado"],
+            "estado" => $partida["estado"],
+            "regiones" => $partida["REGIONES_PARTIDA"]
+        ];
     }
 }

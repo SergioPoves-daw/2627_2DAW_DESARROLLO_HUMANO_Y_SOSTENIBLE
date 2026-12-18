@@ -44,7 +44,9 @@ function pulsarEnlace(evento) {
 
     const destino = enlace.href;
     setTimeout(function () {
-        window.location.assign(destino);
+        if (!window.abrirEnPantallaCompleta?.(destino)) {
+            window.location.assign(destino);
+        }
     }, 170);
 }
 

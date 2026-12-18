@@ -2,23 +2,16 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/cargando-juego.css">
-    <script src="js/cargandoJuego.js"></script>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <link rel="stylesheet" href="css/general.css">
-    <link rel="stylesheet" href="css/formularios.css">
-    <link rel="stylesheet" href="css/menu.css">
-    <link rel="stylesheet" href="css/guia.css">
-    <link rel="stylesheet" href="css/mapa.css">
-    <link rel="stylesheet" href="css/estadisticas.css">
-    <link rel="stylesheet" href="css/mapa-ajustes.css">
-    <link rel="stylesheet" href="css/inicio.css">
-    <link rel="stylesheet" href="css/guia-adaptable.css">
-    <link rel="stylesheet" href="css/juego-tactil.css">
-    <link rel="stylesheet" href="css/orientacion-juego.css">
+    <meta name="theme-color" content="#09142b">
+    <title>Cómo jugar | Impacto Global</title>
     <link rel="icon" type="image/png" href="img/logo.png">
-    <title>Guía</title>
+    <link rel="preload" href="fuentes/Jersey15-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="css/cargando-juego.css">
+    <link rel="stylesheet" href="css/guia.css">
+    <link rel="stylesheet" href="css/guia-adaptable.css">
+    <script src="js/cargandoJuego.js"></script>
 </head>
 
 <body class="paginaGuia">
@@ -28,61 +21,88 @@
             <i></i><i></i><i></i><i></i><i></i>
         </div>
     </section>
-    <section class="aviso-orientacion" aria-labelledby="titulo-orientacion">
-        <div class="aviso-orientacion__contenido">
-            <span class="aviso-orientacion__dispositivo" aria-hidden="true"></span>
-            <h1 id="titulo-orientacion">Gira el dispositivo para jugar</h1>
-            <p>Pon el móvil o la tableta en horizontal. Si la pantalla no gira, revisa el bloqueo de rotación.</p>
-        </div>
-    </section>
 
-    <header>
-        <h1>¿CÓMO JUGAR?</h1>
-        <a href="index.php" class="volver">Volver</a>
+    <header class="cabeceraGuia">
+        <img src="img/titulo.png" alt="Impacto Global" width="1200" height="192">
+        <a href="index.php" class="volverGuia">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                <path d="M6 2h2v3H6v2h9v2H6v2h2v3H6v-2H4v-2H2V9H1V7h1V6h2V4h2z"/>
+            </svg>
+            Volver al menú
+        </a>
     </header>
 
-    <main>
-        <section id="guiaBotones">
-            <div>
-                <img src="img/botones/botonBlanco.png" alt="Botón blanco">
-            </div>
-            <p>Región desbloqueda, sin solución</p>
+    <main class="contenidoGuia">
+        <section class="instruccionesGuia" aria-labelledby="tituloGuia">
+            <h1 id="tituloGuia">Cómo jugar</h1>
+            <p class="objetivoGuia">Mejora el <strong>bienestar global</strong>. Tu puntuación es la media de las 19 regiones.</p>
 
-            <div>
-                <img src="img/botones/botonGris.png" alt="Botón gris">
-            </div>
-            <p>Región desbloqueable</p>
-
-            <div>
-                <img src="img/botones/botonNegro.png" alt="Botón negro">
-            </div>
-            <p>Región bloqueada</p>
-
-            <div>
-                <img src="img/botones/botonVerde.png" alt="Botón verde">
-            </div>
-            <p>Región solucionada correctamente</p>
-
-            <div>
-                <img src="img/botones/botonNaranja.png" alt="Botón naranja">
-            </div>
-            <p>Región solucionada con problemas</p>
-
-            <div>
-                <img src="img/botones/botonRojo.png" alt="Botón rojo">
-            </div>
-            <p>Región solucionada incorrectamente</p>
+            <ol class="pasosGuia">
+                <li>
+                    <h2>Elige dónde empezar</h2>
+                    <p>Elige una ranura en «Nuevo juego». Pulsa un marcador blanco para conocer la región.</p>
+                </li>
+                <li>
+                    <h2>Resuelve cuatro problemas</h2>
+                    <p>Elige una respuesta por problema. Importar alimentos puede ahorrar agua en tu región y aumentar su consumo en otra.</p>
+                </li>
+                <li>
+                    <h2>Avanza por el mapa</h2>
+                    <p>Lee el informe y sigue por un marcador gris. Tras 76 decisiones verás tu resultado final.</p>
+                </li>
+            </ol>
         </section>
 
-        <section>
-            <p>
-                Impacto Global es un juego en el que recorres el mundo y tomas decisiones para mejorar la vida de las personas. El mapa está dividido en 19 regiones, y cada una tiene sus propios problemas: desde la falta de agua hasta la desigualdad, la contaminación o las dificultades para acceder a la educación.<br><br>
-                Pero hay una cosa importante: lo que haces en un lugar puede afectar a otros. Por ejemplo, puedes conseguir muchos recursos para una región a costa de quitárselos a otra. O puedes buscar una solución que beneficie a las dos.<br><br>
-                La idea no es acertar preguntas como en un examen, sino pensar en las consecuencias de tus decisiones.
-            </p>
+        <section class="panelGuia" aria-labelledby="tituloLeyenda">
+            <div class="ejemploGuia" aria-hidden="true">
+                <div class="mapaGuia">
+                    <img src="img/mapa.png" class="mundoGuia" alt="" width="4608" height="2592">
+                    <img src="img/botones/botonVerde.png" class="puntoGuia norte" alt="">
+                    <img src="img/botones/botonNaranja.png" class="puntoGuia sur" alt="">
+                    <img src="img/botones/botonRojo.png" class="puntoGuia africa" alt="">
+                    <img src="img/botones/botonGris.png" class="puntoGuia europa" alt="">
+                    <img src="img/botones/botonNegro.png" class="puntoGuia oceania" alt="">
+                    <img src="img/botones/botonBlanco.png" class="puntoGuia asia" alt="">
+                    <svg class="cursorGuia" viewBox="0 0 18 21" fill="currentColor">
+                        <path stroke="#071128" stroke-width="2" d="M1 1h2v2h2v2h2v2h2v2h2v2h2v2H9v2h2v4H7v-2H5v-3H3v2H1z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h2 id="tituloLeyenda">Colores del mapa</h2>
+            <div class="leyendaGuia">
+                <section>
+                    <h3>Sin completar</h3>
+                    <ul>
+                        <li><img src="img/botones/botonBlanco.png" alt="Blanco">Disponible o en curso</li>
+                        <li><img src="img/botones/botonGris.png" alt="Gris">Puedes avanzar aquí</li>
+                        <li><img src="img/botones/botonNegro.png" alt="Negro">Región bloqueada</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Al completar la región</h3>
+                    <ul>
+                        <li><img src="img/botones/botonVerde.png" alt="Verde">Más del 70 %</li>
+                        <li><img src="img/botones/botonNaranja.png" alt="Naranja">Del 40 % al 70 %</li>
+                        <li><img src="img/botones/botonRojo.png" alt="Rojo">Menos del 40 %</li>
+                    </ul>
+                </section>
+            </div>
         </section>
+
+        <div class="accionesGuia">
+            <a class="jugarGuia" href="continuar.html?nueva=1">
+                <svg viewBox="0 0 14 14" aria-hidden="true" fill="currentColor">
+                    <path d="M2 0h2v2h3v2h3v2h3v2h-3v2H7v2H4v2H2z"/>
+                </svg>
+                Nuevo juego
+            </a>
+            <p>El progreso se guarda tras cada decisión.</p>
+        </div>
     </main>
+
     <script src="js/audio/musica.js"></script>
     <script>window.musica.reproducir("menu");</script>
 </body>
+
 </html>

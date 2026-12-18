@@ -67,6 +67,7 @@ class vMapa {
             if (!region) {
                 continue;
             }
+            boton.dataset.regionBd = idRegion;
             const estado = this.obtenerEstadoRegion(region);
             boton.dataset.bienestar = estado.color;
             boton.setAttribute("aria-disabled", String(estado.color === "negro"));
@@ -148,6 +149,7 @@ class vMapa {
 
     // Mostramos el enunciado o el resumen cuando ya no quedan preguntas.
     mostrarPregunta(region, preguntas, decisiones) {
+        this.resaltarRegiones([]);
         this.respuestas.replaceChildren();
         this.resultado.textContent = "";
         const pregunta = preguntas[region.respondidos];
@@ -162,6 +164,7 @@ class vMapa {
         this.mostrarBanderas(region.banderas || []);
         this.tituloPregunta.textContent = region.nombre;
         this.mostrarHistorial(preguntas, decisiones);
+        this.enunciadoPregunta.toggleAttribute("data-resumen", !pregunta);
 
         if (!pregunta) {
             this.progreso.textContent = region.respondidos + "/" + preguntas.length + " problemas resueltos";
@@ -184,11 +187,30 @@ class vMapa {
             boton.dataset.opcion = opcion.opcion;
             FormatoPregunta.mostrar(boton, opcion.opcion + ". " + opcion.texto, 1);
             boton.disabled = enviandoRespuesta;
+            const regiones = opcion.regionesAfectadas || [];
+            if (regiones.length > 0) {
+                boton.addEventListener("pointerenter", evento => {
+                    if (evento.pointerType === "mouse") this.resaltarRegiones(regiones);
+                });
+                boton.addEventListener("pointerleave", () => {
+                    this.resaltarRegiones(boton.matches(":focus-visible") ? regiones : []);
+                });
+                boton.addEventListener("focus", () => {
+                    if (boton.matches(":focus-visible")) this.resaltarRegiones(regiones);
+                });
+                boton.addEventListener("blur", () => this.resaltarRegiones([]));
+            }
             boton.addEventListener("click", function (evento) {
                 evento.stopPropagation();
                 responder(opcion.idSolucion);
             });
             this.respuestas.append(boton);
+        }
+    }
+
+    resaltarRegiones(regiones) {
+        for (const boton of this.botones.querySelectorAll(".botonRegion")) {
+            boton.classList.toggle("regionPrevista", regiones.includes(Number(boton.dataset.regionBd)));
         }
     }
 
@@ -204,6 +226,7 @@ class vMapa {
     }
 
     ocultarTarjetas() {
+        this.resaltarRegiones([]);
         this.tarjetaInfo.classList.remove("visible");
         this.tarjetaPregunta.classList.remove("visible");
     }
@@ -242,7 +265,7 @@ class vMapa {
     }
 
     // Separamos el balance de la región de los cambios de cada respuesta.
-    mostrarAvisoPuntos(cambios, solucionada) {
+    mostrarAvisoPuntos(cambios, solucionada, racha = 0) {
         if (solucionada) {
             const avisoRegion = document.getElementById("avisoRegion");
             const estado = this.obtenerEstadoRegion(solucionada);
@@ -288,6 +311,13 @@ class vMapa {
             fila.className = "avisoPuntosFila";
             fila.textContent = "0 puntos · Sin cambios de bienestar";
             aviso.append(fila);
+        }
+
+        if (racha >= 3) {
+            const mensajeRacha = document.createElement("p");
+            mensajeRacha.className = "avisoRacha";
+            mensajeRacha.textContent = racha + " decisiones seguidas mejorando el bienestar global";
+            aviso.append(mensajeRacha);
         }
 
         this.temporizadorAviso = setTimeout(function () {

@@ -1,77 +1,142 @@
-/* Guía en pantallas con poca altura */
-
-@media (max-height: 45rem) {
-    .paginaGuia h1 {
-        font-size: 2.75rem;
+/* En horizontal aprovechamos el ancho incluso con poca altura. */
+@media (max-width: 70rem), (max-height: 48rem) {
+    .paginaGuia {
+        padding-top: max(.75rem, env(safe-area-inset-top));
     }
 
-    .paginaGuia header {
-        padding: 0.5rem 0;
+    .cabeceraGuia {
+        padding-bottom: .65rem;
     }
 
-    #guiaBotones {
-        font-size: 1.4rem;
-        row-gap: 0.75rem;
+    .contenidoGuia {
+        column-gap: 3vw;
+        row-gap: 1.6rem;
+        padding-top: 1.6rem;
     }
 
-    #guiaBotones + section {
-        font-size: 1.4rem;
+    .instruccionesGuia h1 {
+        font-size: clamp(4rem, 7vw, 5rem);
     }
 
-    .paginaGuia #guiaBotones div {
-        width: 40%;
-    }
-}
-
-/* Guía en móviles */
-
-@media (max-width: 48rem) {
-    .paginaGuia main {
-        flex-direction: column;
+    .instruccionesGuia .pasosGuia {
+        --espacio: 1.1rem;
+        --numero: 2.25rem;
+        margin-top: 1.6rem;
     }
 
-    .paginaGuia h1 {
-        font-size: 2.5rem;
+    .pasosGuia p {
+        font-size: .94rem;
+        line-height: 1.4;
     }
 
-    #guiaBotones {
-        width: 90%;
-        border-right: none;
-        border-bottom: solid 0.1875rem white;
-        padding: 1rem 0;
+    .leyendaGuia section + section {
+        padding-left: 6%;
     }
 
-    #guiaBotones + section {
-        width: 90%;
-        font-size: 1.25rem;
-        margin: 1rem auto;
+    .leyendaGuia li {
+        gap: .45rem;
+    }
+
+    .leyendaGuia img {
+        width: 1.55rem;
     }
 }
 
-/* El botón comparte cabecera con el título para dejar libre la leyenda. */
-@media (max-height: 45rem), (max-width: 64rem) {
-    .paginaGuia header {
-        position: sticky;
-        top: 0;
-        z-index: 1;
-        align-items: center;
-        justify-content: space-between;
+@media (min-width: 70rem) and (max-height: 48rem) {
+    .instruccionesGuia .pasosGuia {
+        --espacio: 1.6rem;
+        margin-top: 2rem;
+    }
+
+    .pasosGuia p {
+        font-size: 1rem;
+    }
+
+    .ejemploGuia {
+        padding: 3% 7%;
+    }
+}
+
+@media (min-width: 50rem) and (max-width: 62rem) {
+    .paginaGuia {
+        padding-inline: max(3vw, env(safe-area-inset-left)) max(3vw, env(safe-area-inset-right));
+    }
+
+    .accionesGuia {
+        gap: .85rem;
+    }
+
+    .accionesGuia .jugarGuia {
+        padding-inline: .85rem;
+    }
+}
+
+/* La guía se puede consultar en vertical sin girar el móvil. */
+@media (width < 50rem) {
+    .paginaGuia {
+        --ancho: 35rem;
+    }
+
+    .cabeceraGuia img {
+        width: min(45%, 12rem);
+    }
+
+    .cabeceraGuia .volverGuia {
+        font-size: clamp(1rem, 5vw, 1.3rem);
+        gap: .35rem;
+    }
+
+    .contenidoGuia {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .instruccionesGuia h1 {
+        font-size: clamp(3.75rem, 16vw, 5rem);
+    }
+
+    .panelGuia {
+        grid-area: auto;
+    }
+
+    .accionesGuia {
+        gap: 1rem;
         flex-wrap: wrap;
-        gap: 0.5rem;
-        padding:
-            max(0.5rem, env(safe-area-inset-top))
-            max(1rem, env(safe-area-inset-right))
-            0.5rem
-            max(1rem, env(safe-area-inset-left));
-        background: #111d36;
+        justify-content: center;
+        text-align: center;
     }
 
-    .paginaGuia h1 {
-        margin: 0;
-        font-size: clamp(1.25rem, 5.5vw, 2.75rem);
+    .accionesGuia p {
+        max-width: none;
+    }
+}
+
+@media (max-width: 30rem) {
+    .pasosGuia li {
+        padding-left: calc(var(--numero) + .75rem);
     }
 
-    .paginaGuia a.volver {
-        position: static;
+    .leyendaGuia {
+        grid-template-columns: 1fr;
+    }
+
+    .leyendaGuia section + section {
+        margin-top: 1rem;
+        border-left: none;
+        border-top: 1px solid var(--linea);
+        padding: 1rem 0 0;
+    }
+
+    .leyendaGuia h3 {
+        font-size: 1.45rem;
+    }
+
+    .leyendaGuia li {
+        font-size: 1rem;
+        gap: .75rem;
+    }
+
+    .accionesGuia .jugarGuia {
+        width: 100%;
     }
 }

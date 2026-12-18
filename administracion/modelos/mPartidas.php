@@ -26,23 +26,29 @@ class mPartidas
         return $this->tablas;
     }
 
-    // El panel consulta todas las partidas y el juego solo las del jugador.
-    public function listar($idUsuario = null)
+    // El panel necesita el estado completo para calcular las estadísticas.
+    public function listar()
     {
-        $sql = 'SELECT PARTIDAS.*, USUARIOS.nombre_usuario
+        $sql = "SELECT PARTIDAS.*, USUARIOS.nombre_usuario
                 FROM PARTIDAS
-                JOIN USUARIOS ON USUARIOS.idUsuario = PARTIDAS.idUsuario';
-        $orden = ' ORDER BY PARTIDAS.fecha DESC, PARTIDAS.idPartida DESC';
-        if ($idUsuario === null) {
-            $resultado = $this->conexion->query($sql . $orden);
-            return $resultado->fetch_all(MYSQLI_ASSOC);
-        }
+                JOIN USUARIOS ON USUARIOS.idUsuario = PARTIDAS.idUsuario
+                ORDER BY PARTIDAS.fecha DESC, PARTIDAS.idPartida DESC";
+        return $this->conexion->query($sql)->fetch_all(MYSQLI_ASSOC);
+    }
 
-        $consulta = $this->conexion->prepare($sql . ' WHERE PARTIDAS.idUsuario = ?' . $orden);
+    // El selector de ranuras solo necesita un resumen de las partidas del jugador.
+    public function listarPartidasJugador($idUsuario)
+    {
+        $sql = "SELECT p.idPartida, p.ranura, p.ultimo_guardado, p.estado, u.nombre_usuario,
+                       (p.estado_juego IS NOT NULL AND p.estado_juego <> '') AS tieneProgreso
+                FROM PARTIDAS p
+                JOIN USUARIOS u ON u.idUsuario = p.idUsuario
+                WHERE p.idUsuario = ?
+                ORDER BY p.ranura";
+        $consulta = $this->conexion->prepare($sql);
         $consulta->bind_param("i", $idUsuario);
         $consulta->execute();
-        $resultado = $consulta->get_result();
-        return $resultado->fetch_all(MYSQLI_ASSOC);
+        return $consulta->get_result()->fetch_all(MYSQLI_ASSOC);
     }
 
     // Cuando se indica un jugador, comprobamos también que la partida le pertenece.

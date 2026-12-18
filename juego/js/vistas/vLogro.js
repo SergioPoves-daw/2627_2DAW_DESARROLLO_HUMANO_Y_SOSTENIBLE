@@ -1,6 +1,6 @@
 
 class vLogro {
-    constructor() {
+    constructor(catalogo) {
         // Cargar CSS.
         const css = document.createElement("link");
         css.rel = "stylesheet";
@@ -50,6 +50,55 @@ class vLogro {
 
         // Añadir al documento.
         document.body.appendChild(this.contenedor);
+
+        this.tarjeta = document.getElementById("tarjetaLogros");
+        this.boton = document.getElementById("btnLogros");
+        this.cerrar = document.getElementById("cerrarLogros");
+        this.contador = document.getElementById("contadorLogros");
+        const lista = document.getElementById("listaLogros");
+        this.filas = new Map();
+
+        for (const logro of catalogo) {
+            const fila = document.createElement("li");
+            const icono = document.createElement("span");
+            const contenido = document.createElement("div");
+            const nombre = document.createElement("strong");
+            const requisito = document.createElement("p");
+            const estado = document.createElement("small");
+
+            icono.className = "iconoCatalogoLogro";
+            icono.setAttribute("aria-hidden", "true");
+            icono.textContent = logro.icono;
+            nombre.textContent = logro.nombre;
+            requisito.textContent = logro.descripcion;
+            contenido.append(nombre, requisito, estado);
+            fila.append(icono, contenido);
+            lista.append(fila);
+            this.filas.set(logro.id, { fila, estado });
+        }
+        this.actualizarCatalogo([]);
+    }
+
+    actualizarCatalogo(logros) {
+        const ids = new Set(logros.map(logro => logro.id));
+        let conseguidos = 0;
+        for (const [id, { fila, estado }] of this.filas) {
+            const conseguido = ids.has(id);
+            if (conseguido) conseguidos++;
+            fila.classList.toggle("pendiente", !conseguido);
+            estado.textContent = conseguido ? "Conseguido" : "Pendiente";
+        }
+        const resumen = this.filas.size
+            ? conseguidos + " de " + this.filas.size + " logros conseguidos"
+            : "No se pudo cargar el catálogo de logros.";
+        if (this.contador.textContent !== resumen) this.contador.textContent = resumen;
+    }
+
+    mostrarCatalogo(visible) {
+        if (visible && !this.tarjeta.classList.contains("visible")) this.tarjeta.scrollTop = 0;
+        this.tarjeta.classList.toggle("visible", visible);
+        this.tarjeta.inert = !visible;
+        this.boton.setAttribute("aria-expanded", String(visible));
     }
 
     // Añadir logros a la cola.

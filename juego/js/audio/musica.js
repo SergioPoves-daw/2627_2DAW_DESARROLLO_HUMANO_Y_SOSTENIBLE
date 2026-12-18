@@ -82,7 +82,7 @@ function iniciarMusica() {
         }
     }
 
-    window.addEventListener("pagehide", function () {
+    function guardarPosicionMenu() {
         if (pistaActual !== "menu") {
             return;
         }
@@ -91,7 +91,9 @@ function iniciarMusica() {
         } catch {
             // La navegación sigue funcionando sin almacenamiento de sesión.
         }
-    });
+    }
+
+    window.addEventListener("pagehide", guardarPosicionMenu);
 
     window.addEventListener("pageshow", function (evento) {
         if (!evento.persisted || pistaActual !== "menu") {
@@ -160,6 +162,14 @@ function iniciarMusica() {
 
     return {
         reproducir,
+
+        suspender() {
+            guardarPosicionMenu();
+            clearTimeout(esperaInicio);
+            esperaInicio = null;
+            pistaActual = null;
+            audio.pause();
+        },
 
         reproducirMapa(bienestar) {
             if (!Number.isFinite(bienestar)) {

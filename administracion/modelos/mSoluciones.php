@@ -15,7 +15,7 @@ class mSoluciones
     // Mostramos cada consecuencia junto al nombre de su región y al texto de la respuesta.
     public function obtenerSoluciones()
     {
-        $sql = "SELECT SOLUCIONES_CONSECUENCIAS.idSolucion, REGIONES.nombre AS nombreRegion,
+        $sql = "SELECT SOLUCIONES_CONSECUENCIAS.idSolucion, REGIONES.idRegion, REGIONES.nombre AS nombreRegion,
                 SOLUCIONES.texto AS enunciadoSolucion, puntos_min, puntos_max
                 FROM SOLUCIONES_CONSECUENCIAS
                 INNER JOIN REGIONES ON SOLUCIONES_CONSECUENCIAS.idRegion = REGIONES.idRegion
@@ -26,7 +26,7 @@ class mSoluciones
     }
 
     // Buscamos los datos que necesita el formulario de edición.
-    public function obtenerSolucion($idSolucion)
+    public function obtenerSolucion($idSolucion, $idRegion)
     {
         try {
             $sql = "SELECT SOLUCIONES_CONSECUENCIAS.idSolucion, SOLUCIONES_CONSECUENCIAS.idRegion,
@@ -35,15 +35,15 @@ class mSoluciones
                     FROM SOLUCIONES_CONSECUENCIAS
                     INNER JOIN REGIONES ON SOLUCIONES_CONSECUENCIAS.idRegion = REGIONES.idRegion
                     INNER JOIN SOLUCIONES ON SOLUCIONES_CONSECUENCIAS.idSolucion = SOLUCIONES.idSolucion
-                    WHERE SOLUCIONES_CONSECUENCIAS.idSolucion = ?";
+                    WHERE SOLUCIONES_CONSECUENCIAS.idSolucion = ? AND REGIONES.idRegion = ?";
 
             $consulta = $this->conexion->prepare($sql);
-            $consulta->bind_param("i", $idSolucion);
+            $consulta->bind_param("ii", $idSolucion, $idRegion);
             $consulta->execute();
             $resultado = $consulta->get_result();
             return $resultado->fetch_assoc();
         } catch (Exception $error) {
-            echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+            error_log($error->getMessage());
             return null;
         }
     }
@@ -77,16 +77,28 @@ class mSoluciones
     }
 
     // Actualizamos la consecuencia y el texto en la misma transacción.
-    public function modificarSolucion($idRegion, $idSolucion, $solucion, $pMin, $pMax)
+    public function modificarSolucion($idRegion, $idSolucion, $solucion, $pMin, $pMax, $regionOriginal)
     {
         $this->conexion->begin_transaction();
 
         try {
+            // Si la consecuencia ya no existe, tampoco cambiamos el texto compartido.
+            $consulta = $this->conexion->prepare(
+                "SELECT idRegion FROM SOLUCIONES_CONSECUENCIAS
+                 WHERE idSolucion = ? AND idRegion = ? FOR UPDATE"
+            );
+            $consulta->bind_param("ii", $idSolucion, $regionOriginal);
+            $consulta->execute();
+            if ($consulta->get_result()->num_rows === 0) {
+                $this->conexion->rollback();
+                return false;
+            }
+
             $sql = 'UPDATE SOLUCIONES_CONSECUENCIAS
                     SET idRegion = ?, puntos_min = ?, puntos_max = ?
-                    WHERE idSolucion = ?;';
+                    WHERE idSolucion = ? AND idRegion = ?';
             $consulta = $this->conexion->prepare($sql);
-            $consulta->bind_param('iiii', $idRegion, $pMin, $pMax, $idSolucion);
+            $consulta->bind_param('iiiii', $idRegion, $pMin, $pMax, $idSolucion, $regionOriginal);
             $consulta->execute();
 
             $sql = 'UPDATE SOLUCIONES
@@ -98,13 +110,12 @@ class mSoluciones
 
             $this->conexion->commit();
             return true;
-        } catch (Exception $e) {
-            if ($this->conexion->errno == 4025) {
-                echo '<p>El número de resta de puntos no puede ser mayor que la suma</p>';
-            } else {
-                echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
-            }
+        } catch (Throwable $error) {
             $this->conexion->rollback();
+            if ($error instanceof mysqli_sql_exception && $error->getCode() === 1062) {
+                throw new DomainException("Esta solución ya tiene una consecuencia en esa región.");
+            }
+            error_log($error->getMessage());
             return false;
         }
     }

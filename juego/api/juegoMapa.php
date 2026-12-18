@@ -25,6 +25,18 @@ function enviar($datos, $codigo = 200)
 // Solo enviamos al navegador los datos que puede consultar el jugador.
 function enviarJuego($juego)
 {
+    // La vista previa muestra destinos, sin revelar puntos ni resultados.
+    $activa = $juego['regionActiva'];
+    if ($activa !== null) {
+        $indice = $juego['regiones'][$activa]['respondidos'];
+        $opciones = $juego['preguntas'][$activa][$indice]['opciones'] ?? [];
+        foreach ($opciones as $posicion => $opcion) {
+            $efectos = $juego['efectos'][$opcion['idSolucion']] ?? [];
+            $juego['preguntas'][$activa][$indice]['opciones'][$posicion]['regionesAfectadas'] =
+                array_values(array_unique(array_map('intval', array_column($efectos, 'idRegion'))));
+        }
+    }
+
     unset($juego['efectos'], $juego['fronteras'], $juego['version']);
 
     $archivo = __DIR__ . '/banderas-regiones.json';

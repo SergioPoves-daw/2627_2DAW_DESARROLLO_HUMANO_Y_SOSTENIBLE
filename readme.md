@@ -79,6 +79,10 @@ El proyecto utiliza HTML, CSS, JavaScript, PHP y MariaDB. Para ejecutarlo con XA
 
 Si la carpeta es `htdocs/ABRAHAM/ProyectoABP`, las direcciones locales son [Juego](http://localhost/ABRAHAM/ProyectoABP/juego/) y [Administración](http://localhost/ABRAHAM/ProyectoABP/administracion/).
 
+### Actualizar una instalación existente
+
+- En `administracion/config/configDB.php`, mueve `eliminar` de `cUsuario` y `eliminarProblema` de `cProblemas` desde `rutas` a `rutasPost`. Mantén las acciones de confirmación en GET.
+
 ### Estado actual de las partidas y el ranking
 
 - Cada jugador dispone de hasta cuatro ranuras de guardado. **Continuar** muestra las partidas, pero el mapa todavía recupera la partida de la sesión y puede abrir una distinta de la seleccionada.

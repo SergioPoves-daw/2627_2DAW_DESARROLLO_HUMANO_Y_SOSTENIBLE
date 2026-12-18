@@ -44,12 +44,12 @@ function iniciarEfectos() {
     }
 
     // Reiniciamos el efecto aunque todavía esté sonando.
-    function reproducir(id) {
+    function reproducir(id, intensidad = 1) {
         if (!Object.hasOwn(audios, id) || volumen === 0) {
             return;
         }
         const audio = audios[id];
-        audio.volume = volumen;
+        audio.volume = volumen * intensidad;
         audio.currentTime = 0;
         audio.play().catch(function () {
             // Si el navegador bloquea el audio, el juego sigue funcionando.

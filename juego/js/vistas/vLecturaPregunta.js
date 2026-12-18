@@ -2,6 +2,7 @@ export class vLecturaPregunta {
     constructor(tarjeta) {
         this.tarjeta = tarjeta;
         this.enunciado = tarjeta.querySelector("#enunciadoPregunta");
+        this.titulo = tarjeta.querySelector("#tituloPregunta");
         this.respuestas = tarjeta.querySelector("#respuestasMapa");
 
         this.boton = document.createElement("button");
@@ -20,9 +21,11 @@ export class vLecturaPregunta {
         const enunciado = this.enunciado.textContent.trim();
 
         const opciones = this.respuestas.querySelectorAll(".respuestaCaja[data-opcion]:not(:disabled)");
-        if (!enunciado || opciones.length === 0) {
-            return "";
+        if (!enunciado) return "";
+        if (this.enunciado.hasAttribute("data-resumen")) {
+            return this.titulo.textContent.trim() + ". " + enunciado;
         }
+        if (opciones.length === 0) return "";
         const textos = [enunciado];
         for (const boton of opciones) {
             const texto = boton.textContent.trim();
@@ -35,7 +38,8 @@ export class vLecturaPregunta {
         if (activa) {
             this.boton.textContent = "Detener lectura";
         } else {
-            this.boton.textContent = "Escuchar pregunta";
+            this.boton.textContent = this.enunciado.hasAttribute("data-resumen")
+                ? "Escuchar resumen" : "Escuchar pregunta";
         }
     }
 }
