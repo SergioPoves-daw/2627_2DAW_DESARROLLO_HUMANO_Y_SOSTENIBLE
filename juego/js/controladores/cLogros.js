@@ -43,7 +43,7 @@ class cLogros {
                 // LOGROS POR REGIONES COMPLETADAS.
                 if (regionesSolucionadas.length >= 5) this.desbloquearLogro("viajero", logrosObtenidos);
                 if (regionesSolucionadas.length >= 10) this.desbloquearLogro("explorador", logrosObtenidos);
-                if (regionesSolucionadas.length >= 19) this.desbloquearLogro("conquistador_pacífico", logrosObtenidos);
+                if (regionesSolucionadas.length >= 19) this.desbloquearLogro("conquistador_pacifico", logrosObtenidos);
 
                 // LOGROS SEGÚN BIENESTAR DURANTE LA PARTIDA
                 // Cuenta de regiones con >= 80 de bienestar
@@ -82,8 +82,8 @@ class cLogros {
 
                 if (estadoPartida === "fin") {
                     // FINALES
-                    if (bienestarGlobal <= 35) this.desbloquearLogro("apocalipsis", logrosObtenidos);
-                    if (bienestarGlobal > 35 && bienestarGlobal < 50) this.desbloquearLogro("mundo_contaminado", logrosObtenidos);
+                    if (bienestarGlobal < 35) this.desbloquearLogro("apocalipsis", logrosObtenidos);
+                    if (bienestarGlobal >= 35 && bienestarGlobal < 50) this.desbloquearLogro("mundo_contaminado", logrosObtenidos);
                     if (bienestarGlobal >= 50 && bienestarGlobal < 75) this.desbloquearLogro("mundo_equilibrado", logrosObtenidos);
                     if (bienestarGlobal >= 75 && bienestarGlobal < 90) this.desbloquearLogro("mundo_feliz", logrosObtenidos);
                     if (bienestarGlobal >= 90 && bienestarGlobal < 100) this.desbloquearLogro("utopia_global", logrosObtenidos);

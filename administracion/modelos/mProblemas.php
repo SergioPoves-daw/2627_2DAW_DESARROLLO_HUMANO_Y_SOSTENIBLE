@@ -97,29 +97,45 @@ class mProblemas
         }
     }
 
+    // Al mover o borrar, reservamos las otras cuatro preguntas con respuestas
+    // hasta el final de la transacción para que dos cambios no dejen la región incompleta.
+    private function comprobarRegion($idProblema, $destino = null)
+    {
+        $consulta = $this->conexion->prepare("SELECT idRegion FROM PROBLEMAS WHERE idProblema = ? FOR UPDATE");
+        $consulta->bind_param("i", $idProblema);
+        $consulta->execute();
+        $problema = $consulta->get_result()->fetch_assoc();
+        if (!$problema) {
+            return null;
+        }
+
+        $origen = (int) $problema["idRegion"];
+        if ($origen !== $destino) {
+            $sql = "SELECT p.idProblema FROM PROBLEMAS p
+                    WHERE p.idRegion = ? AND p.idProblema <> ?
+                    AND EXISTS (SELECT 1 FROM SOLUCIONES s WHERE s.idProblema = p.idProblema)
+                    LIMIT 4 FOR UPDATE";
+            $consulta = $this->conexion->prepare($sql);
+            $consulta->bind_param("ii", $origen, $idProblema);
+            $consulta->execute();
+            if ($consulta->get_result()->num_rows < 4) {
+                throw new DomainException("La región debe conservar al menos cuatro preguntas con respuestas.");
+            }
+        }
+        return $origen;
+    }
+
     // Modificamos la pregunta, sus soluciones y sus puntos.
     public function modificarProblema($idProblema, $idRegion, $enunciado, $opciones, $puntosMin, $puntosMax)
     {
         $this->conexion->begin_transaction();
 
         try {
-            // Obtenemos la región anterior de la pregunta.
-            $sql = "SELECT idRegion FROM PROBLEMAS
-                    WHERE idProblema = ? FOR UPDATE";
-
-            $consulta = $this->conexion->prepare($sql);
-            $consulta->bind_param("i", $idProblema);
-            $consulta->execute();
-
-            $resultado = $consulta->get_result();
-            $problemaAnterior = $resultado->fetch_assoc();
-
-            if ($problemaAnterior === null) {
+            $idRegionAnterior = $this->comprobarRegion($idProblema, $idRegion);
+            if ($idRegionAnterior === null) {
                 $this->conexion->rollback();
                 return false;
             }
-
-            $idRegionAnterior = $problemaAnterior["idRegion"];
 
             // Actualizamos la pregunta.
             $sql = "UPDATE PROBLEMAS
@@ -227,41 +243,29 @@ class mProblemas
 
         } catch (Throwable $error) {
             $this->conexion->rollback();
-            return false;
+            throw $error;
         }
     }
 
-    // Quitamos las consecuencias asociadas antes de eliminar el problema.
+    // Las claves foráneas eliminan en cascada las soluciones y sus consecuencias.
     public function eliminarProblema($idProblema)
     {
-        $datosProblema = $this->obtenerProblema($idProblema);
-        $idSoluciones = $datosProblema["soluciones"];
+        $this->conexion->begin_transaction();
 
         try {
-            $sql = "DELETE FROM SOLUCIONES_CONSECUENCIAS WHERE idSolucion = ?";
-
-            foreach ($idSoluciones as $idSolucion) {
-                $consulta = $this->conexion->prepare($sql);
-                $consulta->bind_param('i', $idSolucion);
-                $consulta->execute();
+            if ($this->comprobarRegion($idProblema) === null) {
+                $this->conexion->rollback();
+                return false;
             }
-
-            $sql = "DELETE FROM PROBLEMAS WHERE idProblema = ?";
-            $consulta = $this->conexion->prepare($sql);
-            $consulta->bind_param('i', $idProblema);
-            $consulta->execute();
-
-            $sql = "DELETE FROM SOLUCIONES WHERE idProblema = ?";
-            $consulta = $this->conexion->prepare($sql);
+            $consulta = $this->conexion->prepare("DELETE FROM PROBLEMAS WHERE idProblema = ?");
             $consulta->bind_param('i', $idProblema);
             $consulta->execute();
 
             $this->conexion->commit();
             return true;
-        } catch (Exception $e) {
-            echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+        } catch (Throwable $error) {
             $this->conexion->rollback();
-            return false;
+            throw $error;
         }
     }
 }

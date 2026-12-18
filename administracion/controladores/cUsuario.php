@@ -24,22 +24,23 @@ class cUsuario
     public function registro()
     {
         $this->vista = "vAviso.php";
-        $nombre = "";
-        if (isset($_POST["nombre"])) {
-            $nombre = trim($_POST["nombre"]);
+        $nombre = is_string($_POST["nombre"] ?? null) ? trim($_POST["nombre"]) : "";
+        $contrasena = $_POST["pw"] ?? null;
+
+        if ($nombre === "" || mb_strlen($nombre, "UTF-8") > 50) {
+            $this->mensaje = "El nombre debe tener entre 1 y 50 caracteres.";
+            return;
         }
 
-        if (!empty($nombre) && isset($_POST["pw"])) {
-            // Conservamos el nombre tal como se envió tras comprobar que tiene contenido.
-            $guardado = $this->modelo->registro($_POST["nombre"], $_POST["pw"]);
+        if (!is_string($contrasena) || trim($contrasena) === "" || str_contains($contrasena, "\0")) {
+            $this->mensaje = "Introduce una contraseña válida.";
+            return;
+        }
 
-            if ($guardado) {
-                $this->mensaje = "Usuario registrado correctamente.";
-            } else {
-                $this->mensaje = "Error al registrar.";
-            }
+        if ($this->modelo->registro($nombre, $contrasena)) {
+            $this->mensaje = "Usuario registrado correctamente.";
         } else {
-            $this->mensaje = "Los datos no son válidos.";
+            $this->mensaje = "Error al registrar.";
         }
     }
 
@@ -130,20 +131,15 @@ class cUsuario
     {
         $this->vista = "vAviso.php";
 
-        if (isset($_GET["id"])) {
-            if ($_GET['id'] == $_SESSION['idAdmin']) {
-                $this->mensaje = "No puedes eliminar la cuenta con la que has iniciado sesión.";
-            } else {
-                $eliminado = $this->modelo->eliminar($_GET['id']);
-
-                if ($eliminado) {
-                    $this->mensaje = "Eliminado correctamente";
-                } else {
-                    $this->mensaje = "Error al eliminar";
-                }
-            }
+        $id = filter_var($_POST["id"] ?? null, FILTER_VALIDATE_INT);
+        if (!$id || $id < 1) {
+            $this->mensaje = "Identificador de usuario no válido.";
+        } elseif ($id == $_SESSION["idAdmin"]) {
+            $this->mensaje = "No puedes eliminar la cuenta con la que has iniciado sesión.";
+        } elseif ($this->modelo->eliminar($id)) {
+            $this->mensaje = "Eliminado correctamente";
         } else {
-            $this->mensaje = "No se encuentra ningún ID";
+            $this->mensaje = "Error al eliminar";
         }
     }
 
