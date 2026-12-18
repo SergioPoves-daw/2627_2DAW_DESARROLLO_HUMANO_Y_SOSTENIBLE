@@ -1,14 +1,70 @@
 # Cómo funciona el código de Impacto Global
 
-Para preparar una exposición, empezad por una acción que conozcáis. Por ejemplo, ¿qué ocurre al pulsar una respuesta?
+[Volver al README](./readme.md) · [Partidas](#crear-y-recuperar-una-partida) · [Instalación](#instalación-y-datos-iniciales) · [Ranking](#guardado-y-ranking) · [Logros](#logros-por-partida)
+
+**Recorrido práctico** · [De la pregunta al guardado](#del-botón-a-la-base-de-datos) · [Estados del mapa](#cómo-se-abre-el-siguiente-destino) · [Informe regional](#cómo-se-construye-el-informe-regional) · [Dos sesiones simultáneas](#qué-ocurre-si-dos-sesiones-guardan-a-la-vez) · [Pruebas](#7-pruebas-de-una-partida)
+
+## Qué ocurre al pulsar una respuesta
 
 1. En [vMapa.js](juego/js/vistas/vMapa.js), `mostrarOpciones` crea un botón por opción. Cada botón conoce el identificador de su solución.
 2. En [cMapa.js](juego/js/controladores/cMapa.js), `pintarPregunta` asocia el botón a la región y al problema. `responder` desactiva los botones y envía los tres identificadores.
 3. En [juegoMapa.php](juego/api/juegoMapa.php), el bloque final comprueba la sesión y el token. `responderPregunta` valida la opción, calcula los cambios y, en la cuarta respuesta, genera el informe y abre las siguientes fronteras.
 4. `guardarJuego` llama a [mPartidas.php](administracion/modelos/mPartidas.php). Si se guarda bien, actualiza la sesión. `enviarJuego` devuelve al navegador los datos que debe mostrar.
-5. El controlador actualiza la vista y vuelve a habilitar los botones. Si algo falla, muestra el error en la tarjeta de la región correspondiente.
+5. `cMapa` actualiza el mapa y pasa los cambios reales a [cLogros.js](juego/js/controladores/cLogros.js). El controlador comprueba los logros y la vista anuncia los nuevos. Al terminar la petición, `cMapa` vuelve a habilitar los controles.
 
-Un ejemplo para explicar en clase. Una región tiene 97 puntos, la medida suma 8 y el máximo es 100. El informe y el historial registran **+3**, porque ese es el cambio real. Si la medida también perjudica a otra región, su pérdida se registra por separado.
+Supongamos que una región tiene 97 puntos, la medida suma 8 y el máximo es 100. El informe y el historial registran **+3**, porque ese es el cambio real. Si la medida también perjudica a otra región, su pérdida se registra por separado.
+
+### Del botón a la base de datos
+
+Sigamos la decisión sobre el agua del [ejemplo del README](./readme.md#qué-cambia-en-el-mapa). En la instalación inicial, América del Norte es la región `3`, el problema del agua es el `1` y comprar derechos a los agricultores es la solución `4`. El ejemplo supone que el sorteo ha colocado ese problema en primer lugar.
+
+```mermaid
+sequenceDiagram
+    actor J as Jugador
+    participant M as cMapa
+    participant A as juegoMapa.php
+    participant P as mPartidas
+    participant B as MariaDB
+    participant L as cLogros
+    J->>M: Elige comprar derechos de agua
+    M->>A: POST con región 3, problema 1, solución 4 y token
+    A->>A: Valida la opción y calcula los cambios
+    opt Cuarta respuesta de la región
+        A->>A: Genera el informe y abre fronteras
+    end
+    A->>P: guardarPartida
+    P->>B: Bloquea la fila y comprueba la revisión
+    alt La revisión coincide
+        P->>B: Actualiza la partida y confirma los cambios
+        P-->>A: Guardado correcto
+        A-->>M: Mapa actualizado y cambios aplicados
+        M->>L: Comprueba la decisión
+        M-->>J: Muestra puntos, mapa y avisos
+    else Ya existe una revisión posterior
+        P->>B: Revierte la transacción
+        P-->>A: Guardado rechazado
+        A-->>M: HTTP 409
+        M-->>J: Indica que debe volver a Continuar
+    end
+```
+
+El navegador envía los identificadores. El servidor obtiene los intervalos de la partida y sortea los puntos. Si salen +12 y −5, esta es la parte de `decisiones[3][1]` que recibe el navegador.
+
+```json
+{
+  "idSolucion": 4,
+  "cambios": [
+    { "nombre": "América del Norte", "puntos": 12 },
+    { "nombre": "Centroamérica y Caribe", "puntos": -5 }
+  ]
+}
+```
+
+Con esos valores se pueden seguir tres cálculos distintos.
+
+- **Mapa.** América del Norte pasa de 76 a 88 y Centroamérica y Caribe pasa de 63 a 58. La media sube de 1.231 / 19 a 1.238 / 19, es decir, del 64,79 % al 65,16 %.
+- **Racha.** `cMapa.responder` suma 12 − 5 y multiplica por 100 antes de redondear. El balance interno es 700 centésimas. Su signo positivo hace avanzar la racha una decisión.
+- **Historial.** Si se repite la petición, `responderPregunta` encuentra la decisión registrada y devuelve el estado existente. Así evita un segundo sorteo de puntos en el servidor.
 
 ## 1. PHP, rutas y permisos
 
@@ -49,7 +105,7 @@ En `cAdmin::entrar`, `cUsuario::iniciarSesion` y `juegoMapa.php → crearJuego`,
 
 [Token del panel](administracion/vistas/tokenAdmin.php) lo incluye como campo oculto. `comprobarAcceso` usa `hash_equals` para comparar el valor esperado con el recibido de una forma que evita revelar por tiempos qué parte coincide. Por ejemplo, `hash_equals("abc", "abd")` devuelve falso. Sin este control los formularios protegidos quedarían expuestos a envíos ajenos a la sesión.
 
-El mapa envía su propio token en `X-Juego-Token`. Si iniciamos otra partida, una pestaña antigua conserva el token anterior y recibe un 403 al intentar modificar la nueva. La acción `nueva` usa la sesión de jugador y una cabecera de acción, porque aún no existe el token de esa partida.
+El mapa envía su propio token en `X-Juego-Token`. Si iniciamos otra partida, una pestaña antigua conserva el token anterior y recibe un 403 al intentar modificar la nueva. Las acciones `nueva` y `cargar` usan la sesión de jugador. Al recuperar una partida se genera un token nuevo.
 
 ### Datos opcionales, validación y comparaciones estrictas
 
@@ -67,7 +123,16 @@ En [vJugar.php](administracion/vistas/vJugar.php) y [vModificarPartida.php](admi
 
 ### GET, POST, cabeceras y respuestas HTTP
 
-En `cMapa.cargarJuego` una consulta normal usa GET. Para crear una partida, elegir una región o responder se usa POST. Por ejemplo, `new URLSearchParams({ idRegion: 3 })` prepara el texto `idRegion=3` que PHP lee como dato de formulario. La cabecera `X-Juego-Accion` distingue la creación y la selección.
+El mapa consulta [juegoMapa.php](juego/api/juegoMapa.php). Una petición GET recupera la partida de la sesión. Las demás operaciones utilizan POST. Por ejemplo, `new URLSearchParams({ idRegion: 3 })` prepara el texto `idRegion=3` que PHP lee como dato de formulario.
+
+| Operación | Cabecera `X-Juego-Accion` | Datos enviados |
+| --- | --- | --- |
+| Crear | `nueva` | Ranura y, si se sustituye una partida, su identificador |
+| Recuperar | `cargar` | `idPartida` |
+| Entrar en una región | `elegir` | `idRegion` |
+| Responder | Sin cabecera de acción | `idRegion`, `idProblema` e `idSolucion` |
+
+Para elegir una región y responder, el navegador también envía `X-Juego-Token`.
 
 En `juegoMapa.php`, `header` indica que se devuelve JSON y que no se debe guardar una copia en caché. `enviar` establece el estado HTTP y termina con `exit` para no mezclar respuestas. Sin esto se podría reutilizar un estado antiguo o añadir texto a la respuesta. En el panel, `header("Location: index.php")` redirige y `exit` impide continuar ejecutando la vista anterior.
 
@@ -79,9 +144,17 @@ En `juegoMapa.php`, `header` indica que se devuelve JSON y que no se debe guarda
 | 403 | El token no corresponde a la partida o al formulario. |
 | 404 | No se encontró la región o la partida. |
 | 405 | El mapa recibió un método distinto de GET o POST. |
-| 409 | Hay otra región activa o las cuatro ranuras están ocupadas. |
+| 409 | Hay otra región activa o ha cambiado la partida de la ranura elegida. |
 | 422 | La solución no pertenece a la pregunta actual. |
 | 500 | El servidor no pudo completar la operación. |
+
+### Crear y recuperar una partida
+
+En [cPartidas.js](juego/js/controladores/cPartidas.js), **Nuevo juego** solicita confirmación si la ranura está ocupada. [mPartidas.js](juego/js/modelos/mPartidas.js) envía la selección al servidor. Al crear la partida, PHP sortea las preguntas y guarda el estado inicial. **Continuar** abre la partida seleccionada si tiene progreso guardado.
+
+En ambos casos, `cMapa.cargarJuego` lee `idPartida` de la URL y solicita la acción `cargar`. El servidor obtiene el usuario de la sesión y llama a `buscarPorId($idPartida, $idUsuario)`. Así comprueba que la partida pertenece al jugador antes de restaurar `estado_juego`.
+
+La API valida la versión y comprueba que el estado incluya regiones, preguntas, decisiones, efectos y fronteras. Después renueva el token, reinicia la referencia de tiempo y guarda la partida en la sesión. `enviarJuego` retira los efectos internos, las fronteras y la versión de la respuesta. El jugador puede ver los destinos de una opción antes de elegirla, pero los puntos se calculan en el servidor.
 
 ### JSON y archivos locales
 
@@ -113,6 +186,45 @@ En `responderPregunta`, `random_int(-2, 5)` devuelve un entero entre −2 y 5 in
 En `crearInformeRegion`, `array_column($opciones, "texto", "idSolucion")` organiza los textos usando como índice el identificador de cada solución. Si la solución 15 dice «Reciclar», `$textos[15]` permite recuperarla. Sin esa relación se podría confundir la posición de una opción con su identificador.
 
 En `marcarVecinas` y `abrirSiguienteFrontera` el parámetro `&$juego` permite cambiar el array original. Por ejemplo, `marcarVecinas($juego, 3)` modifica los estados y devuelve si encontró destinos. Si se quitara `&` sin devolver también el mapa actualizado, los cambios se perderían al salir de la función. Se mantienen los tres pasos de exploración para no quedarse atrapado en un extremo del mapa.
+
+### Cómo se abre el siguiente destino
+
+El servidor controla el recorrido con `regionActiva`, el campo `estado` de cada región y las conexiones de `FRONTERAS`. En el primer turno todas las regiones están disponibles. Al elegir una, `elegirRegion` bloquea temporalmente las demás que aún quedan por completar.
+
+```mermaid
+flowchart TD
+    A["Elegir una región disponible"] --> B["Responder el problema actual"]
+    B --> C{"¿Es la cuarta respuesta?"}
+    C -->|No| B
+    C -->|Sí| D["Guardar el informe y marcar la región como completada"]
+    D --> E{"¿Quedan regiones sin completar?"}
+    E -->|No| F["Mostrar el resultado global"]
+    E -->|Sí| G{"¿Quedan vecinas sin completar?"}
+    G -->|Sí| H["Habilitar esas vecinas"]
+    G -->|No| I["Buscar salidas desde las demás regiones completadas"]
+    I --> K{"¿Hay alguna salida?"}
+    K -->|Sí| H
+    K -->|No| L["Habilitar las regiones aisladas"]
+    H --> A
+    L --> A
+```
+
+En [juegoMapa.php](juego/api/juegoMapa.php), `abrirSiguienteFrontera` utiliza esta búsqueda para que el recorrido pueda continuar incluso si se llega a un extremo. Si la primera región completada es la 3, `marcarVecinas` encuentra las conexiones con las regiones 9, 4 y 17. El jugador escoge una y las otras dos vuelven a quedar bloqueadas mientras responde.
+
+### Cómo se construye el informe regional
+
+[crearInformeRegion](juego/api/informeRegion.php) recibe la partida justo después de aplicar la cuarta decisión. Para interpretar el informe conviene distinguir cuatro momentos.
+
+| Momento | Campo | Ejemplo |
+| --- | --- | ---: |
+| Se crea la partida | `bienestar_inicial` | 63 |
+| El jugador entra en la región después de una pérdida externa | `bienestar_al_empezar` | 58 |
+| La cuarta respuesta cierra el informe | `informe.despues` | 73 |
+| Una decisión posterior en otra región resta seis puntos | `bienestar_actual` | 67 |
+
+El informe conserva una subida de **15 puntos** y la escena verde. El mapa muestra 67 y pinta el marcador de naranja. Para el logro «Prosperidad compartida», el valor que debe superarse al final es 63.
+
+El generador recorre los cambios de las cuatro decisiones, omite los de cero puntos y conserva el mayor aumento y la mayor pérdida individuales. Busca el relato y la imagen por identificador de región y color en [relatos.json](juego/api/informes/relatos.json). Solo utiliza una frase local si la consecuencia recae en la propia región. Así evita atribuir a una región vecina una descripción escrita para otra.
 
 ### Errores que puede recuperar la aplicación
 
@@ -150,7 +262,7 @@ En [mSoluciones.php](administracion/modelos/mSoluciones.php), `obtenerSoluciones
 
 ### Transacciones, bloqueo de filas y último identificador
 
-En `mPartidas::crearPartida` se inicia una transacción y se bloquea la fila del jugador con `SELECT ... FOR UPDATE`. Si dos peticiones buscan la siguiente ranura libre para ese usuario, la segunda espera a que termine la primera. Sin ese bloqueo ambas podrían elegir el mismo hueco.
+En `mPartidas::crearPartida` se inicia una transacción y se bloquea la fila del jugador con `SELECT ... FOR UPDATE`. Si dos peticiones intentan usar la misma ranura, la segunda espera. Antes de sobrescribir, el modelo compara el identificador que confirmó el jugador con el que ocupa la ranura. Si ha cambiado, revierte la operación y la API devuelve un 409.
 
 En `mPartidas::modificar`, `mProblemas::altaProblema` y `mSoluciones::modificarSolucion`, los cambios relacionados se confirman juntos. Este ejemplo resume el orden.
 
@@ -171,21 +283,51 @@ try {
 
 ### Restricciones de las tablas
 
-En [impacto_global.sql](administracion/sql%20%28Local%29/impacto_global.sql), `PRIMARY KEY` identifica una fila, `UNIQUE` evita repeticiones y `FOREIGN KEY` enlaza registros de tablas distintas. Por ejemplo, la clave de `DECISIONES` combina partida y problema. La misma pregunta puede aparecer en dos partidas, pero una partida no puede registrar dos decisiones para el mismo problema.
+En [estructura.sql](instalacion/estructura.sql), `PRIMARY KEY` identifica una fila, `UNIQUE` evita repeticiones y `FOREIGN KEY` enlaza registros de tablas distintas. Por ejemplo, la clave de `DECISIONES` combina partida y problema. La misma pregunta puede aparecer en dos partidas, pero una partida no puede registrar dos decisiones para el mismo problema.
 
 `CHECK` limita valores, como el bienestar. `ON DELETE CASCADE` propaga el borrado en las relaciones que lo declaran. Se conservan para que la base también controle la integridad. Sin ellas podrían quedar datos repetidos o referencias que apunten a filas inexistentes.
 
-### Carga del banco de preguntas
+### Instalación y datos iniciales
 
-[Preguntas y respuestas](administracion/sql%20%28Local%29/preguntas_respuestas.sql) define y ejecuta el procedimiento `cargar_banco_impacto_global_133`. `DELIMITER` permite que el cliente SQL distinga los puntos y coma internos del final del procedimiento. `SELECT ... INTO` guarda resultados en variables. Por ejemplo, `SELECT COUNT(*), MIN(idRegion) INTO v_total, v_r1 FROM REGIONES WHERE nombre = 'América del Norte';` permite comprobar que hay exactamente una coincidencia antes de usar su ID.
+[El formulario](instalacion/index.php) recoge la conexión y la cuenta de administrador. [instalar.php](instalacion/instalar.php) comprueba el token de sesión, los permisos de escritura y la ausencia de una configuración previa. Se conecta a la base indicada y usa `SHOW TABLES` para comprobar que está vacía.
 
-`SIGNAL` indica que no se cumplen los requisitos. `DECLARE EXIT HANDLER FOR SQLEXCEPTION` intercepta los errores, ejecuta `ROLLBACK` y `RESIGNAL` comunica el motivo. `LAST_INSERT_ID()` enlaza cada solución con el registro recién creado. Sin estas medidas, importar el banco en otra instalación podría dejar datos a medias o preguntas asociadas a otra región.
+1. `ejecutarSQL` usa `multi_query` para ejecutar [estructura.sql](instalacion/estructura.sql). La tabla `PARTIDAS` admite cuatro ranuras por usuario. `CHECK` limita el número de ranura a 1–4 y `UNIQUE (idUsuario, ranura)` impide duplicarla para un mismo jugador.
+2. En una transacción, el asistente carga [datos.sql](instalacion/datos.sql) y crea al administrador con `password_hash`. El banco inicial contiene **19 regiones, 133 problemas y 532 soluciones**. Cada problema ofrece cuatro opciones. La tabla `SOLUCIONES_CONSECUENCIAS` indica las regiones afectadas y el intervalo de puntos de cada efecto.
+3. Tras confirmar los datos, el instalador escribe `configDB.php`, que carga [configDB.example.php](administracion/config/configDB.example.php) y asigna los valores de conexión. Crea `instalado.lock`, intenta eliminar los archivos de instalación y redirige al inicio de sesión.
 
-### Datos de demostración y ranking
+Si falla la carga de datos, `rollback` revierte las inserciones. Las tablas se crearon antes de la transacción y pueden seguir ahí. Por eso un segundo intento puede indicar que la base ya contiene tablas.
 
-En [datos.sql](administracion/sql%20%28Local%29/datos.sql) se usan variables como `@demo_partida_1`, que mantienen un valor durante la conexión. `ASCII` convierte una letra en número, `MOD` calcula el resto de una división y `CASE` elige el resultado. Por ejemplo, `MOD(ASCII('B') - 65, 4)` da 1. `LEAST(100, GREATEST(0, 105))` da 100. Se conserva el cálculo para que los datos de muestra sean repetibles y respeten los límites.
+### Guardado y ranking
 
-En [ranking_demo.sql](administracion/sql%20%28Local%29/ranking_demo.sql) la consulta interior, llamada `demo`, obtiene la primera partida de cada usuario con `MIN`. La exterior agrupa sus regiones con `GROUP BY` y calcula `ROUND(AVG(...))`. Para 60 y 80, la media es 70. `LEFT JOIN` seguido de `IS NULL` omite los usuarios ya clasificados. Si mezcláramos todas las partidas antes de calcular la media, el resultado podría corresponder a varias partidas a la vez.
+`mPartidas::guardarPartida` actualiza `estado_juego` y los registros de detalle. El JSON permite reanudar el mapa con el mismo sorteo y las mismas decisiones. Las tablas de detalle relacionan la partida con sus regiones, preguntas y respuestas. El campo `ultimo_guardado` indica cuándo se guardó por última vez.
+
+`guardarJuego` suma a `duracion_seg` los segundos transcurridos desde la referencia de tiempo de la sesión. Al completar las 19 regiones, `actualizarRanking` calcula la media de bienestar y la redondea a dos decimales. `RANKING` tiene una fila por jugador. Un resultado superior sustituye al anterior y, a igualdad de bienestar, se conserva la partida más corta.
+
+Por ejemplo, una partida con 82,50 puntos en 700 segundos supera a otra con 82,50 en 760 segundos. Una de 82,49 queda por detrás aunque dure menos. [mRanking.php](administracion/modelos/mRanking.php) ordena los empates por duración, deja los tiempos desconocidos al final del empate y usa `idUsuario` como último criterio. El [menú](juego/index.php) muestra los tres primeros y [ranking.php](juego/ranking.php) ofrece la clasificación completa.
+
+### Dónde queda guardada cada respuesta
+
+| Tabla | Qué permite consultar | Ejemplo de la decisión sobre el agua |
+| --- | --- | --- |
+| `PARTIDAS` | Propietario, ranura, fecha del último guardado y estado completo en JSON | Los cambios reales de +12 y −5 quedan en `estado_juego`. |
+| `REGIONES_PARTIDA` | Bienestar inicial, bienestar actual y estado por región | Las regiones 3 y 9 quedan en 88 y 58. |
+| `PROBLEMAS_SORTEADOS` | Problemas que entraron en la selección de esa partida | El problema 1 figura entre los cuatro de América del Norte. |
+| `DECISIONES` | Respuesta elegida para cada problema | El problema 1 queda asociado a la solución 4. |
+| `RESULTADO` | Regiones afectadas por cada solución elegida | La solución 4 queda vinculada a las regiones 3 y 9. |
+| `RANKING` | Récord de cada usuario | Solo se evalúa al finalizar la partida. |
+
+Para saber **cuántos puntos** produjo una decisión anterior, consulta `decisiones` en el JSON de esa partida. `RESULTADO` identifica los destinos y `SOLUCIONES_CONSECUENCIAS` contiene los intervalos posibles. Ninguna de esas dos tablas permite reconstruir por sí sola el valor que salió en el sorteo.
+
+### Qué ocurre si dos sesiones guardan a la vez
+
+El token identifica la partida activa de una sesión. El contador `revision` permite detectar que otra sesión ya ha avanzado en la misma partida.
+
+1. Dos sesiones del mismo usuario recuperan la revisión 8 de la misma ranura.
+2. La primera responde. `guardarPartida` bloquea la fila con `FOR UPDATE`, comprueba la revisión y guarda la 9.
+3. La segunda intenta guardar desde la revisión 8. El modelo lee la 9, detecta la diferencia y ejecuta `rollback`.
+4. `guardarJuego` devuelve un 409. Al volver a **Continuar**, el segundo dispositivo recupera la revisión 9.
+
+El campo `version` cumple otra función. Indica si el formato del JSON es compatible con `VERSION_JUEGO_MAPA`. Dos guardados consecutivos pueden compartir versión aunque tengan revisiones distintas.
 
 ## 4. JavaScript en el navegador
 
@@ -205,13 +347,13 @@ Se revisa `ok` porque una respuesta HTTP 403 también llega al navegador. En `cM
 
 ### URL e historial del navegador
 
-En `cMapa.cargarJuego`, `new URL(window.location.href)` permite consultar `searchParams.get("nueva")`. Tras crear la partida, se elimina ese parámetro y `history.replaceState` actualiza la dirección sin recargar. Por ejemplo, `mapa.html?nueva=1` pasa a `mapa.html`. Si se dejara el parámetro, recargar podría ocupar otra ranura.
+Tras crear una partida, el navegador abre una dirección como `mapa.html?idPartida=42&nueva=1`. `cMapa.cargarJuego` usa la marca `nueva` para iniciar los logros. Después elimina esa marca con `history.replaceState` y conserva `mapa.html?idPartida=42`. Al recargar se recupera la misma partida sin reiniciar sus logros.
 
 En `vMapa.mostrarBanderas` y `vInformeRegion.mostrar`, `encodeURIComponent` protege el nombre de archivo dentro de la ruta. Por ejemplo, `"nueva zelanda.png"` se escribe como `"nueva%20zelanda.png"`. Sin codificarlo, caracteres como `#` podrían interpretarse como parte de la dirección.
 
 ### Módulos de JavaScript y orden de carga
 
-En [mapa.html](juego/mapa.html) los scripts clásicos se cargan en orden. Por ejemplo, `appMapa.js` necesita que ya existan `mMapa`, `vMapa` y `cMapa`. Si se coloca primero, el navegador no conoce esas clases.
+En [mapa.html](juego/mapa.html) los scripts clásicos definen las clases del mapa y de los logros. [appMapa.js](juego/js/appMapa.js) se carga con `type="module"` para poder usar `await cargarDatos()` al inicio. Primero obtiene el catálogo de logros y después conecta los modelos, vistas y controladores.
 
 El lector se carga con `type="module"`. En [cLecturaPregunta.js](juego/js/controladores/cLecturaPregunta.js), `import { mLecturaPregunta } from "../modelos/mLecturaPregunta.js";` recupera la clase que el modelo comparte con `export`. Se mantiene el módulo porque el navegador resuelve así las dependencias del lector. Sin `type="module"` esas importaciones no se podrían ejecutar.
 
@@ -247,6 +389,52 @@ En [cargandoJuego.js](juego/js/cargandoJuego.js), `esperarImagen` usa `decode()`
 
 `Object.hasOwn` comprueba si el nombre pertenece al catálogo. Por ejemplo, `Object.hasOwn(sonidos, "boton")` da verdadero si existe esa clave. Sin la comprobación, un nombre desconocido podría provocar un error al reproducir el archivo. En `cMapa.actualizarJuego`, `Object.values(juego.regiones)` obtiene una lista de regiones, aunque sus claves sean IDs que no empiezan en cero. Sin esta conversión no se podría recorrer ese objeto directamente con `for...of`.
 
+### Logros por partida
+
+[logros.json](juego/js/modelos/logros.json) define el identificador, nombre, descripción e icono de los 58 logros. [cLogros.js](juego/js/controladores/cLogros.js) contiene las condiciones de desbloqueo. Para añadir un reto hay que definirlo en el catálogo y programar la condición con el mismo identificador.
+
+| Momento | Qué comprueba el controlador |
+| --- | --- |
+| Al empezar | Reinicia el progreso local de esa partida y concede «Un pequeño comienzo». |
+| Tras cada respuesta | Suma los cambios aplicados, cuenta destinos distintos y comprueba rachas, extremos regionales, medias continentales y variación respecto al inicio. |
+| Al completar una región | Compara el bienestar con el cierre anterior y evalúa los logros de los continentes completados. |
+| Al terminar el mapa | Aplica también las condiciones finales, como la diferencia entre regiones o la recuperación del bienestar global. |
+
+Por ejemplo, si una región pasa de 97 a 100 y otra pierde 3 puntos, el balance real es cero. La racha se interrumpe aunque la opción pudiera sumar hasta 8 puntos en la primera región. Para «Misión de rescate» se recuerda qué regiones llegaron a cero, de modo que recuperar otra región distinta no concede el logro.
+
+`localStorage` separa el progreso por identificador de partida.
+
+| Clave de ejemplo | Contenido |
+| --- | --- |
+| `logros_42` | Identificadores obtenidos, para evitar avisos repetidos. |
+| `progresoLogros_42` | Racha con signo, regiones que llegaron a cero y marca de haber bajado del 35 % global. |
+| `bienestar_anterior_42` | Bienestar de cada región en el último cierre regional. |
+
+[vLogro.js](juego/js/vistas/vLogro.js) muestra los avisos y el catálogo. [vResultadoFinal.js](juego/js/vistas/vResultadoFinal.js) presenta los logros al terminar. Estas claves son locales al navegador y al origen web. La recuperación de `estado_juego` desde MySQL no las sincroniza entre dispositivos.
+
+### Qué logros permite el banco inicial
+
+El catálogo contiene 58 definiciones. Para los retos de una sola decisión, los límites dependen de los destinos y de los intervalos de cada solución. Esta consulta de lectura permite comprobarlos en una instalación nueva o después de modificar el banco.
+
+```sql
+SELECT idSolucion,
+       COUNT(DISTINCT idRegion) AS destinos,
+       SUM(CASE WHEN puntos_max > 0 THEN 1 ELSE 0 END) AS posibles_mejoras
+FROM SOLUCIONES_CONSECUENCIAS
+GROUP BY idSolucion
+HAVING COUNT(DISTINCT idRegion) >= 3
+ORDER BY idSolucion;
+```
+
+Con [datos.sql](instalacion/datos.sql), 426 soluciones afectan a una región, 104 a dos y solo dos a tres. La consulta devuelve estas dos últimas.
+
+| Solución | Destinos | Posibles mejoras | Intervalo que impide la tercera mejora |
+| --- | ---: | ---: | --- |
+| 347 | 3 | 2 | Europa Septentrional pierde entre 1 y 5 puntos. |
+| 459 | 3 | 2 | África Central pierde entre 3 y 10 puntos. |
+
+«Efecto mariposa» exige cinco destinos con un cambio efectivo. «Todos ganamos» exige tres mejoras y ninguna pérdida. El banco inicial no permite esos dos resultados. El límite inferior de cero puede anular una pérdida, pero nunca convertirla en una mejora.
+
 ### Sonido y almacenamiento local
 
 En [musica.js](juego/js/audio/musica.js) y [efectos.js](juego/js/audio/efectos.js), `new Audio()` crea un reproductor. `new URL("archivos/", document.currentScript.src)` localiza los sonidos a partir del propio script. `play()` devuelve una promesa que puede fallar hasta el primer clic. Por eso se controla el rechazo. Sin ese control el navegador podría dejar la música sin iniciar.
@@ -278,10 +466,41 @@ En [pantallaCompleta.js](juego/js/pantallaCompleta.js), `cambiarPantalla` compru
 - **Orientación y movimiento reducido.** En `juego-tactil.css`, `orientacion-juego.css` y `resultado-final.css`, las consultas `@media` distinguen las capacidades del dispositivo y las preferencias de movimiento. Por ejemplo, `prefers-reduced-motion: reduce` permite omitir animaciones. `vResultadoFinal.mostrar` consulta esa misma preferencia con `matchMedia`. Sin ambas partes podrían seguir ejecutándose animaciones que el usuario ha pedido reducir.
 - **Transiciones y fotogramas.** En `mapa-ajustes.css`, `@keyframes avisoPuntos` cambia la opacidad y la posición del aviso. `vInformeRegion.mostrar` cambia la variable CSS `--nivel` con `style.setProperty`. Un bienestar de 75 produce una escala de 0,75. La transición muestra el recorrido entre las dos medidas. Al retirarla se pierde la animación aunque el número sea correcto.
 
-## 6. Límites que conviene conocer antes de hacer cambios
+## 6. Comprobaciones al modificar el juego
 
-- **Instalación desde cero.** El esquema incluido crea `PARTIDAS` con `nombre` obligatorio. `mPartidas::crearPartida` no envía ese campo y espera `ranura`, `ultimo_guardado`, `estado` y `estado_juego`, que faltan en ese script. El primer fallo observado al crear una partida fue la ausencia de `ranura`. El esquema se ha conservado porque no se ha verificado qué versión de la base se usa en la instalación del equipo.
-- **Continuar.** `cPartidas.continuarPartida` abre `mapa.html?idPartida=...`. `cMapa.cargarJuego` solo interpreta `nueva` y la consulta GET de la API lee la partida de la sesión. Cambiar la forma de recuperar una partida supone decidir cómo restaurar su estado y validar su propietario.
-- **Rutas del panel.** La configuración local revisada permite `cPartidas::listar` y `cSoluciones::altaSolucion`, pero esos métodos no están definidos. Se conservan las rutas y las vistas implicadas porque la configuración es local y completar esas acciones supondría añadir comportamiento.
-- **Posiciones del mapa.** El orden de los marcadores no coincide con los identificadores de MySQL. Por ejemplo, el primero corresponde a la región 3. La correspondencia de `cMapa` se mantiene para evitar que un clic abra otra región.
-- **Partidas guardadas.** El panel puede trabajar con las tablas de detalle y el juego guarda el mapa en `estado_juego`. No se ha supuesto que los dos formatos sean intercambiables. Se mantienen los métodos y la vista de partidas relacionados con ambos formatos.
+- **Regiones y fronteras.** Los marcadores de `cMapa` siguen un orden distinto al de los identificadores de MySQL. El primero corresponde a la región 3. Si cambias una región, revisa también su nombre en `comprobarContinentes` y sus conexiones en `FRONTERAS`.
+- **Partidas guardadas.** Si cambia la estructura de `estado_juego`, revisa `VERSION_JUEGO_MAPA` y la validación de `cargar`. Prueba a reabrir una partida anterior y comprueba que conserva las preguntas, las respuestas y la región activa.
+- **Umbrales.** El final visual usa tres franjas y los logros de bienestar global tienen condiciones propias. Con un 70 % exacto, por ejemplo, el final visual es naranja. Comprueba los valores límite en las vistas y en `cLogros`.
+- **Guardado y ranking.** Prueba dos ranuras del mismo jugador, reabre la primera y comprueba el progreso. Al terminar ambas, verifica que el ranking conserve una sola entrada y que resuelva los empates por duración.
+
+## 7. Pruebas de una partida
+
+Estos casos sirven para comprobar una instalación de pruebas con el banco inicial. Los valores del sorteo pueden variar. Para verificar un cálculo, usa los puntos aplicados que muestra el juego.
+
+| Caso | Acción | Resultado esperado |
+| --- | --- | --- |
+| Primera entrada | Crear una partida en una ranura libre y abrir el trofeo. | Se obtiene «Un pequeño comienzo». La media inicial es 64,79 % redondeada a dos decimales. |
+| Guardado parcial | Contestar dos preguntas, volver al menú y abrir esa ranura en **Continuar**. | Se conservan las dos respuestas y sigue pendiente la tercera pregunta de la región activa. |
+| Cierre regional | Completar primero América del Norte. | Se genera un informe y se habilitan Centroamérica y Caribe, Europa Septentrional y Norte de Asia. |
+| Persistencia del informe | Anotar el porcentaje de cierre y volver a consultar el informe tras un efecto externo. | El mapa refleja el cambio y el informe conserva la cifra de cierre. |
+| Racha | Encadenar cuatro balances positivos, recargar en el mismo navegador y obtener otro positivo. | Se concede «En racha» una sola vez. Un balance cero intermedio reiniciaría la cuenta. |
+| Segunda ranura | Crear otra partida en una ranura libre y volver a la primera. | Cada ranura recupera su propio mapa. El catálogo muestra los logros del identificador seleccionado. |
+| Cierre global | Completar las 76 decisiones y consultar el ranking. | Aparecen el final, el porcentaje global y los logros obtenidos. La clasificación conserva la mejor partida del usuario. |
+
+### Cómo contrastar la media con la base de datos
+
+La consulta siguiente calcula el bienestar por partida desde los detalles regionales. En una partida finalizada con el banco inicial deben aparecer 19 regiones. La columna `puntuacion_record` solo tendrá valor si esa partida ocupa la entrada del jugador en la clasificación.
+
+```sql
+SELECT p.idPartida, p.ranura, p.estado,
+       COUNT(*) AS regiones,
+       ROUND(AVG(r.bienestar_actual), 2) AS media_regional,
+       k.bienestar_global AS puntuacion_record
+FROM PARTIDAS AS p
+JOIN REGIONES_PARTIDA AS r ON r.idPartida = p.idPartida
+LEFT JOIN RANKING AS k ON k.idPartida = p.idPartida
+GROUP BY p.idPartida, p.ranura, p.estado, k.bienestar_global
+ORDER BY p.idPartida DESC;
+```
+
+El `LEFT JOIN` mantiene visibles las partidas que no tienen una entrada en el ranking. Si un jugador termina dos partidas, se pueden comparar las dos medias y ver cuál conserva el récord.
