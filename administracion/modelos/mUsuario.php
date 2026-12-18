@@ -34,8 +34,10 @@ class mUsuario
             $consulta->bind_param('ss', $nombre, $hash);
             $consulta->execute();
             return true;
-        } catch (Exception $e) {
-            echo '<p>' . $this->conexion->errno . ': ' . $this->conexion->error . '</p>';
+        } catch (mysqli_sql_exception $error) {
+            if ($error->getCode() !== 1062) {
+                error_log($error->getMessage());
+            }
             return false;
         }
     }

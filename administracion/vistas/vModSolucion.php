@@ -23,8 +23,9 @@
             <?php require __DIR__ . '/tokenAdmin.php'; ?>
             <input type="hidden" name="idSolucion" value="<?php echo $datos["solucion"]["idSolucion"]; ?>">
 
+            <input type="hidden" name="regionOriginal" value="<?php echo (int) $datos["solucion"]["idRegion"]; ?>">
             <div class="campoAdmin">
-                <label for="solucion">Solución</label>
+                <label for="solucion">Solución (texto común a todas las regiones)</label>
                 <input type="text" id="solucion" name="solucion"
                     value="<?php echo htmlspecialchars($datos["solucion"]["enunciadoSolucion"], ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>

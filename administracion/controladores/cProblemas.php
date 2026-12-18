@@ -167,14 +167,22 @@ class cProblemas
                 return;
             }
 
-            $guardado = $modelo->modificarProblema(
-                $idProblema,
-                $idRegion,
-                $enunciado,
-                $opciones,
-                $puntosMin,
-                $puntosMax
-            );
+            try {
+                $guardado = $modelo->modificarProblema(
+                    $idProblema,
+                    $idRegion,
+                    $enunciado,
+                    $opciones,
+                    $puntosMin,
+                    $puntosMax
+                );
+            } catch (DomainException $error) {
+                $this->mensaje = $error->getMessage();
+                return;
+            } catch (mysqli_sql_exception $error) {
+                error_log($error->getMessage());
+                $guardado = false;
+            }
 
             if ($guardado) {
                 $this->mensaje = "Pregunta modificada correctamente.";
@@ -201,24 +209,34 @@ class cProblemas
         }
     }
 
-    // Borramos la pregunta y las respuestas asociadas.
+    // Si una partida usa la pregunta, la base de datos impide el borrado.
     public function eliminarProblema()
     {
-        $idProblema = $_GET["id"];
-
         $this->vista = "vAviso.php";
+        $idProblema = filter_var($_POST["id"] ?? null, FILTER_VALIDATE_INT);
 
-        if (!empty($idProblema)) {
+        if (!$idProblema || $idProblema < 1) {
+            $this->mensaje = "Identificador de pregunta no válido.";
+            return;
+        }
+
+        try {
             $modelo = new mProblemas();
-            $eliminado = $modelo->eliminarProblema($idProblema);
-
-            if ($eliminado) {
+            if ($modelo->eliminarProblema($idProblema)) {
                 $this->mensaje = "Pregunta eliminada correctamente junto a sus soluciones.";
             } else {
-                $this->mensaje = "Error al eliminar la pregunta y sus soluciones.";
+                $this->mensaje = "La pregunta ya no existe.";
             }
-        } else {
-            $this->mensaje = "Error al obtener el problema.";
+        } catch (DomainException $error) {
+            $this->mensaje = $error->getMessage();
+        } catch (mysqli_sql_exception $error) {
+            if ($error->getCode() === 1451) {
+                $this->mensaje = "No se puede eliminar esta pregunta porque está en uso en una o varias partidas.";
+                return;
+            }
+
+            error_log($error->getMessage());
+            $this->mensaje = "No se pudo eliminar la pregunta y sus soluciones.";
         }
     }
 

@@ -18,11 +18,12 @@
         <p class="avisoAdmin avisoAdmin--error">
             ¿Quieres eliminar la pregunta «<?php echo htmlspecialchars($datos["enunciado"], ENT_QUOTES, 'UTF-8'); ?>»?
         </p>
-        <div class="accionesAdmin">
+        <form class="accionesAdmin" method="post" action="index.php?controlador=cProblemas&amp;metodo=eliminarProblema">
+            <?php require __DIR__ . '/tokenAdmin.php'; ?>
+            <input type="hidden" name="id" value="<?php echo (int) $datos["idProblema"]; ?>">
             <a class="botonAdmin botonAdmin--secundario" href="index.php?controlador=cProblemas&amp;metodo=listar">Cancelar</a>
-            <a class="botonAdmin botonAdmin--peligro"
-                href="index.php?controlador=cProblemas&amp;metodo=eliminarProblema&amp;id=<?php echo $datos["idProblema"]; ?>">Eliminar pregunta</a>
-        </div>
+            <button type="submit" class="botonAdmin botonAdmin--peligro">Eliminar pregunta</button>
+        </form>
     </main>
 </body>
 

@@ -85,7 +85,7 @@ class cPartidas {
     continuarPartida(idPartida) {
         for (const partida of this.partidas) {
             if (partida.idPartida == idPartida) {
-                if (partida.estado_juego === null) {
+                if (!Number(partida.tieneProgreso)) {
                     this.vista.mostrarError("Esta partida no tiene progreso guardado.");
                     return;
                 }

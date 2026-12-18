@@ -41,7 +41,7 @@
                                 <td><?php echo $solucion["puntos_min"]; ?></td>
                                 <td>
                                     <a class="botonAdmin botonAdmin--secundario"
-                                        href="index.php?controlador=cSoluciones&amp;metodo=obtenerModSolucion&amp;id=<?php echo $solucion["idSolucion"]; ?>">Editar</a>
+                                        href="index.php?controlador=cSoluciones&amp;metodo=obtenerModSolucion&amp;id=<?php echo $solucion["idSolucion"]; ?>&amp;idRegion=<?php echo $solucion["idRegion"]; ?>">Editar</a>
                                 </td>
                             </tr>
                         <?php } ?>
