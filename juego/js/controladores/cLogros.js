@@ -158,11 +158,15 @@ class cLogros {
     comprobarDecision(datos, idPartida, logros, final) {
         const clave = "progresoLogros_" + idPartida;
         const progreso = JSON.parse(localStorage.getItem(clave) || "{}");
-        const otorgar = id => this.desbloquearLogro(id, logros);
-        const { balance, cambios, bienestarRegiones, bienestarInicialRegiones } = datos;
+        const otorgar = id => this.desbloquearLogro(id, logros); // asignar id de un logro específico
+        const { balance, cambios, bienestarRegiones, bienestarInicialRegiones } = datos; // Extraer los datos de "datos"
 
-        // El signo distingue las dos rachas. Un empate interrumpe ambas.
         const anterior = progreso.racha || 0;
+
+        // Si balance es positivo, suma a la racha positiva
+        // Si el balance es negativo, suma a la racha negativo
+        // Si es empate, reinicia la racha
+        // Cambiar de signo hace que empiece una nueva racha desde 1 o -1
         progreso.racha = balance > 0 ? Math.max(0, anterior) + 1
             : balance < 0 ? Math.min(0, anterior) - 1 : 0;
         if (progreso.racha >= 5) otorgar("en_racha");
@@ -170,38 +174,52 @@ class cLogros {
         if (progreso.racha >= 20) otorgar("camino_correcto");
         if (progreso.racha <= -5) otorgar("quien_te_ha_elegido");
 
-        // Contar una sola vez cada destino, usando los puntos realmente aplicados.
+        // Contar una sola vez cada destino, usando los puntos realmente aplicados
         const impacto = new Map();
+
+        // Agrupa los cambios por región en "nombre" y suma sus puntos
         for (const { nombre, puntos } of cambios) {
-            impacto.set(nombre, (impacto.get(nombre) || 0) + Math.round(puntos * 100));
+            impacto.set(nombre, (impacto.get(nombre) || 0) + Math.round(puntos * 100)); // round para comparar valores enteros y no decimales
         }
+
+        // Afectar a varias regiones a la vez con una sola decisión
         const efectos = [...impacto.values()].filter(puntos => puntos !== 0);
         if (efectos.length >= 5) otorgar("efecto_mariposa");
         if (efectos.length >= 3 && efectos.every(puntos => puntos > 0)) otorgar("todos_ganamos");
 
+        // Convierte el beienestar de cada región a un número y calcula el valor mínimo y máximo
         const valores = bienestarRegiones.map(region => Number(region.bienestar));
         const minimo = Math.min(...valores);
         const maximo = Math.max(...valores);
+
+        // Condiciones para los logros
         if (maximo === 100) otorgar("joya_planeta");
         if (minimo === 0) otorgar("tocando_fondo");
         if (minimo === 0 && maximo === 100) otorgar("mundo_contrastes");
         if (valores.filter(valor => valor < 20).length >= 5) otorgar("esto_esta_bien");
         if (datos.mapaAbierto) otorgar("sin_fronteras");
 
+        // Guardar bienestar iniciar de cada región por nombre
         const inicial = new Map(bienestarInicialRegiones.map(r => [r.nombre, r.bienestar]));
-        const enCero = new Set(progreso.enCero || []);
+        const enCero = new Set(progreso.enCero || []); // recuperar conjunto de regiones que estuvieron en 0
         let diferencia = 0;
+
+        // Si una región está en 0 o empezó en 0, lo registra
+        // Si esa región alcanza al menos 50 después de estar en 0, otorga el logro
         for (const { nombre, bienestar } of bienestarRegiones) {
             if (bienestar === 0 || inicial.get(nombre) === 0) enCero.add(nombre);
             if (bienestar >= 50 && enCero.has(nombre)) otorgar("mision_rescate");
             diferencia += Math.round((bienestar - inicial.get(nombre)) * 100);
         }
+
+        // Guarda la lista actualizada
         progreso.enCero = [...enCero];
         if (diferencia >= 2000 * valores.length) otorgar("mundo_progresa");
         if (diferencia <= -2000 * valores.length) otorgar("gran_decepcion");
         if (datos.bienestarGlobal < 35) progreso.bajo35 = true;
         localStorage.setItem(clave, JSON.stringify(progreso));
 
+        // LOGROS QUE SOLO SE DESBLOQUEAN CON AL FINAL
         if (final) {
             if (maximo - minimo <= 15) otorgar("justicia_social");
             if (minimo > 80) otorgar("mundo_sin_desigualdad");
