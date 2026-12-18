@@ -225,6 +225,42 @@
     "id": "ninguna_region_atras",
     "nombre": "Nadie se queda atrás",
     "descripcion": "Termina una partida sin ninguna región por debajo del 30% de bienestar.",
-    "icono": "🌎"
+    "icono": "☀️"
+  },
+  {
+    "id": "cinco_regiones_verdes",
+    "nombre": "Un futuro prometedor",
+    "descripcion": "Completa 5 regiones con resultado verde.",
+    "icono": "🟢"
+  },
+  {
+    "id": "cinco_regiones_amarillas",
+    "nombre": "Entre luces y sombras",
+    "descripcion": "Completa 5 regiones con resultado amarillo.",
+    "icono": "🟡"
+  },
+  {
+    "id": "cinco_regiones_rojas",
+    "nombre": "Una situación preocupante",
+    "descripcion": "Completa 5 regiones con resultado rojo.",
+    "icono": "🔴"
+  },
+  {
+    "id": "diez_regiones_verdes",
+    "nombre": "Un planeta brillante",
+    "descripcion": "Completa 10 regiones con resultado verde.",
+    "icono": "🌳"
+  },
+  {
+    "id": "diez_regiones_amarillas",
+    "nombre": "Un mundo inestable",
+    "descripcion": "Completa 10 regiones con resultado amarillo.",
+    "icono": "⚖️"
+  },
+  {
+    "id": "diez_regiones_rojas",
+    "nombre": "Un planeta en crisis",
+    "descripcion": "Completa 10 regiones con resultado rojo.",
+    "icono": "🌋"
   }
 ]

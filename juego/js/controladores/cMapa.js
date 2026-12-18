@@ -252,7 +252,7 @@ class cMapa {
 
             // Desbloquear el logro al comenzar una partida nueva.
             if (nueva && idPartida !== null) {
-                this.controladorLogros.logros("inicio", [], idPartida);
+                this.controladorLogros.logros("inicio", [], null, idPartida);
 
                 // Actualizar la lista de logros con el primero que acabo de desbloquear
                 this.vistaFinal.mostrarLogros(this.controladorLogros.obtenerLogrosObtenidos(idPartida));
@@ -412,24 +412,24 @@ class cMapa {
             // Si se soluciona una región
             if (solucionada) {
                 const resultados = this.obtenerResultadosBienestar();
+                let colorRegion = this.vista.obtenerEstadoRegion(solucionada).color;
 
                 const datos = {
-                    problemasResueltos: Object.values(this.juego.decisiones).reduce(
-                        (total, decisiones) =>
-                            total + Object.keys(decisiones).length, 0
-                    ),
+                    problemasResueltos: Object.values(this.juego.decisiones).reduce((total, decisiones) => total + Object.keys(decisiones).length, 0),
 
                     bienestarGlobal: resultados.bienestarGlobal,
                     bienestarRegiones: resultados.bienestarRegiones,
                     bienestarInicialRegiones: this.bienestarInicial,
 
                     regionesSolucionadas: Object.values(this.juego.regiones).filter(region => region.estado === "completada")
-                        .map(region => region.nombre)
+                        .map(region => region.nombre),
+                    colorRegion: colorRegion
+                    
                 };
 
                 // Comprobar los logros de esta partida.
-                if (this.vistaFinal.disponible) this.controladorLogros.logros("fin", datos, this.idPartida);
-                else this.controladorLogros.logros("", datos, this.idPartida);
+                if (this.vistaFinal.disponible) this.controladorLogros.logros("fin", datos, colorRegion, this.idPartida);
+                else this.controladorLogros.logros("", datos, colorRegion, this.idPartida);
 
                 // Recuperar todos los logros de la partida.
                 const logros = this.controladorLogros.obtenerLogrosObtenidos(this.idPartida);

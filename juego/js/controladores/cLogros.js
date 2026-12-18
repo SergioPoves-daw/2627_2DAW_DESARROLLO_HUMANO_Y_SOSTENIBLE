@@ -4,10 +4,18 @@ class cLogros {
         this.vista = vista;
     }
     
-    logros(estadoPartida, datos, idPartida) {
+    logros(estadoPartida, datos, colorRegion, idPartida) {
         try {
-            const clave = `logros_${idPartida}`;
+            const clave = `logros_${idPartida}`; // logros vinculados a la cuenta
+            const claveColores = `colores_${idPartida}`; // cuenta de colores vinculada a la curnta
             const claveBienestarAnterior = `bienestar_anterior_${idPartida}`;
+
+            // Si ya tiene colores los trae, si no, los inicializa a 0
+            let coloresPartida = JSON.parse(localStorage.getItem(claveColores)) || {
+                verde: 0,
+                naranja: 0,
+                rojo: 0
+            };
 
             let logrosObtenidos = [];
             let logrosAnteriores = [];
@@ -33,6 +41,14 @@ class cLogros {
                 let regionesSolucionadas = datos.regionesSolucionadas || [];
                 let bienestarRegiones = datos.bienestarRegiones;
 
+                // Saber la cantidad de regiones que tienen buenos, intermedios o malos finales
+                if (colorRegion === "verde") coloresPartida.verde++;
+                if (colorRegion === "naranja") coloresPartida.naranja++;
+                if (colorRegion === "rojo") coloresPartida.rojo++;
+
+                // Guardar los contadores actualizados
+                localStorage.setItem(claveColores, JSON.stringify(coloresPartida));
+
                 let problemasResueltos = Number(datos.problemasResueltos);
 
                 // LOGROS POR PROBLEMAS RESUELTOS.
@@ -44,6 +60,17 @@ class cLogros {
                 if (regionesSolucionadas.length >= 5) this.desbloquearLogro("viajero", logrosObtenidos);
                 if (regionesSolucionadas.length >= 10) this.desbloquearLogro("explorador", logrosObtenidos);
                 if (regionesSolucionadas.length >= 19) this.desbloquearLogro("conquistador_pacifico", logrosObtenidos);
+
+                // LOGROS POR COLORES DE REGIONES
+                // 5 regiones
+                if (coloresPartida.verde >= 5) this.desbloquearLogro("cinco_regiones_verdes", logrosObtenidos);
+                if (coloresPartida.naranja >= 5) this.desbloquearLogro("cinco_regiones_amarillas", logrosObtenidos);
+                if (coloresPartida.rojo >= 5) this.desbloquearLogro("cinco_regiones_rojas", logrosObtenidos);
+
+                // 10 regiones
+                if (coloresPartida.verde >= 10) this.desbloquearLogro("diez_regiones_verdes", logrosObtenidos);
+                if (coloresPartida.naranja >= 10) this.desbloquearLogro("diez_regiones_amarillas", logrosObtenidos);
+                if (coloresPartida.rojo >= 10) this.desbloquearLogro("diez_regiones_rojas", logrosObtenidos);
 
                 // LOGROS SEGÚN BIENESTAR DURANTE LA PARTIDA
                 // Cuenta de regiones con >= 80 de bienestar
@@ -111,7 +138,9 @@ class cLogros {
                 this.vista.mostrar(logrosMostrar);
             }
 
-        } catch (error) {
+        } 
+        
+        catch (error) {
             console.error("Error al comprobar logros:", error);
         }
     }
