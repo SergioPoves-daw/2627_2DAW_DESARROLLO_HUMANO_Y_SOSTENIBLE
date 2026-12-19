@@ -426,20 +426,21 @@ class cMapa {
 
             const resultados = this.obtenerResultadosBienestar();
             const datos = {
+                // Cantidad de problemas resuelos
                 problemasResueltos: Object.values(this.juego.decisiones).reduce(
                     (total, decisiones) => total + Object.keys(decisiones).length, 0
                 ),
                 bienestarGlobal: resultados.bienestarGlobal,
                 bienestarRegiones: resultados.bienestarRegiones,
                 bienestarInicialRegiones: this.bienestarInicial,
-                cambios: decision.cambios,
-                balance,
-                regionCompletada: Boolean(solucionada),
-                mapaAbierto: Object.values(juego.regiones).every(region => region.estado !== "bloqueada"),
+                cambios: decision.cambios, // Cambios de bienestar debido a una decisión
+                balance, // Cálculo de racha para saber si va a mejor, peor o igual
+                regionCompletada: Boolean(solucionada), // true si se acaba de completar una region
+                mapaAbierto: Object.values(juego.regiones).every(region => region.estado !== "bloqueada"), // Comprobar si todas las ergiones están desbloqueadas
                 regionesSolucionadas: Object.values(this.juego.regiones)
                     .filter(region => region.estado === "completada")
                     .map(region => region.nombre),
-                colorRegion
+                colorRegion // verde, naranja o rojo
             };
 
             let estadoPartida = "";

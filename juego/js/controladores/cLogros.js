@@ -6,6 +6,12 @@ class cLogros {
     
     logros(estadoPartida, datos, colorRegion, idPartida) {
         try {
+            // Comprobar que la partida existe
+            if (idPartida === null || idPartida === undefined || idPartida === "") {
+                console.error("ID de partida no válido.");
+                return;
+            }
+
             const clave = `logros_${idPartida}`; // logros vinculados a la cuenta
             const claveColores = `colores_${idPartida}`; // cuenta de colores vinculada a la curnta
             const claveBienestarAnterior = `bienestar_anterior_${idPartida}`;
@@ -35,6 +41,7 @@ class cLogros {
             if (estadoPartida === "inicio") {
                 localStorage.removeItem("progresoLogros_" + idPartida);
                 localStorage.removeItem(claveBienestarAnterior);
+                localStorage.removeItem(claveColores);
                 this.desbloquearLogro("primer_paso", logrosObtenidos);
             }
 
@@ -43,11 +50,12 @@ class cLogros {
                 let regionesSolucionadas = datos.regionesSolucionadas || [];
                 let bienestarRegiones = datos.bienestarRegiones;
 
-                // Saber la cantidad de regiones que tienen buenos, intermedios o malos finales
-                if (colorRegion === "verde") coloresPartida.verde++;
-                if (colorRegion === "naranja") coloresPartida.naranja++;
-                if (colorRegion === "rojo") coloresPartida.rojo++;
-
+                // Saber la cantidad de regiones que tienen buenos, intermedios o malos finales, solamente cuando se completa una región
+                if (datos.regionCompletada) {
+                    if (colorRegion === "verde") coloresPartida.verde++;
+                    if (colorRegion === "naranja") coloresPartida.naranja++;
+                    if (colorRegion === "rojo") coloresPartida.rojo++;
+                }
                 // Guardar los contadores actualizados
                 localStorage.setItem(claveColores, JSON.stringify(coloresPartida));
 
@@ -224,7 +232,7 @@ class cLogros {
             if (maximo - minimo <= 15) otorgar("justicia_social");
             if (minimo > 80) otorgar("mundo_sin_desigualdad");
             if (progreso.bajo35 && datos.bienestarGlobal > 75) otorgar("contra_todo_pronostico");
-            if (bienestarRegiones.every(r => r.bienestar > inicial.get(r.nombre))) otorgar("prosperidad_compartida");
+            if (bienestarRegiones.every(r => r.bienestar > inicial.get(r.nombre))) otorgar("prosperidad_compartida"); // Terminar mejor que al inicio
         }
     }
 
@@ -292,10 +300,17 @@ class cLogros {
         };
 
         const grupos = Object.values(continentes);
+        // Si se completa al menos una región de cada continente
         if (grupos.every(c => c.regiones.some(nombre => regionesSolucionadas.includes(nombre)))) {
             this.desbloquearLogro("ciudadano_mundo", logrosObtenidos);
         }
-        const bienestar = new Map(bienestarRegiones.map(r => [r.nombre, Number(r.bienestar)]));
+
+        // 5 continentes tienen al menos 70% de bienestar medio a la vez
+        const bienestar = new Map(bienestarRegiones.map(r => [r.nombre, Number(r.bienestar)])); // Guardar nombre de la region y bienestar
+        
+        // Si todos los continentes, entre la suma del bienestar de todas las regiones empezando por 0 
+        // es mayor o igual a 70 * cantidad de regiones del continente (Ej: Europa 4 regiones entonces 70 * 4 = 280) entonces es true
+        // Ej: si el promedio de las regiones de Europa es 300, que es mayor que 280, entonces en Europa se cumple la condición
         if (grupos.every(c => c.regiones.reduce((suma, nombre) => suma + bienestar.get(nombre), 0) >= 70 * c.regiones.length)) {
             this.desbloquearLogro("paz_mundial", logrosObtenidos);
         }
